@@ -1,0 +1,10 @@
+﻿################################################################################
+# 此 .gitignore 文件已由 Microsoft(R) Visual Studio 自动创建。
+################################################################################
+
+/Qomicex.Launcher/bin/Debug/net9.0
+/Qomicex.Launcher/obj/Release/net9.0
+/Qomicex.Launcher/obj
+/Qomicex.Launcher/Views/MainWindow.axaml.cs
+/.idea
+/.vs
