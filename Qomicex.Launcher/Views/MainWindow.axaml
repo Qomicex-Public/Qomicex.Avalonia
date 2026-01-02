@@ -1,20 +1,183 @@
 <Window xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="using:Qomicex.Launcher.ViewModels"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-        x:Class="Qomicex.Launcher.Views.MainWindow"
-        x:DataType="vm:MainWindowViewModel"
-        Icon="/Assets/avalonia-logo.ico"
-        Title="Qomicex.Launcher">
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:vm="using:Qomicex.Launcher.ViewModels"
+		xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+		xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+		xmlns:local="using:Qomicex.Launcher"
+		xmlns:pages="using:Qomicex.Launcher.Views"
+		mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="720"
+		Width="1200" Height="720"
+		ExtendClientAreaChromeHints="NoChrome"
+		ExtendClientAreaToDecorationsHint="True"
+		ExtendClientAreaTitleBarHeightHint="-1"
+		x:Class="Qomicex.Launcher.Views.MainWindow"
+		x:DataType="vm:MainWindowViewModel"
+		Icon="/Assets/avalonia-logo.ico"
+		Title="Qomicex.Launcher">
 
-    <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainWindowViewModel/>
-    </Design.DataContext>
+	<Design.DataContext>
+		<!-- This only sets the DataContext for the previewer in an IDE,
+		to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+		<vm:MainWindowViewModel/>
+	</Design.DataContext>
 
-    <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+	<Window.Styles>
+		<!-- 基础窗口控制按钮样式（最小化、最大化） -->
+		<Style Selector="local|HoverGlowButton.WindowControl">
+			<Setter Property="Width" Value="36"/>
+			<Setter Property="Height" Value="36"/>
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="BorderThickness" Value="0"/>
+			<Setter Property="Cursor" Value="Hand"/>
+			<Setter Property="CornerRadius" Value="8"/>
+			<!-- 悬停时半透明白底 -->
+			<Style Selector="^:pointerover">
+				<Setter Property="Background" Value="#22FFFFFF"/>
+			</Style>
+		</Style>
 
+		<!-- 关闭按钮样式 -->
+		<Style Selector="local|HoverGlowButton.WindowClose">
+			<Setter Property="Width" Value="36"/>
+			<Setter Property="Height" Value="36"/>
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="BorderThickness" Value="0"/>
+			<Setter Property="Cursor" Value="Hand"/>
+			<Setter Property="CornerRadius" Value="8"/>
+			<!-- 悬停时红色背景 -->
+			<Style Selector="^:pointerover">
+				<Setter Property="Background" Value="#E53E3E"/>
+			</Style>
+			<!-- 非悬停时恢复透明 -->
+			<Style Selector="^:not(:pointerover)">
+				<Setter Property="Background" Value="Transparent"/>
+			</Style>
+		</Style>
+	</Window.Styles>
+
+	<Grid RowDefinitions="50,*">
+		<!-- 自定义标题栏 -->
+		<Border Background="#FFFFFF" Grid.Row="0" IsHitTestVisible="True" PointerPressed="TitleBar_PointerPressed" DoubleTapped="TitleBar_DoubleTapped">
+			<Grid ColumnDefinitions="Auto,*,Auto" >
+				<!-- 左边：图标 + 标题 -->
+				<StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0">
+					<Image
+					Margin="10 0 0 0"
+					RenderOptions.BitmapInterpolationMode="HighQuality"
+					Stretch="UniformToFill"
+					Source="/Assets/avalonia-logo.ico"
+					Width="25"
+					Height="25"/>
+					<TextBlock Text="Qomicex Launcher"  Margin="15 0 0 0" VerticalAlignment="Center"/>
+				</StackPanel>
+
+				<!-- 右边：窗口控制按钮 -->
+				<StackPanel Margin="0 0 5 0" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
+					<!-- 最小化 -->
+					<local:HoverGlowButton  Classes="WindowControl"
+											Click="OnMinimizeClick"
+											ToolTip.Tip="最小化">
+						<Path Data="M0,8 L10,8" Stroke="Black" StrokeThickness="1.5" Fill="Transparent" Width="10" Height="13"
+							  VerticalAlignment="Center" HorizontalAlignment="Center"/>
+					</local:HoverGlowButton>
+					<!-- 关闭 -->
+					<local:HoverGlowButton Classes="WindowClose"
+										   Click="OnCloseClick"
+										   ToolTip.Tip="关闭">
+						<Path Data="M0,0 L10,10 M0,10 L10,0" Width="10" Height="10"  Stroke="Black" StrokeThickness="1.5" StrokeJoin="Round" Fill="Transparent"
+							  VerticalAlignment="Center" HorizontalAlignment="Center"/>
+					</local:HoverGlowButton>
+				</StackPanel>
+			</Grid>
+		</Border>
+
+		<!-- 主内容区域 -->
+		<Grid Grid.Row="1" >
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="auto" />
+				<ColumnDefinition Width="*" />
+			</Grid.ColumnDefinitions>
+
+			<ListBox Width="40"
+					 Margin="10,10,0,0"
+					 VerticalAlignment="Stretch"
+					 Background="Transparent"
+					 BorderThickness="0"
+					 Padding="0"
+					 FontFamily="{StaticResource IconFont}"
+					SelectionChanged="NavListBox_SelectionChanged"
+					 FontSize="20">
+				<ListBox.ItemsPanel>
+					<ItemsPanelTemplate>
+						<DockPanel LastChildFill="False"/>
+					</ItemsPanelTemplate>
+				</ListBox.ItemsPanel>
+
+				<ListBox.Styles>
+					<Style Selector="ListBoxItem">
+						<Setter Property="Width" Value="40"/>
+						<Setter Property="Height" Value="40"/>
+						<Setter Property="Margin" Value="0,6,0,0"/>
+						<Setter Property="Padding" Value="0"/>
+						<Setter Property="HorizontalContentAlignment" Value="Center"/>
+						<Setter Property="VerticalContentAlignment" Value="Center"/>
+						<Setter Property="Background" Value="Transparent"/>
+						<Setter Property="CornerRadius" Value="20"/>
+						<Setter Property="Transitions">
+							<Transitions>
+								<BrushTransition Property="Background" Duration="0:0:0.2"/>
+								<BrushTransition Property="Foreground" Duration="0:0:0.2"/>
+							</Transitions>
+						</Setter>
+					</Style>
+
+					<!-- 鼠标悬停 -->
+					<Style Selector="ListBoxItem:pointerover">
+						<Setter Property="Background" Value="#D9D9D9"/>
+					</Style>
+
+					<!-- 选中状态 -->
+					<Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+						<Setter Property="Background" Value="#00AF5C"/>
+						<Setter Property="Foreground" Value="White"/>
+					</Style>
+
+					<!-- 设置按钮特殊样式：图标更大 + 底部额外间距 -->
+					<Style Selector="ListBoxItem#SettingsItem">
+						<Setter Property="Margin" Value="0,0,0,10"/>
+						<Setter Property="FontSize" Value="25"/>
+					</Style>
+				</ListBox.Styles>
+
+				<!-- 首页  -->
+				<ListBoxItem Content="&#xe709;"
+							 DockPanel.Dock="Top"
+							 Tag="Home"
+							 IsSelected="True"/>
+
+				<!-- 库 -->
+				<ListBoxItem Content="&#xe822;"
+							 DockPanel.Dock="Top"
+							 Tag="Library"/>
+
+				<!-- 设置 -->
+				<ListBoxItem x:Name="SettingsItem"
+							 Content="&#xe840;"
+							 DockPanel.Dock="Bottom"
+							 Tag="Settings"/>
+			</ListBox>
+			<!--主内容-->
+			<Grid Grid.Column="1" Margin="10 0 0 0" Background="#F8F9FA">
+				<TransitioningContentControl Content="{Binding CurrentView}"
+											 PageTransition="{StaticResource PageSlideAndFade}">
+					<TransitioningContentControl.Resources>
+						<CompositePageTransition x:Key="PageSlideAndFade">
+							<CrossFade Duration="0:0:0.3"/>
+							<PageSlide Duration="0:0:0.35" Orientation="Horizontal"/>
+						</CompositePageTransition>
+					</TransitioningContentControl.Resources>
+				</TransitioningContentControl>
+			</Grid>
+		</Grid>
+	</Grid>
 </Window>
