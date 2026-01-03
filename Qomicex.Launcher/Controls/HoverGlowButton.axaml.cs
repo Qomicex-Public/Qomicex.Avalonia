@@ -15,10 +15,10 @@ namespace Qomicex.Launcher;
 
 public partial class HoverGlowButton : Button
 {
-    public static readonly StyledProperty<CornerRadius> CornerRadiusProperty =
+    public static readonly new StyledProperty<CornerRadius> CornerRadiusProperty =
         Border.CornerRadiusProperty.AddOwner<HoverGlowButton>();
 
-    public CornerRadius CornerRadius
+    public new CornerRadius CornerRadius
     {
         get => GetValue(CornerRadiusProperty);
         set => SetValue(CornerRadiusProperty, value);

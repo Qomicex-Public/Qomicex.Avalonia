@@ -1,0 +1,1 @@
+dotnet publish .\Qomicex.Launcher.csproj -c Release -r linux-x64 --self-contained false /p:PublishSingleFile=true /p:TrimUnusedDependencies=true  -o ./publish/linux-x64/singlefile-framework-dependent

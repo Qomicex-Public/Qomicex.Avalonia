@@ -3,13 +3,15 @@
              xmlns:converters="using:Qomicex.Launcher.Converters"
 			 x:Class="Qomicex.Launcher.App"
 			 xmlns:local="using:Qomicex.Launcher"
+			 xmlns:sukiUi="clr-namespace:SukiUI;assembly=SukiUI"
 			 RequestedThemeVariant="Default">
 	<Application.DataTemplates>
 		<local:ViewLocator/>
 	</Application.DataTemplates>
 
 	<Application.Styles>
-		<FluentTheme />
+<!--		<FluentTheme />
+-->		<sukiUi:SukiTheme ThemeColor="Blue" Locale="zh-CN"  />
 
 		<!-- 鼠标悬停时显示辉光 -->
 		<Style Selector="local|HoverGlowButton:pointerover /template/ Rectangle#PART_GlowRect">

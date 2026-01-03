@@ -6,5 +6,8 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:DataType="vm:SettingsPageViewModel"
              x:Class="Qomicex.Launcher.Views.Pages.SettingsPage">
-  Welcome to SettingsPage
+    <Grid>
+        <TextBlock Text="Welcome to SettingsPage" VerticalAlignment="Center" HorizontalAlignment="Center" />
+        <ToggleSwitch IsCheckedChanged="ToggleSwitch_IsCheckedChanged" x:Name="ToggleTheme"/>
+    </Grid>
 </UserControl>

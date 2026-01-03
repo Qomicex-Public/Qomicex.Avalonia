@@ -6,5 +6,7 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:DataType="vm:HomePageViewModel"
              x:Class="Qomicex.Launcher.Views.Pages.HomePage">
-  Welcome to HomePage
+    <Grid>
+        <TextBlock Text="Welcome to HomePage" VerticalAlignment="Center" HorizontalAlignment="Center" />
+    </Grid>
 </UserControl>

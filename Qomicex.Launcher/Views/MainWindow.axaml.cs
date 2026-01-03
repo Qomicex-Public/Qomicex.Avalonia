@@ -1,13 +1,11 @@
-using System;
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Avalonia.Threading;
 using Qomicex.Launcher.ViewModels;
+using SukiUI.Controls;
 
 namespace Qomicex.Launcher.Views
 {
-    public partial class MainWindow : Window
+    public partial class MainWindow : SukiWindow
     {
         public MainWindow()
         {
@@ -42,20 +40,5 @@ namespace Qomicex.Launcher.Views
                 : WindowState.Maximized;
         }
 
-        private void NavListBox_SelectionChanged(object? sender, SelectionChangedEventArgs e)
-        {
-            if (sender is ListBox listBox && listBox.SelectedItem is ListBoxItem selectedItem)
-            {
-                // 获取ListBoxItem的Tag
-                if (selectedItem.Tag is string viewName && !string.IsNullOrEmpty(viewName))
-                {
-                    // 获取ViewModel
-                    if (DataContext is MainWindowViewModel viewModel)
-                    {
-                        viewModel.SwitchViewCommand.Execute(viewName);
-                    }
-                }
-            }
-        }
     }
 }
