@@ -1,4 +1,4 @@
-<Application xmlns="https://github.com/avaloniaui"
+ï»¿<Application xmlns="https://github.com/avaloniaui"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:converters="using:Qomicex.Launcher.Converters"
 			 x:Class="Qomicex.Launcher.App"
@@ -13,17 +13,17 @@
 <!--		<FluentTheme />
 -->		<sukiUi:SukiTheme ThemeColor="Blue" Locale="zh-CN"  />
 
-		<!-- Êó±êÐüÍ£Ê±ÏÔÊ¾»Ô¹â -->
+		<!-- é¼ æ ‡æ‚¬åœæ—¶æ˜¾ç¤ºè¾‰å…‰ -->
 		<Style Selector="local|HoverGlowButton:pointerover /template/ Rectangle#PART_GlowRect">
 			<Setter Property="IsVisible" Value="True"/>
 			<Setter Property="Opacity" Value="1"/>
 		</Style>
 
-		<!-- Ä¬ÈÏÒþ²Ø -->
+		<!-- é»˜è®¤éšè— -->
 		<Style Selector="local|HoverGlowButton /template/ Rectangle#PART_GlowRect">
 			<Setter Property="Opacity" Value="0"/>
 		</Style>
-		<!-- ÆäËûÈ«¾ÖÑùÊ½¿ÉÒÔÔÚÕâÀï -->
+		<!-- å…¶ä»–å…¨å±€æ ·å¼å¯ä»¥åœ¨è¿™é‡Œ -->
 	</Application.Styles>
 
 	<Application.Resources>
