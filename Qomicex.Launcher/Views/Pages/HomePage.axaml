@@ -4,9 +4,14 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:suki="https://github.com/kikipoulet/SukiUI"
              xmlns:vm="using:Qomicex.Launcher.ViewModels"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="500"
              x:DataType="vm:HomePageViewModel"
              x:Class="Qomicex.Launcher.Views.Pages.HomePage">
+
+    <UserControl.DataContext>
+		<vm:HomePageViewModel/>
+    </UserControl.DataContext>
+
     <Grid RowDefinitions="Auto,*,Auto">
           <Grid Margin="20,20,20,10" ColumnDefinitions="*,Auto">
               <!--顶部左边区域-->
@@ -41,11 +46,62 @@
 					  <ComboBoxItem Content="Steve" IsSelected="True"/>
 					  <ComboBoxItem Content="中文名测试"/>
 					  <ComboBoxItem Content="ごじゅう"/>
-					  <ComboBoxItem Content="11223344556666666666666666666666666666666666666666666666666"/>
+					  <ComboBoxItem Content="1122334455666"/>
 
                   </ComboBox>
 
               </StackPanel>
           </Grid>
+
+         <Grid Grid.Row="1" Margin="20,0,20,20" ColumnDefinitions="*,*">
+             <StackPanel>
+			     <suki:GlassCard Height="320">
+				 
+                 </suki:GlassCard>
+             </StackPanel>
+
+             <StackPanel Margin="10,0,0,0" Grid.Column="1">
+				 <suki:GlassCard Height="320">
+
+                 </suki:GlassCard>
+             </StackPanel>
+         </Grid>
+
+        <suki:GlassCard Grid.Row="2" Padding="20" Margin="20,0,20,10">
+			<Grid ColumnDefinitions="*,Auto">
+				<StackPanel VerticalAlignment="Center">
+                        <TextBlock
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        Text="Minecraft-1.19.4" />
+
+                    <StackPanel Margin="0,6,0,0" Orientation="Horizontal" Spacing="15">
+                        <TextBlock FontSize="12" Foreground="{DynamicResource SukiText}">
+                            <Run Text="版本：" />
+                            <Run Foreground="{DynamicResource SukiPrimaryColor}" Text="1.19.4" />
+                        </TextBlock>
+                        <TextBlock FontSize="12" Foreground="{DynamicResource SukiText}">
+                            <Run Text="模组：" />
+                            <Run Foreground="{DynamicResource SukiPrimaryColor}" Text="12个" />
+                        </TextBlock>
+                        <TextBlock FontSize="12" Foreground="{DynamicResource SukiText}">
+                            <Run Text="游戏时长：" />
+                            <Run Foreground="{DynamicResource SukiPrimaryColor}" Text="0m" />
+                        </TextBlock>
+                    </StackPanel>
+
+                </StackPanel>
+
+                <Button Grid.Column="1"
+                        x:Name="LaunchGameButton"
+                        VerticalAlignment="Center"
+                        Padding="20,10"
+                        Classes="Flat"
+                        FontWeight="Regular"
+                        Command="{Binding LaunchCommand}"
+                        suki:ButtonExtensions.ShowProgress="{Binding IsShowProgress}"
+                        Content="启动游戏"/>
+            </Grid>
+        </suki:GlassCard>
     </Grid>
 </UserControl>
