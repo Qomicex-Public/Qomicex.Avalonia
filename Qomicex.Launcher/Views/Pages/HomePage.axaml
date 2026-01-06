@@ -41,9 +41,9 @@
                     <Image Stretch="UniformToFill" RenderOptions.BitmapInterpolationMode="HighQuality" Source="/Assets/Images/Test.jpg"/>
                 </Border>
                   <!--账号切换-->
-                  <ComboBox MaxWidth="250" FontSize="14" >
+                  <ComboBox MaxWidth="250" FontSize="14" SelectedIndex="0">
 
-					  <ComboBoxItem Content="Steve" IsSelected="True"/>
+					  <ComboBoxItem Content="Steve"/>
 					  <ComboBoxItem Content="中文名测试"/>
 					  <ComboBoxItem Content="ごじゅう"/>
 					  <ComboBoxItem Content="1122334455666"/>
@@ -55,13 +55,13 @@
 
          <Grid Grid.Row="1" Margin="20,0,20,20" ColumnDefinitions="*,*">
              <StackPanel>
-			     <suki:GlassCard Height="320">
+			     <suki:GlassCard Height="300">
 				 
                  </suki:GlassCard>
              </StackPanel>
 
              <StackPanel Margin="10,0,0,0" Grid.Column="1">
-				 <suki:GlassCard Height="320">
+				 <suki:GlassCard Height="300">
 
                  </suki:GlassCard>
              </StackPanel>

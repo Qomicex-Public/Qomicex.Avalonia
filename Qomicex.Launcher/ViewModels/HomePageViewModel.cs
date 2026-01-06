@@ -23,5 +23,7 @@ namespace Qomicex.Launcher.ViewModels
                 IsShowProgress = false;
             }
         }
+
+
     }
 }

@@ -1,11 +1,13 @@
-using System.Linq;
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Data.Core;
 using Avalonia.Data.Core.Plugins;
 using Avalonia.Markup.Xaml;
 using Qomicex.Launcher.ViewModels;
 using Qomicex.Launcher.Views;
+using System.Diagnostics;
+using System.Linq;
+using System.Threading;
 
 namespace Qomicex.Launcher
 {
@@ -13,6 +15,8 @@ namespace Qomicex.Launcher
     {
         public override void Initialize()
         {
+            //Thread.CurrentThread.CurrentUICulture = new System.Globalization.CultureInfo("en-us"); // 加载语言
+            Debug.WriteLine($"CurrentUICulture: {Thread.CurrentThread.CurrentUICulture.Name}");
             AvaloniaXamlLoader.Load(this);
         }
 

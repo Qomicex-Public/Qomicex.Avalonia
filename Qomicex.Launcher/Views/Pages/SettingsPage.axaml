@@ -1,13 +1,74 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:suki="https://github.com/kikipoulet/SukiUI"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:Qomicex.Launcher.ViewModels"
+             xmlns:generic="clr-namespace:System.Collections.Generic;assembly=System.Collections"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:DataType="vm:SettingsPageViewModel"
              x:Class="Qomicex.Launcher.Views.Pages.SettingsPage">
+
+    <UserControl.DataContext>
+		<vm:SettingsPageViewModel/>
+    </UserControl.DataContext>
+
+    <UserControl.Resources>
+		<generic:List x:Key="Collection" x:TypeArguments="suki:SettingsLayoutItem">
+			<suki:SettingsLayoutItem Header="Base Theme">
+                <suki:SettingsLayoutItem.Content>
+					<StackPanel HorizontalAlignment="Center"
+                                Orientation="Horizontal"
+                                Spacing="20">
+                        <RadioButton Width="180"
+                                     Height="160"
+                                     Padding="0"
+                                     Classes="GigaChips"
+                                     GroupName="RadioBaseTheme"
+                                     IsChecked="{Binding IsLightTheme}">
+                            <Border Margin="-50"
+                                    Background="#fafafa"
+                                    CornerRadius="{DynamicResource MediumCornerRadius}">
+                                <Grid>
+                                    <TextBlock Margin="58,42,42,42"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Bottom"
+                                               FontWeight="DemiBold"
+                                               Foreground="#555555"
+                                               Text="Light Mode" />
+                                </Grid>
+                            </Border>
+                        </RadioButton>
+
+                        <RadioButton Width="180"
+                                     Height="160"
+                                     Classes="GigaChips"
+                                     GroupName="RadioBaseTheme"
+                                     IsChecked="{Binding !IsLightTheme}">
+                            <Border Margin="-50"
+                                    Background="#222222"
+                                    CornerRadius="{DynamicResource MediumCornerRadius}">
+                                <Grid>
+                                    <TextBlock Margin="58,42,42,42"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Bottom"
+                                               FontWeight="DemiBold"
+                                               Foreground="#fafafa"
+                                               Text="Dark Mode" />
+                                </Grid>
+                            </Border>
+                        </RadioButton>
+                    </StackPanel>
+                </suki:SettingsLayoutItem.Content>
+            </suki:SettingsLayoutItem>
+        </generic:List>
+    </UserControl.Resources>
+
     <Grid>
-        <TextBlock Text="Welcome to SettingsPage" VerticalAlignment="Center" HorizontalAlignment="Center" />
-        <ToggleSwitch IsCheckedChanged="ToggleSwitch_IsCheckedChanged" x:Name="ToggleTheme"/>
+         <suki:SukiStackPage Margin="20">
+                <suki:SukiStackPage.Content>
+                    <suki:SettingsLayout Name="Theming" Items="{StaticResource Collection}" />
+                </suki:SukiStackPage.Content>
+         </suki:SukiStackPage>
     </Grid>
 </UserControl>
