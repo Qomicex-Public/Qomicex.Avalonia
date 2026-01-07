@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:suki="https://github.com/kikipoulet/SukiUI"
              xmlns:vm="using:Qomicex.Launcher.ViewModels"
+             xmlns:res="using:Qomicex.Launcher.Properties"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="500"
              x:DataType="vm:HomePageViewModel"
              x:Class="Qomicex.Launcher.Views.Pages.HomePage">
@@ -22,9 +23,14 @@
                              Foreground="{DynamicResource SukiText}" 
                              Text="早上好, Steve 来一局 起床战争 吧 !"/>
 
-                  <TextBlock Text="今日游戏时长：0h 0m | 最后游玩：2026-01-01" 
+                  <TextBlock 
                              FontSize="14" 
-                             Foreground="{DynamicResource SukiLowText}"/>
+                             Foreground="{DynamicResource SukiLowText}">
+                      <Run Text="{x:Static res:Resources.HomePage_TodayGameTime}"/>
+                      <Run Text=": 0h 0m | "/>
+                      <Run Text="{x:Static res:Resources.HomePage_LastPlayed}"/>
+                      <Run Text=": 2026-01-01"/>
+                  </TextBlock>
               </StackPanel>
               <!--顶部右边区域-->
               <StackPanel Grid.Column="1" 
@@ -77,15 +83,18 @@
 
                     <StackPanel Margin="0,6,0,0" Orientation="Horizontal" Spacing="15">
                         <TextBlock FontSize="12" Foreground="{DynamicResource SukiText}">
-                            <Run Text="版本：" />
+                            <Run Text="{x:Static res:Resources.HomePage_Version}"/>
+                            <Run Text=": "/>
                             <Run Foreground="{DynamicResource SukiPrimaryColor}" Text="1.19.4" />
                         </TextBlock>
                         <TextBlock FontSize="12" Foreground="{DynamicResource SukiText}">
-                            <Run Text="模组：" />
-                            <Run Foreground="{DynamicResource SukiPrimaryColor}" Text="12个" />
+                            <Run Text="{x:Static res:Resources.HomePage_Mods}" />
+                            <Run Text=": "/>
+                            <Run Foreground="{DynamicResource SukiPrimaryColor}" Text="12" />
                         </TextBlock>
                         <TextBlock FontSize="12" Foreground="{DynamicResource SukiText}">
-                            <Run Text="游戏时长：" />
+                            <Run Text="{x:Static res:Resources.HomePage_TotalPlaytime}" />
+                            <Run Text=": "/>
                             <Run Foreground="{DynamicResource SukiPrimaryColor}" Text="0m" />
                         </TextBlock>
                     </StackPanel>
@@ -100,7 +109,7 @@
                         FontWeight="Regular"
                         Command="{Binding LaunchCommand}"
                         suki:ButtonExtensions.ShowProgress="{Binding IsShowProgress}"
-                        Content="启动游戏"/>
+                        Content="{x:Static res:Resources.HomePage_Launch}"/>
             </Grid>
         </suki:GlassCard>
     </Grid>

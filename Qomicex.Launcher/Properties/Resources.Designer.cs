@@ -61,6 +61,96 @@ namespace Qomicex.Launcher.Properties {
         }
         
         /// <summary>
+        ///   查找类似 Last Played 的本地化字符串。
+        /// </summary>
+        public static string HomePage_LastPlayed {
+            get {
+                return ResourceManager.GetString("HomePage_LastPlayed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Launch 的本地化字符串。
+        /// </summary>
+        public static string HomePage_Launch {
+            get {
+                return ResourceManager.GetString("HomePage_Launch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Mods 的本地化字符串。
+        /// </summary>
+        public static string HomePage_Mods {
+            get {
+                return ResourceManager.GetString("HomePage_Mods", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Today&apos;s Game Time 的本地化字符串。
+        /// </summary>
+        public static string HomePage_TodayGameTime {
+            get {
+                return ResourceManager.GetString("HomePage_TodayGameTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Total Playtime 的本地化字符串。
+        /// </summary>
+        public static string HomePage_TotalPlaytime {
+            get {
+                return ResourceManager.GetString("HomePage_TotalPlaytime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Version 的本地化字符串。
+        /// </summary>
+        public static string HomePage_Version {
+            get {
+                return ResourceManager.GetString("HomePage_Version", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Theming 的本地化字符串。
+        /// </summary>
+        public static string SettingPage_Theming {
+            get {
+                return ResourceManager.GetString("SettingPage_Theming", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Base Theme 的本地化字符串。
+        /// </summary>
+        public static string SettingsPage_BaseThemeHeader {
+            get {
+                return ResourceManager.GetString("SettingsPage_BaseThemeHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Dark Mode 的本地化字符串。
+        /// </summary>
+        public static string SettingsPage_DarkMode {
+            get {
+                return ResourceManager.GetString("SettingsPage_DarkMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Light Mode 的本地化字符串。
+        /// </summary>
+        public static string SettingsPage_LightMode {
+            get {
+                return ResourceManager.GetString("SettingsPage_LightMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 HomePage 的本地化字符串。
         /// </summary>
         public static string SideMenuItem_HomePageHeader {
