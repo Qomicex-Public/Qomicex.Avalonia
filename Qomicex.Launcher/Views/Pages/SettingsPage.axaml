@@ -5,7 +5,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:Qomicex.Launcher.ViewModels"
              xmlns:generic="clr-namespace:System.Collections.Generic;assembly=System.Collections"
-             xmlns:res="using:Qomicex.Launcher.Properties"
+             xmlns:ext="using:Qomicex.Launcher.Extensions"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:DataType="vm:SettingsPageViewModel"
              x:Class="Qomicex.Launcher.Views.Pages.SettingsPage">
@@ -16,7 +16,7 @@
 
     <UserControl.Resources>
 		<generic:List x:Key="Collection" x:TypeArguments="suki:SettingsLayoutItem">
-			<suki:SettingsLayoutItem Header="{x:Static res:Resources.SettingsPage_BaseThemeHeader}">
+			<suki:SettingsLayoutItem Header="{DynamicResource settings.baseTheme}">
                 <suki:SettingsLayoutItem.Content>
 					<StackPanel HorizontalAlignment="Center"
                                 Orientation="Horizontal"
@@ -36,7 +36,7 @@
                                                VerticalAlignment="Bottom"
                                                FontWeight="DemiBold"
                                                Foreground="#555555"
-                                               Text="{x:Static res:Resources.SettingsPage_LightMode}" />
+                                               Text="{DynamicResource settings.lightMode}" />
                                 </Grid>
                             </Border>
                         </RadioButton>
@@ -55,14 +55,14 @@
                                                VerticalAlignment="Bottom"
                                                FontWeight="DemiBold"
                                                Foreground="#fafafa"
-                                               Text="{x:Static res:Resources.SettingsPage_DarkMode}" />
+                                               Text="{DynamicResource settings.darkMode}" />
                                 </Grid>
                             </Border>
                         </RadioButton>
                     </StackPanel>
                 </suki:SettingsLayoutItem.Content>
             </suki:SettingsLayoutItem>
-            <suki:SettingsLayoutItem Header="Languages">
+            <suki:SettingsLayoutItem Header="{DynamicResource settings.languages}">
 				<suki:SettingsLayoutItem.Content>
 					<ComboBox Width="200"
                               SelectedItem="{Binding SelectedLanguage}"
@@ -75,10 +75,10 @@
     </UserControl.Resources>
 
     <Grid>
-         <suki:SukiStackPage Margin="20">
-                <suki:SukiStackPage.Content>
-                    <suki:SettingsLayout Name="{x:Static res:Resources.SettingPage_Theming}" Items="{StaticResource Collection}" />
-                </suki:SukiStackPage.Content>
-         </suki:SukiStackPage>
+        <suki:SukiStackPage Margin="20">
+            <suki:SukiStackPage.Content>
+                    <suki:SettingsLayout Items="{StaticResource Collection}" />
+        </suki:SukiStackPage.Content>
+    </suki:SukiStackPage>
     </Grid>
 </UserControl>

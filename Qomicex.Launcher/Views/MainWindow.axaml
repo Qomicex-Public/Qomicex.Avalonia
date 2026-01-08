@@ -5,7 +5,7 @@
 				 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 				 xmlns:local="using:Qomicex.Launcher"
 				 xmlns:pages="using:Qomicex.Launcher.Views.Pages"
-				 xmlns:res="using:Qomicex.Launcher.Properties"
+                 xmlns:ext="using:Qomicex.Launcher.Extensions"
 				 xmlns:suki="https://github.com/kikipoulet/SukiUI"
 				 mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="720"
 				 Width="1200" Height="720"
@@ -43,7 +43,7 @@
 	> 
 
 	<!-- 直接在这里添加菜单项 -->
-	<suki:SukiSideMenuItem Header="{x:Static res:Resources.SideMenuItem_HomePageHeader}" Classes="Compact" Tag="Home">
+	<suki:SukiSideMenuItem Header="{DynamicResource sideMenu.home}" Classes="Compact" Tag="Home">
 		<suki:SukiSideMenuItem.Icon>
 			<TextBlock
 			FontFamily="{StaticResource IconFont}"
@@ -58,7 +58,7 @@
 		</suki:SukiSideMenuItem.PageContent>
 	</suki:SukiSideMenuItem>
 
-		<suki:SukiSideMenuItem Header="{x:Static res:Resources.SideMenuItem_LibraryPageHeader}" Classes="Compact" Tag="Library">
+		<suki:SukiSideMenuItem Header="{DynamicResource sideMenu.library}" Classes="Compact" Tag="Library">
 			<suki:SukiSideMenuItem.Icon>
 				<TextBlock
 				FontFamily="{StaticResource IconFont}"
@@ -73,7 +73,7 @@
 			</suki:SukiSideMenuItem.PageContent>
 		</suki:SukiSideMenuItem>
 
-		<suki:SukiSideMenuItem Header="{x:Static res:Resources.SideMenuItem_SettingsPageHeader}" Classes="Compact" Tag="Settings">
+		<suki:SukiSideMenuItem Header="{DynamicResource sideMenu.settings}" Classes="Compact" Tag="Settings">
 			<suki:SukiSideMenuItem.Icon>
 				<TextBlock
 				FontFamily="{StaticResource IconFont}"

@@ -1,0 +1,16 @@
+﻿{
+  "home.lastPlayed": "最后游玩",
+  "home.launch": "启动游戏",
+  "home.mods": "模组数",
+  "home.todayGameTime": "今日游戏时长",
+  "home.totalPlaytime": "游戏时长",
+  "home.version": "版本",
+  "sideMenu.home": "主页",
+  "sideMenu.library": "库",
+  "sideMenu.settings": "设置",
+  "settings.theming": "主题",
+  "settings.baseTheme": "基础主题",
+  "settings.darkMode": "深色模式",
+  "settings.lightMode": "浅色模式",
+  "settings.languages": "语言"
+}

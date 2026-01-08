@@ -1,11 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
-using Qomicex.Launcher.Properties;
 using Qomicex.Launcher.Themes;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Globalization;
 using System.Threading;
 
 namespace Qomicex.Launcher.ViewModels
@@ -23,7 +20,7 @@ namespace Qomicex.Launcher.ViewModels
         {
             LanguageList = new List<ComboBoxItemViewModel>()
             {
-                new ComboBoxItemViewModel("English", "en-US"),
+                new ComboBoxItemViewModel("English", "en"),
                 new ComboBoxItemViewModel("中文(简体)", "zh-CN"),
             };
             SelectedLanguage = GetSystemDefaultLanguageItem();
@@ -46,16 +43,10 @@ namespace Qomicex.Launcher.ViewModels
 
             try
             {
-                var targetCulture = new CultureInfo(SelectedLanguage.Tag);
-                Thread.CurrentThread.CurrentUICulture = targetCulture;
-                Thread.CurrentThread.CurrentCulture = targetCulture;
-                CultureInfo.DefaultThreadCurrentUICulture = targetCulture;
-                CultureInfo.DefaultThreadCurrentCulture = targetCulture;
-                Resources.Culture = targetCulture;
+                Localizer.Instance.LoadLanguage(SelectedLanguage.Tag);
 
                 // TODO: 保存存到配置文件或用户设置中
 
-                OnPropertyChanged(string.Empty);
             }
             catch (Exception ex)
             {
@@ -66,7 +57,7 @@ namespace Qomicex.Launcher.ViewModels
         {
             // 获取系统默认语言标签
             var systemLocale = Thread.CurrentThread.CurrentUICulture.Name;
-            string systemTag = systemLocale ?? "en-us";
+            string systemTag = systemLocale ?? "en";
 
             // 匹配语言列表中的项（兼容不同格式，如 zh-CN/zh-Hans）
             return LanguageList.Find(item =>

@@ -1,0 +1,16 @@
+﻿{
+  "home.lastPlayed": "Last Played",
+  "home.launch": "Launch",
+  "home.mods": "Mods",
+  "home.todayGameTime": "Today's Game Time",
+  "home.totalPlaytime": "Total Playtime",
+  "home.version": "Version",
+  "sideMenu.home": "Home",
+  "sideMenu.library": "Library",
+  "sideMenu.settings": "Settings",
+  "settings.theming": "Theming",
+  "settings.baseTheme": "Base Theme",
+  "settings.darkMode": "Dark Mode",
+  "settings.lightMode": "Light Mode",
+  "settings.languages": "Languages"
+}
