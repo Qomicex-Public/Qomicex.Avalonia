@@ -4,7 +4,6 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:suki="https://github.com/kikipoulet/SukiUI"
              xmlns:vm="using:Qomicex.Launcher.ViewModels"
-             xmlns:ext="using:Qomicex.Launcher.Extensions"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="500"
              x:DataType="vm:HomePageViewModel"
              x:Class="Qomicex.Launcher.Views.Pages.HomePage">

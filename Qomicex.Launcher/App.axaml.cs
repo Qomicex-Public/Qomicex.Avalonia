@@ -20,7 +20,7 @@ namespace Qomicex.Launcher
             AvaloniaXamlLoader.Load(this);
             // 加载默认语言
             // TODO: 从配置文件或用户设置中读取
-            Localizer.Instance.LoadLanguage("zh-CN");
+            //Localizer.Instance.LoadLanguage("zh-CN");
         }
 
         public override void OnFrameworkInitializationCompleted()
@@ -35,7 +35,6 @@ namespace Qomicex.Launcher
                     DataContext = new MainWindowViewModel(),
                 };
             }
-
             base.OnFrameworkInitializationCompleted();
         }
 

@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="Qomicex.Launcher/Qomicex.Launcher.csproj" />
+  <Project Path="SukiUI/SukiUI/SukiUI.csproj" />
 </Solution>
