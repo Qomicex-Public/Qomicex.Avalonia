@@ -12,5 +12,6 @@
   "settings.baseTheme": "基础主题",
   "settings.darkMode": "深色模式",
   "settings.lightMode": "浅色模式",
-  "settings.languages": "语言"
+  "settings.languages": "语言",
+  "settings.appearance": "外观"
 }

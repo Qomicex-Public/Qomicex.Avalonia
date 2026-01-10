@@ -3,10 +3,126 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:Qomicex.Launcher.ViewModels"
+             xmlns:suki="https://github.com/kikipoulet/SukiUI"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:DataType="vm:LibraryPageViewModel"
              x:Class="Qomicex.Launcher.Views.Pages.LibraryPage">
-    <Grid>
-        <TextBlock Text="Welcome to Library" VerticalAlignment="Center" HorizontalAlignment="Center" />
+    <UserControl.DataContext>
+		      <vm:LibraryPageViewModel/>
+    </UserControl.DataContext>
+    <Grid RowDefinitions="auto,*">
+        <!--标题栏区域-->
+        <suki:GlassCard Margin="20" Padding="16,12">
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                <TextBlock Text="游戏列表" 
+                          FontSize="18" 
+                          FontWeight="SemiBold"
+                          VerticalAlignment="Center"/>
+                
+                <TextBox Width="240" 
+                         Watermark="在 23 个游戏中搜索..." 
+                         Classes="ClearButton Compact"
+                         CornerRadius="20">
+                    <TextBox.InnerLeftContent>
+						<TextBlock VerticalAlignment="Center" 
+                                   HorizontalAlignment="Center" 
+                                   FontFamily="{StaticResource IconFont}"
+                                   FontSize="16"
+                                   Text="&#xe841;"/>
+                    </TextBox.InnerLeftContent>
+                </TextBox>
+            </StackPanel>
+        </suki:GlassCard>
+        <!--列表区域-->
+        <ScrollViewer Grid.Row="1">
+            <ItemsControl ItemsSource="{Binding Versions}"
+                         Margin="20">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Spacing="4"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <suki:GlassCard Name="GameCard"
+                                  Margin="0,2"
+                                  IsAnimated="True"
+                                  Padding="12,8"
+                                  CornerRadius="8"
+                                  Background="{DynamicResource SukiCardBackground}"
+                                  BorderThickness="1"
+                                  BorderBrush="Transparent">
+
+                            <suki:GlassCard.Styles>
+                                <Style Selector="suki|GlassCard:pointerover">
+                                    <Setter Property="Background" Value="{DynamicResource SukiPrimaryColorLight}"/>
+                                    <Setter Property="BorderBrush" Value="{DynamicResource SukiPrimaryColor}"/>
+                                </Style>
+                                <Style Selector="suki|GlassCard:selected">
+                                    <Setter Property="Background" Value="{DynamicResource SukiPrimaryColor}"/>
+                                </Style>
+                            </suki:GlassCard.Styles>
+
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto" VerticalAlignment="Center">
+                                <!-- 图标 -->
+                                <Image Grid.Column="0"
+                                       Width="42" Height="42"
+                                       Source="{Binding Icon}"
+                                       Margin="0,0,16,0"
+                                       VerticalAlignment="Center"/>
+
+                                <!-- 主要信息 -->
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                    <TextBlock Text="{Binding Name}"
+                                              FontSize="15"
+                                              FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding Version}"
+                                              FontSize="13"
+                                              Opacity="0.85"/>
+                                </StackPanel>
+
+                                <!-- 版本标签 -->
+                                <Border Grid.Column="2"
+                                        Margin="0,0,16,0"
+                                        Padding="10,4"
+                                        CornerRadius="16"
+                                        Background="{DynamicResource SukiAccentColor}"
+                                        VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding DisplayVersion}"
+                                              FontSize="12"
+                                              Foreground="White"
+                                              FontWeight="Medium"/>
+                                </Border>
+
+                                <!-- 操作按钮组 -->
+                                <StackPanel Grid.Column="3"
+                                           Orientation="Horizontal"
+                                           Spacing="8"
+                                           VerticalAlignment="Center">
+                                    <Button Classes="Icon"
+                                            FontFamily="{StaticResource IconFont}"
+                                            FontSize="20"
+                                            Content="&#xe840;"
+                                            ToolTip.Tip="设置">
+                                    </Button>
+                                    <Button Classes="Flat" 
+                                            Content="启动游戏"
+                                            Padding="20,8"
+                                            CornerRadius="8"/>
+                                    <RadioButton
+                                            GroupName="Pinned"
+                                            Classes="Chips"
+                                            FontFamily="{StaticResource IconFont}"
+                                            FontSize="20"
+                                            Content="&#xe863;">
+                                    </RadioButton>
+                                </StackPanel>
+                            </Grid>
+                        </suki:GlassCard>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
     </Grid>
 </UserControl>
