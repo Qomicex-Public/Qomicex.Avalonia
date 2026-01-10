@@ -12,5 +12,6 @@
   "settings.baseTheme": "Base Theme",
   "settings.darkMode": "Dark Mode",
   "settings.lightMode": "Light Mode",
-  "settings.languages": "Languages"
+  "settings.languages": "Languages",
+  "settings.appearance": "Appearance"
 }

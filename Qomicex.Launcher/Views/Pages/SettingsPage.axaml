@@ -1,76 +1,97 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:suki="https://github.com/kikipoulet/SukiUI"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:vm="using:Qomicex.Launcher.ViewModels"
-             xmlns:generic="clr-namespace:System.Collections.Generic;assembly=System.Collections"
-             xmlns:local="using:Qomicex.Launcher"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:DataType="vm:SettingsPageViewModel"
-             x:Class="Qomicex.Launcher.Views.Pages.SettingsPage">
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:suki="https://github.com/kikipoulet/SukiUI"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:vm="using:Qomicex.Launcher.ViewModels"
+			 xmlns:generic="clr-namespace:System.Collections.Generic;assembly=System.Collections"
+			 xmlns:local="using:Qomicex.Launcher"
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 x:DataType="vm:SettingsPageViewModel"
+			 x:Class="Qomicex.Launcher.Views.Pages.SettingsPage">
 
-    <UserControl.DataContext>
+	<UserControl.DataContext>
 		<vm:SettingsPageViewModel/>
-    </UserControl.DataContext>
+	</UserControl.DataContext>
 
-    <Grid>
-        <suki:SukiStackPage Margin="20">
-            <suki:SukiStackPage.Content>
-                <StackPanel Spacing="30">
-                    <suki:GlassCard Padding="20" CornerRadius="{DynamicResource MediumCornerRadius}">
-                        <StackPanel HorizontalAlignment="Center"
-                                    Orientation="Horizontal"
-                                    Spacing="20">
-                            <RadioButton Width="180"
-                                         Height="160"
-                                         Padding="0"
-                                         Classes="GigaChips"
-                                         GroupName="RadioBaseTheme"
-                                         IsChecked="{Binding IsLightTheme}">
-                                <Border Margin="-50"
-                                        Background="#fafafa"
-                                        CornerRadius="{DynamicResource MediumCornerRadius}">
-                                    <Grid>
-                                        <TextBlock Margin="58,42,42,42"
-                                                   HorizontalAlignment="Center"
-                                                   VerticalAlignment="Bottom"
-                                                   FontWeight="DemiBold"
-                                                   Foreground="#555555"
-                                                   Text="{DynamicResource settings.lightMode}" />
-                                    </Grid>
-                                </Border>
-                            </RadioButton>
+	<Grid>
+		<TabControl Margin="20" Padding="10">
+			<TabItem Header="{DynamicResource settings.appearance}">
+				<ScrollViewer>
+					<StackPanel Spacing="30">
+						<suki:GlassCard  Padding="20" IsAnimated="True" CornerRadius="{DynamicResource MediumCornerRadius}">
+							<Grid RowDefinitions="auto,*">
 
-                            <RadioButton Width="180"
-                                         Height="160"
-                                         Classes="GigaChips"
-                                         GroupName="RadioBaseTheme"
-                                         IsChecked="{Binding !IsLightTheme}">
-                                <Border Margin="-50"
-                                        Background="#222222"
-                                        CornerRadius="{DynamicResource MediumCornerRadius}">
-                                    <Grid>
-                                        <TextBlock Margin="58,42,42,42"
-                                                   HorizontalAlignment="Center"
-                                                   VerticalAlignment="Bottom"
-                                                   FontWeight="DemiBold"
-                                                   Foreground="#fafafa"
-                                                   Text="{DynamicResource settings.darkMode}" />
-                                    </Grid>
-                                </Border>
-                            </RadioButton>
-                        </StackPanel>
-                    </suki:GlassCard>
+								<TextBlock FontSize="20"
+										   FontWeight="DemiBold"
+										   Text="{DynamicResource settings.theming}" />
 
-                    <suki:GlassCard Padding="20" CornerRadius="{DynamicResource MediumCornerRadius}">
-                        <ComboBox Width="200"
-                                  SelectedItem="{Binding SelectedLanguage}"
-                                  ItemsSource="{Binding LanguageList}">
-                        </ComboBox>
-                    </suki:GlassCard>
-                </StackPanel>
-            </suki:SukiStackPage.Content>
-        </suki:SukiStackPage>
-    </Grid>
+								<StackPanel Grid.Row="1" HorizontalAlignment="Center"
+											Orientation="Horizontal"
+											Spacing="20">
+									<RadioButton Width="180"
+												 Height="160"
+												 Padding="0"
+												 Classes="GigaChips"
+												 GroupName="RadioBaseTheme"
+												 IsChecked="{Binding IsLightTheme}">
+										<Border Margin="-50"
+												Background="#fafafa"
+												CornerRadius="{DynamicResource MediumCornerRadius}">
+											<Grid>
+												<TextBlock Margin="58,42,42,42"
+														   HorizontalAlignment="Center"
+														   VerticalAlignment="Bottom"
+														   FontWeight="DemiBold"
+														   Foreground="#555555"
+														   Text="{DynamicResource settings.lightMode}" />
+											</Grid>
+										</Border>
+									</RadioButton>
+
+									<RadioButton Width="180"
+												 Height="160"
+												 Classes="GigaChips"
+												 GroupName="RadioBaseTheme"
+												 IsChecked="{Binding !IsLightTheme}">
+										<Border Margin="-50"
+												Background="#222222"
+												CornerRadius="{DynamicResource MediumCornerRadius}">
+											<Grid>
+												<TextBlock Margin="58,42,42,42"
+														   HorizontalAlignment="Center"
+														   VerticalAlignment="Bottom"
+														   FontWeight="DemiBold"
+														   Foreground="#fafafa"
+														   Text="{DynamicResource settings.darkMode}" />
+											</Grid>
+										</Border>
+									</RadioButton>
+								</StackPanel>
+							</Grid>
+						</suki:GlassCard>
+
+						<suki:GlassCard Padding="20" CornerRadius="{DynamicResource MediumCornerRadius}">
+							<Grid RowDefinitions="auto,*">
+
+								<TextBlock FontSize="20"
+										   FontWeight="DemiBold"
+										   Text="{DynamicResource settings.languages}" />
+
+								<ComboBox Grid.Row="1" Width="200"
+										  SelectedItem="{Binding SelectedLanguage}"
+										  ItemsSource="{Binding LanguageList}">
+								</ComboBox>
+							</Grid>
+						</suki:GlassCard>
+					</StackPanel>
+
+
+				</ScrollViewer>
+			</TabItem>
+			<TabItem Header="Tab 2">
+
+			</TabItem>
+		</TabControl>
+	</Grid>
 </UserControl>
