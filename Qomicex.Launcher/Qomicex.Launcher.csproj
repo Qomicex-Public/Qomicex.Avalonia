@@ -32,6 +32,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Qomicex.Core\Qomicex.Core.csproj" />
     <ProjectReference Include="..\SukiUI\SukiUI\SukiUI.csproj" />
   </ItemGroup>
 </Project>

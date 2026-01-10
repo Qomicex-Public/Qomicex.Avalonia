@@ -1,4 +1,5 @@
 <Solution>
-  <Project Path="Qomicex.Launcher/Qomicex.Launcher.csproj" />
-  <Project Path="SukiUI/SukiUI/SukiUI.csproj" />
+  <Project Path="K:/Deskep/Works/CS/Qomicex.Avalonia/Qomicex.Core/Qomicex.Core.csproj" Id="00c01d5e-e036-4bb9-8506-0e49071eb950" />
+  <Project Path="K:/Deskep/Works/CS/Qomicex.Avalonia/Qomicex.Launcher/Qomicex.Launcher.csproj" />
+  <Project Path="K:/Deskep/Works/CS/Qomicex.Avalonia/SukiUI/SukiUI/SukiUI.csproj" />
 </Solution>

@@ -1,0 +1,13 @@
+K:\Deskep\Works\CS\Qomicex.Avalonia\Qomicex.Core\obj\Debug\net10.0\Qomicex.Core.csproj.AssemblyReference.cache
+K:\Deskep\Works\CS\Qomicex.Avalonia\Qomicex.Core\obj\Debug\net10.0\Qomicex.Core.GeneratedMSBuildEditorConfig.editorconfig
+K:\Deskep\Works\CS\Qomicex.Avalonia\Qomicex.Core\obj\Debug\net10.0\Qomicex.Core.AssemblyInfoInputs.cache
+K:\Deskep\Works\CS\Qomicex.Avalonia\Qomicex.Core\obj\Debug\net10.0\Qomicex.Core.AssemblyInfo.cs
+K:\Deskep\Works\CS\Qomicex.Avalonia\Qomicex.Core\obj\Debug\net10.0\Qomicex.Core.csproj.CoreCompileInputs.cache
+K:\Deskep\Works\CS\Qomicex.Avalonia\Qomicex.Core\obj\Debug\net10.0\Qomicex.Core.sourcelink.json
+K:\Deskep\Works\CS\Qomicex.Avalonia\Qomicex.Core\bin\Debug\net10.0\Qomicex.Core.deps.json
+K:\Deskep\Works\CS\Qomicex.Avalonia\Qomicex.Core\bin\Debug\net10.0\Qomicex.Core.dll
+K:\Deskep\Works\CS\Qomicex.Avalonia\Qomicex.Core\bin\Debug\net10.0\Qomicex.Core.pdb
+K:\Deskep\Works\CS\Qomicex.Avalonia\Qomicex.Core\obj\Debug\net10.0\Qomicex.Core.dll
+K:\Deskep\Works\CS\Qomicex.Avalonia\Qomicex.Core\obj\Debug\net10.0\refint\Qomicex.Core.dll
+K:\Deskep\Works\CS\Qomicex.Avalonia\Qomicex.Core\obj\Debug\net10.0\Qomicex.Core.pdb
+K:\Deskep\Works\CS\Qomicex.Avalonia\Qomicex.Core\obj\Debug\net10.0\ref\Qomicex.Core.dll
