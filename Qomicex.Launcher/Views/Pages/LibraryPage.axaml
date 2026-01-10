@@ -13,25 +13,39 @@
     <Grid RowDefinitions="auto,*">
         <!--标题栏区域-->
         <suki:GlassCard Margin="20" Padding="16,12">
-            <StackPanel Orientation="Horizontal" Spacing="16">
+            <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,0">
                 <TextBlock Text="游戏列表" 
-                          FontSize="18" 
-                          FontWeight="SemiBold"
-                          VerticalAlignment="Center"/>
-                
-                <TextBox Width="240" 
-                         Watermark="在 23 个游戏中搜索..." 
-                         Classes="ClearButton Compact"
-                         CornerRadius="20">
+               FontSize="18" 
+               FontWeight="SemiBold"
+               VerticalAlignment="Center"
+               Grid.Column="0"/>
+
+            <TextBox Width="240" 
+                     Margin="10,0,0,0"
+                     Watermark="在 23 个游戏中搜索..." 
+                     Classes="ClearButton Compact"
+                     CornerRadius="20"
+             HorizontalAlignment="Left"
+             Grid.Column="1">
                     <TextBox.InnerLeftContent>
-						<TextBlock VerticalAlignment="Center" 
-                                   HorizontalAlignment="Center" 
-                                   FontFamily="{StaticResource IconFont}"
-                                   FontSize="16"
-                                   Text="&#xe841;"/>
+                        <TextBlock VerticalAlignment="Center" 
+                                HorizontalAlignment="Center" 
+                                FontFamily="{StaticResource IconFont}"
+                                FontSize="16"
+                                Text="&#xe841;"/>
                     </TextBox.InnerLeftContent>
                 </TextBox>
-            </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+					<DropDownButton CornerRadius="20" FontSize="13" MinWidth="150" FontWeight="Medium" Content="当前目录"/>
+                <Button Classes="Icon"
+                        Margin="10,0,0,0"
+                                            FontFamily="{StaticResource IconFont}"
+                                            FontSize="20"
+                                            Content="&#xe840;"
+                                            ToolTip.Tip="设置">
+                                    </Button>
+                </StackPanel>
+            </Grid>
         </suki:GlassCard>
         <!--列表区域-->
         <ScrollViewer Grid.Row="1">

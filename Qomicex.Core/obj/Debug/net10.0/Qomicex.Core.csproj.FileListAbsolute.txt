@@ -11,3 +11,5 @@ K:\Deskep\Works\CS\Qomicex.Avalonia\Qomicex.Core\obj\Debug\net10.0\Qomicex.Core.
 K:\Deskep\Works\CS\Qomicex.Avalonia\Qomicex.Core\obj\Debug\net10.0\refint\Qomicex.Core.dll
 K:\Deskep\Works\CS\Qomicex.Avalonia\Qomicex.Core\obj\Debug\net10.0\Qomicex.Core.pdb
 K:\Deskep\Works\CS\Qomicex.Avalonia\Qomicex.Core\obj\Debug\net10.0\ref\Qomicex.Core.dll
+K:\Deskep\Works\CS\Qomicex.Avalonia\Qomicex.Core\obj\Debug\net10.0\Qomicex.Core.Resources.Resources.resources
+K:\Deskep\Works\CS\Qomicex.Avalonia\Qomicex.Core\obj\Debug\net10.0\Qomicex.Core.csproj.GenerateResource.cache
