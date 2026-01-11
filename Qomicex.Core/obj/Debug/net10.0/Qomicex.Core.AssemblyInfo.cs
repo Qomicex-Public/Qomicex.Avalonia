@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Qomicex.Core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7ef9eab3a6df706469857c7f69766711a7c08ed7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4eae8ca9d200d3c93c7c3d5b1c2207b6d58b6fe0")]
 [assembly: System.Reflection.AssemblyProductAttribute("Qomicex.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Qomicex.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

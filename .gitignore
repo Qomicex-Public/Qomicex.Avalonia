@@ -3,5 +3,7 @@
 ################################################################################
 /Qomicex.Launcher/bin/
 /Qomicex.Launcher/obj
+/Qomicex.Core/obj
+/Qomicex.Core/bin
 /.idea
 /.vs
