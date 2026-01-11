@@ -1,11 +1,26 @@
-﻿namespace Qomicex.Launcher.Models
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using Qomicex.Launcher.ViewModels;
+
+namespace Qomicex.Launcher.Models
 {
-    public class VersionEntry
+    public partial class VersionEntry : ViewModelBase
     {
-        public string? Name { get; set; }
-        public string? Version { get; set; }
-        public string? DisplayVersion { get; set; }
-        public string? Icon { get; set; }
-        public double PlayTimeSeconds { get; set; }
+        [ObservableProperty]
+        private string? name;
+
+        [ObservableProperty]
+        private string? version;
+
+        [ObservableProperty]
+        private string? displayVersion;
+
+        [ObservableProperty]
+        private string? icon;
+
+        [ObservableProperty]
+        private double playTimeSeconds;
+
+        [ObservableProperty]
+        private bool isPinned;
     }
 }

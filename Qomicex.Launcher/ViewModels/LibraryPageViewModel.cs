@@ -8,8 +8,14 @@ namespace Qomicex.Launcher.ViewModels
 {
     public partial class LibraryPageViewModel : ViewModelBase
     {
+        // 全部版本集合
+        private readonly ObservableCollection<VersionEntry> _allVersions = [];
+        // 过滤后的版本集合
         [ObservableProperty]
-        private ObservableCollection<VersionEntry> versions = [];
+        private ObservableCollection<VersionEntry> filteredVersions = [];
+
+        [ObservableProperty]
+        private string searchText = string.Empty;
 
         public LibraryPageViewModel()
         {
@@ -26,7 +32,8 @@ namespace Qomicex.Launcher.ViewModels
                     Version = "1.21.0",
                     DisplayVersion = "1.21.0",
                     Icon = uri,
-                    PlayTimeSeconds = 12480
+                    PlayTimeSeconds = 12480,
+                    IsPinned = true
                 },
                 new VersionEntry
                 {
@@ -55,7 +62,34 @@ namespace Qomicex.Launcher.ViewModels
             };
 
             // 批量添加到ObservableCollection
-            versionItems.ToList().ForEach(Versions.Add);
+            versionItems.ToList().ForEach(_allVersions.Add);
+
+            // 初始显示
+            UpdateFilteredVersions();
+
+        }
+        partial void OnSearchTextChanged(string value)
+        {
+            UpdateFilteredVersions();
+        }
+
+        private void UpdateFilteredVersions()
+        {
+            var query = SearchText?.Trim().ToLowerInvariant() ?? string.Empty;
+
+            var result = _allVersions
+                .OrderByDescending(v => v.IsPinned)
+                .ThenBy(v => v.Name)
+                .Where(v =>
+                    string.IsNullOrEmpty(query) ||
+                    v.Name?.ToLowerInvariant().Contains(query) == true ||
+                    v.Version?.ToLowerInvariant().Contains(query) == true ||
+                    v.DisplayVersion?.ToLowerInvariant().Contains(query) == true)
+                .ToList();
+
+            FilteredVersions.Clear();
+            foreach (var item in result)
+                FilteredVersions.Add(item);
         }
     }
 }

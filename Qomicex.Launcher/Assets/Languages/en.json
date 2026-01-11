@@ -13,5 +13,11 @@
   "settings.darkMode": "Dark Mode",
   "settings.lightMode": "Light Mode",
   "settings.languages": "Languages",
-  "settings.appearance": "Appearance"
+  "settings.appearance": "Appearance",
+  "library.versionList": "Version List",
+  "library.searchWatermark": "Searching through {0} versions...",
+  "library.moreOptions": "More Options",
+  "library.versionSettings": "Version Settings",
+  "library.launch": "Launch",
+  "library.pinVersion": "Pin Version"
 }

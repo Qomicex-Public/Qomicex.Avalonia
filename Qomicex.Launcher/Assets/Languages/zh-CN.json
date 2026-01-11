@@ -13,5 +13,11 @@
   "settings.darkMode": "深色模式",
   "settings.lightMode": "浅色模式",
   "settings.languages": "语言",
-  "settings.appearance": "外观"
+  "settings.appearance": "外观",
+  "library.versionList": "版本列表",
+  "library.searchWatermark": "在 {0} 个版本中搜索...",
+  "library.moreOptions": "更多选项",
+  "library.versionSettings": "版本设置",
+  "library.launch": "启动游戏",
+  "library.pinVersion": "固定版本"
 }
