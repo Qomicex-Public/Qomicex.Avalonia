@@ -36,7 +36,7 @@
                     </TextBox.InnerLeftContent>
                 </TextBox>
                 <StackPanel Grid.Column="2" Orientation="Horizontal">
-					<DropDownButton CornerRadius="20" FontSize="13" MinWidth="150" FontWeight="Medium" Content="当前目录"/>
+					<ComboBox CornerRadius="20" FontSize="13" MinWidth="150" FontWeight="Medium"/>
                 <Button Classes="Icon"
                         Margin="10,0,0,0"
                                             FontFamily="{StaticResource IconFont}"
