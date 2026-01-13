@@ -1,9 +1,20 @@
-﻿################################################################################
-# 此 .gitignore 文件已由 Microsoft(R) Visual Studio 自动创建。
-################################################################################
-/Qomicex.Launcher/bin/
-/Qomicex.Launcher/obj
-/Qomicex.Core/obj
-/Qomicex.Core/bin
-/.idea
-/.vs
+﻿# Avalonia / .NET 项目通用忽略
+**/bin/
+**/obj/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# 其他临时文件
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+bld/
+[Bb]in/
+[Oo]bj/

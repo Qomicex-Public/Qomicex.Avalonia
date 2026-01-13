@@ -3,6 +3,7 @@
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 			 xmlns:vm="using:Qomicex.Launcher.ViewModels"
+			 xmlns:converters="using:Qomicex.Launcher.Converters"
 			 xmlns:suki="https://github.com/kikipoulet/SukiUI"
 			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
 			 x:DataType="vm:LibraryPageViewModel"
@@ -10,6 +11,11 @@
 	<UserControl.DataContext>
 		<vm:LibraryPageViewModel/>
 	</UserControl.DataContext>
+
+	<UserControl.Resources>
+		<converters:DoubleSecondsToTimeSpanConverter x:Key="DoubleSecondsToTimeSpanConverter"/>
+	</UserControl.Resources>
+
 	<Grid RowDefinitions="auto,*">
 		<!--标题栏区域-->
 		<suki:GlassCard Margin="20" Padding="16,12">
@@ -37,14 +43,25 @@
 					</TextBox.InnerLeftContent>
 				</TextBox>
 				<StackPanel Grid.Column="2" Orientation="Horizontal">
-					<ComboBox CornerRadius="20" FontSize="13" MinWidth="150" FontWeight="Medium"/>
-					<Button Classes="Icon"
-							Margin="10,0,0,0"
-							FontFamily="{StaticResource IconFont}"
-							FontSize="20"
-							Content="&#xe61e;"
-							ToolTip.Tip="{DynamicResource library.moreOptions}">
-					</Button>
+					<ComboBox CornerRadius="10" FontSize="13" MinWidth="150" FontWeight="Medium"/>
+					<DropDownButton Margin="10,0,0,0"
+									CornerRadius="10"
+									FontFamily="{StaticResource IconFont}"
+									FontSize="20"
+									Content="&#xe61e;"
+									ToolTip.Tip="{DynamicResource library.moreOptions}">
+						<DropDownButton.Flyout>
+							<Flyout>
+								<Border Padding="10"
+										Classes="Card"
+										CornerRadius="8">
+									<TextBlock Foreground="{DynamicResource SukiText}">
+										Dropdown button content.
+									</TextBlock>
+								</Border>
+							</Flyout>
+						</DropDownButton.Flyout>
+					</DropDownButton>
 				</StackPanel>
 			</Grid>
 		</suki:GlassCard>
@@ -97,18 +114,35 @@
 											   Opacity="0.85"/>
 								</StackPanel>
 
-								<!-- 版本标签 -->
-								<Border Grid.Column="2"
-										Margin="0,0,16,0"
-										Padding="10,4"
-										CornerRadius="16"
-										Background="{DynamicResource SukiAccentColor}"
-										VerticalAlignment="Center">
-									<TextBlock Text="{Binding DisplayVersion}"
-											   FontSize="12"
-											   Foreground="White"
-											   FontWeight="Medium"/>
-								</Border>
+								<!-- 标签 -->
+								<StackPanel Grid.Column="2" Orientation="Horizontal">
+									<!--游戏时长-->
+									<Border
+									Margin="0,0,16,0"
+									Padding="10,4"
+									CornerRadius="16"
+									Background="{DynamicResource SukiAccentColor}"
+									VerticalAlignment="Center">
+										<TextBlock Text="{Binding PlayTimeSeconds, Converter={StaticResource DoubleSecondsToTimeSpanConverter}}"
+										FontSize="12"
+										Foreground="White"
+										FontWeight="Medium"/>
+									</Border>
+
+									<!--版本标签-->
+									<Border
+									Margin="0,0,16,0"
+									Padding="10,4"
+									CornerRadius="16"
+									Background="{DynamicResource SukiAccentColor}"
+									VerticalAlignment="Center">
+										<TextBlock Text="{Binding DisplayVersion}"
+												   FontSize="12"
+												   Foreground="White"
+												   FontWeight="Medium"/>
+									</Border>
+
+								</StackPanel>
 
 								<!-- 操作按钮组 -->
 								<StackPanel Grid.Column="3"
@@ -127,6 +161,7 @@
 											CornerRadius="8"/>
 									<RadioButton
 									GroupName="Pinned"
+									IsChecked="{Binding IsPinned,Mode=TwoWay}"
 									Classes="Chips"
 									FontFamily="{StaticResource IconFont}"
 									FontSize="20"

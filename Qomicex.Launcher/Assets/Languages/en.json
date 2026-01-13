@@ -19,5 +19,11 @@
   "library.moreOptions": "More Options",
   "library.versionSettings": "Version Settings",
   "library.launch": "Launch",
-  "library.pinVersion": "Pin Version"
+  "library.pinVersion": "Pin Version",
+  "unit.lessThanOneMinute": "<1 minute",
+  "unit.minute": "minute",
+  "unit.minutes": "minutes",
+  "unit.hour": "hour",
+  "unit.hours": "hours",
+  "unit.zeroPlaytime": "0 minutes"
 }

@@ -19,5 +19,11 @@
   "library.moreOptions": "更多选项",
   "library.versionSettings": "版本设置",
   "library.launch": "启动游戏",
-  "library.pinVersion": "固定版本"
+  "library.pinVersion": "固定版本",
+  "unit.lessThanOneMinute": "<1 分钟",
+  "unit.minute": "分钟",
+  "unit.minutes": "分钟",
+  "unit.hour": "小时",
+  "unit.hours": "小时",
+  "unit.zeroPlaytime": "0 分钟"
 }
