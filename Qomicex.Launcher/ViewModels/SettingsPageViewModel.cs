@@ -1,7 +1,10 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using Avalonia.Media;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Qomicex.Launcher.Themes;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Threading;
 
@@ -13,17 +16,88 @@ namespace Qomicex.Launcher.ViewModels
         private bool _isLightTheme = true;
 
         [ObservableProperty]
+        private string _selectedColorTheme = "Blue";
+
+        // 可用的主题色列表
+        public ObservableCollection<ColorThemeItem> AvailableColorThemes { get; } = new();
+
+        [ObservableProperty]
         private ComboBoxItemViewModel? _selectedLanguage;
         public List<ComboBoxItemViewModel> LanguageList { get; }
 
         public SettingsPageViewModel()
         {
-            LanguageList = new List<ComboBoxItemViewModel>()
-            {
+            LanguageList =
+            [
                 new ComboBoxItemViewModel("English", "en"),
                 new ComboBoxItemViewModel("中文(简体)", "zh-CN"),
-            };
+            ];
             SelectedLanguage = GetSystemDefaultLanguageItem();
+
+            InitializeColorThemes();
+
+            // 订阅主题色变更事件
+            ThemeManager.OnColorThemeChanged += OnColorThemeChanged;
+        }
+
+        private void InitializeColorThemes()
+        {
+            foreach (var themeName in ThemeManager.GetAvailableColorThemes())
+            {
+                AvailableColorThemes.Add(new ColorThemeItem
+                {
+                    Name = themeName,
+                    ColorBrush = (SolidColorBrush)ThemeManager.PredefinedColorThemes[themeName].PrimaryBrush,
+                    IsSelected = themeName == ThemeManager.CurrentColorTheme
+                });
+            }
+
+            SelectedColorTheme = ThemeManager.CurrentColorTheme;
+        }
+
+        private void OnColorThemeChanged(string themeName)
+        {
+            SelectedColorTheme = themeName;
+
+            // 更新选中状态
+            foreach (var theme in AvailableColorThemes)
+            {
+                theme.IsSelected = theme.Name == themeName;
+            }
+        }
+
+        [RelayCommand]
+        private void ApplyThemeSettings()
+        {
+            // 应用明暗主题
+            ThemeManager.SwitchBaseTheme(IsLightTheme);
+
+            // 应用主题色
+            ThemeManager.SwitchColorTheme(SelectedColorTheme);
+
+            // 保存设置到配置文件
+            SaveThemeSettings();
+        }
+
+        [RelayCommand]
+        private void ResetThemeSettings()
+        {
+            IsLightTheme = true;
+            SelectedColorTheme = "Blue";
+            ThemeManager.SwitchBaseTheme(true);
+            ThemeManager.SwitchColorTheme("Blue");
+        }
+
+        [RelayCommand]
+        private void PreviewColorTheme(string themeName)
+        {
+            // 预览主题色（不保存）
+            ThemeManager.SwitchColorTheme(themeName);
+        }
+
+        private void SaveThemeSettings()
+        {
+            // 实现保存设置到配置文件的逻辑
         }
         partial void OnIsLightThemeChanged(bool value)
         {
@@ -64,7 +138,11 @@ namespace Qomicex.Launcher.ViewModels
                 systemTag.StartsWith(item.Tag.Split('-')[0]) ||
                 item.Tag == systemTag) ?? LanguageList[0]; // 匹配不到则选英文
         }
-
+        // 清理资源
+        public void Dispose()
+        {
+            ThemeManager.OnColorThemeChanged -= OnColorThemeChanged;
+        }
     }
     #region ComboBoxItemViewModel
     /// <summary>
@@ -90,6 +168,27 @@ namespace Qomicex.Launcher.ViewModels
         public override string ToString()
         {
             return DisplayName; // 返回显示文本
+        }
+    }
+    #endregion
+    #region ColorThemeItem
+    public partial class ColorThemeItem : ObservableObject
+    {
+        [ObservableProperty]
+        private string _name = string.Empty;
+
+        [ObservableProperty]
+        private SolidColorBrush _colorBrush = new();
+
+        [ObservableProperty]
+        private bool _isSelected;
+        partial void OnIsSelectedChanged(bool value)
+        {
+            if (value)
+            {
+                // 当被选中时切换主题
+                ThemeManager.SwitchColorTheme(Name);
+            }
         }
     }
     #endregion

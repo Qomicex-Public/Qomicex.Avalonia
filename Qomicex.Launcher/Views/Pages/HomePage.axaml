@@ -13,63 +13,66 @@
     </UserControl.DataContext>
 
     <Grid RowDefinitions="Auto,*,Auto">
-        <Grid Margin="20,20,20,10" ColumnDefinitions="*,Auto">
-            <!-- 顶部左边区域 -->
-            <StackPanel Grid.Column="0" 
-                        VerticalAlignment="Center">
-                <TextBlock FontSize="20" 
-                           FontWeight="Heavy" 
-                           Foreground="{DynamicResource SukiText}" 
-                           Text="早上好, Steve 来一局 起床战争 吧 !"/>
+        <suki:GlassCard IsAnimated="True" Margin="20" Padding="16,12">
+            <Grid ColumnDefinitions="*,Auto">
+                <!-- 顶部左边区域 -->
+                <StackPanel Grid.Column="0" 
+                            VerticalAlignment="Center">
+                    <TextBlock FontSize="20" 
+                               FontWeight="Heavy" 
+                               Foreground="{DynamicResource SukiText}" 
+                               Text="早上好, Steve 来一局 起床战争 吧 !"/>
 
-                <TextBlock FontSize="14" 
-                           Foreground="{DynamicResource SukiLowText}">
-                    <Run Text="{DynamicResource home.todayGameTime}"/>
-                    <Run Text=": 0h 0m | "/>
-                    <Run Text="{DynamicResource home.lastPlayed}"/>
-                    <Run Text=": 2026-01-01"/>
-                </TextBlock>
-            </StackPanel>
+                    <TextBlock FontSize="14" 
+                               Foreground="{DynamicResource SukiLowText}">
+                        <Run Text="{DynamicResource home.todayGameTime}"/>
+                        <Run Text=": 0h 0m | "/>
+                        <Run Text="{DynamicResource home.lastPlayed}"/>
+                        <Run Text=": 2026-01-01"/>
+                    </TextBlock>
+                </StackPanel>
 
-            <!-- 顶部右边区域 -->
-            <StackPanel Grid.Column="1" 
-                        VerticalAlignment="Center" 
-                        Orientation="Horizontal" 
-                        Spacing="15">
-                <!-- 头像区 -->
-                <Border Width="40"
-                        Height="40"
-                        ClipToBounds="True"
-                        Background="{DynamicResource GlassBorderBrush}"
-                        CornerRadius="20">
-                    <Image Stretch="UniformToFill" 
-                           RenderOptions.BitmapInterpolationMode="HighQuality" 
-                           Source="/Assets/Images/Test.jpg"/>
-                </Border>
+                <!-- 顶部右边区域 -->
+                <StackPanel Grid.Column="1" 
+                            VerticalAlignment="Center" 
+                            Orientation="Horizontal" 
+                            Spacing="15">
+                    <!-- 头像区 -->
+                    <Border Width="40"
+                            Height="40"
+                            ClipToBounds="True"
+                            Background="{DynamicResource GlassBorderBrush}"
+                            CornerRadius="20">
+                        <Image Stretch="UniformToFill" 
+                               RenderOptions.BitmapInterpolationMode="HighQuality" 
+                               Source="/Assets/Images/Test.jpg"/>
+                    </Border>
 
-                <!-- 账号切换 -->
-                <ComboBox MaxWidth="250" FontSize="14" SelectedIndex="0">
-                    <ComboBoxItem Content="Steve"/>
-                    <ComboBoxItem Content="中文名测试"/>
-                    <ComboBoxItem Content="ごじゅう"/>
-                    <ComboBoxItem Content="1122334455666"/>
-                </ComboBox>
-            </StackPanel>
-        </Grid>
+                    <!-- 账号切换 -->
+                    <ComboBox MaxWidth="250" FontSize="14" SelectedIndex="0">
+                        <ComboBoxItem Content="Steve"/>
+                        <ComboBoxItem Content="中文名测试"/>
+                        <ComboBoxItem Content="ごじゅう"/>
+                        <ComboBoxItem Content="1122334455666"/>
+                    </ComboBox>
+                </StackPanel>
+            </Grid>
+        </suki:GlassCard>
 
         <Grid Grid.Row="1" Margin="20,0,20,20" ColumnDefinitions="*,*">
             <StackPanel>
-                <suki:GlassCard Height="300">
+                <suki:GlassCard Height="250">
                     <!-- 这里可以放游戏截图或新闻等内容 -->
                 </suki:GlassCard>
             </StackPanel>
 
             <StackPanel Margin="10,0,0,0" Grid.Column="1">
-                <suki:GlassCard Height="300">
+                <suki:GlassCard Height="250">
                     <!-- 这里可以放最近游玩、统计等内容 -->
                 </suki:GlassCard>
             </StackPanel>
         </Grid>
+
 
         <suki:GlassCard Grid.Row="2" Padding="20" Margin="20,0,20,10">
             <Grid ColumnDefinitions="*,Auto">

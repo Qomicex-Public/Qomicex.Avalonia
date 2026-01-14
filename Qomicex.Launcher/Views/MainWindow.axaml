@@ -42,7 +42,6 @@
 	FooterContent="{x:Null}"
 	> 
 
-	<!-- 直接在这里添加菜单项 -->
 	<suki:SukiSideMenuItem Header="{DynamicResource sideMenu.home}" Classes="Compact" Tag="Home">
 		<suki:SukiSideMenuItem.Icon>
 			<TextBlock

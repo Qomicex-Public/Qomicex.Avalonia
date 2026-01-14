@@ -2,6 +2,7 @@
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Data.Core.Plugins;
 using Avalonia.Markup.Xaml;
+using Qomicex.Launcher.Themes;
 using Qomicex.Launcher.ViewModels;
 using Qomicex.Launcher.Views;
 using System.Diagnostics;
@@ -35,6 +36,10 @@ namespace Qomicex.Launcher
                     DataContext = new MainWindowViewModel(),
                 };
             }
+            // 初始化主题管理器
+            ThemeManager.Initialize();
+
+            // TODO: 应用保存的主题设置
             base.OnFrameworkInitializationCompleted();
         }
 

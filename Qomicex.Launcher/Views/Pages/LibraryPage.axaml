@@ -45,6 +45,7 @@
 				<StackPanel Grid.Column="2" Orientation="Horizontal">
 					<ComboBox CornerRadius="10" FontSize="13" MinWidth="150" FontWeight="Medium"/>
 					<DropDownButton Margin="10,0,0,0"
+									Background="{DynamicResource SukiCardBackground}"
 									CornerRadius="10"
 									FontFamily="{StaticResource IconFont}"
 									FontSize="20"
@@ -82,7 +83,6 @@
 										IsAnimated="True"
 										Padding="12,8"
 										CornerRadius="8"
-										Background="{DynamicResource SukiCardBackground}"
 										BorderThickness="1"
 										BorderBrush="Transparent">
 

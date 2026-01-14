@@ -15,83 +15,160 @@
 	</UserControl.DataContext>
 
 	<Grid>
-		<TabControl Margin="20" Padding="10">
-			<TabItem Header="{DynamicResource settings.appearance}">
-				<ScrollViewer>
-					<StackPanel Spacing="30">
-						<suki:GlassCard  Padding="20" IsAnimated="True" CornerRadius="{DynamicResource MediumCornerRadius}">
-							<Grid RowDefinitions="auto,*">
+		<suki:GlassCard Margin="20" Padding="0" CornerRadius="{DynamicResource MediumCornerRadius}">
+			<Grid>
+				<TabControl BorderThickness="0" Background="Transparent" Padding="0">
+					<TabControl.Styles>
+						<!-- 移除TabControl默认的边框样式 -->
+						<Style Selector="TabControl">
+							<Setter Property="Background" Value="Transparent"/>
+							<Setter Property="BorderBrush" Value="Transparent"/>
+						</Style>
+						<Style Selector="TabItem">
+							<Setter Property="Padding" Value="20,15"/>
+							<Setter Property="FontWeight" Value="DemiBold"/>
+							<Setter Property="FontSize" Value="16"/>
+						</Style>
+						<Style Selector="TabItem:pointerover">
+							<Setter Property="Background" Value="Transparent"/>
+						</Style>
+						<Style Selector="TabItem:selected">
+							<Setter Property="Background" Value="Transparent"/>
+						</Style>
+					</TabControl.Styles>
 
-								<TextBlock FontSize="20"
-										   FontWeight="DemiBold"
-										   Text="{DynamicResource settings.theming}" />
+					<TabItem Header="{DynamicResource settings.appearance}">
+						<ScrollViewer Padding="15 0 0 0">
+							<StackPanel Spacing="20">
+								<suki:GlassCard Padding="20" IsAnimated="True" CornerRadius="{DynamicResource MediumCornerRadius}">
+									<Grid RowDefinitions="auto,auto,*">
+										<TextBlock FontSize="20"
+												   FontWeight="DemiBold"
+												   Text="{DynamicResource settings.theming}" />
 
-								<StackPanel Grid.Row="1" HorizontalAlignment="Center"
-											Orientation="Horizontal"
-											Spacing="20">
-									<RadioButton Width="180"
-												 Height="160"
-												 Padding="0"
-												 Classes="GigaChips"
-												 GroupName="RadioBaseTheme"
-												 IsChecked="{Binding IsLightTheme}">
-										<Border Margin="-50"
-												Background="#fafafa"
-												CornerRadius="{DynamicResource MediumCornerRadius}">
-											<Grid>
-												<TextBlock Margin="58,42,42,42"
-														   HorizontalAlignment="Center"
-														   VerticalAlignment="Bottom"
-														   FontWeight="DemiBold"
-														   Foreground="#555555"
-														   Text="{DynamicResource settings.lightMode}" />
-											</Grid>
-										</Border>
-									</RadioButton>
+										<StackPanel Grid.Row="1" HorizontalAlignment="Center"
+													Orientation="Horizontal"
+													Spacing="20">
+											<RadioButton Width="180"
+														 Height="160"
+														 Padding="0"
+														 Classes="GigaChips"
+														 GroupName="RadioBaseTheme"
+														 IsChecked="{Binding IsLightTheme}">
+												<Border Margin="-50"
+														Background="#fafafa"
+														CornerRadius="{DynamicResource MediumCornerRadius}">
+													<Grid>
+														<TextBlock Margin="58,42,42,42"
+																   HorizontalAlignment="Center"
+																   VerticalAlignment="Bottom"
+																   FontWeight="DemiBold"
+																   Foreground="#555555"
+																   Text="{DynamicResource settings.lightMode}" />
+													</Grid>
+												</Border>
+											</RadioButton>
 
-									<RadioButton Width="180"
-												 Height="160"
-												 Classes="GigaChips"
-												 GroupName="RadioBaseTheme"
-												 IsChecked="{Binding !IsLightTheme}">
-										<Border Margin="-50"
-												Background="#222222"
-												CornerRadius="{DynamicResource MediumCornerRadius}">
-											<Grid>
-												<TextBlock Margin="58,42,42,42"
-														   HorizontalAlignment="Center"
-														   VerticalAlignment="Bottom"
-														   FontWeight="DemiBold"
-														   Foreground="#fafafa"
-														   Text="{DynamicResource settings.darkMode}" />
-											</Grid>
-										</Border>
-									</RadioButton>
-								</StackPanel>
-							</Grid>
-						</suki:GlassCard>
+											<RadioButton Width="180"
+														 Height="160"
+														 Classes="GigaChips"
+														 GroupName="RadioBaseTheme"
+														 IsChecked="{Binding !IsLightTheme}">
+												<Border Margin="-50"
+														Background="#222222"
+														CornerRadius="{DynamicResource MediumCornerRadius}">
+													<Grid>
+														<TextBlock Margin="58,42,42,42"
+																   HorizontalAlignment="Center"
+																   VerticalAlignment="Bottom"
+																   FontWeight="DemiBold"
+																   Foreground="#fafafa"
+																   Text="{DynamicResource settings.darkMode}" />
+													</Grid>
+												</Border>
+											</RadioButton>
+										</StackPanel>
 
-						<suki:GlassCard Padding="20" CornerRadius="{DynamicResource MediumCornerRadius}">
-							<Grid RowDefinitions="auto,*">
+										<!-- 主题色设置 -->
+										<StackPanel Spacing="10">
+											<TextBlock Text="{DynamicResource settings.accentColor}"
+													   FontSize="16"
+													   FontWeight="SemiBold"/>
 
-								<TextBlock FontSize="20"
-										   FontWeight="DemiBold"
-										   Text="{DynamicResource settings.languages}" />
+											<ItemsControl ItemsSource="{Binding AvailableColorThemes}">
+												<ItemsControl.ItemsPanel>
+													<ItemsPanelTemplate>
+														<WrapPanel HorizontalAlignment="Left" Margin="10"/>
+													</ItemsPanelTemplate>
+												</ItemsControl.ItemsPanel>
 
-								<ComboBox Grid.Row="1" Width="200"
-										  SelectedItem="{Binding SelectedLanguage}"
-										  ItemsSource="{Binding LanguageList}">
-								</ComboBox>
-							</Grid>
-						</suki:GlassCard>
-					</StackPanel>
+												<ItemsControl.ItemTemplate>
+													<DataTemplate>
+														<RadioButton GroupName="AccentColor"
+																	 IsChecked="{Binding IsSelected , Mode=TwoWay}"
+																	 CommandParameter="{Binding Name}">
 
+															<Border Width="40" Height="40" CornerRadius="20"
+																	Background="{Binding ColorBrush}"
+																	BorderBrush="{DynamicResource BorderBrush}"
+																	BorderThickness="2"
+																	Cursor="Hand">
 
-				</ScrollViewer>
-			</TabItem>
-			<TabItem Header="Tab 2">
+																<Border.Styles>
+																	<Style Selector="Border:pointerover">
+																		<Setter Property="Opacity" Value="0.8"/>
+																		<Setter Property="BorderThickness" Value="3"/>
+																	</Style>
+																</Border.Styles>
 
-			</TabItem>
-		</TabControl>
+																<!-- 选中标记 -->
+																<Path Data="M8,13.5L12,17.5L20,9.5"
+																	  Stretch="Uniform"
+																	  Stroke="White"
+																	  StrokeThickness="2"
+																	  Width="16"
+																	  Height="16"
+																	  HorizontalAlignment="Center"
+																	  VerticalAlignment="Center"
+																	  IsVisible="{Binding IsSelected}">
+																</Path>
+															</Border>
+
+															<ToolTip.Tip>
+																<ToolTip>
+																	<TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+																</ToolTip>
+															</ToolTip.Tip>
+														</RadioButton>
+													</DataTemplate>
+												</ItemsControl.ItemTemplate>
+											</ItemsControl>
+										</StackPanel>
+									</Grid>
+								</suki:GlassCard>
+
+								<suki:GlassCard Padding="20" CornerRadius="{DynamicResource MediumCornerRadius}">
+									<Grid RowDefinitions="auto,*">
+										<TextBlock FontSize="20"
+												   FontWeight="DemiBold"
+												   Text="{DynamicResource settings.languages}" />
+										<ComboBox Grid.Row="1" Width="200"
+												  SelectedItem="{Binding SelectedLanguage}"
+												  ItemsSource="{Binding LanguageList}">
+										</ComboBox>
+									</Grid>
+								</suki:GlassCard>
+							</StackPanel>
+						</ScrollViewer>
+					</TabItem>
+
+					<TabItem Header="Tab 2">
+						<ScrollViewer Padding="20">
+							<TextBlock Text="Tab 2 Content" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+						</ScrollViewer>
+					</TabItem>
+				</TabControl>
+			</Grid>
+		</suki:GlassCard>
 	</Grid>
 </UserControl>
