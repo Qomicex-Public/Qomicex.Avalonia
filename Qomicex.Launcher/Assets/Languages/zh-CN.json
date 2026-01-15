@@ -14,6 +14,7 @@
   "settings.lightMode": "浅色模式",
   "settings.languages": "语言",
   "settings.appearance": "外观",
+  "settings.accentColor": "强调色",
   "library.versionList": "版本列表",
   "library.searchWatermark": "在 {0} 个版本中搜索...",
   "library.moreOptions": "更多选项",

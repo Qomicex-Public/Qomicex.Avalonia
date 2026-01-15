@@ -14,6 +14,7 @@
   "settings.lightMode": "Light Mode",
   "settings.languages": "Languages",
   "settings.appearance": "Appearance",
+  "settings.accentColor": "Accent Color",
   "library.versionList": "Version List",
   "library.searchWatermark": "Searching through {0} versions...",
   "library.moreOptions": "More Options",

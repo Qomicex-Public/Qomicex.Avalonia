@@ -4,7 +4,6 @@
 			 xmlns:suki="https://github.com/kikipoulet/SukiUI"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 			 xmlns:vm="using:Qomicex.Launcher.ViewModels"
-			 xmlns:generic="clr-namespace:System.Collections.Generic;assembly=System.Collections"
 			 xmlns:local="using:Qomicex.Launcher"
 			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
 			 x:DataType="vm:SettingsPageViewModel"
@@ -90,7 +89,7 @@
 										</StackPanel>
 
 										<!-- 主题色设置 -->
-										<StackPanel Spacing="10">
+										<StackPanel Grid.Row="2" Spacing="10">
 											<TextBlock Text="{DynamicResource settings.accentColor}"
 													   FontSize="16"
 													   FontWeight="SemiBold"/>
@@ -98,7 +97,7 @@
 											<ItemsControl ItemsSource="{Binding AvailableColorThemes}">
 												<ItemsControl.ItemsPanel>
 													<ItemsPanelTemplate>
-														<WrapPanel HorizontalAlignment="Left" Margin="10"/>
+														<WrapPanel ItemSpacing="15" LineSpacing="15" HorizontalAlignment="Left" Margin="0 5 0 0"/>
 													</ItemsPanelTemplate>
 												</ItemsControl.ItemsPanel>
 
@@ -128,6 +127,7 @@
 																	  StrokeThickness="2"
 																	  Width="16"
 																	  Height="16"
+																	  Margin="0 5 0 0"
 																	  HorizontalAlignment="Center"
 																	  VerticalAlignment="Center"
 																	  IsVisible="{Binding IsSelected}">
@@ -152,7 +152,7 @@
 										<TextBlock FontSize="20"
 												   FontWeight="DemiBold"
 												   Text="{DynamicResource settings.languages}" />
-										<ComboBox Grid.Row="1" Width="200"
+										<ComboBox Grid.Row="1" 
 												  SelectedItem="{Binding SelectedLanguage}"
 												  ItemsSource="{Binding LanguageList}">
 										</ComboBox>

@@ -19,7 +19,7 @@ namespace Qomicex.Launcher.ViewModels
         private string _selectedColorTheme = "Blue";
 
         // 可用的主题色列表
-        public ObservableCollection<ColorThemeItem> AvailableColorThemes { get; } = new();
+        public ObservableCollection<ColorThemeItem> AvailableColorThemes { get; } = [];
 
         [ObservableProperty]
         private ComboBoxItemViewModel? _selectedLanguage;
