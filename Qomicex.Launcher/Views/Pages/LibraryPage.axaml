@@ -19,7 +19,7 @@
 	<Grid RowDefinitions="auto,*">
 		<!--标题栏区域-->
 		<suki:GlassCard Margin="20" Padding="16,12">
-			<Grid ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,0">
+			<Grid ColumnDefinitions="Auto,*,Auto">
 				<TextBlock Text="{DynamicResource library.versionList}"
 						   FontSize="18"
 						   FontWeight="SemiBold"
@@ -44,25 +44,54 @@
 				</TextBox>
 				<StackPanel Grid.Column="2" Orientation="Horizontal">
 					<ComboBox CornerRadius="10" FontSize="13" MinWidth="150" FontWeight="Medium"/>
-					<DropDownButton Margin="10,0,0,0"
-									Background="{DynamicResource SukiCardBackground}"
-									CornerRadius="10"
-									FontFamily="{StaticResource IconFont}"
-									FontSize="20"
-									Content="&#xe61e;"
-									ToolTip.Tip="{DynamicResource library.moreOptions}">
-						<DropDownButton.Flyout>
-							<Flyout>
-								<Border Padding="10"
-										Classes="Card"
-										CornerRadius="8">
-									<TextBlock Foreground="{DynamicResource SukiText}">
-										Dropdown button content.
-									</TextBlock>
-								</Border>
-							</Flyout>
-						</DropDownButton.Flyout>
+					<!--					<DropDownButton Margin="10,0,0,0"
+					Background="Transparent"
+					CornerRadius="10"
+					FontFamily="{StaticResource IconFont}"
+					FontSize="20"
+					Content="&#xe61e;"
+					ToolTip.Tip="{DynamicResource library.moreOptions}">
+					<DropDownButton.Flyout>
+					<Flyout>
+					<Border Padding="10"
+					Classes="Card"
+					CornerRadius="8">
+					<TextBlock Foreground="{DynamicResource SukiText}">
+					Dropdown button content.
+					</TextBlock>
+					</Border>
+					</Flyout>
+					</DropDownButton.Flyout>
 					</DropDownButton>
+					-->
+					<Button Margin="10,0,0,0"
+							Background="Transparent"
+							CornerRadius="10"
+							BorderThickness="0"
+							FontFamily="{StaticResource IconFont}"
+							FontSize="20"
+							Content="&#xe61e;"
+							ToolTip.Tip="{DynamicResource library.moreOptions}"
+							Classes="IconButton">
+						<Button.Flyout>
+							<MenuFlyout Placement="Bottom"
+										ShowMode="TransientWithDismissOnPointerMoveAway">
+
+								<MenuItem Header="{DynamicResource library.addVersion}"
+										  InputGesture="Ctrl+N"/>
+
+								<MenuItem Header="{DynamicResource library.refresh}"
+										  InputGesture="Ctrl+R"/>
+
+								<MenuItem Header="-"/>  <!-- 分隔线用 Header="-" -->
+
+								<!-- 子菜单 -->
+								<MenuItem Header="{DynamicResource library.moreOperations}">
+									<MenuItem Header="{DynamicResource library.exportVersionList}" />
+								</MenuItem>
+							</MenuFlyout>						
+					    </Button.Flyout>
+					</Button>
 				</StackPanel>
 			</Grid>
 		</suki:GlassCard>
@@ -124,9 +153,9 @@
 									Background="{DynamicResource SukiAccentColor}"
 									VerticalAlignment="Center">
 										<TextBlock Text="{Binding PlayTimeSeconds, Converter={StaticResource DoubleSecondsToTimeSpanConverter}}"
-										FontSize="12"
-										Foreground="White"
-										FontWeight="Medium"/>
+												   FontSize="12"
+												   Foreground="White"
+												   FontWeight="Medium"/>
 									</Border>
 
 									<!--版本标签-->

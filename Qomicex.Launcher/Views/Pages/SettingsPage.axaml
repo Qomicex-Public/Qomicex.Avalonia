@@ -13,8 +13,7 @@
 		<vm:SettingsPageViewModel/>
 	</UserControl.DataContext>
 
-	<Grid>
-		<suki:GlassCard Margin="20" Padding="0" CornerRadius="{DynamicResource MediumCornerRadius}">
+		<suki:GlassCard Margin="20" CornerRadius="{DynamicResource MediumCornerRadius}">
 			<Grid>
 				<TabControl BorderThickness="0" Background="Transparent" Padding="0">
 					<TabControl.Styles>
@@ -170,5 +169,4 @@
 				</TabControl>
 			</Grid>
 		</suki:GlassCard>
-	</Grid>
 </UserControl>
