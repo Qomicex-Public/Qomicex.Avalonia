@@ -33,6 +33,7 @@
 <!--		<Button Classes="WindowControlsButton" FontSize="18" FontFamily="{StaticResource IconFont}"  Content="&#xe83d;"/>
 -->	</suki:SukiWindow.RightWindowTitleBarControls>
 
+
 	<suki:SukiSideMenu
 	IsMenuExpanded="False"
 	Background="Transparent"
@@ -53,7 +54,7 @@
 		</suki:SukiSideMenuItem.Icon>
 
 		<suki:SukiSideMenuItem.PageContent>
-			<pages:HomePage/>
+			<pages:HomePage DataContext="{Binding HomeVM}"/>
 		</suki:SukiSideMenuItem.PageContent>
 	</suki:SukiSideMenuItem>
 
@@ -68,7 +69,7 @@
 			</suki:SukiSideMenuItem.Icon>
 
 			<suki:SukiSideMenuItem.PageContent>
-				<pages:LibraryPage />
+				<pages:LibraryPage DataContext="{Binding LibraryVM}"/>
 			</suki:SukiSideMenuItem.PageContent>
 		</suki:SukiSideMenuItem>
 
@@ -98,7 +99,7 @@
 			</suki:SukiSideMenuItem.Icon>
 
 			<suki:SukiSideMenuItem.PageContent>
-				<pages:SettingsPage />
+				<pages:SettingsPage DataContext="{Binding SettingsVM}"/>
 			</suki:SukiSideMenuItem.PageContent>
 		</suki:SukiSideMenuItem>
 

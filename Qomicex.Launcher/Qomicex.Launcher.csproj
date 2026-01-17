@@ -11,6 +11,7 @@
   <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
     <Folder Include="Animations\" />
+    <Folder Include="Assets\Images\Blocks\" />
     <Folder Include="Extensions\" />
     <Folder Include="Plugins\" />
     <Folder Include="Properties\" />
@@ -27,7 +28,8 @@
       <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
     </PackageReference>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
-    <PackageReference Include="HotAvalonia" Version="3.0.2" PrivateAssets="All" Publish="False"/>
+    <PackageReference Include="HotAvalonia" Version="3.0.2" PrivateAssets="All" Publish="False" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.2" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
 

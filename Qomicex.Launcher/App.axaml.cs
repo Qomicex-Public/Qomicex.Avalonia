@@ -2,9 +2,12 @@
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Data.Core.Plugins;
 using Avalonia.Markup.Xaml;
+using Microsoft.Extensions.DependencyInjection;
+using Qomicex.Launcher.Services;
 using Qomicex.Launcher.Themes;
 using Qomicex.Launcher.ViewModels;
 using Qomicex.Launcher.Views;
+using System;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading;
@@ -14,6 +17,7 @@ namespace Qomicex.Launcher
 {
     public partial class App : Application
     {
+        public IServiceProvider? Services { get; private set; }
         public override void Initialize()
         {
             //Thread.CurrentThread.CurrentUICulture = new System.Globalization.CultureInfo("en-us"); // 加载语言
@@ -26,6 +30,19 @@ namespace Qomicex.Launcher
 
         public override void OnFrameworkInitializationCompleted()
         {
+            var services = new ServiceCollection();
+
+            // 注册Dialog服务
+            services.AddSingleton<IDialogService, DialogService>();
+
+            // 注册所有需要的 ViewModel
+            services.AddTransient<MainWindowViewModel>();
+            services.AddTransient<LibraryPageViewModel>();
+            services.AddTransient<SettingsPageViewModel>();
+            services.AddTransient<HomePageViewModel>();
+
+            Services = services.BuildServiceProvider();
+
             if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
             {
                 // Avoid duplicate validations from both Avalonia and the CommunityToolkit. 
@@ -33,7 +50,7 @@ namespace Qomicex.Launcher
                 DisableAvaloniaDataAnnotationValidation();
                 desktop.MainWindow = new MainWindow
                 {
-                    DataContext = new MainWindowViewModel(),
+                    DataContext = Services.GetRequiredService<MainWindowViewModel>(),
                 };
             }
             // 初始化主题管理器

@@ -1,4 +1,6 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using CommunityToolkit.Mvvm.ComponentModel;
 using Qomicex.Launcher.ViewModels;
 
 namespace Qomicex.Launcher.Models
@@ -15,7 +17,7 @@ namespace Qomicex.Launcher.Models
         private string? displayVersion;
 
         [ObservableProperty]
-        private string? icon;
+        private Bitmap? icon;
 
         [ObservableProperty]
         private double playTimeSeconds;

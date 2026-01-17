@@ -44,26 +44,6 @@
 				</TextBox>
 				<StackPanel Grid.Column="2" Orientation="Horizontal">
 					<ComboBox CornerRadius="10" FontSize="13" MinWidth="150" FontWeight="Medium"/>
-					<!--					<DropDownButton Margin="10,0,0,0"
-					Background="Transparent"
-					CornerRadius="10"
-					FontFamily="{StaticResource IconFont}"
-					FontSize="20"
-					Content="&#xe61e;"
-					ToolTip.Tip="{DynamicResource library.moreOptions}">
-					<DropDownButton.Flyout>
-					<Flyout>
-					<Border Padding="10"
-					Classes="Card"
-					CornerRadius="8">
-					<TextBlock Foreground="{DynamicResource SukiText}">
-					Dropdown button content.
-					</TextBlock>
-					</Border>
-					</Flyout>
-					</DropDownButton.Flyout>
-					</DropDownButton>
-					-->
 					<Button Margin="10,0,0,0"
 							Background="Transparent"
 							CornerRadius="10"
@@ -78,6 +58,7 @@
 										ShowMode="TransientWithDismissOnPointerMoveAway">
 
 								<MenuItem Header="{DynamicResource library.addVersion}"
+										  Command="{Binding AddVersionCommand}"
 										  InputGesture="Ctrl+N"/>
 
 								<MenuItem Header="{DynamicResource library.refresh}"

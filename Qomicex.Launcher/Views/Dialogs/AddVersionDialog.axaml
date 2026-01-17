@@ -1,0 +1,47 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:suki="https://github.com/kikipoulet/SukiUI"
+             xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
+             x:DataType="vm:AddVersionDialogViewModel"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Qomicex.Launcher.Views.Dialogs.AddVersionDialog">
+
+    <UserControl.DataContext>
+		      <vm:AddVersionDialogViewModel/>
+    </UserControl.DataContext>
+
+<suki:GlassCard CornerRadius="0" Padding="24" MinWidth="420">
+        <StackPanel Spacing="20">
+            <TextBlock Text="添加新版本" 
+                       FontSize="20" 
+                       FontWeight="SemiBold"
+                       HorizontalAlignment="Center"/>
+
+            <TextBox Watermark="版本显示名称（如 1.20.1 - Fabric）" 
+                     Text="{Binding Name}" 
+                     Classes="Clear"/>
+
+            <ComboBox PlaceholderText="版本类型" 
+                      ItemsSource="{Binding Types}" 
+                      SelectedItem="{Binding SelectedType}"
+                      CornerRadius="8"/>
+
+            <TextBox Watermark="实际游戏版本（如 1.20.1）" 
+                     Text="{Binding GameVersion}"
+                     Classes="Clear"/>
+
+            <StackPanel Orientation="Horizontal" 
+                        HorizontalAlignment="Right" 
+                        Spacing="12">
+                <Button Content="取消" 
+                        Classes="Flat" 
+                        Command="{Binding CancelCommand}"/>
+                <Button Content="确认添加" 
+                        Classes="Flat Accent" 
+                        Command="{Binding ConfirmCommand}"/>
+            </StackPanel>
+        </StackPanel>
+    </suki:GlassCard>
+</UserControl>
