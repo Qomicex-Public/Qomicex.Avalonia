@@ -35,7 +35,7 @@ namespace Qomicex.Launcher.Services
             // 创建窗口
             var dialogWindow = new SukiUI.Controls.SukiWindow
             {
-                Title = (viewModel as dynamic)?.Title ?? "对话框",  // ViewModel 可以动态设置
+                Title = (viewModel as dynamic)?.Title ?? "",  // ViewModel 可以动态设置
                 SizeToContent = SizeToContent.WidthAndHeight,
                 CanResize = false,
                 CanFullScreen = false,
@@ -48,7 +48,6 @@ namespace Qomicex.Launcher.Services
                 ExtendClientAreaToDecorationsHint = true,
                 Content = content
             };
-
             // 通用获取 Owner 窗口
             Window? ownerWindow = null;
             if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)

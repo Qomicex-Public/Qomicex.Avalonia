@@ -31,5 +31,20 @@
   "unit.minutes": "分钟",
   "unit.hour": "小时",
   "unit.hours": "小时",
-  "unit.zeroPlaytime": "0 分钟"
+  "unit.zeroPlaytime": "0 分钟",
+  "addVersion.title": "添加新版本",
+  "addVersion.name": "名称",
+  "addVersion.name.description": "名称便于以后识别",
+  "addVersion.description": "简介",
+  "addVersion.description.placeholder": "通用的简介，在版本列表显示，在导出成整合包或者其他格式时也会使用",
+  "addVersion.loader.fabric.placeholder": "不使用 Fabric",
+  "addVersion.loader.forge.placeholder": "不使用 Forge",
+  "addVersion.loader.liteLoader.placeholder": "不使用 LiteLoader",
+  "addVersion.loader.neoForge.placeholder": "不使用 NeoForge",
+  "addVersion.loader.optifine.placeholder": "不使用 Optifine",
+  "addVersion.loader.quilt.placeholder": "不使用 Quilt",
+  "addVersion.button.cancel": "取消",
+  "addVersion.button.importModpack": "导入整合包",
+  "addVersion.button.importFromOtherLaunchers": "从其他启动器导入",
+  "addVersion.button.install": "安装"
 }

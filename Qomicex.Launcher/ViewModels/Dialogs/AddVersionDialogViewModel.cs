@@ -1,4 +1,5 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using Avalonia;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Qomicex.Launcher.Models;
 using System;
@@ -8,11 +9,17 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
 {
     public partial class AddVersionDialogViewModel : DialogViewModelBase<VersionEntry>
     {
-        [ObservableProperty] private string name = "";
-        [ObservableProperty] private string gameVersion = "";
-        [ObservableProperty] private string selectedType = "Fabric";
+        [ObservableProperty] private string name = string.Empty;
+        [ObservableProperty] private string description = string.Empty;
+        [ObservableProperty] private string gameVersion = string.Empty;
+        [ObservableProperty] private string selectedType = "原版";
 
-        public string[] Types { get; } = ["原版", "Fabric", "Forge", "Quilt", "NeoForge", "其他"];
+        public string[] Types { get; } = ["原版", "Fabric", "Forge", "Quilt", "NeoForge", "其他", "未知"];
+
+        public AddVersionDialogViewModel()
+        {
+            //Title = "添加新版本";
+        }
 
         [RelayCommand]
         private void Confirm()
@@ -24,7 +31,7 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
             {
                 Name = Name.Trim(),
                 Version = GameVersion.Trim(),
-                DisplayVersion = Name.Trim(),
+                DisplayVersion = Description.Trim(),
                 PlayTimeSeconds = 0
             };
 
@@ -32,6 +39,6 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
         }
 
         [RelayCommand]
-        private void Cancel() => Cancel();
+        private void Cancel() => base.Cancel();
     }
 }
