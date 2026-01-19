@@ -6,6 +6,7 @@ using Qomicex.Launcher.ViewModels.Dialogs;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Threading.Channels;
 using System.Threading.Tasks;
 
 namespace Qomicex.Launcher.Services
@@ -41,6 +42,7 @@ namespace Qomicex.Launcher.Services
                 CanFullScreen = false,
                 CanMaximize = false,
                 CanMinimize = false,
+                SystemDecorations = SystemDecorations.None,
                 BackgroundStyle = SukiUI.Enums.SukiBackgroundStyle.Flat,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner,
                 TransparencyLevelHint = new[] { WindowTransparencyLevel.AcrylicBlur },
@@ -48,6 +50,15 @@ namespace Qomicex.Launcher.Services
                 ExtendClientAreaToDecorationsHint = true,
                 Content = content
             };
+
+            dialogWindow.TemplateApplied += (sender, e) =>
+            {
+                if (e.NameScope.Find<Button>("PART_CloseButton") is { } closeBtn)
+                {
+                    closeBtn.IsVisible = false;
+                }
+            };
+
             // 通用获取 Owner 窗口
             Window? ownerWindow = null;
             if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)

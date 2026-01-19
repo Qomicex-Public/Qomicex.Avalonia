@@ -52,6 +52,9 @@
 						<StackPanel Spacing="4">
 							<TextBlock Text="Minecraft" FontWeight="Medium"/>
 							<ComboBox Grid.Column="0"
+									  ItemsSource="{Binding MinecraftVersions}"
+									  SelectedItem="{Binding SelectedMinecraftVersion , Mode=TwoWay}"
+									  DisplayMemberBinding="{Binding Id}"
 									  PlaceholderText="1.21.11"
 									  CornerRadius="8"/>
 						</StackPanel>
