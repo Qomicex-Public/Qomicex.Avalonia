@@ -1,6 +1,7 @@
 ﻿using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using System.Text;
 using static Qomicex.Core.DataModules;
 
@@ -9,19 +10,23 @@ namespace Qomicex.Core.Modules.Helpers
     public class SystemInfoHelper
     {
     
+        private static string osname;
+        private static string osarch;
+        private static string separator;
         public static string OsName {
             get
             {
-                if value != null {
-                    return value;
+                if (osname != null) {
+                    return osname;
                 }
                 else
                 {
                     SystemInfo info = GetSystemInfo();
-                    if (info != null) {
-                        value = info.Name;
-                        return info.Name;
+                    if (info.OSName != null) {
+                        osname = info.OSName;
+                        return info.OSName;
                     }
+                    return null;
                 }
             }
         }
@@ -29,17 +34,14 @@ namespace Qomicex.Core.Modules.Helpers
     {
         get
         {
-            if value != null {
-                return value;
+            if (osarch != null) {
+                return osarch;
             }
             else
             {
-                SystemInfo info = GetSystemInfo();
-                if (info != null)
-                {
-                    value = info.Arch;
-                    return info.Arch;
-                }
+                osarch = RuntimeInformation.OSArchitecture.ToString().ToLower();
+                return RuntimeInformation.OSArchitecture.ToString().ToLower();
+                
             }
         }
     }
@@ -47,24 +49,25 @@ namespace Qomicex.Core.Modules.Helpers
     {
         get
         {
-            if value != null {
-                return value;
+            if (separator != null) {
+                return separator;
             }
             else
             {
                 SystemInfo info = GetSystemInfo();
-                if (info != null)
+                if (info.OSName != null)
                 {
-                    if (info.Name.ToLower().Contains("windows"))
+                    if (info.OSName.ToLower().Contains("windows"))
                     {
-                        value = ";";
+                        separator = ";";
                     }
                     else
                     {
-                        value = ":";
+                        separator = ":";
                     }
-                    return value;
+                    return separator;
                 }
+                return null;
             }
         }
     }

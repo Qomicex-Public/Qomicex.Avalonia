@@ -45,7 +45,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                     {
                         isSuitable = true;
                     }
-                    else if (!action && !os.Equals(SystemInfoHelper.OSName, StringComparison.OrdinalIgnoreCase) && (arch.Equals(currentArch, StringComparison.OrdinalIgnoreCase) || string.IsNullOrEmpty(arch)))
+                    else if (!action && !os.Equals(SystemInfoHelper.OsName, StringComparison.OrdinalIgnoreCase) && (arch.Equals(currentArch, StringComparison.OrdinalIgnoreCase) || string.IsNullOrEmpty(arch)))
                     {
                         isSuitable = true;
                     }
@@ -157,10 +157,10 @@ namespace Qomicex.Core.Modules.Helpers.Resources
         private static string GetNativesInfo(JObject obj, int type = 0)
         {
             string nativesName = string.Empty;
-            DataModules.SystemInfo sysInfo = Modules.Helpers.GeneralHelper.GetSystemInfo();
+            //DataModules.SystemInfo sysInfo = Modules.Helpers.GeneralHelper.GetSystemInfo();
 
             if (obj.ContainsKey("natives"))
-                nativesName = obj["natives"]![sysInfo.OSName]!.ToString();
+                nativesName = obj["natives"]![SystemInfoHelper.OsName]!.ToString();
             if (Environment.Is64BitOperatingSystem)
                 nativesName = nativesName.Replace("${arch}", "64");
             else
