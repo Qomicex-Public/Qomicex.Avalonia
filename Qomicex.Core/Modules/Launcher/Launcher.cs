@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json.Linq;
+using Qomicex.Core.Modules.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -493,7 +494,7 @@ namespace Qomicex.Core.Modules.Launcher
                     mainJarPath = Path.Combine(param.GameDir, "versions", inheritsFromVer, $"{inheritsFromVer}.jar");
                 }
                 classPathLibraries.Add(mainJarPath);
-                classPathLibrariesString = string.Join(";", classPathLibraries);
+                classPathLibrariesString = string.Join(SystemInfoHelper.Separator, classPathLibraries);
 
                 //处理版本隔离路径
                 var gameVersionDir = string.Empty;
@@ -529,7 +530,7 @@ namespace Qomicex.Core.Modules.Launcher
                 paramString = paramString.Replace("${max_memory}", param.MaxMemory)
                     .Replace("${natives_directory}", $"\"{Path.Combine(param.GameDir,"versions", param.Version,$"{param.Version}-natives")}\"")
                     .Replace("${launcher_name}", $"\"{param.LauncherName}\"")
-                    .Replace("${classpath_separator}", ";")
+                    .Replace("${classpath_separator}", SystemInfoHelper.Separator)
                     .Replace("${game_assets}", $"\"{Path.Combine(param.GameDir,"assets")}\"")
                     .Replace("${uuid}", uuid)
                     .Replace("${user_properties}", "{}")

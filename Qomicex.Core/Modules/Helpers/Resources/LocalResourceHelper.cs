@@ -18,7 +18,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
             string os = string.Empty;
             string arch = string.Empty;
             bool action = false;
-            DataModules.SystemInfo sysInfo = Modules.Helpers.GeneralHelper.GetSystemInfo();
+            //DataModules.SystemInfo sysInfo = Modules.Helpers.GeneralHelper.GetSystemInfo();
 
             if (obj.ContainsKey("rules"))//判断是否适用
             {
@@ -41,11 +41,11 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                             arch = osObj["arch"]!.ToString();
                         }
                     }
-                    if (action && (os.Equals(sysInfo.OSName, StringComparison.OrdinalIgnoreCase) || string.IsNullOrEmpty(os)) && (arch.Equals(currentArch, StringComparison.OrdinalIgnoreCase) || string.IsNullOrEmpty(arch)))
+                    if (action && (os.Equals(SystemInfoHelper.OsName, StringComparison.OrdinalIgnoreCase) || string.IsNullOrEmpty(os)) && (arch.Equals(currentArch, StringComparison.OrdinalIgnoreCase) || string.IsNullOrEmpty(arch)))
                     {
                         isSuitable = true;
                     }
-                    else if (!action && !os.Equals(sysInfo.OSName, StringComparison.OrdinalIgnoreCase) && (arch.Equals(currentArch, StringComparison.OrdinalIgnoreCase) || string.IsNullOrEmpty(arch)))
+                    else if (!action && !os.Equals(SystemInfoHelper.OSName, StringComparison.OrdinalIgnoreCase) && (arch.Equals(currentArch, StringComparison.OrdinalIgnoreCase) || string.IsNullOrEmpty(arch)))
                     {
                         isSuitable = true;
                     }
@@ -170,7 +170,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                 if (obj.ContainsKey("classifiers"))
                 {
                     var classifiersObj = (JObject?)obj["downloads"]!["classifiers"];
-                    if (classifiersObj != null && classifiersObj.ContainsKey("natives-windows"))
+                    if (classifiersObj != null && classifiersObj.ContainsKey($"natives-{SystemInfoHelper.OsName}"))
                     {
                         if (classifiersObj[nativesName]!.Contains("sha1") && type == 1)
                             return classifiersObj[nativesName]!["sha1"]!.ToString();
