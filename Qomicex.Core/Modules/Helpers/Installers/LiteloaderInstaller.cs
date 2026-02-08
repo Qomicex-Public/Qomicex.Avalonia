@@ -36,19 +36,19 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             }
         }
 
-        public async void InstallAsync(string versionId, string inheritsFromJson, string? para1, string? para2, string? para3, string? para4)
+        public async void InstallAsync(string versionId, string inheritsFromJson, string? modLoaderVersion, string? gameVersion, string? para3, string? para4)
         {
             // para1: modLoaderVersion (LiteLoader版本，如"1.12.2-SNAPSHOT")
             // para2: gameVersion (Minecraft版本)
             // para3, para4: 保留
 
-            if (string.IsNullOrEmpty(para1))
-                throw new ArgumentNullException(nameof(para1), "modLoaderVersion不能为空");
-            if (string.IsNullOrEmpty(para2))
-                throw new ArgumentNullException(nameof(para2), "gameVersion不能为空");
+            if (string.IsNullOrEmpty(modLoaderVersion))
+                throw new ArgumentNullException(nameof(modLoaderVersion), "modLoaderVersion不能为空");
+            if (string.IsNullOrEmpty(gameVersion))
+                throw new ArgumentNullException(nameof(gameVersion), "gameVersion不能为空");
 
-            string modLoaderVersion = para1;
-            string mcVersion = para2;
+            //string modLoaderVersion = modLoaderVersion;
+            string mcVersion = gameVersion;
 
             Debug.WriteLine($"开始LiteLoader安装 - 目标版本ID: {versionId}, MC版本: {mcVersion}, LiteLoader版本: {modLoaderVersion}");
 

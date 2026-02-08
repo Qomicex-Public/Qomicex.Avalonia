@@ -33,23 +33,23 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             _gameVersion = gameVersion;
         }
 
-        public async void InstallAsync(string versionId, string inheritsFromJson, string? para1, string? para2, string? para3, string? para4)
+        public async void InstallAsync(string versionId, string inheritsFromJson, string? modLoaderVersion, string? installerFilePath, string? javaPath, string? para4)
         {
             // para1: modLoaderVersion (Type-Patch格式，如"HD_U_G5")
             // para2: installerFilePath (安装器路径)
             // para3: javaPath
             // para4: 保留
 
-            if (string.IsNullOrEmpty(para1))
-                throw new ArgumentNullException(nameof(para1), "modLoaderVersion不能为空");
-            if (string.IsNullOrEmpty(para2))
-                throw new ArgumentNullException(nameof(para2), "installerFilePath不能为空");
-            if (string.IsNullOrEmpty(para3))
-                throw new ArgumentNullException(nameof(para3), "javaPath不能为空");
+            if (string.IsNullOrEmpty(modLoaderVersion))
+                throw new ArgumentNullException(nameof(modLoaderVersion), "modLoaderVersion不能为空");
+            if (string.IsNullOrEmpty(installerFilePath))
+                throw new ArgumentNullException(nameof(installerFilePath), "installerFilePath不能为空");
+            if (string.IsNullOrEmpty(javaPath))
+                throw new ArgumentNullException(nameof(javaPath), "javaPath不能为空");
 
-            string modLoaderVersion = para1;
-            string installerFilePath = para2;
-            string javaPath = para3;
+            //string modLoaderVersion = para1;
+            //string installerFilePath = para2;
+            //string javaPath = para3;
 
             // 解析modLoaderVersion为OptiFineVersionInfo
             var ofInfoParts = modLoaderVersion.Split('-');
