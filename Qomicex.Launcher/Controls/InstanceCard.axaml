@@ -1,0 +1,161 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:services="using:Qomicex.Launcher.Services"
+			 xmlns:c="using:Qomicex.Launcher.Controls"
+			 xmlns:converters="using:Qomicex.Launcher.Converters"
+			 xmlns:ic="using:FluentIcons.Avalonia"
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="100"
+			 x:Name="Root"
+			 x:Class="Qomicex.Launcher.Controls.InstanceCard"
+			 x:DataType="c:InstanceCard">
+	<UserControl.Resources>
+		<converters:InstancePlayTimeConverter x:Key="InstancePlayTimeConverter"/>
+	</UserControl.Resources>
+
+	<UserControl.Styles>
+		<Style Selector="Border#MainContainer:pointerover Button#SettingsButton">
+			<Setter Property="Opacity" Value="1"/>
+		</Style>
+
+		<Style Selector="Button#SettingsButton">
+			<Setter Property="Opacity" Value="0"/>
+			<Setter Property="Transitions">
+				<Transitions>
+					<DoubleTransition Property="Opacity" Duration="0:0:0.2"/>
+				</Transitions>
+			</Setter>
+		</Style>
+		<Style Selector="Button#LaunchBtn">
+			<Setter Property="Transitions">
+				<Transitions>
+					<BrushTransition Property="Background" Duration="0:0:0.2"/>
+					<DoubleTransition Property="Opacity" Duration="0:0:0.2"/>
+				</Transitions>
+			</Setter>
+		</Style>
+
+		<Style Selector="Button#LaunchBtn:pointerover /template/ ContentPresenter">
+			<Setter Property="Background" Value="#4ADE80"/>
+			<Setter Property="TextBlock.Foreground" Value="Black"/>
+			<Setter Property="BoxShadow" Value="0 0 15 0 #402ECC71"/>
+		</Style>
+
+		<Style Selector="Button#LaunchBtn:pressed">
+			<Setter Property="RenderTransform" Value="scale(0.95)"/>
+		</Style>
+		<Style Selector="MenuFlyoutPresenter">
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="Padding" Value="4"/>
+		</Style>
+
+		<Style Selector="MenuItem">
+			<Setter Property="CornerRadius" Value="6"/>
+			<Setter Property="Margin" Value="0,1"/>
+		</Style>
+	</UserControl.Styles>
+
+	<Border Name="MainContainer"
+			Background="{DynamicResource BgCard}"
+			CornerRadius="12"
+			BorderBrush="{DynamicResource BorderDefault}"
+			BorderThickness="1"
+			Padding="16"
+			Margin="0,0,0,12">
+		<Grid ColumnDefinitions="Auto, *, Auto, Auto, Auto, Auto">
+			<Border Grid.Column="0" CornerRadius="8" ClipToBounds="True" Width="48" Height="48">
+				<Image Source="/Assets/avalonia-logo.ico" />
+			</Border>
+
+			<StackPanel Grid.Column="1" Margin="16,0" VerticalAlignment="Center">
+				<TextBlock Text="{Binding Title, ElementName=Root}" FontWeight="Bold" FontSize="15" Foreground="White"/>
+				<StackPanel Margin="0,4,0,0" Spacing="8" Orientation="Horizontal">
+					<Border Background="#1E3A2B" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left" >
+						<TextBlock Text="1.21.0" Foreground="#2ECC71" FontSize="11"/>
+					</Border>
+					<Border Background="#1A2533" Padding="6,2" CornerRadius="4">
+						<TextBlock Text="Fabric" FontSize="11" Foreground="#60A5FA" FontWeight="SemiBold"/>
+					</Border>
+			</StackPanel>
+			</StackPanel>
+
+			<StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="0,0,20,0" Orientation="Horizontal" Spacing="15">
+				<StackPanel Orientation="Horizontal" Spacing="5">
+					<ic:SymbolIcon Symbol="History" FontSize="14" Foreground="#666"/>
+					<TextBlock Foreground="#666"
+							   FontSize="12">
+						<TextBlock.Text>
+							<MultiBinding Converter="{StaticResource InstancePlayTimeConverter}">
+								<Binding Path="PlayTimeSeconds"
+										 RelativeSource="{RelativeSource AncestorType=c:InstanceCard}"/>
+
+								<Binding Path="[Unit_NeverPlayed]"
+										 Source="{x:Static services:LanguageManager.Instance}"/>
+							</MultiBinding>
+						</TextBlock.Text>					
+					</TextBlock>
+				</StackPanel>
+				<TextBlock Text="最近：今天" Foreground="#666" FontSize="12"/>
+			</StackPanel>
+
+			<Button Name="SettingsButton" Grid.Column="3"
+					Command="{Binding SettingsCommand, ElementName=Root}"
+					Background="#252527" BorderBrush="#3D3D3F"
+					Width="36" Height="36" Padding="0" Margin="0,0,10,0"
+					CornerRadius="8">
+				<ic:SymbolIcon Symbol="Settings" FontSize="18" Foreground="White"/>
+			</Button>
+
+			<Button Name="LaunchBtn" Grid.Column="4" Background="#2ECC71" Foreground="Black"
+					Command="{Binding LaunchCommand, ElementName=Root}"
+					FontWeight="Bold" Padding="18,8" CornerRadius="8">
+				<Button.Effect>
+					<DropShadowEffect Color="#2ECC71" BlurRadius="10" Opacity="0.3" OffsetX="0" OffsetY="0" />
+				</Button.Effect>
+
+				<StackPanel Orientation="Horizontal" Spacing="8">
+					<ic:SymbolIcon Symbol="Play" FontSize="16"/>
+					<TextBlock Text="启动"/>
+				</StackPanel>
+			</Button>
+
+			<Button Name="MoreBtn"
+					Grid.Column="5"
+					Background="Transparent"
+					BorderThickness="0"
+					CornerRadius="8"
+					Width="32" Height="32"
+					Padding="0" Margin="10, 0, 0, 0"
+					VerticalAlignment="Center">
+
+				<ic:SymbolIcon Symbol="MoreHorizontal" FontSize="18" Foreground="#666"/>
+
+				<Button.Flyout>
+					<MenuFlyout Placement="BottomEdgeAlignedRight">
+						<MenuItem Header="打开文件夹" Command="{Binding OpenFolderCommand}">
+							<MenuItem.Icon>
+								<ic:SymbolIcon Symbol="FolderOpen" FontSize="16"/>
+							</MenuItem.Icon>
+						</MenuItem>
+
+						<MenuItem Header="复制实例" Command="{Binding CopyInstanceCommand}">
+							<MenuItem.Icon>
+								<ic:SymbolIcon Symbol="Copy" FontSize="16"/>
+							</MenuItem.Icon>
+						</MenuItem>
+
+						<Separator />
+						<MenuItem Header="删除实例"
+								  Foreground="#FF4D4F"
+								  Command="{Binding DeleteInstanceCommand}">
+							<MenuItem.Icon>
+								<ic:SymbolIcon Symbol="Delete" FontSize="16" Foreground="#FF4D4F"/>
+							</MenuItem.Icon>
+						</MenuItem>
+					</MenuFlyout>
+				</Button.Flyout>
+			</Button>
+		</Grid>
+	</Border>
+</UserControl>

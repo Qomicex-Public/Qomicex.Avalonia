@@ -1,77 +1,34 @@
 ﻿<Application xmlns="https://github.com/avaloniaui"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:converters="using:Qomicex.Launcher.Converters"
 			 x:Class="Qomicex.Launcher.App"
 			 xmlns:local="using:Qomicex.Launcher"
-			 xmlns:sukiUi="clr-namespace:SukiUI;assembly=SukiUI"
-			 RequestedThemeVariant="Default">
+			 xmlns:semi="https://irihi.tech/semi"
+			 RequestedThemeVariant="Dark">
+	<!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
 	<Application.DataTemplates>
 		<local:ViewLocator/>
 	</Application.DataTemplates>
 
 	<Application.Styles>
-<!--		<FluentTheme />
--->		<sukiUi:SukiTheme ThemeColor="Blue" Locale="zh-CN"  />
-
-		<!-- 鼠标悬停时显示辉光 -->
-		<Style Selector="local|HoverGlowButton:pointerover /template/ Rectangle#PART_GlowRect">
-			<Setter Property="IsVisible" Value="True"/>
-			<Setter Property="Opacity" Value="1"/>
-		</Style>
-
-		<!-- 默认隐藏 -->
-		<Style Selector="local|HoverGlowButton /template/ Rectangle#PART_GlowRect">
-			<Setter Property="Opacity" Value="0"/>
-		</Style>
-		<!-- 其他全局样式可以在这里 -->
+		<!--<FluentTheme />-->
+		<semi:SemiTheme Locale="zh-CN" />
 	</Application.Styles>
 
 	<Application.Resources>
-		<FontFamily x:Key="IconFont">avares://Qomicex.Launcher/Assets/Fonts/#iconfont</FontFamily>
-		<converters:SpacerHeightConverter x:Key="SpacerHeightConverter.Instance"/>
-		<ControlTheme x:Key="{x:Type local:HoverGlowButton}"
-					  TargetType="local:HoverGlowButton"
-					  BasedOn="{StaticResource {x:Type Button}}">
-			<Setter Property="CornerRadius" Value="8"/>
-			<Setter Property="Template">
-				<ControlTemplate>
-					<Border Name="border"
-							Background="{TemplateBinding Background}"
-							BorderBrush="{TemplateBinding BorderBrush}"
-							BorderThickness="{TemplateBinding BorderThickness}"
-							CornerRadius="{TemplateBinding CornerRadius}"
-							ClipToBounds="True">
-						<Panel>
-							<Canvas Name="PART_GlowCanvas" IsHitTestVisible="False">
-								<Rectangle Name="PART_GlowRect"
-										   Width="150"
-										   Height="150"
-										   IsVisible="False"
-										   Opacity="0">
-									<Rectangle.Fill>
-										<RadialGradientBrush>
-											<GradientStop Offset="0.1" Color="#3C000000"/>
-											<GradientStop Offset="0.9" Color="Transparent"/>
-										</RadialGradientBrush>
-									</Rectangle.Fill>
-									<Rectangle.Transitions>
-										<Transitions>
-											<DoubleTransition Property="Opacity" Duration="0:0:0.2"/>
-										</Transitions>
-									</Rectangle.Transitions>
-								</Rectangle>
-							</Canvas>
-
-							<Canvas Name="PART_RippleCanvas" IsHitTestVisible="False"/>
-
-							<ContentPresenter Content="{TemplateBinding Content}"
-											  Padding="{TemplateBinding Padding}"
-											  HorizontalAlignment="Center"
-											  VerticalAlignment="Center"/>
-						</Panel>
-					</Border>
-				</ControlTemplate>
-			</Setter>
-		</ControlTheme>
+		<ResourceDictionary>
+			<ResourceDictionary.MergedDictionaries>
+				<ResourceInclude Source="avares://Qomicex.Launcher/Styles/Themes.axaml"/>
+			</ResourceDictionary.MergedDictionaries>
+			<ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="ButtonDefaultPrimaryForeground" Color="{DynamicResource TextPrimaryColor}"/>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="ButtonDefaultPrimaryForeground" Color="{DynamicResource TextPrimaryColor}"/>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+			<Color x:Key="BrandColor">#2ECC71</Color>
+		</ResourceDictionary>
 	</Application.Resources>
 </Application>

@@ -1,18 +1,110 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-using System;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using FluentIcons.Common;
+using Qomicex.Launcher.Services;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
 
 namespace Qomicex.Launcher.ViewModels
 {
     public partial class MainWindowViewModel : ViewModelBase
     {
-        public LibraryPageViewModel LibraryVM { get; }
-        public HomePageViewModel HomeVM { get; }
-        public SettingsPageViewModel SettingsVM { get; }
-        public MainWindowViewModel(IServiceProvider services)
+        [ObservableProperty]
+        private bool _isPaneOpen = true; // 默认展开
+
+        [RelayCommand]
+        private void TogglePane() => IsPaneOpen = !IsPaneOpen;
+        [ObservableProperty]
+        private NavItem? _selectedNavItem;
+        [ObservableProperty]
+        private PageViewModelBase? _currentPage;
+        private readonly Dictionary<string, PageViewModelBase> _pageCache = new();
+
+        public MainWindowViewModel()
         {
-            LibraryVM = services.GetRequiredService<LibraryPageViewModel>();
-            HomeVM = services.GetRequiredService<HomePageViewModel>();
-            SettingsVM = services.GetRequiredService<SettingsPageViewModel>();
+            // 初始化选中首页导航项
+            SelectedNavItem = NavItems.FirstOrDefault(x => x.Tag == "Home");
+        }
+
+        public class NavItem : ObservableObject
+        {
+            public string Key { get; }
+            public Symbol Icon { get; set; }
+            public string Tag { get; set; }
+
+            // 这里的 Title 属性直接从 Manager 获取翻译
+            public string Title => LanguageManager.Instance[Key];
+
+            private bool _isSelected;
+            public bool IsSelected
+            {
+                get => _isSelected;
+                set => SetProperty(ref _isSelected, value);
+            }
+
+            public NavItem(string key, Symbol icon, string tag)
+            {
+                Key = key;
+                Icon = icon;
+                Tag = tag;
+
+                LanguageManager.Instance.PropertyChanged += (s, e) =>
+                {
+                    if (e.PropertyName == "Item[]") // 当索引器变动时
+                    {
+                        // 通知界面 Title 属性变了，界面就会重新去取新的翻译
+                        OnPropertyChanged(nameof(Title));
+                    }
+                };
+            }
+        }
+
+        // 初始化列表时传入 Key
+        public ObservableCollection<NavItem> NavItems { get; } =
+        [
+            new NavItem("Nav_Home", Symbol.Home, "Home"),
+        new NavItem("Nav_Instances", Symbol.Games, "Instances"),
+        new NavItem("Nav_Download", Symbol.ArrowDownload, "Download"),
+        new NavItem("Nav_Settings", Symbol.Settings, "Settings")
+        ];
+        partial void OnSelectedNavItemChanged(NavItem? value)
+        {
+            if (value is not null && !string.IsNullOrWhiteSpace(value.Tag))
+            {
+                Navigate(value.Tag);
+                foreach (var item in NavItems)
+                {
+                    item.IsSelected = item == value;
+                }
+            }
+        }
+
+        /// <summary>
+        /// 页面导航方法
+        /// </summary>
+        /// <param name="tag">页面标识，不可为null/空白字符串</param>
+        private void Navigate(string tag)
+        {
+            // 校验tag为null或空白字符串时，默认跳转首页
+            if (string.IsNullOrWhiteSpace(tag))
+            {
+                tag = "Home";
+            }
+
+            // 缓存不存在则创建对应页面ViewModel
+            if (!_pageCache.ContainsKey(tag))
+            {
+                _pageCache[tag] = tag switch
+                {
+                    "Home" => new HomeViewModel(),
+                    "Instances" => new InstancesViewModel(),
+                    "Settings" => new SettingsViewModel(),
+                    _ => new HomeViewModel()
+                };
+            }
+
+            CurrentPage = _pageCache[tag];
         }
     }
 }

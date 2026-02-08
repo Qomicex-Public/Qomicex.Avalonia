@@ -10,31 +10,40 @@
 
   <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
-    <Folder Include="Animations\" />
-    <Folder Include="Assets\Images\Blocks\" />
-    <Folder Include="Extensions\" />
-    <Folder Include="Plugins\" />
-    <Folder Include="Properties\" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="11.3.10" />
-    <PackageReference Include="Avalonia.Desktop" Version="11.3.10" />
-    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.10" />
-    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.10" />
+    <AvaloniaXaml Remove="Assets\I18n\en-US.axaml" />
+    <AvaloniaXaml Remove="Assets\I18n\zh-CN.axaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.11" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.11" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.11" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.11" />
     <!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
-    <PackageReference Include="Avalonia.Diagnostics" Version="11.3.10">
+    <PackageReference Include="Avalonia.Diagnostics" Version="11.3.11">
       <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
       <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
     </PackageReference>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
-    <PackageReference Include="HotAvalonia" Version="3.0.2" PrivateAssets="All" Publish="False" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.2" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="FluentIcons.Avalonia" Version="2.0.317" />
+    <PackageReference Include="Semi.Avalonia" Version="11.3.7.2" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Qomicex.Core\Qomicex.Core.csproj" />
-    <ProjectReference Include="..\SukiUI\SukiUI\SukiUI.csproj" />
+    <AvaloniaResource Update="Assets\I18n\en-US.axaml">
+      <SubType>Designer</SubType>
+    </AvaloniaResource>
+    <AvaloniaResource Update="Assets\I18n\zh-CN.axaml">
+      <SubType>Designer</SubType>
+    </AvaloniaResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Views\GameSettingsView.axaml.cs">
+      <DependentUpon>GameSettingsView.axaml</DependentUpon>
+    </Compile>
   </ItemGroup>
 </Project>
