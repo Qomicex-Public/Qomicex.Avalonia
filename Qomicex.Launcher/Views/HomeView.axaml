@@ -4,5 +4,5 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Qomicex.Launcher.Views.HomeView">
-  Welcome to Home
+  <Button Content="Click Me" Width="100" Height="30" Click="Button_Click"/>
 </UserControl>
