@@ -1,0 +1,58 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:vm="using:Qomicex.Launcher.ViewModels"
+			 xmlns:m="using:Qomicex.Launcher.MarkupExtensions" 
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 x:DataType="vm:AppearanceSettingsViewModel"
+			 x:Class="Qomicex.Launcher.Views.AppearanceSettingsView">
+	<StackPanel Spacing="25">
+
+		<TextBlock Text="{m:L Settings_Appearance}" FontSize="20" FontWeight="Bold"/>
+
+		<Border Background="{DynamicResource BgCard}" Padding="20" CornerRadius="12">
+			<DockPanel>
+				<StackPanel Spacing="5">
+					<TextBlock Text="深色模式" FontWeight="Bold"/>
+					<TextBlock Text="切换界面的亮度偏好" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+				</StackPanel>
+				<ToggleSwitch HorizontalAlignment="Right"
+							  IsChecked="{Binding IsDarkMode}"
+							  OnContent="开启" OffContent="关闭"/>
+			</DockPanel>
+		</Border>
+
+		<Border Background="{DynamicResource BgCard}" Padding="20" CornerRadius="12">
+			<StackPanel Spacing="15">
+				<TextBlock Text="强调色" FontWeight="Bold"/>
+				<ItemsControl ItemsSource="{Binding PresetColors}">
+					<ItemsControl.ItemsPanel>
+						<ItemsPanelTemplate>
+							<WrapPanel ItemSpacing="10"/>
+						</ItemsPanelTemplate>
+					</ItemsControl.ItemsPanel>
+					<ItemsControl.ItemTemplate>
+						<DataTemplate>
+							<Button Width="32" Height="32" CornerRadius="16"
+									Background="{Binding}"
+									Command="{Binding $parent[UserControl].((vm:AppearanceSettingsViewModel)DataContext).ChangeAccentCommand}"
+									CommandParameter="{Binding}">
+							</Button>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+			</StackPanel>
+		</Border>
+
+		<Border Background="{DynamicResource BgCard}" Padding="20" CornerRadius="12">
+			<DockPanel>
+				<TextBlock Text="语言 (Language)" VerticalAlignment="Center" FontWeight="Bold"/>
+				<ComboBox ItemsSource="{Binding Languages}"
+						  SelectedItem="{Binding SelectedLanguage}"
+						  DisplayMemberBinding="{Binding Name}"
+						  HorizontalAlignment="Right" Width="150"/>
+			</DockPanel>
+		</Border>
+	</StackPanel>
+</UserControl>

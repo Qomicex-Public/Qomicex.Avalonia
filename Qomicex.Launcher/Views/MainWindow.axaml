@@ -1,107 +1,194 @@
-﻿<suki:SukiWindow xmlns="https://github.com/avaloniaui"
-				 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-				 xmlns:vm="using:Qomicex.Launcher.ViewModels"
-				 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-				 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-				 xmlns:local="using:Qomicex.Launcher"
-				 xmlns:pages="using:Qomicex.Launcher.Views.Pages"
-                 xmlns:ext="using:Qomicex.Launcher.Extensions"
-				 xmlns:suki="https://github.com/kikipoulet/SukiUI"
-				 mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="720"
-				 Width="1200" Height="720"
-				 CanMaximize="False"
-				 BackgroundStyle="Flat"
-				 ExtendClientAreaChromeHints="NoChrome"
-				 ExtendClientAreaToDecorationsHint="True"
-				 SystemDecorations="BorderOnly"
-				 CornerRadius="12"
-				 ExtendClientAreaTitleBarHeightHint="-1"
-				 x:Class="Qomicex.Launcher.Views.MainWindow"
-				 x:DataType="vm:MainWindowViewModel"
-				 Icon="/Assets/avalonia-logo.ico"
-				 Title="Qomicex Minecraft Launcher">
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Qomicex.Launcher.ViewModels"
+        xmlns:views="using:Qomicex.Launcher.Views"
+        xmlns:ic="using:FluentIcons.Avalonia"
+        x:Class="Qomicex.Launcher.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Background="{DynamicResource BgPrimary}"
+        ExtendClientAreaToDecorationsHint="True"
+        WindowStartupLocation="CenterScreen"
+        Icon="/Assets/avalonia-logo.ico"
+        Width="1100" Height="700"
+        Title="Qomicex Minecraft Launcher"
+        x:Name="RootWindow">
 
-	<Design.DataContext>
-		<vm:MainWindowViewModel/>
-	</Design.DataContext>
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
 
-	<suki:SukiWindow.LogoContent>
-		<TextBlock Text="Icon"/>
-	</suki:SukiWindow.LogoContent>
+    <Classes.collapsed>
+        <Binding Path="!IsPaneOpen"/>
+    </Classes.collapsed>
 
-	<suki:SukiWindow.RightWindowTitleBarControls>
-<!--		<Button Classes="WindowControlsButton" FontSize="18" FontFamily="{StaticResource IconFont}"  Content="&#xe83d;"/>
--->	</suki:SukiWindow.RightWindowTitleBarControls>
+    <Window.DataTemplates>
+        <DataTemplate DataType="{x:Type vm:HomeViewModel}">
+            <views:HomeView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:InstancesViewModel}">
+            <views:InstancesView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+            <views:SettingsView />
+        </DataTemplate>
+    </Window.DataTemplates>
 
+    <Window.Styles>
+        <Style Selector="Border#SideBar">
+            <Setter Property="Width" Value="240"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Width" Duration="0:0:0.3" Easing="QuarticEaseOut"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Window.collapsed Border#SideBar">
+            <Setter Property="Width" Value="80"/>
+        </Style>
 
-	<suki:SukiSideMenu
-	IsMenuExpanded="False"
-	Background="Transparent"
-	BorderThickness="0"
-	IsSearchEnabled="False"
-	HeaderContent="{x:Null}"
-	FooterContent="{x:Null}"
-	> 
+        <Style Selector="Button#ToggleBtn">
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="Margin" Value="12,0,0,10"/>
+        </Style>
+        <Style Selector="Window.collapsed Button#ToggleBtn">
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
 
-	<suki:SukiSideMenuItem Header="{DynamicResource sideMenu.home}" Classes="Compact" Tag="Home">
-		<suki:SukiSideMenuItem.Icon>
-			<TextBlock
-			FontFamily="{StaticResource IconFont}"
-			Text="&#xe709;"
-			FontSize="20"
-			HorizontalAlignment="Center"
-			VerticalAlignment="Center"/>
-		</suki:SukiSideMenuItem.Icon>
+        <Style Selector="StackPanel#LogoPanel">
+            <Setter Property="Margin" Value="24,0,0,30"/>
+            <Setter Property="Orientation" Value="Horizontal"/>
+        </Style>
+        <Style Selector="Window.collapsed StackPanel#LogoPanel">
+            <Setter Property="Margin" Value="0,0,0,30"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Window.collapsed StackPanel#LogoText">
+            <Setter Property="IsVisible" Value="False"/>
+        </Style>
 
-		<suki:SukiSideMenuItem.PageContent>
-			<pages:HomePage DataContext="{Binding HomeVM}"/>
-		</suki:SukiSideMenuItem.PageContent>
-	</suki:SukiSideMenuItem>
+<!--        <Style Selector="Window.collapsed ListBoxItem">
+            <Setter Property="Padding" Value="0"/>
+        </Style>-->
+        
+        <Style Selector="Window.collapsed Border#SideBar TextBlock.NavText">
+            <Setter Property="IsVisible" Value="False"/>
+        </Style>
+        
+        <Style Selector="Window.collapsed Border#SideBar StackPanel.NavItemPanel">
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+        </Style>
 
-		<suki:SukiSideMenuItem Header="{DynamicResource sideMenu.library}" Classes="Compact" Tag="Library">
-			<suki:SukiSideMenuItem.Icon>
-				<TextBlock
-				FontFamily="{StaticResource IconFont}"
-				Text="&#xe822;"
-				FontSize="20"
-				HorizontalAlignment="Center"
-				VerticalAlignment="Center"/>
-			</suki:SukiSideMenuItem.Icon>
+        <Style Selector="Window.collapsed Border#UserCard">
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        <Style Selector="Window.collapsed Grid#UserGrid">
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+        </Style>
+    </Window.Styles>
 
-			<suki:SukiSideMenuItem.PageContent>
-				<pages:LibraryPage DataContext="{Binding LibraryVM}"/>
-			</suki:SukiSideMenuItem.PageContent>
-		</suki:SukiSideMenuItem>
+    <Grid ColumnDefinitions="Auto, *">
+        <Border Name="SideBar" 
+                Grid.Column="0" 
+                Background="{DynamicResource SideBarBackground}" 
+                BorderBrush="{DynamicResource BorderDefault}" 
+                BorderThickness="0,0,1,0">
+            
+            <Grid RowDefinitions="Auto, *, Auto" Margin="0,24">
 
-		<suki:SukiSideMenuItem Header="{DynamicResource sideMenu.downloads}" Classes="Compact" Tag="Downloads">
-			<suki:SukiSideMenuItem.Icon>
-				<TextBlock
-				FontFamily="{StaticResource IconFont}"
-				Text="&#xe83a;"
-				FontSize="22"
-				HorizontalAlignment="Center"
-				VerticalAlignment="Center"/>
-			</suki:SukiSideMenuItem.Icon>
+                <StackPanel Grid.Row="0">
+                    <Button Name="ToggleBtn" 
+                            Command="{Binding TogglePaneCommand}" 
+                            Background="Transparent" 
+                            Padding="8">
+                        <ic:SymbolIcon Symbol="Navigation" FontSize="20"/>
+                    </Button>
 
-			<suki:SukiSideMenuItem.PageContent>
-				<pages:DownloadsPage />
-			</suki:SukiSideMenuItem.PageContent>
-		</suki:SukiSideMenuItem>
+                    <StackPanel Name="LogoPanel" Spacing="12">
+                        <Border Width="32" Height="32" CornerRadius="10" Background="{DynamicResource AccentBrush}">
+                            <ic:SymbolIcon Symbol="Cube" FontSize="16" Foreground="Black"/>
+                        </Border>
+                        
+                        <StackPanel Name="LogoText" VerticalAlignment="Center">
+                            <TextBlock Text="QML" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBlock Text="Pro Launcher" FontSize="10" Foreground="{DynamicResource TextSecondary}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
 
-		<suki:SukiSideMenuItem Header="{DynamicResource sideMenu.settings}" Classes="Compact" Tag="Settings">
-			<suki:SukiSideMenuItem.Icon>
-				<TextBlock
-				FontFamily="{StaticResource IconFont}"
-				Text="&#xe840;"
-				FontSize="24"
-				HorizontalAlignment="Center"
-				VerticalAlignment="Center"/>
-			</suki:SukiSideMenuItem.Icon>
+                <ListBox Grid.Row="1"
+                         ItemsSource="{Binding NavItems}"
+                         SelectedItem="{Binding SelectedNavItem}"
+                         Background="Transparent">
+                    
+                    <ListBox.Styles>
+                        <Style Selector="ListBoxItem">
+                            <Setter Property="Padding" Value="12,10"/>
+                            <Setter Property="CornerRadius" Value="8"/>
+                            <Setter Property="Margin" Value="8,2"/>
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="Foreground" Value="#888"/>
+                        </Style>
+                        <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
+                            <Setter Property="Background" Value="#1F1F21"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Style>
+                        <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+                            <Setter Property="Background" Value="{DynamicResource AccentLowBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+                        </Style>
+                        <Style Selector="ListBoxItem:selected Border#Indicator">
+                            <Setter Property="IsVisible" Value="True"/>
+                        </Style>
+                    </ListBox.Styles>
 
-			<suki:SukiSideMenuItem.PageContent>
-				<pages:SettingsPage DataContext="{Binding SettingsVM}"/>
-			</suki:SukiSideMenuItem.PageContent>
-		</suki:SukiSideMenuItem>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ToolTip.Tip="{Binding Title}"> 
+                                <Border Name="Indicator"
+                                        Width="3" Height="16"
+                                        Background="{DynamicResource AccentBrush}"
+                                        CornerRadius="2"
+                                        HorizontalAlignment="Left"
+                                        IsVisible="False"
+                                        Margin="-6,0,0,0"/>
 
-	</suki:SukiSideMenu>
-</suki:SukiWindow>
+                                <StackPanel Classes="NavItemPanel" Orientation="Horizontal" Spacing="14">
+                                    <ic:SymbolIcon Symbol="{Binding Icon}" FontSize="20"/>
+                                    <TextBlock Classes="NavText" Text="{Binding Title}" VerticalAlignment="Center" FontWeight="Medium"/>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <Border Grid.Row="2" Name="UserCard" Margin="12,0" Background="{DynamicResource CardBackground}" CornerRadius="12" Padding="12">
+                    <Grid Name="UserGrid" ColumnDefinitions="Auto, *, Auto">
+                        <Border Grid.Column="0" Width="36" Height="36" CornerRadius="8" ClipToBounds="True">
+                            <Image Source="/Assets/avalonia-logo.ico"/>
+                        </Border>
+                        
+                        <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center" IsVisible="{Binding IsPaneOpen}">
+                            <TextBlock Text="Steve" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBlock Text="在线" FontSize="10" Foreground="{DynamicResource AccentBrush}"/>
+                        </StackPanel>
+
+                        <Button Grid.Column="2" Classes="Ghost" Padding="4" IsVisible="{Binding IsPaneOpen}">
+                            <ic:SymbolIcon Symbol="SignOut" FontSize="16" Foreground="#666"/>
+                        </Button>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1" Margin="30">
+            <TransitioningContentControl Content="{Binding CurrentPage}">
+                <TransitioningContentControl.PageTransition>
+                    <CrossFade Duration="0:0:0.25" />
+                </TransitioningContentControl.PageTransition>
+            </TransitioningContentControl>
+        </Grid>
+    </Grid>
+</Window>

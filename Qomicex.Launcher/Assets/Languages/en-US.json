@@ -1,0 +1,15 @@
+﻿{
+  "Nav_Home": "Home",
+  "Nav_Instances": "Instances",
+  "Nav_Download": "Download",
+  "Nav_Settings": "Settings",
+  "Button_Launch": "Launch",
+  "Unit_LessThanOneMinute": "<1 Minute",
+  "Unit_Minute": "Minute",
+  "Unit_Minutes": "Minutes",
+  "Unit_Hour": "Hour",
+  "Unit_Hours": "Hours",
+  "Unit_NeverPlayed": "Never played",
+  "Settings_Languages": "Languages",
+  "Settings_Appearance": "Appearance"
+}

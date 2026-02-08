@@ -1,0 +1,39 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+					xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+	<Design.PreviewWith>
+		<UniformGrid>
+			<Border Width="100" Height="100" Background="{StaticResource BgPrimary}"/>
+			<Border Width="100" Height="100" Background="{StaticResource BgSecondary}"/>
+			<Border Width="100" Height="100" Background="{StaticResource BgCard}"/>
+			<Border Width="100" Height="100" Background="{StaticResource BgCardHover}"/>
+			<Border Width="100" Height="100" Background="{StaticResource SideBarBackground}"/>
+			<Border Width="100" Height="100" Background="{StaticResource MainBackground}"/>
+			<Border Width="100" Height="100" Background="{StaticResource CardBackground}"/>
+			<Border Width="100" Height="100" Background="{StaticResource AccentBrush}"/>
+			<TextBlock Text="Primary Text" Foreground="{StaticResource TextPrimary}"/>
+			<TextBlock Text="Secondary Text" Foreground="{StaticResource TextSecondary}"/>
+			<TextBlock Text="Muted Text" Foreground="{StaticResource TextMuted}"/>
+		</UniformGrid>
+	</Design.PreviewWith>
+	<SolidColorBrush x:Key="BgPrimary" Color="#0D0D0F"/>
+	<SolidColorBrush x:Key="BgSecondary" Color="#161618"/>
+	<SolidColorBrush x:Key="BgCard" Color="#1A1A1C"/>
+	<SolidColorBrush x:Key="BgCardHover" Color="#252527"/>
+	<SolidColorBrush x:Key="BorderDefault" Color="#2D2D2F"/>
+
+	<SolidColorBrush x:Key="SideBarBackground" Color="#121214"/>
+	<SolidColorBrush x:Key="MainBackground" Color="#0D0D0F"/>
+	<SolidColorBrush x:Key="CardBackground" Color="#1A1A1C"/>
+	<Color x:Key="TextPrimaryColor">#FFFFFF</Color>
+	<Color x:Key="TextSecondaryColor">#888888</Color>
+	<Color x:Key="TextMutedColor">#444444</Color>
+	<SolidColorBrush x:Key="TextPrimary" Color="{StaticResource TextPrimaryColor}"/>
+	<SolidColorBrush x:Key="TextSecondary" Color="{StaticResource TextSecondaryColor}"/>
+	<SolidColorBrush x:Key="TextMuted" Color="{StaticResource TextMutedColor}"/>
+
+	<Color x:Key="AccentColor">#2ECC71</Color>
+	<SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+	<SolidColorBrush x:Key="AccentLowBrush" Color="#1E3A2B"/>
+
+</ResourceDictionary>
