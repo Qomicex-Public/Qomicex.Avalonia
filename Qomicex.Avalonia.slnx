@@ -2,5 +2,4 @@
   <Project Path="Qomicex.Core/Qomicex.Core.csproj" Id="00c01d5e-e036-4bb9-8506-0e49071eb950" />
   <Project Path="Qomicex.Downloader/Qomicex.Downloader.csproj" Id="d05731d4-7107-4af8-a223-e69f22ff6e7f" />
   <Project Path="Qomicex.Launcher/Qomicex.Launcher.csproj" />
-  <Project Path="SukiUI/SukiUI/SukiUI.csproj" />
 </Solution>
