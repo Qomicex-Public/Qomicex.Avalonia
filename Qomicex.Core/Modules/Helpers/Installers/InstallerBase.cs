@@ -283,7 +283,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             return string.Empty;
         }
 
-        internal int RunInstallProcess(string arguments, string program = null)
+        internal int RunInstallProcess(string arguments, string program)
         {
             using var process = new Process();
 
