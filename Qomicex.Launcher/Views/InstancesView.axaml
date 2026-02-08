@@ -1,0 +1,56 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:ic="using:FluentIcons.Avalonia"
+			 xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+			 xmlns:c="using:Qomicex.Launcher.Controls"
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 x:Class="Qomicex.Launcher.Views.InstancesView">
+	<Grid RowDefinitions="Auto,Auto,*">
+
+		<Grid Grid.Row="0" Margin="24,24,24,10" ColumnDefinitions="*, Auto">
+			<StackPanel>
+				<TextBlock Text="{m:L Nav_Instances}" FontSize="24" FontWeight="Bold" Foreground="White" />
+				<TextBlock Text="共 3 个实例" FontSize="12" Foreground="#666" Margin="0,4,0,0"/>
+			</StackPanel>
+
+			<Button Grid.Column="1" Classes="Accent" Padding="12,8">
+				<StackPanel Orientation="Horizontal" Spacing="8">
+					<ic:SymbolIcon Symbol="Add" FontSize="18"/>
+					<TextBlock Text="新建实例" VerticalAlignment="Center"/>
+				</StackPanel>
+			</Button>
+		</Grid>
+
+		<Grid Grid.Row="1" Margin="24,10" ColumnDefinitions="*, Auto">
+			<TextBox Watermark="搜索实例..."
+					 Classes="ClearButton"
+					 Background="#161618"
+					 BorderBrush="#252526"
+					 CornerRadius="8"
+					 Padding="10,8">
+				<TextBox.InnerLeftContent>
+					<ic:SymbolIcon Symbol="Search" FontSize="18" Foreground="#666"/>
+				</TextBox.InnerLeftContent>
+			</TextBox>
+
+			<StackPanel Grid.Column="1" Orientation="Horizontal" Margin="12,0,0,0" Spacing="8">
+				<Button Theme="{StaticResource ButtonOutline}" Padding="8">
+					<ic:SymbolIcon Symbol="Filter" FontSize="20"/>
+				</Button>
+				<Button Theme="{StaticResource ButtonOutline}" Padding="8">
+					<ic:SymbolIcon Symbol="Settings" FontSize="20"/>
+				</Button>
+			</StackPanel>
+		</Grid>
+
+		<ScrollViewer Grid.Row="2">
+			<StackPanel Margin="24,10">
+				<c:InstanceCard Title="Minecraft 1.21.0"  PlayTimeSeconds="3600"/>
+				<c:InstanceCard Title="Minecraft 1.21.0" PlayTimeSeconds="60"/>
+				<c:InstanceCard Title="Fabric 1.21.0" PlayTimeSeconds="120"/>
+			</StackPanel>
+		</ScrollViewer>
+	</Grid>
+</UserControl>
