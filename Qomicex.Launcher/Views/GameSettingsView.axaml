@@ -1,10 +1,96 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:vm="using:Qomicex.Launcher.ViewModels"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:DataType="vm:GameSettingsViewModel"
-             x:Class="Qomicex.Launcher.Views.GameSettingsView">
-  Welcome to Avalonia!
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:vm="using:Qomicex.Launcher.ViewModels"
+			 xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+			 xmlns:ic="using:FluentIcons.Avalonia"
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="1050"
+			 x:DataType="vm:GameSettingsViewModel"
+			 x:Class="Qomicex.Launcher.Views.GameSettingsView">
+	<StackPanel Spacing="25" Margin="0,0,10,0">
+
+		<TextBlock Text="{m:L Settings_GameSettings}" FontSize="20" FontWeight="Bold"/>
+
+		<Border Background="{DynamicResource BgCard}" Padding="5" CornerRadius="12">
+			<Expander Header="{m:L Settings_JavaRuntime}" Background="Transparent" IsExpanded="True">
+				<StackPanel Spacing="10" Margin="10,0">
+					<DockPanel>
+						<TextBlock Text="{m:L Settings_JavaPath}" VerticalAlignment="Center"/>
+						<TextBox Text="{Binding JavaPath}" Watermark="Auto Detect" IsReadOnly="True" Theme="{StaticResource BorderlessTextBox}"/>
+					</DockPanel>
+					<Button Content="{m:L Settings_ManageJava}" HorizontalAlignment="Right" Theme="{StaticResource SolidButton}"/>
+				</StackPanel>
+			</Expander>
+		</Border>
+
+		<Border Background="{DynamicResource BgCard}" Padding="20" CornerRadius="12">
+			<StackPanel Spacing="20">
+				<TextBlock Text="{m:L Settings_Performance}" FontWeight="Bold" FontSize="16"/>
+
+				<StackPanel Spacing="10">
+					<RadioButton Content="自动配置" IsChecked="{Binding IsAutoConfig}" GroupName="MemMode"/>
+					<RadioButton Content="自定义" IsChecked="{Binding !IsAutoConfig}" GroupName="MemMode"/>
+				</StackPanel>
+
+				<Slider Minimum="512" Maximum="{Binding TotalMemory}" 
+						Value="{Binding AllocatedMemory}" 
+						IsEnabled="{Binding !IsAutoConfig}"
+						Theme="{StaticResource PureSlider}"/>
+
+				<StackPanel Spacing="5" Margin="0,10,0,0">
+					<Grid ColumnDefinitions="*, *">
+						<TextBlock Text="已使用内存 / 已安装内存" FontSize="12" Foreground="{DynamicResource SemiGrey6}"/>
+						<TextBlock Grid.Column="1" Text="游戏分配" HorizontalAlignment="Right" FontSize="12" Foreground="{DynamicResource SemiGrey6}"/>
+					</Grid>
+
+					<Panel Height="8">
+						<Border Background="{DynamicResource SemiGrey2}" CornerRadius="4"/>
+                
+						<ProgressBar Value="{Binding UsedMemoryPercent}" 
+									 Minimum="0" Maximum="100"
+									 Background="Transparent"
+									 Foreground="{DynamicResource SemiBlue5}"
+									 CornerRadius="4" Height="8"/>
+                
+						<Grid ColumnDefinitions="{Binding UsedMemory, Converter={StaticResource MemToGridConverter}}, {Binding AllocatedMemory, Converter={StaticResource MemToGridConverter}}, *">
+							<Border Grid.Column="1" Background="{DynamicResource SemiBlue3}" Opacity="0.5" CornerRadius="0,4,4,0"/>
+						</Grid>
+					</Panel>
+
+					<Grid ColumnDefinitions="Auto, *, Auto">
+						<TextBlock Text="{Binding MemoryRatioText}" FontSize="14" FontWeight="SemiBold"/>
+						<TextBlock Grid.Column="2" Text="{Binding AllocatedText}" FontSize="14" FontWeight="SemiBold"/>
+					</Grid>
+				</StackPanel>
+			</StackPanel>
+		</Border>
+
+		<Border Background="{DynamicResource BgCard}" Padding="20" CornerRadius="12">
+			<StackPanel Spacing="20">
+				<TextBlock Text="{m:L Settings_LaunchOptions}" FontWeight="Bold" FontSize="16"/>
+
+				<StackPanel Spacing="10">
+					<TextBlock Text="{m:L Settings_VersionIsolation}" FontSize="13" Foreground="{DynamicResource SemiGrey6}"/>
+					<RadioButton Content="{m:L Settings_Isolation_Off}" IsChecked="{Binding !IsIsolated}" GroupName="VersionIsolation"/>
+					<RadioButton Content="{m:L Settings_Isolation_On}" IsChecked="{Binding IsIsolated}" GroupName="VersionIsolation"/>
+				</StackPanel>
+
+				<Separator Height="1" Background="{DynamicResource SemiGrey2}"/>
+
+				<StackPanel Spacing="10">
+					<TextBlock Text="{m:L Settings_WindowSize}" FontSize="13" Foreground="{DynamicResource SemiGrey6}"/>
+					<Grid ColumnDefinitions="*, Auto, *">
+						<NumericUpDown Value="{Binding WindowWidth}" Minimum="800" Watermark="Width"/>
+						<TextBlock Grid.Column="1" Text="×" Margin="10,0" VerticalAlignment="Center"/>
+						<NumericUpDown Grid.Column="2" Value="{Binding WindowHeight}" Minimum="600" Watermark="Height"/>
+					</Grid>
+					<CheckBox Content="{m:L Settings_FullScreen}" IsChecked="{Binding IsFullScreen}"/>
+				</StackPanel>
+			</StackPanel>
+		</Border>
+
+
+	</StackPanel>
+
 </UserControl>

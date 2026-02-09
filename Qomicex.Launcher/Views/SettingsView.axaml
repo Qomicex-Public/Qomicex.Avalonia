@@ -72,7 +72,7 @@
 			</ListBox.ItemTemplate>
 		</ListBox>
 
-		<ScrollViewer Grid.Column="1" Padding="30,0,30,30">
+		<ScrollViewer Grid.Column="1" Padding="30,0,30,0">
 			<ContentControl Content="{Binding CurrentModule}"/>
 		</ScrollViewer>
 	</Grid>

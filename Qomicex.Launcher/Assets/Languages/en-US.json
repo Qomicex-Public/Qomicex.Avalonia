@@ -11,5 +11,21 @@
   "Unit_Hours": "Hours",
   "Unit_NeverPlayed": "Never played",
   "Settings_Languages": "Languages",
-  "Settings_Appearance": "Appearance"
+  "Settings_Appearance": "Appearance",
+  "Settings_GameSettings": "Game Settings",
+  "Settings_JavaRuntime": "Java Runtime",
+  "Settings_JavaPath": "Java Path",
+  "Settings_ManageJava": "Manage Java Runtime",
+  "Settings_Performance": "Performance",
+  "Settings_MaxMemory": "Max Memory",
+  "Settings_AutoMemory": "Auto Memory (Recommend)",
+  "Settings_LaunchOptions": "Launch Options",
+  "Settings_VersionIsolation": "Version Isolation",
+  "Settings_Isolation_Off": "OFF - Multiple versions share saves and mods",
+  "Settings_Isolation_On": "Isolation - Each instance has independent folder (Recommend)",
+  "Settings_WindowSize": "Game Window Size",
+  "Settings_FullScreen": "Fullscreen Mode",
+  "Settings_Download": "Download Settings",
+  "Settings_DownloadSource": "Download Source",
+  "Settings_MaxThreads": "Max Download Threads"
 }

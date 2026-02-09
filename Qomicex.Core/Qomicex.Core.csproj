@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="nul" />
     <None Remove="Resources\java_launch_wrapper-1.4.4.jar" />
   </ItemGroup>
 
