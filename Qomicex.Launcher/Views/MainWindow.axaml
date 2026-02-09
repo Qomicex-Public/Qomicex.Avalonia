@@ -1,7 +1,8 @@
-﻿<Window xmlns="https://github.com/avaloniaui"
+<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:Qomicex.Launcher.ViewModels"
         xmlns:views="using:Qomicex.Launcher.Views"
+        xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
         xmlns:ic="using:FluentIcons.Avalonia"
         x:Class="Qomicex.Launcher.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
@@ -10,7 +11,7 @@
         WindowStartupLocation="CenterScreen"
         Icon="/Assets/avalonia-logo.ico"
         Width="1100" Height="700"
-        Title="Qomicex Minecraft Launcher"
+        Title="{m:L App_Title}"
         x:Name="RootWindow">
 
     <Design.DataContext>
@@ -112,8 +113,8 @@
                         </Border>
                         
                         <StackPanel Name="LogoText" VerticalAlignment="Center">
-                            <TextBlock Text="QML" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
-                            <TextBlock Text="Pro Launcher" FontSize="10" Foreground="{DynamicResource TextSecondary}"/>
+<TextBlock Text="{m:L App_Name}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBlock Text="{m:L App_Subtitle}" FontSize="10" Foreground="{DynamicResource TextSecondary}"/>
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
@@ -171,8 +172,8 @@
                         </Border>
                         
                         <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center" IsVisible="{Binding IsPaneOpen}">
-                            <TextBlock Text="Steve" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
-                            <TextBlock Text="在线" FontSize="10" Foreground="{DynamicResource AccentBrush}"/>
+<TextBlock Text="{m:L User_DefaultName}" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBlock Text="{m:L User_OnlineStatus}" FontSize="10" Foreground="{DynamicResource AccentBrush}"/>
                         </StackPanel>
 
                         <Button Grid.Column="2" Classes="Ghost" Padding="4" IsVisible="{Binding IsPaneOpen}">

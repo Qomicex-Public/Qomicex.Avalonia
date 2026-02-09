@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FluentIcons.Common;
 using Qomicex.Launcher.Models;
@@ -15,9 +15,9 @@ namespace Qomicex.Launcher.ViewModels
         [ObservableProperty] private SettingCategory? _selectedCategory;
 
         public ObservableCollection<SettingCategory> Categories { get; } = [
-            new SettingCategory("外观", Symbol.DarkTheme, "Appearance"),
-        new SettingCategory("游戏", Symbol.Games, "Game"),
-        new SettingCategory("其他", Symbol.Info, "About")
+            new SettingCategory("Settings_Appearance", Symbol.DarkTheme, "Appearance"),
+        new SettingCategory("Settings_GameSettings", Symbol.Games, "Game"),
+        new SettingCategory("Settings_About", Symbol.Info, "About")
         ];
 
         public SettingsViewModel()
