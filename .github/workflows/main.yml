@@ -1,0 +1,35 @@
+name: Pack Qomicex.Core NuGet
+
+on:
+  workflow_dispatch:   # 手动触发
+  push:
+    branches:
+      - main           # 或者你需要的分支
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'   # 使用 .NET 10 SDK
+
+      - name: Restore dependencies
+        run: dotnet restore Qomicex.Core/Qomicex.Core.csproj
+
+      - name: Build project
+        run: dotnet build Qomicex.Core/Qomicex.Core.csproj --configuration Release --no-restore
+
+      - name: Pack NuGet package
+        run: dotnet pack Qomicex.Core/Qomicex.Core.csproj --configuration Release --no-build -o ./artifacts /p:PackageVersion=0.0.1-ci-${{ github.run_number }}
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Qomicex.Core-nuget
+          path: ./artifacts/*.nupkg

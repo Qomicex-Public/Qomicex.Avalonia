@@ -1,0 +1,28 @@
+name: Sync Qomicex.Docs/_site to qomicex-core-docs
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Qomicex.Avalonia
+        uses: actions/checkout@v4
+
+      - name: Prepare site content
+        run: |
+          mkdir -p sync-dir
+          cp -r Qomicex.Docs/_site/* sync-dir/
+
+      - name: Push to qomicex-core-docs
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          deploy_key: ${{ secrets.DEPLOY_KEY }}
+          publish_dir: ./sync-dir
+          external_repository: TheMyceliumOfAntan/qomicex-core-docs
+          publish_branch: main
