@@ -1,0 +1,624 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution
+  commentId: T:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution
+  id: SuggestedSolution
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  children:
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.ActionType
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Description
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Parameters
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Priority
+  langs:
+  - csharp
+  - vb
+  name: SuggestedSolution
+  nameWithType: SuggestedSolution
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution
+  type: Class
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/SuggestedSolution.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: SuggestedSolution
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/SuggestedSolution.cs
+    startLine: 7
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 建议的解决方案
+  example: []
+  syntax:
+    content: public class SuggestedSolution
+    content.vb: Public Class SuggestedSolution
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Priority
+  commentId: P:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Priority
+  id: Priority
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution
+  langs:
+  - csharp
+  - vb
+  name: Priority
+  nameWithType: SuggestedSolution.Priority
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Priority
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/SuggestedSolution.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Priority
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/SuggestedSolution.cs
+    startLine: 10
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 优先级（数字越小优先级越高）
+  example: []
+  syntax:
+    content: public int Priority { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property Priority As Integer
+  overload: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Priority*
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Description
+  commentId: P:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Description
+  id: Description
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution
+  langs:
+  - csharp
+  - vb
+  name: Description
+  nameWithType: SuggestedSolution.Description
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Description
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/SuggestedSolution.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Description
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/SuggestedSolution.cs
+    startLine: 13
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 解决方案描述（已填充变量）
+  example: []
+  syntax:
+    content: public string Description { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Description As String
+  overload: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Description*
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.ActionType
+  commentId: P:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.ActionType
+  id: ActionType
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution
+  langs:
+  - csharp
+  - vb
+  name: ActionType
+  nameWithType: SuggestedSolution.ActionType
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.ActionType
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/SuggestedSolution.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: ActionType
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/SuggestedSolution.cs
+    startLine: 16
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 操作类型标识
+  example: []
+  syntax:
+    content: public string ActionType { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property ActionType As String
+  overload: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.ActionType*
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Parameters
+  commentId: P:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Parameters
+  id: Parameters
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution
+  langs:
+  - csharp
+  - vb
+  name: Parameters
+  nameWithType: SuggestedSolution.Parameters
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Parameters
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/SuggestedSolution.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Parameters
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/SuggestedSolution.cs
+    startLine: 19
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 操作参数
+  example: []
+  syntax:
+    content: public Dictionary<string, object> Parameters { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.Dictionary{System.String,System.Object}
+    content.vb: Public Property Parameters As Dictionary(Of String, Object)
+  overload: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Parameters*
+references:
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  commentId: N:Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  href: Qomicex.html
+  name: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  nameWithType: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  spec.csharp:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis
+    name: LogAnalysis
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+    name: Models
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.html
+  spec.vb:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis
+    name: LogAnalysis
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+    name: Models
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Priority*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Priority
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.html#Qomicex_Core_Modules_Helpers_LogAnalysis_Models_SuggestedSolution_Priority
+  name: Priority
+  nameWithType: SuggestedSolution.Priority
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Priority
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Description*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Description
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.html#Qomicex_Core_Modules_Helpers_LogAnalysis_Models_SuggestedSolution_Description
+  name: Description
+  nameWithType: SuggestedSolution.Description
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Description
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.ActionType*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.ActionType
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.html#Qomicex_Core_Modules_Helpers_LogAnalysis_Models_SuggestedSolution_ActionType
+  name: ActionType
+  nameWithType: SuggestedSolution.ActionType
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.ActionType
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Parameters*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Parameters
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.html#Qomicex_Core_Modules_Helpers_LogAnalysis_Models_SuggestedSolution_Parameters
+  name: Parameters
+  nameWithType: SuggestedSolution.Parameters
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.Parameters
+- uid: System.Collections.Generic.Dictionary{System.String,System.Object}
+  commentId: T:System.Collections.Generic.Dictionary{System.String,System.Object}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.Dictionary`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<string, object>
+  nameWithType: Dictionary<string, object>
+  fullName: System.Collections.Generic.Dictionary<string, object>
+  nameWithType.vb: Dictionary(Of String, Object)
+  fullName.vb: System.Collections.Generic.Dictionary(Of String, Object)
+  name.vb: Dictionary(Of String, Object)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Collections.Generic.Dictionary`2
+  commentId: T:System.Collections.Generic.Dictionary`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<TKey, TValue>
+  nameWithType: Dictionary<TKey, TValue>
+  fullName: System.Collections.Generic.Dictionary<TKey, TValue>
+  nameWithType.vb: Dictionary(Of TKey, TValue)
+  fullName.vb: System.Collections.Generic.Dictionary(Of TKey, TValue)
+  name.vb: Dictionary(Of TKey, TValue)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic

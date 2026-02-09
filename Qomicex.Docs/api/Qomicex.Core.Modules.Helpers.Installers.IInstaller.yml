@@ -1,0 +1,142 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core.Modules.Helpers.Installers.IInstaller
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.IInstaller
+  id: IInstaller
+  parent: Qomicex.Core.Modules.Helpers.Installers
+  children:
+  - Qomicex.Core.Modules.Helpers.Installers.IInstaller.InstallAsync(System.String,System.String,System.String,System.String,System.String,System.String)
+  langs:
+  - csharp
+  - vb
+  name: IInstaller
+  nameWithType: IInstaller
+  fullName: Qomicex.Core.Modules.Helpers.Installers.IInstaller
+  type: Interface
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Installers/IInstaller.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: IInstaller
+    path: ../Qomicex.Core/Modules/Helpers/Installers/IInstaller.cs
+    startLine: 6
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Installers
+  syntax:
+    content: public interface IInstaller
+    content.vb: Public Interface IInstaller
+- uid: Qomicex.Core.Modules.Helpers.Installers.IInstaller.InstallAsync(System.String,System.String,System.String,System.String,System.String,System.String)
+  commentId: M:Qomicex.Core.Modules.Helpers.Installers.IInstaller.InstallAsync(System.String,System.String,System.String,System.String,System.String,System.String)
+  id: InstallAsync(System.String,System.String,System.String,System.String,System.String,System.String)
+  parent: Qomicex.Core.Modules.Helpers.Installers.IInstaller
+  langs:
+  - csharp
+  - vb
+  name: InstallAsync(string, string, string?, string?, string?, string?)
+  nameWithType: IInstaller.InstallAsync(string, string, string?, string?, string?, string?)
+  fullName: Qomicex.Core.Modules.Helpers.Installers.IInstaller.InstallAsync(string, string, string?, string?, string?, string?)
+  type: Method
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Installers/IInstaller.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: InstallAsync
+    path: ../Qomicex.Core/Modules/Helpers/Installers/IInstaller.cs
+    startLine: 8
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Installers
+  syntax:
+    content: void InstallAsync(string versionId, string inheritsFromJson, string? para1, string? para2, string? para3, string? para4)
+    parameters:
+    - id: versionId
+      type: System.String
+    - id: inheritsFromJson
+      type: System.String
+    - id: para1
+      type: System.String
+    - id: para2
+      type: System.String
+    - id: para3
+      type: System.String
+    - id: para4
+      type: System.String
+    content.vb: Sub InstallAsync(versionId As String, inheritsFromJson As String, para1 As String, para2 As String, para3 As String, para4 As String)
+  overload: Qomicex.Core.Modules.Helpers.Installers.IInstaller.InstallAsync*
+  nameWithType.vb: IInstaller.InstallAsync(String, String, String, String, String, String)
+  fullName.vb: Qomicex.Core.Modules.Helpers.Installers.IInstaller.InstallAsync(String, String, String, String, String, String)
+  name.vb: InstallAsync(String, String, String, String, String, String)
+references:
+- uid: Qomicex.Core.Modules.Helpers.Installers
+  commentId: N:Qomicex.Core.Modules.Helpers.Installers
+  href: Qomicex.html
+  name: Qomicex.Core.Modules.Helpers.Installers
+  nameWithType: Qomicex.Core.Modules.Helpers.Installers
+  fullName: Qomicex.Core.Modules.Helpers.Installers
+  spec.csharp:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers
+    name: Installers
+    href: Qomicex.Core.Modules.Helpers.Installers.html
+  spec.vb:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers
+    name: Installers
+    href: Qomicex.Core.Modules.Helpers.Installers.html
+- uid: Qomicex.Core.Modules.Helpers.Installers.IInstaller.InstallAsync*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Installers.IInstaller.InstallAsync
+  href: Qomicex.Core.Modules.Helpers.Installers.IInstaller.html#Qomicex_Core_Modules_Helpers_Installers_IInstaller_InstallAsync_System_String_System_String_System_String_System_String_System_String_System_String_
+  name: InstallAsync
+  nameWithType: IInstaller.InstallAsync
+  fullName: Qomicex.Core.Modules.Helpers.Installers.IInstaller.InstallAsync
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System

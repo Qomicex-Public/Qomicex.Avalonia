@@ -1,0 +1,117 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  commentId: N:Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  id: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  children:
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.DetectedIssue
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.ModInfo
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution
+  langs:
+  - csharp
+  - vb
+  name: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  nameWithType: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  type: Namespace
+  assemblies:
+  - Qomicex.Core
+references:
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.DetectedIssue
+  commentId: T:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.DetectedIssue
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.DetectedIssue.html
+  name: DetectedIssue
+  nameWithType: DetectedIssue
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.DetectedIssue
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory
+  commentId: T:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.html
+  name: IssueCategory
+  nameWithType: IssueCategory
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity
+  commentId: T:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity.html
+  name: IssueSeverity
+  nameWithType: IssueSeverity
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult
+  commentId: T:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.html
+  name: LogAnalysisResult
+  nameWithType: LogAnalysisResult
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.ModInfo
+  commentId: T:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.ModInfo
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.ModInfo.html
+  name: ModInfo
+  nameWithType: ModInfo
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.ModInfo
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution
+  commentId: T:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution.html
+  name: SuggestedSolution
+  nameWithType: SuggestedSolution
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.SuggestedSolution
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  commentId: N:Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  href: Qomicex.html
+  name: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  nameWithType: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  spec.csharp:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis
+    name: LogAnalysis
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+    name: Models
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.html
+  spec.vb:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis
+    name: LogAnalysis
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+    name: Models
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.html

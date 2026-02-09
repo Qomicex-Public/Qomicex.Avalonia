@@ -1,0 +1,330 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+  id: DataPacks.Category
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  children:
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Adventure
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Fantasy
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Library
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Magic
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Miscellaneous
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.ModSupport
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Tech
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Utility
+  langs:
+  - csharp
+  - vb
+  name: DataPacks.Category
+  nameWithType: DataPacks.Category
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+  type: Enum
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/DataPacks.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Category
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/DataPacks.cs
+    startLine: 65
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: public enum DataPacks.Category
+    content.vb: Public Enum DataPacks.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Magic
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Magic
+  id: Magic
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+  langs:
+  - csharp
+  - vb
+  name: Magic
+  nameWithType: DataPacks.Category.Magic
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Magic
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/DataPacks.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Magic
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/DataPacks.cs
+    startLine: 67
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Magic = 6952
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Miscellaneous
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Miscellaneous
+  id: Miscellaneous
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+  langs:
+  - csharp
+  - vb
+  name: Miscellaneous
+  nameWithType: DataPacks.Category.Miscellaneous
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Miscellaneous
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/DataPacks.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Miscellaneous
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/DataPacks.cs
+    startLine: 68
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Miscellaneous = 6947
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Fantasy
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Fantasy
+  id: Fantasy
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+  langs:
+  - csharp
+  - vb
+  name: Fantasy
+  nameWithType: DataPacks.Category.Fantasy
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Fantasy
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/DataPacks.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Fantasy
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/DataPacks.cs
+    startLine: 69
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Fantasy = 6949
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.ModSupport
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.ModSupport
+  id: ModSupport
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+  langs:
+  - csharp
+  - vb
+  name: ModSupport
+  nameWithType: DataPacks.Category.ModSupport
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.ModSupport
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/DataPacks.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: ModSupport
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/DataPacks.cs
+    startLine: 70
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: ModSupport = 6946
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Tech
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Tech
+  id: Tech
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+  langs:
+  - csharp
+  - vb
+  name: Tech
+  nameWithType: DataPacks.Category.Tech
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Tech
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/DataPacks.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Tech
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/DataPacks.cs
+    startLine: 71
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Tech = 6951
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Library
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Library
+  id: Library
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+  langs:
+  - csharp
+  - vb
+  name: Library
+  nameWithType: DataPacks.Category.Library
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Library
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/DataPacks.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Library
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/DataPacks.cs
+    startLine: 72
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Library = 6950
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Utility
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Utility
+  id: Utility
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+  langs:
+  - csharp
+  - vb
+  name: Utility
+  nameWithType: DataPacks.Category.Utility
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Utility
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/DataPacks.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Utility
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/DataPacks.cs
+    startLine: 73
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Utility = 6953
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Adventure
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Adventure
+  id: Adventure
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+  langs:
+  - csharp
+  - vb
+  name: Adventure
+  nameWithType: DataPacks.Category.Adventure
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.Adventure
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/DataPacks.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Adventure
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/DataPacks.cs
+    startLine: 74
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Adventure = 6948
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+references:
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  commentId: N:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  href: Qomicex.html
+  name: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  nameWithType: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  spec.csharp:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources
+    name: Resources
+    href: Qomicex.Core.Modules.Helpers.Resources.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion
+    name: Expansion
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+    name: CurseForge
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.html
+  spec.vb:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources
+    name: Resources
+    href: Qomicex.Core.Modules.Helpers.Resources.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion
+    name: Expansion
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+    name: CurseForge
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.html
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.html
+  name: DataPacks.Category
+  nameWithType: DataPacks.Category
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks
+    name: DataPacks
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+    name: Category
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks
+    name: DataPacks
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+    name: Category
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.html

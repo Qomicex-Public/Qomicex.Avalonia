@@ -1,0 +1,816 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller
+  id: ForgeInstaller
+  parent: Qomicex.Core.Modules.Helpers.Installers
+  children:
+  - Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.#ctor(System.Int32,System.String,System.String)
+  - Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.GetMissForgeLibraries(System.String,System.String)
+  - Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.InstallAsync(System.String,System.String,System.String,System.String,System.String,System.String)
+  - Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.IsLegacyForgeInstaller(System.String)
+  langs:
+  - csharp
+  - vb
+  name: ForgeInstaller
+  nameWithType: ForgeInstaller
+  fullName: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller
+  type: Class
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Installers/ForgeInstaller.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: ForgeInstaller
+    path: ../Qomicex.Core/Modules/Helpers/Installers/ForgeInstaller.cs
+    startLine: 10
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Installers
+  syntax:
+    content: 'public class ForgeInstaller : ForgeInstallerBase, IInstaller'
+    content.vb: Public Class ForgeInstaller Inherits ForgeInstallerBase Implements IInstaller
+  inheritance:
+  - System.Object
+  - Qomicex.Core.Modules.Helpers.Installers.InstallerBase
+  - Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase
+  implements:
+  - Qomicex.Core.Modules.Helpers.Installers.IInstaller
+  inheritedMembers:
+  - Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase.SourceId
+  - Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase.ResolveUrl(System.String)
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.#ctor(System.Int32,System.String,System.String)
+  commentId: M:Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.#ctor(System.Int32,System.String,System.String)
+  id: '#ctor(System.Int32,System.String,System.String)'
+  parent: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller
+  langs:
+  - csharp
+  - vb
+  name: ForgeInstaller(int, string, string)
+  nameWithType: ForgeInstaller.ForgeInstaller(int, string, string)
+  fullName: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.ForgeInstaller(int, string, string)
+  type: Constructor
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Installers/ForgeInstaller.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: .ctor
+    path: ../Qomicex.Core/Modules/Helpers/Installers/ForgeInstaller.cs
+    startLine: 13
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Installers
+  syntax:
+    content: public ForgeInstaller(int sourceId, string gameDir, string gameVersion)
+    parameters:
+    - id: sourceId
+      type: System.Int32
+    - id: gameDir
+      type: System.String
+    - id: gameVersion
+      type: System.String
+    content.vb: Public Sub New(sourceId As Integer, gameDir As String, gameVersion As String)
+  overload: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.#ctor*
+  nameWithType.vb: ForgeInstaller.New(Integer, String, String)
+  fullName.vb: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.New(Integer, String, String)
+  name.vb: New(Integer, String, String)
+- uid: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.InstallAsync(System.String,System.String,System.String,System.String,System.String,System.String)
+  commentId: M:Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.InstallAsync(System.String,System.String,System.String,System.String,System.String,System.String)
+  id: InstallAsync(System.String,System.String,System.String,System.String,System.String,System.String)
+  parent: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller
+  langs:
+  - csharp
+  - vb
+  name: InstallAsync(string, string, string?, string?, string?, string?)
+  nameWithType: ForgeInstaller.InstallAsync(string, string, string?, string?, string?, string?)
+  fullName: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.InstallAsync(string, string, string?, string?, string?, string?)
+  type: Method
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Installers/ForgeInstaller.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: InstallAsync
+    path: ../Qomicex.Core/Modules/Helpers/Installers/ForgeInstaller.cs
+    startLine: 34
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Installers
+  example: []
+  syntax:
+    content: public void InstallAsync(string versionId, string inheritsFromJson, string? javaPath, string? forgeInstallerPath, string? para3, string? para4)
+    parameters:
+    - id: versionId
+      type: System.String
+    - id: inheritsFromJson
+      type: System.String
+    - id: javaPath
+      type: System.String
+    - id: forgeInstallerPath
+      type: System.String
+    - id: para3
+      type: System.String
+    - id: para4
+      type: System.String
+    content.vb: Public Sub InstallAsync(versionId As String, inheritsFromJson As String, javaPath As String, forgeInstallerPath As String, para3 As String, para4 As String)
+  overload: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.InstallAsync*
+  implements:
+  - Qomicex.Core.Modules.Helpers.Installers.IInstaller.InstallAsync(System.String,System.String,System.String,System.String,System.String,System.String)
+  nameWithType.vb: ForgeInstaller.InstallAsync(String, String, String, String, String, String)
+  fullName.vb: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.InstallAsync(String, String, String, String, String, String)
+  name.vb: InstallAsync(String, String, String, String, String, String)
+- uid: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.IsLegacyForgeInstaller(System.String)
+  commentId: M:Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.IsLegacyForgeInstaller(System.String)
+  id: IsLegacyForgeInstaller(System.String)
+  parent: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller
+  langs:
+  - csharp
+  - vb
+  name: IsLegacyForgeInstaller(string)
+  nameWithType: ForgeInstaller.IsLegacyForgeInstaller(string)
+  fullName: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.IsLegacyForgeInstaller(string)
+  type: Method
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Installers/ForgeInstaller.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: IsLegacyForgeInstaller
+    path: ../Qomicex.Core/Modules/Helpers/Installers/ForgeInstaller.cs
+    startLine: 352
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Installers
+  syntax:
+    content: public bool IsLegacyForgeInstaller(string forgeInstallerPath)
+    parameters:
+    - id: forgeInstallerPath
+      type: System.String
+    return:
+      type: System.Boolean
+    content.vb: Public Function IsLegacyForgeInstaller(forgeInstallerPath As String) As Boolean
+  overload: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.IsLegacyForgeInstaller*
+  nameWithType.vb: ForgeInstaller.IsLegacyForgeInstaller(String)
+  fullName.vb: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.IsLegacyForgeInstaller(String)
+  name.vb: IsLegacyForgeInstaller(String)
+- uid: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.GetMissForgeLibraries(System.String,System.String)
+  commentId: M:Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.GetMissForgeLibraries(System.String,System.String)
+  id: GetMissForgeLibraries(System.String,System.String)
+  parent: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller
+  langs:
+  - csharp
+  - vb
+  name: GetMissForgeLibraries(string, string)
+  nameWithType: ForgeInstaller.GetMissForgeLibraries(string, string)
+  fullName: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.GetMissForgeLibraries(string, string)
+  type: Method
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Installers/ForgeInstaller.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: GetMissForgeLibraries
+    path: ../Qomicex.Core/Modules/Helpers/Installers/ForgeInstaller.cs
+    startLine: 445
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Installers
+  summary: 获取缺失的 Forge 库文件列表
+  example: []
+  syntax:
+    content: public List<LocalResourceHelper.MissFileData> GetMissForgeLibraries(string forgeInstallerPath, string versionId)
+    parameters:
+    - id: forgeInstallerPath
+      type: System.String
+      description: Forge安装器路径
+    - id: versionId
+      type: System.String
+      description: 版本ID
+    return:
+      type: System.Collections.Generic.List{Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData}
+      description: ''
+    content.vb: Public Function GetMissForgeLibraries(forgeInstallerPath As String, versionId As String) As List(Of LocalResourceHelper.MissFileData)
+  overload: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.GetMissForgeLibraries*
+  exceptions:
+  - type: System.Exception
+    commentId: T:System.Exception
+    description: ''
+  nameWithType.vb: ForgeInstaller.GetMissForgeLibraries(String, String)
+  fullName.vb: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.GetMissForgeLibraries(String, String)
+  name.vb: GetMissForgeLibraries(String, String)
+references:
+- uid: Qomicex.Core.Modules.Helpers.Installers
+  commentId: N:Qomicex.Core.Modules.Helpers.Installers
+  href: Qomicex.html
+  name: Qomicex.Core.Modules.Helpers.Installers
+  nameWithType: Qomicex.Core.Modules.Helpers.Installers
+  fullName: Qomicex.Core.Modules.Helpers.Installers
+  spec.csharp:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers
+    name: Installers
+    href: Qomicex.Core.Modules.Helpers.Installers.html
+  spec.vb:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers
+    name: Installers
+    href: Qomicex.Core.Modules.Helpers.Installers.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.InstallerBase
+  parent: Qomicex.Core.Modules.Helpers.Installers
+  href: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.html
+  name: InstallerBase
+  nameWithType: InstallerBase
+  fullName: Qomicex.Core.Modules.Helpers.Installers.InstallerBase
+- uid: Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase
+  parent: Qomicex.Core.Modules.Helpers.Installers
+  href: Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase.html
+  name: ForgeInstallerBase
+  nameWithType: ForgeInstallerBase
+  fullName: Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase
+- uid: Qomicex.Core.Modules.Helpers.Installers.IInstaller
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.IInstaller
+  parent: Qomicex.Core.Modules.Helpers.Installers
+  href: Qomicex.Core.Modules.Helpers.Installers.IInstaller.html
+  name: IInstaller
+  nameWithType: IInstaller
+  fullName: Qomicex.Core.Modules.Helpers.Installers.IInstaller
+- uid: Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase.SourceId
+  commentId: F:Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase.SourceId
+  parent: Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase
+  href: Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase.html#Qomicex_Core_Modules_Helpers_Installers_ForgeInstallerBase_SourceId
+  name: SourceId
+  nameWithType: ForgeInstallerBase.SourceId
+  fullName: Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase.SourceId
+- uid: Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase.ResolveUrl(System.String)
+  commentId: M:Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase.ResolveUrl(System.String)
+  parent: Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase
+  isExternal: true
+  href: Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase.html#Qomicex_Core_Modules_Helpers_Installers_ForgeInstallerBase_ResolveUrl_System_String_
+  name: ResolveUrl(string)
+  nameWithType: ForgeInstallerBase.ResolveUrl(string)
+  fullName: Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase.ResolveUrl(string)
+  nameWithType.vb: ForgeInstallerBase.ResolveUrl(String)
+  fullName.vb: Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase.ResolveUrl(String)
+  name.vb: ResolveUrl(String)
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase.ResolveUrl(System.String)
+    name: ResolveUrl
+    href: Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase.html#Qomicex_Core_Modules_Helpers_Installers_ForgeInstallerBase_ResolveUrl_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase.ResolveUrl(System.String)
+    name: ResolveUrl
+    href: Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase.html#Qomicex_Core_Modules_Helpers_Installers_ForgeInstallerBase_ResolveUrl_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.#ctor*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.#ctor
+  href: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.html#Qomicex_Core_Modules_Helpers_Installers_ForgeInstaller__ctor_System_Int32_System_String_System_String_
+  name: ForgeInstaller
+  nameWithType: ForgeInstaller.ForgeInstaller
+  fullName: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.ForgeInstaller
+  nameWithType.vb: ForgeInstaller.New
+  fullName.vb: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.New
+  name.vb: New
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.InstallAsync*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.InstallAsync
+  href: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.html#Qomicex_Core_Modules_Helpers_Installers_ForgeInstaller_InstallAsync_System_String_System_String_System_String_System_String_System_String_System_String_
+  name: InstallAsync
+  nameWithType: ForgeInstaller.InstallAsync
+  fullName: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.InstallAsync
+- uid: Qomicex.Core.Modules.Helpers.Installers.IInstaller.InstallAsync(System.String,System.String,System.String,System.String,System.String,System.String)
+  commentId: M:Qomicex.Core.Modules.Helpers.Installers.IInstaller.InstallAsync(System.String,System.String,System.String,System.String,System.String,System.String)
+  parent: Qomicex.Core.Modules.Helpers.Installers.IInstaller
+  isExternal: true
+  href: Qomicex.Core.Modules.Helpers.Installers.IInstaller.html#Qomicex_Core_Modules_Helpers_Installers_IInstaller_InstallAsync_System_String_System_String_System_String_System_String_System_String_System_String_
+  name: InstallAsync(string, string, string, string, string, string)
+  nameWithType: IInstaller.InstallAsync(string, string, string, string, string, string)
+  fullName: Qomicex.Core.Modules.Helpers.Installers.IInstaller.InstallAsync(string, string, string, string, string, string)
+  nameWithType.vb: IInstaller.InstallAsync(String, String, String, String, String, String)
+  fullName.vb: Qomicex.Core.Modules.Helpers.Installers.IInstaller.InstallAsync(String, String, String, String, String, String)
+  name.vb: InstallAsync(String, String, String, String, String, String)
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.IInstaller.InstallAsync(System.String,System.String,System.String,System.String,System.String,System.String)
+    name: InstallAsync
+    href: Qomicex.Core.Modules.Helpers.Installers.IInstaller.html#Qomicex_Core_Modules_Helpers_Installers_IInstaller_InstallAsync_System_String_System_String_System_String_System_String_System_String_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.IInstaller.InstallAsync(System.String,System.String,System.String,System.String,System.String,System.String)
+    name: InstallAsync
+    href: Qomicex.Core.Modules.Helpers.Installers.IInstaller.html#Qomicex_Core_Modules_Helpers_Installers_IInstaller_InstallAsync_System_String_System_String_System_String_System_String_System_String_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.IsLegacyForgeInstaller*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.IsLegacyForgeInstaller
+  href: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.html#Qomicex_Core_Modules_Helpers_Installers_ForgeInstaller_IsLegacyForgeInstaller_System_String_
+  name: IsLegacyForgeInstaller
+  nameWithType: ForgeInstaller.IsLegacyForgeInstaller
+  fullName: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.IsLegacyForgeInstaller
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System.Exception
+  commentId: T:System.Exception
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.exception
+  name: Exception
+  nameWithType: Exception
+  fullName: System.Exception
+- uid: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.GetMissForgeLibraries*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.GetMissForgeLibraries
+  href: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.html#Qomicex_Core_Modules_Helpers_Installers_ForgeInstaller_GetMissForgeLibraries_System_String_System_String_
+  name: GetMissForgeLibraries
+  nameWithType: ForgeInstaller.GetMissForgeLibraries
+  fullName: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.GetMissForgeLibraries
+- uid: System.Collections.Generic.List{Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData}
+  commentId: T:System.Collections.Generic.List{Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<LocalResourceHelper.MissFileData>
+  nameWithType: List<LocalResourceHelper.MissFileData>
+  fullName: System.Collections.Generic.List<Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData>
+  nameWithType.vb: List(Of LocalResourceHelper.MissFileData)
+  fullName.vb: System.Collections.Generic.List(Of Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData)
+  name.vb: List(Of LocalResourceHelper.MissFileData)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper
+    name: LocalResourceHelper
+    href: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData
+    name: MissFileData
+    href: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper
+    name: LocalResourceHelper
+    href: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData
+    name: MissFileData
+    href: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData.html
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic

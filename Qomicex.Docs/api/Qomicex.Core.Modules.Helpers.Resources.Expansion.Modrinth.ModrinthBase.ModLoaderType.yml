@@ -1,0 +1,396 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+  id: ModrinthBase.ModLoaderType
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  children:
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.fabric
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.forge
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.liteLoader
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.minecraft
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.modLoader
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.neoForge
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.nilloader
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.ornithe
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.quilt
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.rift
+  langs:
+  - csharp
+  - vb
+  name: ModrinthBase.ModLoaderType
+  nameWithType: ModrinthBase.ModLoaderType
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+  type: Enum
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: ModLoaderType
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 688
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: >-
+      [JsonConverter(typeof(StringEnumConverter))]
+
+      public enum ModrinthBase.ModLoaderType
+    content.vb: >-
+      <JsonConverter(GetType(StringEnumConverter))>
+
+      Public Enum ModrinthBase.ModLoaderType
+  attributes:
+  - type: Newtonsoft.Json.JsonConverterAttribute
+    ctor: Newtonsoft.Json.JsonConverterAttribute.#ctor(System.Type)
+    arguments:
+    - type: System.Type
+      value: Newtonsoft.Json.Converters.StringEnumConverter
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.minecraft
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.minecraft
+  id: minecraft
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+  langs:
+  - csharp
+  - vb
+  name: minecraft
+  nameWithType: ModrinthBase.ModLoaderType.minecraft
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.minecraft
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: minecraft
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 691
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: minecraft = 0
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.forge
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.forge
+  id: forge
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+  langs:
+  - csharp
+  - vb
+  name: forge
+  nameWithType: ModrinthBase.ModLoaderType.forge
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.forge
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: forge
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 692
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: forge = 1
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.fabric
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.fabric
+  id: fabric
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+  langs:
+  - csharp
+  - vb
+  name: fabric
+  nameWithType: ModrinthBase.ModLoaderType.fabric
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.fabric
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: fabric
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 693
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: fabric = 2
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.quilt
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.quilt
+  id: quilt
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+  langs:
+  - csharp
+  - vb
+  name: quilt
+  nameWithType: ModrinthBase.ModLoaderType.quilt
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.quilt
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: quilt
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 694
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: quilt = 3
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.neoForge
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.neoForge
+  id: neoForge
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+  langs:
+  - csharp
+  - vb
+  name: neoForge
+  nameWithType: ModrinthBase.ModLoaderType.neoForge
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.neoForge
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: neoForge
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 695
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: neoForge = 4
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.rift
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.rift
+  id: rift
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+  langs:
+  - csharp
+  - vb
+  name: rift
+  nameWithType: ModrinthBase.ModLoaderType.rift
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.rift
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: rift
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 696
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: rift = 5
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.liteLoader
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.liteLoader
+  id: liteLoader
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+  langs:
+  - csharp
+  - vb
+  name: liteLoader
+  nameWithType: ModrinthBase.ModLoaderType.liteLoader
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.liteLoader
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: liteLoader
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 697
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: liteLoader = 6
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.modLoader
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.modLoader
+  id: modLoader
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+  langs:
+  - csharp
+  - vb
+  name: modLoader
+  nameWithType: ModrinthBase.ModLoaderType.modLoader
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.modLoader
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: modLoader
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 698
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: modLoader = 7
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.nilloader
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.nilloader
+  id: nilloader
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+  langs:
+  - csharp
+  - vb
+  name: nilloader
+  nameWithType: ModrinthBase.ModLoaderType.nilloader
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.nilloader
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: nilloader
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 699
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: nilloader = 8
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.ornithe
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.ornithe
+  id: ornithe
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+  langs:
+  - csharp
+  - vb
+  name: ornithe
+  nameWithType: ModrinthBase.ModLoaderType.ornithe
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.ornithe
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: ornithe
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 700
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: ornithe = 9
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+references:
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  commentId: N:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  href: Qomicex.html
+  name: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  nameWithType: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  spec.csharp:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources
+    name: Resources
+    href: Qomicex.Core.Modules.Helpers.Resources.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion
+    name: Expansion
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+    name: Modrinth
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.html
+  spec.vb:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources
+    name: Resources
+    href: Qomicex.Core.Modules.Helpers.Resources.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion
+    name: Expansion
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+    name: Modrinth
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.html
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.html
+  name: ModrinthBase.ModLoaderType
+  nameWithType: ModrinthBase.ModLoaderType
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase
+    name: ModrinthBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+    name: ModLoaderType
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase
+    name: ModrinthBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType
+    name: ModLoaderType
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ModLoaderType.html

@@ -1,0 +1,190 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core.DataModules.State.StateCode
+  commentId: T:Qomicex.Core.DataModules.State.StateCode
+  id: DataModules.State.StateCode
+  parent: Qomicex.Core
+  children:
+  - Qomicex.Core.DataModules.State.StateCode.Available
+  - Qomicex.Core.DataModules.State.StateCode.MissingFiles
+  - Qomicex.Core.DataModules.State.StateCode.Unknown
+  - Qomicex.Core.DataModules.State.StateCode.WrongId
+  langs:
+  - csharp
+  - vb
+  name: DataModules.State.StateCode
+  nameWithType: DataModules.State.StateCode
+  fullName: Qomicex.Core.DataModules.State.StateCode
+  type: Enum
+  source:
+    remote:
+      path: Qomicex.Core/DataModules.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: StateCode
+    path: ../Qomicex.Core/DataModules.cs
+    startLine: 92
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core
+  syntax:
+    content: public enum DataModules.State.StateCode
+    content.vb: Public Enum DataModules.State.StateCode
+- uid: Qomicex.Core.DataModules.State.StateCode.Available
+  commentId: F:Qomicex.Core.DataModules.State.StateCode.Available
+  id: Available
+  parent: Qomicex.Core.DataModules.State.StateCode
+  langs:
+  - csharp
+  - vb
+  name: Available
+  nameWithType: DataModules.State.StateCode.Available
+  fullName: Qomicex.Core.DataModules.State.StateCode.Available
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/DataModules.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Available
+    path: ../Qomicex.Core/DataModules.cs
+    startLine: 94
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core
+  syntax:
+    content: Available = 0
+    return:
+      type: Qomicex.Core.DataModules.State.StateCode
+- uid: Qomicex.Core.DataModules.State.StateCode.MissingFiles
+  commentId: F:Qomicex.Core.DataModules.State.StateCode.MissingFiles
+  id: MissingFiles
+  parent: Qomicex.Core.DataModules.State.StateCode
+  langs:
+  - csharp
+  - vb
+  name: MissingFiles
+  nameWithType: DataModules.State.StateCode.MissingFiles
+  fullName: Qomicex.Core.DataModules.State.StateCode.MissingFiles
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/DataModules.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: MissingFiles
+    path: ../Qomicex.Core/DataModules.cs
+    startLine: 95
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core
+  syntax:
+    content: MissingFiles = 1
+    return:
+      type: Qomicex.Core.DataModules.State.StateCode
+- uid: Qomicex.Core.DataModules.State.StateCode.WrongId
+  commentId: F:Qomicex.Core.DataModules.State.StateCode.WrongId
+  id: WrongId
+  parent: Qomicex.Core.DataModules.State.StateCode
+  langs:
+  - csharp
+  - vb
+  name: WrongId
+  nameWithType: DataModules.State.StateCode.WrongId
+  fullName: Qomicex.Core.DataModules.State.StateCode.WrongId
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/DataModules.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: WrongId
+    path: ../Qomicex.Core/DataModules.cs
+    startLine: 96
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core
+  syntax:
+    content: WrongId = 2
+    return:
+      type: Qomicex.Core.DataModules.State.StateCode
+- uid: Qomicex.Core.DataModules.State.StateCode.Unknown
+  commentId: F:Qomicex.Core.DataModules.State.StateCode.Unknown
+  id: Unknown
+  parent: Qomicex.Core.DataModules.State.StateCode
+  langs:
+  - csharp
+  - vb
+  name: Unknown
+  nameWithType: DataModules.State.StateCode.Unknown
+  fullName: Qomicex.Core.DataModules.State.StateCode.Unknown
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/DataModules.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Unknown
+    path: ../Qomicex.Core/DataModules.cs
+    startLine: 97
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core
+  syntax:
+    content: Unknown = 3
+    return:
+      type: Qomicex.Core.DataModules.State.StateCode
+references:
+- uid: Qomicex.Core
+  commentId: N:Qomicex.Core
+  href: Qomicex.html
+  name: Qomicex.Core
+  nameWithType: Qomicex.Core
+  fullName: Qomicex.Core
+  spec.csharp:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  spec.vb:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+- uid: Qomicex.Core.DataModules.State.StateCode
+  commentId: T:Qomicex.Core.DataModules.State.StateCode
+  parent: Qomicex.Core
+  href: Qomicex.Core.DataModules.html
+  name: DataModules.State.StateCode
+  nameWithType: DataModules.State.StateCode
+  fullName: Qomicex.Core.DataModules.State.StateCode
+  spec.csharp:
+  - uid: Qomicex.Core.DataModules
+    name: DataModules
+    href: Qomicex.Core.DataModules.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.State
+    name: State
+    href: Qomicex.Core.DataModules.State.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.State.StateCode
+    name: StateCode
+    href: Qomicex.Core.DataModules.State.StateCode.html
+  spec.vb:
+  - uid: Qomicex.Core.DataModules
+    name: DataModules
+    href: Qomicex.Core.DataModules.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.State
+    name: State
+    href: Qomicex.Core.DataModules.State.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.State.StateCode
+    name: StateCode
+    href: Qomicex.Core.DataModules.State.StateCode.html

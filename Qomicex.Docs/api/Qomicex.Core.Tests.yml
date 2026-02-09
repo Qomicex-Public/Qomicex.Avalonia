@@ -1,0 +1,23 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core.Tests
+  commentId: N:Qomicex.Core.Tests
+  id: Qomicex.Core.Tests
+  children:
+  - Qomicex.Core.Tests.DebugLogAnalysisTest
+  langs:
+  - csharp
+  - vb
+  name: Qomicex.Core.Tests
+  nameWithType: Qomicex.Core.Tests
+  fullName: Qomicex.Core.Tests
+  type: Namespace
+  assemblies:
+  - Qomicex.Core
+references:
+- uid: Qomicex.Core.Tests.DebugLogAnalysisTest
+  commentId: T:Qomicex.Core.Tests.DebugLogAnalysisTest
+  href: Qomicex.Core.Tests.DebugLogAnalysisTest.html
+  name: DebugLogAnalysisTest
+  nameWithType: DebugLogAnalysisTest
+  fullName: Qomicex.Core.Tests.DebugLogAnalysisTest

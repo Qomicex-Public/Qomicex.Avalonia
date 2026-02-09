@@ -1,0 +1,527 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo
+  id: ModLoaderResourceHelper.NeoForgeVersionInfo
+  parent: Qomicex.Core.Modules.Helpers.Resources
+  children:
+  - Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.InstallerPath
+  - Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.MinecraftVersion
+  - Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.RawVersion
+  - Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.Version
+  langs:
+  - csharp
+  - vb
+  name: ModLoaderResourceHelper.NeoForgeVersionInfo
+  nameWithType: ModLoaderResourceHelper.NeoForgeVersionInfo
+  fullName: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo
+  type: Class
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/ModLoaderResourceHelper.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: NeoForgeVersionInfo
+    path: ../Qomicex.Core/Modules/Helpers/Resources/ModLoaderResourceHelper.cs
+    startLine: 997
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources
+  summary: NeoForge版本信息模型
+  example: []
+  syntax:
+    content: public class ModLoaderResourceHelper.NeoForgeVersionInfo
+    content.vb: Public Class ModLoaderResourceHelper.NeoForgeVersionInfo
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.RawVersion
+  commentId: P:Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.RawVersion
+  id: RawVersion
+  parent: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo
+  langs:
+  - csharp
+  - vb
+  name: RawVersion
+  nameWithType: ModLoaderResourceHelper.NeoForgeVersionInfo.RawVersion
+  fullName: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.RawVersion
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/ModLoaderResourceHelper.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: RawVersion
+    path: ../Qomicex.Core/Modules/Helpers/Resources/ModLoaderResourceHelper.cs
+    startLine: 999
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources
+  syntax:
+    content: >-
+      [JsonProperty("rawVersion")]
+
+      public string RawVersion { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: >-
+      <JsonProperty("rawVersion")>
+
+      Public Property RawVersion As String
+  overload: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.RawVersion*
+  attributes:
+  - type: Newtonsoft.Json.JsonPropertyAttribute
+    ctor: Newtonsoft.Json.JsonPropertyAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: rawVersion
+- uid: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.Version
+  commentId: P:Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.Version
+  id: Version
+  parent: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo
+  langs:
+  - csharp
+  - vb
+  name: Version
+  nameWithType: ModLoaderResourceHelper.NeoForgeVersionInfo.Version
+  fullName: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.Version
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/ModLoaderResourceHelper.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Version
+    path: ../Qomicex.Core/Modules/Helpers/Resources/ModLoaderResourceHelper.cs
+    startLine: 1002
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources
+  syntax:
+    content: >-
+      [JsonProperty("version")]
+
+      public string Version { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: >-
+      <JsonProperty("version")>
+
+      Public Property Version As String
+  overload: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.Version*
+  attributes:
+  - type: Newtonsoft.Json.JsonPropertyAttribute
+    ctor: Newtonsoft.Json.JsonPropertyAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: version
+- uid: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.MinecraftVersion
+  commentId: P:Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.MinecraftVersion
+  id: MinecraftVersion
+  parent: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo
+  langs:
+  - csharp
+  - vb
+  name: MinecraftVersion
+  nameWithType: ModLoaderResourceHelper.NeoForgeVersionInfo.MinecraftVersion
+  fullName: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.MinecraftVersion
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/ModLoaderResourceHelper.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: MinecraftVersion
+    path: ../Qomicex.Core/Modules/Helpers/Resources/ModLoaderResourceHelper.cs
+    startLine: 1005
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources
+  syntax:
+    content: >-
+      [JsonProperty("mcversion")]
+
+      public string MinecraftVersion { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: >-
+      <JsonProperty("mcversion")>
+
+      Public Property MinecraftVersion As String
+  overload: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.MinecraftVersion*
+  attributes:
+  - type: Newtonsoft.Json.JsonPropertyAttribute
+    ctor: Newtonsoft.Json.JsonPropertyAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: mcversion
+- uid: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.InstallerPath
+  commentId: P:Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.InstallerPath
+  id: InstallerPath
+  parent: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo
+  langs:
+  - csharp
+  - vb
+  name: InstallerPath
+  nameWithType: ModLoaderResourceHelper.NeoForgeVersionInfo.InstallerPath
+  fullName: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.InstallerPath
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/ModLoaderResourceHelper.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: InstallerPath
+    path: ../Qomicex.Core/Modules/Helpers/Resources/ModLoaderResourceHelper.cs
+    startLine: 1008
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources
+  syntax:
+    content: >-
+      [JsonProperty("installerPath")]
+
+      public string InstallerPath { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: >-
+      <JsonProperty("installerPath")>
+
+      Public Property InstallerPath As String
+  overload: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.InstallerPath*
+  attributes:
+  - type: Newtonsoft.Json.JsonPropertyAttribute
+    ctor: Newtonsoft.Json.JsonPropertyAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: installerPath
+references:
+- uid: Qomicex.Core.Modules.Helpers.Resources
+  commentId: N:Qomicex.Core.Modules.Helpers.Resources
+  href: Qomicex.html
+  name: Qomicex.Core.Modules.Helpers.Resources
+  nameWithType: Qomicex.Core.Modules.Helpers.Resources
+  fullName: Qomicex.Core.Modules.Helpers.Resources
+  spec.csharp:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources
+    name: Resources
+    href: Qomicex.Core.Modules.Helpers.Resources.html
+  spec.vb:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources
+    name: Resources
+    href: Qomicex.Core.Modules.Helpers.Resources.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.RawVersion*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.RawVersion
+  href: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.html#Qomicex_Core_Modules_Helpers_Resources_ModLoaderResourceHelper_NeoForgeVersionInfo_RawVersion
+  name: RawVersion
+  nameWithType: ModLoaderResourceHelper.NeoForgeVersionInfo.RawVersion
+  fullName: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.RawVersion
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.Version*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.Version
+  href: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.html#Qomicex_Core_Modules_Helpers_Resources_ModLoaderResourceHelper_NeoForgeVersionInfo_Version
+  name: Version
+  nameWithType: ModLoaderResourceHelper.NeoForgeVersionInfo.Version
+  fullName: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.Version
+- uid: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.MinecraftVersion*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.MinecraftVersion
+  href: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.html#Qomicex_Core_Modules_Helpers_Resources_ModLoaderResourceHelper_NeoForgeVersionInfo_MinecraftVersion
+  name: MinecraftVersion
+  nameWithType: ModLoaderResourceHelper.NeoForgeVersionInfo.MinecraftVersion
+  fullName: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.MinecraftVersion
+- uid: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.InstallerPath*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.InstallerPath
+  href: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.html#Qomicex_Core_Modules_Helpers_Resources_ModLoaderResourceHelper_NeoForgeVersionInfo_InstallerPath
+  name: InstallerPath
+  nameWithType: ModLoaderResourceHelper.NeoForgeVersionInfo.InstallerPath
+  fullName: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.NeoForgeVersionInfo.InstallerPath

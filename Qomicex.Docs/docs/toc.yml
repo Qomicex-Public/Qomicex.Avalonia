@@ -1,0 +1,47 @@
+- name: 开发教程
+  href: Development/README.md
+  items:
+  - name: 在我们开始之前
+    href: Development/BeforeWeStart/README.md
+  - name: 安装并配置 Qomicex.Core
+    href: Development/InstallationAndConfig/README.md
+  - name: 验证模型
+    href: Development/Authenticators/README.md
+  - name: 安装器
+    href: Development/Installers/README.md
+  - name: 资源补全器
+    href: Development/ResourceCompleter/README.md
+- name: 功能模块
+  href:
+  items:
+  - name: 系统信息获取
+    href: SystemInfo/README.md
+  - name: 通用工具
+    href: GeneralHelper/README.md
+  - name: Java 管理
+    href: JavaHelper/README.md
+  - name: 游戏资源管理
+    href: GameResourceHelper/README.md
+  - name: 本地资源管理
+    href: LocalResourceHelper/README.md
+  - name: 模组加载器管理
+    href: ModLoaderResourceHelper/README.md
+  - name: 安装器
+    href: Installers/README.md
+  - name: 启动器
+    href: Launcher/README.md
+  - name: 账户管理
+    href: Account/README.md
+  - name: 日志分析
+    href: LogAnalysis/README.md
+  - name: 数据模块
+    href: DataModules/README.md
+- name: 扩展资源管理
+  href:
+  items:
+  - name: 概述
+    href: Expansion/README.md
+  - name: CurseForge
+    href: Expansion/CurseForge/README.md
+  - name: Modrinth
+    href: Expansion/Modrinth/README.md

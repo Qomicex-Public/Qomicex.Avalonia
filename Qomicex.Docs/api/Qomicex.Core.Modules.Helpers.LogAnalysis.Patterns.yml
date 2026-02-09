@@ -1,0 +1,107 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns
+  commentId: N:Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns
+  id: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns
+  children:
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.ErrorPattern
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.I18nInfo
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.LogPatternDatabase
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.PatternMatchResult
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.PatternSolution
+  langs:
+  - csharp
+  - vb
+  name: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns
+  nameWithType: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns
+  type: Namespace
+  assemblies:
+  - Qomicex.Core
+references:
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.LogPatternDatabase
+  commentId: T:Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.LogPatternDatabase
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.LogPatternDatabase.html
+  name: LogPatternDatabase
+  nameWithType: LogPatternDatabase
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.LogPatternDatabase
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.ErrorPattern
+  commentId: T:Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.ErrorPattern
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.ErrorPattern.html
+  name: ErrorPattern
+  nameWithType: ErrorPattern
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.ErrorPattern
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.I18nInfo
+  commentId: T:Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.I18nInfo
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.I18nInfo.html
+  name: I18nInfo
+  nameWithType: I18nInfo
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.I18nInfo
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.PatternSolution
+  commentId: T:Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.PatternSolution
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.PatternSolution.html
+  name: PatternSolution
+  nameWithType: PatternSolution
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.PatternSolution
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.PatternMatchResult
+  commentId: T:Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.PatternMatchResult
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.PatternMatchResult.html
+  name: PatternMatchResult
+  nameWithType: PatternMatchResult
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.PatternMatchResult
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns
+  commentId: N:Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns
+  href: Qomicex.html
+  name: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns
+  nameWithType: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns
+  spec.csharp:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis
+    name: LogAnalysis
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns
+    name: Patterns
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.html
+  spec.vb:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis
+    name: LogAnalysis
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns
+    name: Patterns
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.Patterns.html

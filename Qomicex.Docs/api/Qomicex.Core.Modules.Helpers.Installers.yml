@@ -1,0 +1,408 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core.Modules.Helpers.Installers
+  commentId: N:Qomicex.Core.Modules.Helpers.Installers
+  id: Qomicex.Core.Modules.Helpers.Installers
+  children:
+  - Qomicex.Core.Modules.Helpers.Installers.FabricInstaller
+  - Qomicex.Core.Modules.Helpers.Installers.FabricInstaller.Library
+  - Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller
+  - Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase
+  - Qomicex.Core.Modules.Helpers.Installers.IInstaller
+  - Qomicex.Core.Modules.Helpers.Installers.InstallerBase
+  - Qomicex.Core.Modules.Helpers.Installers.InstallerBase.DownloadSource
+  - Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+  - Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller
+  - Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Artifact
+  - Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.InstallProgress
+  - Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Library
+  - Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.LibraryDownloadInfo
+  - Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.LiteLoaderRemoteVersion
+  - Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Version
+  - Qomicex.Core.Modules.Helpers.Installers.NeoForgeInstaller
+  - Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller
+  - Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller.OptiFineVersionInfo
+  - Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller.Version
+  - Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller
+  - Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.Library
+  langs:
+  - csharp
+  - vb
+  name: Qomicex.Core.Modules.Helpers.Installers
+  nameWithType: Qomicex.Core.Modules.Helpers.Installers
+  fullName: Qomicex.Core.Modules.Helpers.Installers
+  type: Namespace
+  assemblies:
+  - Qomicex.Core
+references:
+- uid: Qomicex.Core.Modules.Helpers.Installers.FabricInstaller
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.FabricInstaller
+  href: Qomicex.Core.Modules.Helpers.Installers.FabricInstaller.html
+  name: FabricInstaller
+  nameWithType: FabricInstaller
+  fullName: Qomicex.Core.Modules.Helpers.Installers.FabricInstaller
+- uid: Qomicex.Core.Modules.Helpers.Installers.FabricInstaller.Library
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.FabricInstaller.Library
+  href: Qomicex.Core.Modules.Helpers.Installers.FabricInstaller.html
+  name: FabricInstaller.Library
+  nameWithType: FabricInstaller.Library
+  fullName: Qomicex.Core.Modules.Helpers.Installers.FabricInstaller.Library
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.FabricInstaller
+    name: FabricInstaller
+    href: Qomicex.Core.Modules.Helpers.Installers.FabricInstaller.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.FabricInstaller.Library
+    name: Library
+    href: Qomicex.Core.Modules.Helpers.Installers.FabricInstaller.Library.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.FabricInstaller
+    name: FabricInstaller
+    href: Qomicex.Core.Modules.Helpers.Installers.FabricInstaller.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.FabricInstaller.Library
+    name: Library
+    href: Qomicex.Core.Modules.Helpers.Installers.FabricInstaller.Library.html
+- uid: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller
+  href: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller.html
+  name: ForgeInstaller
+  nameWithType: ForgeInstaller
+  fullName: Qomicex.Core.Modules.Helpers.Installers.ForgeInstaller
+- uid: Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase
+  parent: Qomicex.Core.Modules.Helpers.Installers
+  href: Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase.html
+  name: ForgeInstallerBase
+  nameWithType: ForgeInstallerBase
+  fullName: Qomicex.Core.Modules.Helpers.Installers.ForgeInstallerBase
+- uid: Qomicex.Core.Modules.Helpers.Installers.IInstaller
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.IInstaller
+  parent: Qomicex.Core.Modules.Helpers.Installers
+  href: Qomicex.Core.Modules.Helpers.Installers.IInstaller.html
+  name: IInstaller
+  nameWithType: IInstaller
+  fullName: Qomicex.Core.Modules.Helpers.Installers.IInstaller
+- uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.InstallerBase
+  parent: Qomicex.Core.Modules.Helpers.Installers
+  href: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.html
+  name: InstallerBase
+  nameWithType: InstallerBase
+  fullName: Qomicex.Core.Modules.Helpers.Installers.InstallerBase
+- uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+  parent: Qomicex.Core.Modules.Helpers.Installers
+  href: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.html
+  name: InstallerBase.InstallType
+  nameWithType: InstallerBase.InstallType
+  fullName: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase
+    name: InstallerBase
+    href: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+    name: InstallType
+    href: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase
+    name: InstallerBase
+    href: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+    name: InstallType
+    href: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.html
+- uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.DownloadSource
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.InstallerBase.DownloadSource
+  parent: Qomicex.Core.Modules.Helpers.Installers
+  href: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.html
+  name: InstallerBase.DownloadSource
+  nameWithType: InstallerBase.DownloadSource
+  fullName: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.DownloadSource
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase
+    name: InstallerBase
+    href: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.DownloadSource
+    name: DownloadSource
+    href: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.DownloadSource.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase
+    name: InstallerBase
+    href: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.DownloadSource
+    name: DownloadSource
+    href: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.DownloadSource.html
+- uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller
+  href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.html
+  name: LiteloaderInstaller
+  nameWithType: LiteloaderInstaller
+  fullName: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller
+- uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.LiteLoaderRemoteVersion
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.LiteLoaderRemoteVersion
+  href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.html
+  name: LiteloaderInstaller.LiteLoaderRemoteVersion
+  nameWithType: LiteloaderInstaller.LiteLoaderRemoteVersion
+  fullName: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.LiteLoaderRemoteVersion
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller
+    name: LiteloaderInstaller
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.LiteLoaderRemoteVersion
+    name: LiteLoaderRemoteVersion
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.LiteLoaderRemoteVersion.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller
+    name: LiteloaderInstaller
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.LiteLoaderRemoteVersion
+    name: LiteLoaderRemoteVersion
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.LiteLoaderRemoteVersion.html
+- uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Library
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Library
+  href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.html
+  name: LiteloaderInstaller.Library
+  nameWithType: LiteloaderInstaller.Library
+  fullName: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Library
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller
+    name: LiteloaderInstaller
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Library
+    name: Library
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Library.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller
+    name: LiteloaderInstaller
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Library
+    name: Library
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Library.html
+- uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Artifact
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Artifact
+  parent: Qomicex.Core.Modules.Helpers.Installers
+  href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.html
+  name: LiteloaderInstaller.Artifact
+  nameWithType: LiteloaderInstaller.Artifact
+  fullName: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Artifact
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller
+    name: LiteloaderInstaller
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Artifact
+    name: Artifact
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Artifact.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller
+    name: LiteloaderInstaller
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Artifact
+    name: Artifact
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Artifact.html
+- uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.LibraryDownloadInfo
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.LibraryDownloadInfo
+  parent: Qomicex.Core.Modules.Helpers.Installers
+  href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.html
+  name: LiteloaderInstaller.LibraryDownloadInfo
+  nameWithType: LiteloaderInstaller.LibraryDownloadInfo
+  fullName: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.LibraryDownloadInfo
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller
+    name: LiteloaderInstaller
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.LibraryDownloadInfo
+    name: LibraryDownloadInfo
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.LibraryDownloadInfo.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller
+    name: LiteloaderInstaller
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.LibraryDownloadInfo
+    name: LibraryDownloadInfo
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.LibraryDownloadInfo.html
+- uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Version
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Version
+  href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.html
+  name: LiteloaderInstaller.Version
+  nameWithType: LiteloaderInstaller.Version
+  fullName: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Version
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller
+    name: LiteloaderInstaller
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Version
+    name: Version
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Version.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller
+    name: LiteloaderInstaller
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Version
+    name: Version
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.Version.html
+- uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.InstallProgress
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.InstallProgress
+  href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.html
+  name: LiteloaderInstaller.InstallProgress
+  nameWithType: LiteloaderInstaller.InstallProgress
+  fullName: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.InstallProgress
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller
+    name: LiteloaderInstaller
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.InstallProgress
+    name: InstallProgress
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.InstallProgress.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller
+    name: LiteloaderInstaller
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.InstallProgress
+    name: InstallProgress
+    href: Qomicex.Core.Modules.Helpers.Installers.LiteloaderInstaller.InstallProgress.html
+- uid: Qomicex.Core.Modules.Helpers.Installers.NeoForgeInstaller
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.NeoForgeInstaller
+  href: Qomicex.Core.Modules.Helpers.Installers.NeoForgeInstaller.html
+  name: NeoForgeInstaller
+  nameWithType: NeoForgeInstaller
+  fullName: Qomicex.Core.Modules.Helpers.Installers.NeoForgeInstaller
+- uid: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller
+  href: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller.html
+  name: OptiFineInstaller
+  nameWithType: OptiFineInstaller
+  fullName: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller
+- uid: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller.OptiFineVersionInfo
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller.OptiFineVersionInfo
+  href: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller.html
+  name: OptiFineInstaller.OptiFineVersionInfo
+  nameWithType: OptiFineInstaller.OptiFineVersionInfo
+  fullName: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller.OptiFineVersionInfo
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller
+    name: OptiFineInstaller
+    href: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller.OptiFineVersionInfo
+    name: OptiFineVersionInfo
+    href: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller.OptiFineVersionInfo.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller
+    name: OptiFineInstaller
+    href: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller.OptiFineVersionInfo
+    name: OptiFineVersionInfo
+    href: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller.OptiFineVersionInfo.html
+- uid: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller.Version
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller.Version
+  href: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller.html
+  name: OptiFineInstaller.Version
+  nameWithType: OptiFineInstaller.Version
+  fullName: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller.Version
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller
+    name: OptiFineInstaller
+    href: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller.Version
+    name: Version
+    href: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller.Version.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller
+    name: OptiFineInstaller
+    href: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller.Version
+    name: Version
+    href: Qomicex.Core.Modules.Helpers.Installers.OptiFineInstaller.Version.html
+- uid: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller
+  href: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.html
+  name: QuiltInstaller
+  nameWithType: QuiltInstaller
+  fullName: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller
+- uid: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.Library
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.Library
+  href: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.html
+  name: QuiltInstaller.Library
+  nameWithType: QuiltInstaller.Library
+  fullName: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.Library
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller
+    name: QuiltInstaller
+    href: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.Library
+    name: Library
+    href: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.Library.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller
+    name: QuiltInstaller
+    href: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.Library
+    name: Library
+    href: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.Library.html
+- uid: Qomicex.Core.Modules.Helpers.Installers
+  commentId: N:Qomicex.Core.Modules.Helpers.Installers
+  href: Qomicex.html
+  name: Qomicex.Core.Modules.Helpers.Installers
+  nameWithType: Qomicex.Core.Modules.Helpers.Installers
+  fullName: Qomicex.Core.Modules.Helpers.Installers
+  spec.csharp:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers
+    name: Installers
+    href: Qomicex.Core.Modules.Helpers.Installers.html
+  spec.vb:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers
+    name: Installers
+    href: Qomicex.Core.Modules.Helpers.Installers.html

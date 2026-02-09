@@ -1,0 +1,578 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core.DataModules.DataDetails.Version
+  commentId: T:Qomicex.Core.DataModules.DataDetails.Version
+  id: DataModules.DataDetails.Version
+  parent: Qomicex.Core
+  children:
+  - Qomicex.Core.DataModules.DataDetails.Version.#ctor(System.String)
+  - Qomicex.Core.DataModules.DataDetails.Version.GameDir
+  - Qomicex.Core.DataModules.DataDetails.Version.GameVersion
+  - Qomicex.Core.DataModules.DataDetails.Version.Name
+  - Qomicex.Core.DataModules.DataDetails.Version.State
+  - Qomicex.Core.DataModules.DataDetails.Version.StateDescribe
+  - Qomicex.Core.DataModules.DataDetails.Version.Type
+  - Qomicex.Core.DataModules.DataDetails.Version.VersionDir
+  langs:
+  - csharp
+  - vb
+  name: DataModules.DataDetails.Version
+  nameWithType: DataModules.DataDetails.Version
+  fullName: Qomicex.Core.DataModules.DataDetails.Version
+  type: Class
+  source:
+    remote:
+      path: Qomicex.Core/DataModules.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Version
+    path: ../Qomicex.Core/DataModules.cs
+    startLine: 43
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core
+  syntax:
+    content: public class DataModules.DataDetails.Version
+    content.vb: Public Class DataModules.DataDetails.Version
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Qomicex.Core.DataModules.DataDetails.Version.#ctor(System.String)
+  commentId: M:Qomicex.Core.DataModules.DataDetails.Version.#ctor(System.String)
+  id: '#ctor(System.String)'
+  parent: Qomicex.Core.DataModules.DataDetails.Version
+  langs:
+  - csharp
+  - vb
+  name: Version(string)
+  nameWithType: DataModules.DataDetails.Version.Version(string)
+  fullName: Qomicex.Core.DataModules.DataDetails.Version.Version(string)
+  type: Constructor
+  source:
+    remote:
+      path: Qomicex.Core/DataModules.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: .ctor
+    path: ../Qomicex.Core/DataModules.cs
+    startLine: 47
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core
+  syntax:
+    content: public Version(string gameDir = "")
+    parameters:
+    - id: gameDir
+      type: System.String
+    content.vb: Public Sub New(gameDir As String = "")
+  overload: Qomicex.Core.DataModules.DataDetails.Version.#ctor*
+  nameWithType.vb: DataModules.DataDetails.Version.New(String)
+  fullName.vb: Qomicex.Core.DataModules.DataDetails.Version.New(String)
+  name.vb: New(String)
+- uid: Qomicex.Core.DataModules.DataDetails.Version.GameDir
+  commentId: F:Qomicex.Core.DataModules.DataDetails.Version.GameDir
+  id: GameDir
+  parent: Qomicex.Core.DataModules.DataDetails.Version
+  langs:
+  - csharp
+  - vb
+  name: GameDir
+  nameWithType: DataModules.DataDetails.Version.GameDir
+  fullName: Qomicex.Core.DataModules.DataDetails.Version.GameDir
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/DataModules.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: GameDir
+    path: ../Qomicex.Core/DataModules.cs
+    startLine: 51
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core
+  syntax:
+    content: public string GameDir
+    return:
+      type: System.String
+    content.vb: Public GameDir As String
+- uid: Qomicex.Core.DataModules.DataDetails.Version.Name
+  commentId: P:Qomicex.Core.DataModules.DataDetails.Version.Name
+  id: Name
+  parent: Qomicex.Core.DataModules.DataDetails.Version
+  langs:
+  - csharp
+  - vb
+  name: Name
+  nameWithType: DataModules.DataDetails.Version.Name
+  fullName: Qomicex.Core.DataModules.DataDetails.Version.Name
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/DataModules.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Name
+    path: ../Qomicex.Core/DataModules.cs
+    startLine: 52
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core
+  syntax:
+    content: public string Name { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Name As String
+  overload: Qomicex.Core.DataModules.DataDetails.Version.Name*
+- uid: Qomicex.Core.DataModules.DataDetails.Version.Type
+  commentId: F:Qomicex.Core.DataModules.DataDetails.Version.Type
+  id: Type
+  parent: Qomicex.Core.DataModules.DataDetails.Version
+  langs:
+  - csharp
+  - vb
+  name: Type
+  nameWithType: DataModules.DataDetails.Version.Type
+  fullName: Qomicex.Core.DataModules.DataDetails.Version.Type
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/DataModules.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Type
+    path: ../Qomicex.Core/DataModules.cs
+    startLine: 74
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core
+  syntax:
+    content: public string[] Type
+    return:
+      type: System.String[]
+    content.vb: Public Type As String()
+- uid: Qomicex.Core.DataModules.DataDetails.Version.GameVersion
+  commentId: F:Qomicex.Core.DataModules.DataDetails.Version.GameVersion
+  id: GameVersion
+  parent: Qomicex.Core.DataModules.DataDetails.Version
+  langs:
+  - csharp
+  - vb
+  name: GameVersion
+  nameWithType: DataModules.DataDetails.Version.GameVersion
+  fullName: Qomicex.Core.DataModules.DataDetails.Version.GameVersion
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/DataModules.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: GameVersion
+    path: ../Qomicex.Core/DataModules.cs
+    startLine: 75
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core
+  syntax:
+    content: public string GameVersion
+    return:
+      type: System.String
+    content.vb: Public GameVersion As String
+- uid: Qomicex.Core.DataModules.DataDetails.Version.VersionDir
+  commentId: F:Qomicex.Core.DataModules.DataDetails.Version.VersionDir
+  id: VersionDir
+  parent: Qomicex.Core.DataModules.DataDetails.Version
+  langs:
+  - csharp
+  - vb
+  name: VersionDir
+  nameWithType: DataModules.DataDetails.Version.VersionDir
+  fullName: Qomicex.Core.DataModules.DataDetails.Version.VersionDir
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/DataModules.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: VersionDir
+    path: ../Qomicex.Core/DataModules.cs
+    startLine: 76
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core
+  syntax:
+    content: public string VersionDir
+    return:
+      type: System.String
+    content.vb: Public VersionDir As String
+- uid: Qomicex.Core.DataModules.DataDetails.Version.State
+  commentId: F:Qomicex.Core.DataModules.DataDetails.Version.State
+  id: State
+  parent: Qomicex.Core.DataModules.DataDetails.Version
+  langs:
+  - csharp
+  - vb
+  name: State
+  nameWithType: DataModules.DataDetails.Version.State
+  fullName: Qomicex.Core.DataModules.DataDetails.Version.State
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/DataModules.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: State
+    path: ../Qomicex.Core/DataModules.cs
+    startLine: 77
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core
+  syntax:
+    content: public string State
+    return:
+      type: System.String
+    content.vb: Public State As String
+- uid: Qomicex.Core.DataModules.DataDetails.Version.StateDescribe
+  commentId: F:Qomicex.Core.DataModules.DataDetails.Version.StateDescribe
+  id: StateDescribe
+  parent: Qomicex.Core.DataModules.DataDetails.Version
+  langs:
+  - csharp
+  - vb
+  name: StateDescribe
+  nameWithType: DataModules.DataDetails.Version.StateDescribe
+  fullName: Qomicex.Core.DataModules.DataDetails.Version.StateDescribe
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/DataModules.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: StateDescribe
+    path: ../Qomicex.Core/DataModules.cs
+    startLine: 78
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core
+  syntax:
+    content: public string StateDescribe
+    return:
+      type: System.String
+    content.vb: Public StateDescribe As String
+references:
+- uid: Qomicex.Core
+  commentId: N:Qomicex.Core
+  href: Qomicex.html
+  name: Qomicex.Core
+  nameWithType: Qomicex.Core
+  fullName: Qomicex.Core
+  spec.csharp:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  spec.vb:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Qomicex.Core.DataModules.DataDetails.Version.#ctor*
+  commentId: Overload:Qomicex.Core.DataModules.DataDetails.Version.#ctor
+  href: Qomicex.Core.DataModules.DataDetails.Version.html#Qomicex_Core_DataModules_DataDetails_Version__ctor_System_String_
+  name: Version
+  nameWithType: DataModules.DataDetails.Version.Version
+  fullName: Qomicex.Core.DataModules.DataDetails.Version.Version
+  nameWithType.vb: DataModules.DataDetails.Version.New
+  fullName.vb: Qomicex.Core.DataModules.DataDetails.Version.New
+  name.vb: New
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Qomicex.Core.DataModules.DataDetails.Version.Name*
+  commentId: Overload:Qomicex.Core.DataModules.DataDetails.Version.Name
+  href: Qomicex.Core.DataModules.DataDetails.Version.html#Qomicex_Core_DataModules_DataDetails_Version_Name
+  name: Name
+  nameWithType: DataModules.DataDetails.Version.Name
+  fullName: Qomicex.Core.DataModules.DataDetails.Version.Name
+- uid: System.String[]
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string[]
+  nameWithType: string[]
+  fullName: string[]
+  nameWithType.vb: String()
+  fullName.vb: String()
+  name.vb: String()
+  spec.csharp:
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '['
+  - name: ']'
+  spec.vb:
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: (
+  - name: )

@@ -1,0 +1,480 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  commentId: N:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  id: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  children:
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.AuthorMeta
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CategoryMeta
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeDependenciesMeta
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeFilesMeta
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeInfo
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeSearchResult
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.ModLoaderType
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.ScreenshotsMeta
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.SortField
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Modpacks
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Modpacks.Category
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.ResourcePacks
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.ResourcePacks.Category
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Shaders
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Shaders.Category
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Worlds
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Worlds.Category
+  langs:
+  - csharp
+  - vb
+  name: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  nameWithType: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  type: Namespace
+  assemblies:
+  - Qomicex.Core
+references:
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  name: CurseForgeBase
+  nameWithType: CurseForgeBase
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.SortField
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.SortField
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  name: CurseForgeBase.SortField
+  nameWithType: CurseForgeBase.SortField
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.SortField
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase
+    name: CurseForgeBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.SortField
+    name: SortField
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.SortField.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase
+    name: CurseForgeBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.SortField
+    name: SortField
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.SortField.html
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.ModLoaderType
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.ModLoaderType
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  name: CurseForgeBase.ModLoaderType
+  nameWithType: CurseForgeBase.ModLoaderType
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.ModLoaderType
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase
+    name: CurseForgeBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.ModLoaderType
+    name: ModLoaderType
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.ModLoaderType.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase
+    name: CurseForgeBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.ModLoaderType
+    name: ModLoaderType
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.ModLoaderType.html
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeSearchResult
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeSearchResult
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  name: CurseForgeBase.CurseForgeSearchResult
+  nameWithType: CurseForgeBase.CurseForgeSearchResult
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeSearchResult
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase
+    name: CurseForgeBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeSearchResult
+    name: CurseForgeSearchResult
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeSearchResult.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase
+    name: CurseForgeBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeSearchResult
+    name: CurseForgeSearchResult
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeSearchResult.html
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.ScreenshotsMeta
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.ScreenshotsMeta
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  name: CurseForgeBase.ScreenshotsMeta
+  nameWithType: CurseForgeBase.ScreenshotsMeta
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.ScreenshotsMeta
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase
+    name: CurseForgeBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.ScreenshotsMeta
+    name: ScreenshotsMeta
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.ScreenshotsMeta.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase
+    name: CurseForgeBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.ScreenshotsMeta
+    name: ScreenshotsMeta
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.ScreenshotsMeta.html
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CategoryMeta
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CategoryMeta
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  name: CurseForgeBase.CategoryMeta
+  nameWithType: CurseForgeBase.CategoryMeta
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CategoryMeta
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase
+    name: CurseForgeBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CategoryMeta
+    name: CategoryMeta
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CategoryMeta.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase
+    name: CurseForgeBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CategoryMeta
+    name: CategoryMeta
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CategoryMeta.html
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.AuthorMeta
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.AuthorMeta
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  name: CurseForgeBase.AuthorMeta
+  nameWithType: CurseForgeBase.AuthorMeta
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.AuthorMeta
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase
+    name: CurseForgeBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.AuthorMeta
+    name: AuthorMeta
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.AuthorMeta.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase
+    name: CurseForgeBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.AuthorMeta
+    name: AuthorMeta
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.AuthorMeta.html
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeInfo
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeInfo
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  name: CurseForgeBase.CurseForgeInfo
+  nameWithType: CurseForgeBase.CurseForgeInfo
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeInfo
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase
+    name: CurseForgeBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeInfo
+    name: CurseForgeInfo
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeInfo.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase
+    name: CurseForgeBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeInfo
+    name: CurseForgeInfo
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeInfo.html
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeFilesMeta
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeFilesMeta
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  name: CurseForgeBase.CurseForgeFilesMeta
+  nameWithType: CurseForgeBase.CurseForgeFilesMeta
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeFilesMeta
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase
+    name: CurseForgeBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeFilesMeta
+    name: CurseForgeFilesMeta
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeFilesMeta.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase
+    name: CurseForgeBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeFilesMeta
+    name: CurseForgeFilesMeta
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeFilesMeta.html
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeDependenciesMeta
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeDependenciesMeta
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  name: CurseForgeBase.CurseForgeDependenciesMeta
+  nameWithType: CurseForgeBase.CurseForgeDependenciesMeta
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeDependenciesMeta
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase
+    name: CurseForgeBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeDependenciesMeta
+    name: CurseForgeDependenciesMeta
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeDependenciesMeta.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase
+    name: CurseForgeBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeDependenciesMeta
+    name: CurseForgeDependenciesMeta
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseForgeBase.CurseForgeDependenciesMeta.html
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.html
+  name: DataPacks
+  nameWithType: DataPacks
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.html
+  name: DataPacks.Category
+  nameWithType: DataPacks.Category
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks
+    name: DataPacks
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+    name: Category
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks
+    name: DataPacks
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category
+    name: Category
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.DataPacks.Category.html
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Modpacks
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Modpacks
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Modpacks.html
+  name: Modpacks
+  nameWithType: Modpacks
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Modpacks
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Modpacks.Category
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Modpacks.Category
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Modpacks.html
+  name: Modpacks.Category
+  nameWithType: Modpacks.Category
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Modpacks.Category
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Modpacks
+    name: Modpacks
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Modpacks.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Modpacks.Category
+    name: Category
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Modpacks.Category.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Modpacks
+    name: Modpacks
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Modpacks.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Modpacks.Category
+    name: Category
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Modpacks.Category.html
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.html
+  name: Mods
+  nameWithType: Mods
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.html
+  name: Mods.Category
+  nameWithType: Mods.Category
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods
+    name: Mods
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+    name: Category
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods
+    name: Mods
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+    name: Category
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.html
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.ResourcePacks
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.ResourcePacks
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.ResourcePacks.html
+  name: ResourcePacks
+  nameWithType: ResourcePacks
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.ResourcePacks
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.ResourcePacks.Category
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.ResourcePacks.Category
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.ResourcePacks.html
+  name: ResourcePacks.Category
+  nameWithType: ResourcePacks.Category
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.ResourcePacks.Category
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.ResourcePacks
+    name: ResourcePacks
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.ResourcePacks.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.ResourcePacks.Category
+    name: Category
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.ResourcePacks.Category.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.ResourcePacks
+    name: ResourcePacks
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.ResourcePacks.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.ResourcePacks.Category
+    name: Category
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.ResourcePacks.Category.html
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Shaders
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Shaders
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Shaders.html
+  name: Shaders
+  nameWithType: Shaders
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Shaders
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Shaders.Category
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Shaders.Category
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Shaders.html
+  name: Shaders.Category
+  nameWithType: Shaders.Category
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Shaders.Category
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Shaders
+    name: Shaders
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Shaders.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Shaders.Category
+    name: Category
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Shaders.Category.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Shaders
+    name: Shaders
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Shaders.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Shaders.Category
+    name: Category
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Shaders.Category.html
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Worlds
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Worlds
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Worlds.html
+  name: Worlds
+  nameWithType: Worlds
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Worlds
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Worlds.Category
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Worlds.Category
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Worlds.html
+  name: Worlds.Category
+  nameWithType: Worlds.Category
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Worlds.Category
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Worlds
+    name: Worlds
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Worlds.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Worlds.Category
+    name: Category
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Worlds.Category.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Worlds
+    name: Worlds
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Worlds.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Worlds.Category
+    name: Category
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Worlds.Category.html
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  commentId: N:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  href: Qomicex.html
+  name: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  nameWithType: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  spec.csharp:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources
+    name: Resources
+    href: Qomicex.Core.Modules.Helpers.Resources.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion
+    name: Expansion
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+    name: CurseForge
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.html
+  spec.vb:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources
+    name: Resources
+    href: Qomicex.Core.Modules.Helpers.Resources.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion
+    name: Expansion
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+    name: CurseForge
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.html

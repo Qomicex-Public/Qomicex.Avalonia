@@ -1,0 +1,266 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory
+  commentId: T:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory
+  id: IssueCategory
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  children:
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.JavaRelated
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.Memory
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.ModConflict
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.Performance
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.Resource
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.Unknown
+  langs:
+  - csharp
+  - vb
+  name: IssueCategory
+  nameWithType: IssueCategory
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory
+  type: Enum
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueCategory.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: IssueCategory
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueCategory.cs
+    startLine: 5
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 问题分类枚举
+  example: []
+  syntax:
+    content: public enum IssueCategory
+    content.vb: Public Enum IssueCategory
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.Memory
+  commentId: F:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.Memory
+  id: Memory
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory
+  langs:
+  - csharp
+  - vb
+  name: Memory
+  nameWithType: IssueCategory.Memory
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.Memory
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueCategory.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Memory
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueCategory.cs
+    startLine: 8
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 内存问题
+  example: []
+  syntax:
+    content: Memory = 0
+    return:
+      type: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.ModConflict
+  commentId: F:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.ModConflict
+  id: ModConflict
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory
+  langs:
+  - csharp
+  - vb
+  name: ModConflict
+  nameWithType: IssueCategory.ModConflict
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.ModConflict
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueCategory.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: ModConflict
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueCategory.cs
+    startLine: 10
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: Mod冲突
+  example: []
+  syntax:
+    content: ModConflict = 1
+    return:
+      type: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.JavaRelated
+  commentId: F:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.JavaRelated
+  id: JavaRelated
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory
+  langs:
+  - csharp
+  - vb
+  name: JavaRelated
+  nameWithType: IssueCategory.JavaRelated
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.JavaRelated
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueCategory.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: JavaRelated
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueCategory.cs
+    startLine: 12
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: Java相关问题
+  example: []
+  syntax:
+    content: JavaRelated = 2
+    return:
+      type: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.Resource
+  commentId: F:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.Resource
+  id: Resource
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory
+  langs:
+  - csharp
+  - vb
+  name: Resource
+  nameWithType: IssueCategory.Resource
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.Resource
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueCategory.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Resource
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueCategory.cs
+    startLine: 14
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 资源问题
+  example: []
+  syntax:
+    content: Resource = 3
+    return:
+      type: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.Performance
+  commentId: F:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.Performance
+  id: Performance
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory
+  langs:
+  - csharp
+  - vb
+  name: Performance
+  nameWithType: IssueCategory.Performance
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.Performance
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueCategory.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Performance
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueCategory.cs
+    startLine: 16
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 性能问题
+  example: []
+  syntax:
+    content: Performance = 4
+    return:
+      type: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.Unknown
+  commentId: F:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.Unknown
+  id: Unknown
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory
+  langs:
+  - csharp
+  - vb
+  name: Unknown
+  nameWithType: IssueCategory.Unknown
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.Unknown
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueCategory.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Unknown
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueCategory.cs
+    startLine: 18
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 未知问题
+  example: []
+  syntax:
+    content: Unknown = 5
+    return:
+      type: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory
+references:
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  commentId: N:Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  href: Qomicex.html
+  name: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  nameWithType: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  spec.csharp:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis
+    name: LogAnalysis
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+    name: Models
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.html
+  spec.vb:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis
+    name: LogAnalysis
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+    name: Models
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.html
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory
+  commentId: T:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory.html
+  name: IssueCategory
+  nameWithType: IssueCategory
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueCategory

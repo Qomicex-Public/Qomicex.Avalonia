@@ -1,0 +1,904 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper
+  id: LocalResourceHelper
+  parent: Qomicex.Core.Modules.Helpers.Resources
+  children:
+  - Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetAllMissFilesAsync(System.String,System.String)
+  - Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetLibraries(System.String)
+  - Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissAssetsAsync(System.String,System.String)
+  - Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissLibrariesAsync(System.String,System.String)
+  - Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissMainJarAsync(System.String,System.String)
+  - Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MavenToPath(System.String)
+  - Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.SetDownloadSource(System.Int32)
+  langs:
+  - csharp
+  - vb
+  name: LocalResourceHelper
+  nameWithType: LocalResourceHelper
+  fullName: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper
+  type: Class
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/LocalResourceHelper.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: LocalResourceHelper
+    path: ../Qomicex.Core/Modules/Helpers/Resources/LocalResourceHelper.cs
+    startLine: 12
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources
+  syntax:
+    content: public class LocalResourceHelper
+    content.vb: Public Class LocalResourceHelper
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetLibraries(System.String)
+  commentId: M:Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetLibraries(System.String)
+  id: GetLibraries(System.String)
+  parent: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper
+  langs:
+  - csharp
+  - vb
+  name: GetLibraries(string)
+  nameWithType: LocalResourceHelper.GetLibraries(string)
+  fullName: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetLibraries(string)
+  type: Method
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/LocalResourceHelper.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: GetLibraries
+    path: ../Qomicex.Core/Modules/Helpers/Resources/LocalResourceHelper.cs
+    startLine: 60
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources
+  syntax:
+    content: public static List<LocalResourceHelper.LibInfo> GetLibraries(string jsonData)
+    parameters:
+    - id: jsonData
+      type: System.String
+    return:
+      type: System.Collections.Generic.List{Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.LibInfo}
+    content.vb: Public Shared Function GetLibraries(jsonData As String) As List(Of LocalResourceHelper.LibInfo)
+  overload: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetLibraries*
+  nameWithType.vb: LocalResourceHelper.GetLibraries(String)
+  fullName.vb: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetLibraries(String)
+  name.vb: GetLibraries(String)
+- uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MavenToPath(System.String)
+  commentId: M:Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MavenToPath(System.String)
+  id: MavenToPath(System.String)
+  parent: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper
+  langs:
+  - csharp
+  - vb
+  name: MavenToPath(string)
+  nameWithType: LocalResourceHelper.MavenToPath(string)
+  fullName: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MavenToPath(string)
+  type: Method
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/LocalResourceHelper.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: MavenToPath
+    path: ../Qomicex.Core/Modules/Helpers/Resources/LocalResourceHelper.cs
+    startLine: 353
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources
+  syntax:
+    content: public static string MavenToPath(string maven)
+    parameters:
+    - id: maven
+      type: System.String
+    return:
+      type: System.String
+    content.vb: Public Shared Function MavenToPath(maven As String) As String
+  overload: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MavenToPath*
+  nameWithType.vb: LocalResourceHelper.MavenToPath(String)
+  fullName.vb: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MavenToPath(String)
+  name.vb: MavenToPath(String)
+- uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.SetDownloadSource(System.Int32)
+  commentId: M:Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.SetDownloadSource(System.Int32)
+  id: SetDownloadSource(System.Int32)
+  parent: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper
+  langs:
+  - csharp
+  - vb
+  name: SetDownloadSource(int)
+  nameWithType: LocalResourceHelper.SetDownloadSource(int)
+  fullName: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.SetDownloadSource(int)
+  type: Method
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/LocalResourceHelper.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: SetDownloadSource
+    path: ../Qomicex.Core/Modules/Helpers/Resources/LocalResourceHelper.cs
+    startLine: 430
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources
+  syntax:
+    content: public void SetDownloadSource(int source)
+    parameters:
+    - id: source
+      type: System.Int32
+    content.vb: Public Sub SetDownloadSource(source As Integer)
+  overload: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.SetDownloadSource*
+  nameWithType.vb: LocalResourceHelper.SetDownloadSource(Integer)
+  fullName.vb: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.SetDownloadSource(Integer)
+  name.vb: SetDownloadSource(Integer)
+- uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissLibrariesAsync(System.String,System.String)
+  commentId: M:Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissLibrariesAsync(System.String,System.String)
+  id: GetMissLibrariesAsync(System.String,System.String)
+  parent: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper
+  langs:
+  - csharp
+  - vb
+  name: GetMissLibrariesAsync(string, string)
+  nameWithType: LocalResourceHelper.GetMissLibrariesAsync(string, string)
+  fullName: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissLibrariesAsync(string, string)
+  type: Method
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/LocalResourceHelper.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: GetMissLibrariesAsync
+    path: ../Qomicex.Core/Modules/Helpers/Resources/LocalResourceHelper.cs
+    startLine: 465
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources
+  syntax:
+    content: public Task<List<LocalResourceHelper.MissFileData>> GetMissLibrariesAsync(string version, string gameDir)
+    parameters:
+    - id: version
+      type: System.String
+    - id: gameDir
+      type: System.String
+    return:
+      type: System.Threading.Tasks.Task{System.Collections.Generic.List{Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData}}
+    content.vb: Public Function GetMissLibrariesAsync(version As String, gameDir As String) As Task(Of List(Of LocalResourceHelper.MissFileData))
+  overload: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissLibrariesAsync*
+  nameWithType.vb: LocalResourceHelper.GetMissLibrariesAsync(String, String)
+  fullName.vb: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissLibrariesAsync(String, String)
+  name.vb: GetMissLibrariesAsync(String, String)
+- uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissMainJarAsync(System.String,System.String)
+  commentId: M:Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissMainJarAsync(System.String,System.String)
+  id: GetMissMainJarAsync(System.String,System.String)
+  parent: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper
+  langs:
+  - csharp
+  - vb
+  name: GetMissMainJarAsync(string, string)
+  nameWithType: LocalResourceHelper.GetMissMainJarAsync(string, string)
+  fullName: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissMainJarAsync(string, string)
+  type: Method
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/LocalResourceHelper.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: GetMissMainJarAsync
+    path: ../Qomicex.Core/Modules/Helpers/Resources/LocalResourceHelper.cs
+    startLine: 545
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources
+  syntax:
+    content: public Task<LocalResourceHelper.MissFileData?> GetMissMainJarAsync(string version, string gameDir)
+    parameters:
+    - id: version
+      type: System.String
+    - id: gameDir
+      type: System.String
+    return:
+      type: System.Threading.Tasks.Task{Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData}
+    content.vb: Public Function GetMissMainJarAsync(version As String, gameDir As String) As Task(Of LocalResourceHelper.MissFileData)
+  overload: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissMainJarAsync*
+  nameWithType.vb: LocalResourceHelper.GetMissMainJarAsync(String, String)
+  fullName.vb: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissMainJarAsync(String, String)
+  name.vb: GetMissMainJarAsync(String, String)
+- uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissAssetsAsync(System.String,System.String)
+  commentId: M:Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissAssetsAsync(System.String,System.String)
+  id: GetMissAssetsAsync(System.String,System.String)
+  parent: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper
+  langs:
+  - csharp
+  - vb
+  name: GetMissAssetsAsync(string, string)
+  nameWithType: LocalResourceHelper.GetMissAssetsAsync(string, string)
+  fullName: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissAssetsAsync(string, string)
+  type: Method
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/LocalResourceHelper.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: GetMissAssetsAsync
+    path: ../Qomicex.Core/Modules/Helpers/Resources/LocalResourceHelper.cs
+    startLine: 627
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources
+  syntax:
+    content: public Task<List<LocalResourceHelper.MissFileData>> GetMissAssetsAsync(string version, string gameDir)
+    parameters:
+    - id: version
+      type: System.String
+    - id: gameDir
+      type: System.String
+    return:
+      type: System.Threading.Tasks.Task{System.Collections.Generic.List{Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData}}
+    content.vb: Public Function GetMissAssetsAsync(version As String, gameDir As String) As Task(Of List(Of LocalResourceHelper.MissFileData))
+  overload: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissAssetsAsync*
+  nameWithType.vb: LocalResourceHelper.GetMissAssetsAsync(String, String)
+  fullName.vb: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissAssetsAsync(String, String)
+  name.vb: GetMissAssetsAsync(String, String)
+- uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetAllMissFilesAsync(System.String,System.String)
+  commentId: M:Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetAllMissFilesAsync(System.String,System.String)
+  id: GetAllMissFilesAsync(System.String,System.String)
+  parent: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper
+  langs:
+  - csharp
+  - vb
+  name: GetAllMissFilesAsync(string, string)
+  nameWithType: LocalResourceHelper.GetAllMissFilesAsync(string, string)
+  fullName: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetAllMissFilesAsync(string, string)
+  type: Method
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/LocalResourceHelper.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: GetAllMissFilesAsync
+    path: ../Qomicex.Core/Modules/Helpers/Resources/LocalResourceHelper.cs
+    startLine: 793
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources
+  syntax:
+    content: public Task<List<LocalResourceHelper.MissFileData>> GetAllMissFilesAsync(string version, string gameDir)
+    parameters:
+    - id: version
+      type: System.String
+    - id: gameDir
+      type: System.String
+    return:
+      type: System.Threading.Tasks.Task{System.Collections.Generic.List{Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData}}
+    content.vb: Public Function GetAllMissFilesAsync(version As String, gameDir As String) As Task(Of List(Of LocalResourceHelper.MissFileData))
+  overload: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetAllMissFilesAsync*
+  nameWithType.vb: LocalResourceHelper.GetAllMissFilesAsync(String, String)
+  fullName.vb: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetAllMissFilesAsync(String, String)
+  name.vb: GetAllMissFilesAsync(String, String)
+references:
+- uid: Qomicex.Core.Modules.Helpers.Resources
+  commentId: N:Qomicex.Core.Modules.Helpers.Resources
+  href: Qomicex.html
+  name: Qomicex.Core.Modules.Helpers.Resources
+  nameWithType: Qomicex.Core.Modules.Helpers.Resources
+  fullName: Qomicex.Core.Modules.Helpers.Resources
+  spec.csharp:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources
+    name: Resources
+    href: Qomicex.Core.Modules.Helpers.Resources.html
+  spec.vb:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources
+    name: Resources
+    href: Qomicex.Core.Modules.Helpers.Resources.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetLibraries*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetLibraries
+  href: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.html#Qomicex_Core_Modules_Helpers_Resources_LocalResourceHelper_GetLibraries_System_String_
+  name: GetLibraries
+  nameWithType: LocalResourceHelper.GetLibraries
+  fullName: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetLibraries
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Collections.Generic.List{Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.LibInfo}
+  commentId: T:System.Collections.Generic.List{Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.LibInfo}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<LocalResourceHelper.LibInfo>
+  nameWithType: List<LocalResourceHelper.LibInfo>
+  fullName: System.Collections.Generic.List<Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.LibInfo>
+  nameWithType.vb: List(Of LocalResourceHelper.LibInfo)
+  fullName.vb: System.Collections.Generic.List(Of Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.LibInfo)
+  name.vb: List(Of LocalResourceHelper.LibInfo)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper
+    name: LocalResourceHelper
+    href: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.LibInfo
+    name: LibInfo
+    href: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.LibInfo.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper
+    name: LocalResourceHelper
+    href: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.LibInfo
+    name: LibInfo
+    href: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.LibInfo.html
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MavenToPath*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MavenToPath
+  href: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.html#Qomicex_Core_Modules_Helpers_Resources_LocalResourceHelper_MavenToPath_System_String_
+  name: MavenToPath
+  nameWithType: LocalResourceHelper.MavenToPath
+  fullName: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MavenToPath
+- uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.SetDownloadSource*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.SetDownloadSource
+  href: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.html#Qomicex_Core_Modules_Helpers_Resources_LocalResourceHelper_SetDownloadSource_System_Int32_
+  name: SetDownloadSource
+  nameWithType: LocalResourceHelper.SetDownloadSource
+  fullName: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.SetDownloadSource
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissLibrariesAsync*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissLibrariesAsync
+  href: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.html#Qomicex_Core_Modules_Helpers_Resources_LocalResourceHelper_GetMissLibrariesAsync_System_String_System_String_
+  name: GetMissLibrariesAsync
+  nameWithType: LocalResourceHelper.GetMissLibrariesAsync
+  fullName: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissLibrariesAsync
+- uid: System.Threading.Tasks.Task{System.Collections.Generic.List{Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData}}
+  commentId: T:System.Threading.Tasks.Task{System.Collections.Generic.List{Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData}}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<List<LocalResourceHelper.MissFileData>>
+  nameWithType: Task<List<LocalResourceHelper.MissFileData>>
+  fullName: System.Threading.Tasks.Task<System.Collections.Generic.List<Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData>>
+  nameWithType.vb: Task(Of List(Of LocalResourceHelper.MissFileData))
+  fullName.vb: System.Threading.Tasks.Task(Of System.Collections.Generic.List(Of Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData))
+  name.vb: Task(Of List(Of LocalResourceHelper.MissFileData))
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper
+    name: LocalResourceHelper
+    href: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData
+    name: MissFileData
+    href: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData.html
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper
+    name: LocalResourceHelper
+    href: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData
+    name: MissFileData
+    href: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData.html
+  - name: )
+  - name: )
+- uid: System.Threading.Tasks.Task`1
+  commentId: T:System.Threading.Tasks.Task`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<TResult>
+  nameWithType: Task<TResult>
+  fullName: System.Threading.Tasks.Task<TResult>
+  nameWithType.vb: Task(Of TResult)
+  fullName.vb: System.Threading.Tasks.Task(Of TResult)
+  name.vb: Task(Of TResult)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissMainJarAsync*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissMainJarAsync
+  href: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.html#Qomicex_Core_Modules_Helpers_Resources_LocalResourceHelper_GetMissMainJarAsync_System_String_System_String_
+  name: GetMissMainJarAsync
+  nameWithType: LocalResourceHelper.GetMissMainJarAsync
+  fullName: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissMainJarAsync
+- uid: System.Threading.Tasks.Task{Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData}
+  commentId: T:System.Threading.Tasks.Task{Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<LocalResourceHelper.MissFileData>
+  nameWithType: Task<LocalResourceHelper.MissFileData>
+  fullName: System.Threading.Tasks.Task<Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData>
+  nameWithType.vb: Task(Of LocalResourceHelper.MissFileData)
+  fullName.vb: System.Threading.Tasks.Task(Of Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData)
+  name.vb: Task(Of LocalResourceHelper.MissFileData)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper
+    name: LocalResourceHelper
+    href: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData
+    name: MissFileData
+    href: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper
+    name: LocalResourceHelper
+    href: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData
+    name: MissFileData
+    href: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.MissFileData.html
+  - name: )
+- uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissAssetsAsync*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissAssetsAsync
+  href: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.html#Qomicex_Core_Modules_Helpers_Resources_LocalResourceHelper_GetMissAssetsAsync_System_String_System_String_
+  name: GetMissAssetsAsync
+  nameWithType: LocalResourceHelper.GetMissAssetsAsync
+  fullName: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetMissAssetsAsync
+- uid: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetAllMissFilesAsync*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetAllMissFilesAsync
+  href: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.html#Qomicex_Core_Modules_Helpers_Resources_LocalResourceHelper_GetAllMissFilesAsync_System_String_System_String_
+  name: GetAllMissFilesAsync
+  nameWithType: LocalResourceHelper.GetAllMissFilesAsync
+  fullName: Qomicex.Core.Modules.Helpers.Resources.LocalResourceHelper.GetAllMissFilesAsync

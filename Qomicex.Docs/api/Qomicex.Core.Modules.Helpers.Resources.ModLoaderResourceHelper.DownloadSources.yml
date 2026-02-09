@@ -1,0 +1,152 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.DownloadSources
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.DownloadSources
+  id: ModLoaderResourceHelper.DownloadSources
+  parent: Qomicex.Core.Modules.Helpers.Resources
+  children:
+  - Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.DownloadSources.BMCLAPI
+  - Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.DownloadSources.Official
+  langs:
+  - csharp
+  - vb
+  name: ModLoaderResourceHelper.DownloadSources
+  nameWithType: ModLoaderResourceHelper.DownloadSources
+  fullName: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.DownloadSources
+  type: Enum
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/ModLoaderResourceHelper.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: DownloadSources
+    path: ../Qomicex.Core/Modules/Helpers/Resources/ModLoaderResourceHelper.cs
+    startLine: 12
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources
+  syntax:
+    content: public enum ModLoaderResourceHelper.DownloadSources
+    content.vb: Public Enum ModLoaderResourceHelper.DownloadSources
+- uid: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.DownloadSources.Official
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.DownloadSources.Official
+  id: Official
+  parent: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.DownloadSources
+  langs:
+  - csharp
+  - vb
+  name: Official
+  nameWithType: ModLoaderResourceHelper.DownloadSources.Official
+  fullName: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.DownloadSources.Official
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/ModLoaderResourceHelper.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Official
+    path: ../Qomicex.Core/Modules/Helpers/Resources/ModLoaderResourceHelper.cs
+    startLine: 14
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources
+  syntax:
+    content: Official = 0
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.DownloadSources
+- uid: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.DownloadSources.BMCLAPI
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.DownloadSources.BMCLAPI
+  id: BMCLAPI
+  parent: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.DownloadSources
+  langs:
+  - csharp
+  - vb
+  name: BMCLAPI
+  nameWithType: ModLoaderResourceHelper.DownloadSources.BMCLAPI
+  fullName: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.DownloadSources.BMCLAPI
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/ModLoaderResourceHelper.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: BMCLAPI
+    path: ../Qomicex.Core/Modules/Helpers/Resources/ModLoaderResourceHelper.cs
+    startLine: 15
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources
+  syntax:
+    content: BMCLAPI = 1
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.DownloadSources
+references:
+- uid: Qomicex.Core.Modules.Helpers.Resources
+  commentId: N:Qomicex.Core.Modules.Helpers.Resources
+  href: Qomicex.html
+  name: Qomicex.Core.Modules.Helpers.Resources
+  nameWithType: Qomicex.Core.Modules.Helpers.Resources
+  fullName: Qomicex.Core.Modules.Helpers.Resources
+  spec.csharp:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources
+    name: Resources
+    href: Qomicex.Core.Modules.Helpers.Resources.html
+  spec.vb:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources
+    name: Resources
+    href: Qomicex.Core.Modules.Helpers.Resources.html
+- uid: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.DownloadSources
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.DownloadSources
+  parent: Qomicex.Core.Modules.Helpers.Resources
+  href: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.html
+  name: ModLoaderResourceHelper.DownloadSources
+  nameWithType: ModLoaderResourceHelper.DownloadSources
+  fullName: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.DownloadSources
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper
+    name: ModLoaderResourceHelper
+    href: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.DownloadSources
+    name: DownloadSources
+    href: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.DownloadSources.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper
+    name: ModLoaderResourceHelper
+    href: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.DownloadSources
+    name: DownloadSources
+    href: Qomicex.Core.Modules.Helpers.Resources.ModLoaderResourceHelper.DownloadSources.html

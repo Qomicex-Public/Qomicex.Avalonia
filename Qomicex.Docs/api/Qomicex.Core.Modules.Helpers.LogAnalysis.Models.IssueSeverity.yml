@@ -1,0 +1,208 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity
+  commentId: T:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity
+  id: IssueSeverity
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  children:
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity.Critical
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity.Error
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity.Info
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity.Warning
+  langs:
+  - csharp
+  - vb
+  name: IssueSeverity
+  nameWithType: IssueSeverity
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity
+  type: Enum
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueSeverity.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: IssueSeverity
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueSeverity.cs
+    startLine: 5
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 问题严重级别枚举
+  example: []
+  syntax:
+    content: public enum IssueSeverity
+    content.vb: Public Enum IssueSeverity
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity.Critical
+  commentId: F:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity.Critical
+  id: Critical
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity
+  langs:
+  - csharp
+  - vb
+  name: Critical
+  nameWithType: IssueSeverity.Critical
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity.Critical
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueSeverity.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Critical
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueSeverity.cs
+    startLine: 8
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 严重（无法启动/立即崩溃）
+  example: []
+  syntax:
+    content: Critical = 0
+    return:
+      type: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity.Error
+  commentId: F:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity.Error
+  id: Error
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity
+  langs:
+  - csharp
+  - vb
+  name: Error
+  nameWithType: IssueSeverity.Error
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity.Error
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueSeverity.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Error
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueSeverity.cs
+    startLine: 10
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 错误（功能异常）
+  example: []
+  syntax:
+    content: Error = 1
+    return:
+      type: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity.Warning
+  commentId: F:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity.Warning
+  id: Warning
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity
+  langs:
+  - csharp
+  - vb
+  name: Warning
+  nameWithType: IssueSeverity.Warning
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity.Warning
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueSeverity.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Warning
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueSeverity.cs
+    startLine: 12
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 警告（潜在问题）
+  example: []
+  syntax:
+    content: Warning = 2
+    return:
+      type: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity.Info
+  commentId: F:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity.Info
+  id: Info
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity
+  langs:
+  - csharp
+  - vb
+  name: Info
+  nameWithType: IssueSeverity.Info
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity.Info
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueSeverity.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Info
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/IssueSeverity.cs
+    startLine: 14
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 信息
+  example: []
+  syntax:
+    content: Info = 3
+    return:
+      type: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity
+references:
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  commentId: N:Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  href: Qomicex.html
+  name: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  nameWithType: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  spec.csharp:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis
+    name: LogAnalysis
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+    name: Models
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.html
+  spec.vb:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis
+    name: LogAnalysis
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+    name: Models
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.html
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity
+  commentId: T:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity.html
+  name: IssueSeverity
+  nameWithType: IssueSeverity
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.IssueSeverity

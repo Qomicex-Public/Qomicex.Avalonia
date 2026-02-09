@@ -1,0 +1,707 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller
+  id: QuiltInstaller
+  parent: Qomicex.Core.Modules.Helpers.Installers
+  children:
+  - Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.#ctor(System.Int32,System.String)
+  - Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.InstallAsync(System.String,System.String,System.String,System.String,System.String,System.String)
+  - Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.InstallQuiltAsync(System.String,System.String,System.String,System.String)
+  langs:
+  - csharp
+  - vb
+  name: QuiltInstaller
+  nameWithType: QuiltInstaller
+  fullName: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller
+  type: Class
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Installers/QuiltInstaller.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: QuiltInstaller
+    path: ../Qomicex.Core/Modules/Helpers/Installers/QuiltInstaller.cs
+    startLine: 13
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Installers
+  syntax:
+    content: 'public class QuiltInstaller : InstallerBase, IInstaller'
+    content.vb: Public Class QuiltInstaller Inherits InstallerBase Implements IInstaller
+  inheritance:
+  - System.Object
+  - Qomicex.Core.Modules.Helpers.Installers.InstallerBase
+  implements:
+  - Qomicex.Core.Modules.Helpers.Installers.IInstaller
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.#ctor(System.Int32,System.String)
+  commentId: M:Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.#ctor(System.Int32,System.String)
+  id: '#ctor(System.Int32,System.String)'
+  parent: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller
+  langs:
+  - csharp
+  - vb
+  name: QuiltInstaller(int, string)
+  nameWithType: QuiltInstaller.QuiltInstaller(int, string)
+  fullName: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.QuiltInstaller(int, string)
+  type: Constructor
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Installers/QuiltInstaller.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: .ctor
+    path: ../Qomicex.Core/Modules/Helpers/Installers/QuiltInstaller.cs
+    startLine: 17
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Installers
+  syntax:
+    content: public QuiltInstaller(int downloadSource, string gameDir)
+    parameters:
+    - id: downloadSource
+      type: System.Int32
+    - id: gameDir
+      type: System.String
+    content.vb: Public Sub New(downloadSource As Integer, gameDir As String)
+  overload: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.#ctor*
+  nameWithType.vb: QuiltInstaller.New(Integer, String)
+  fullName.vb: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.New(Integer, String)
+  name.vb: New(Integer, String)
+- uid: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.InstallAsync(System.String,System.String,System.String,System.String,System.String,System.String)
+  commentId: M:Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.InstallAsync(System.String,System.String,System.String,System.String,System.String,System.String)
+  id: InstallAsync(System.String,System.String,System.String,System.String,System.String,System.String)
+  parent: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller
+  langs:
+  - csharp
+  - vb
+  name: InstallAsync(string, string, string?, string?, string?, string?)
+  nameWithType: QuiltInstaller.InstallAsync(string, string, string?, string?, string?, string?)
+  fullName: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.InstallAsync(string, string, string?, string?, string?, string?)
+  type: Method
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Installers/QuiltInstaller.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: InstallAsync
+    path: ../Qomicex.Core/Modules/Helpers/Installers/QuiltInstaller.cs
+    startLine: 38
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Installers
+  summary: 为指定的游戏版本和整合包标识符安装指定版本的 Quilt 模组加载器。
+  example: []
+  syntax:
+    content: public void InstallAsync(string versionId, string inheritsFromJson, string? quiltVersion, string? gameVersion, string? para3, string? para4)
+    parameters:
+    - id: versionId
+      type: System.String
+      description: 要安装 Quilt 的整合包或实例的唯一标识符。不能为空。
+    - id: inheritsFromJson
+      type: System.String
+      description: 继承自版本的JSON内容。可为空，为空时尝试从游戏目录读取。
+    - id: quiltVersion
+      type: System.String
+      description: 要安装的 Quilt 模组加载器版本。必须是有效的 Quilt 版本字符串。
+    - id: gameVersion
+      type: System.String
+      description: Quilt 应安装的游戏版本。必须是受支持的游戏版本。
+    - id: para3
+      type: System.String
+    - id: para4
+      type: System.String
+    content.vb: Public Sub InstallAsync(versionId As String, inheritsFromJson As String, quiltVersion As String, gameVersion As String, para3 As String, para4 As String)
+  overload: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.InstallAsync*
+  implements:
+  - Qomicex.Core.Modules.Helpers.Installers.IInstaller.InstallAsync(System.String,System.String,System.String,System.String,System.String,System.String)
+  nameWithType.vb: QuiltInstaller.InstallAsync(String, String, String, String, String, String)
+  fullName.vb: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.InstallAsync(String, String, String, String, String, String)
+  name.vb: InstallAsync(String, String, String, String, String, String)
+- uid: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.InstallQuiltAsync(System.String,System.String,System.String,System.String)
+  commentId: M:Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.InstallQuiltAsync(System.String,System.String,System.String,System.String)
+  id: InstallQuiltAsync(System.String,System.String,System.String,System.String)
+  parent: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller
+  langs:
+  - csharp
+  - vb
+  name: InstallQuiltAsync(string, string, string, string?)
+  nameWithType: QuiltInstaller.InstallQuiltAsync(string, string, string, string?)
+  fullName: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.InstallQuiltAsync(string, string, string, string?)
+  type: Method
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Installers/QuiltInstaller.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: InstallQuiltAsync
+    path: ../Qomicex.Core/Modules/Helpers/Installers/QuiltInstaller.cs
+    startLine: 53
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Installers
+  summary: 异步安装 Quilt Loader
+  example: []
+  syntax:
+    content: public Task<bool> InstallQuiltAsync(string versionId, string quiltVersion, string gameVersion, string? inheritsFromJson = null)
+    parameters:
+    - id: versionId
+      type: System.String
+      description: 生成的版本ID
+    - id: quiltVersion
+      type: System.String
+      description: 欲安装的Quilt版本
+    - id: gameVersion
+      type: System.String
+      description: 原版游戏版本
+    - id: inheritsFromJson
+      type: System.String
+      description: 继承自版本的JSON内容，可为空
+    return:
+      type: System.Threading.Tasks.Task{System.Boolean}
+      description: 是否成功
+    content.vb: Public Function InstallQuiltAsync(versionId As String, quiltVersion As String, gameVersion As String, inheritsFromJson As String = Nothing) As Task(Of Boolean)
+  overload: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.InstallQuiltAsync*
+  nameWithType.vb: QuiltInstaller.InstallQuiltAsync(String, String, String, String)
+  fullName.vb: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.InstallQuiltAsync(String, String, String, String)
+  name.vb: InstallQuiltAsync(String, String, String, String)
+references:
+- uid: Qomicex.Core.Modules.Helpers.Installers
+  commentId: N:Qomicex.Core.Modules.Helpers.Installers
+  href: Qomicex.html
+  name: Qomicex.Core.Modules.Helpers.Installers
+  nameWithType: Qomicex.Core.Modules.Helpers.Installers
+  fullName: Qomicex.Core.Modules.Helpers.Installers
+  spec.csharp:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers
+    name: Installers
+    href: Qomicex.Core.Modules.Helpers.Installers.html
+  spec.vb:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers
+    name: Installers
+    href: Qomicex.Core.Modules.Helpers.Installers.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.InstallerBase
+  parent: Qomicex.Core.Modules.Helpers.Installers
+  href: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.html
+  name: InstallerBase
+  nameWithType: InstallerBase
+  fullName: Qomicex.Core.Modules.Helpers.Installers.InstallerBase
+- uid: Qomicex.Core.Modules.Helpers.Installers.IInstaller
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.IInstaller
+  parent: Qomicex.Core.Modules.Helpers.Installers
+  href: Qomicex.Core.Modules.Helpers.Installers.IInstaller.html
+  name: IInstaller
+  nameWithType: IInstaller
+  fullName: Qomicex.Core.Modules.Helpers.Installers.IInstaller
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.#ctor*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.#ctor
+  href: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.html#Qomicex_Core_Modules_Helpers_Installers_QuiltInstaller__ctor_System_Int32_System_String_
+  name: QuiltInstaller
+  nameWithType: QuiltInstaller.QuiltInstaller
+  fullName: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.QuiltInstaller
+  nameWithType.vb: QuiltInstaller.New
+  fullName.vb: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.New
+  name.vb: New
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.InstallAsync*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.InstallAsync
+  href: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.html#Qomicex_Core_Modules_Helpers_Installers_QuiltInstaller_InstallAsync_System_String_System_String_System_String_System_String_System_String_System_String_
+  name: InstallAsync
+  nameWithType: QuiltInstaller.InstallAsync
+  fullName: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.InstallAsync
+- uid: Qomicex.Core.Modules.Helpers.Installers.IInstaller.InstallAsync(System.String,System.String,System.String,System.String,System.String,System.String)
+  commentId: M:Qomicex.Core.Modules.Helpers.Installers.IInstaller.InstallAsync(System.String,System.String,System.String,System.String,System.String,System.String)
+  parent: Qomicex.Core.Modules.Helpers.Installers.IInstaller
+  isExternal: true
+  href: Qomicex.Core.Modules.Helpers.Installers.IInstaller.html#Qomicex_Core_Modules_Helpers_Installers_IInstaller_InstallAsync_System_String_System_String_System_String_System_String_System_String_System_String_
+  name: InstallAsync(string, string, string, string, string, string)
+  nameWithType: IInstaller.InstallAsync(string, string, string, string, string, string)
+  fullName: Qomicex.Core.Modules.Helpers.Installers.IInstaller.InstallAsync(string, string, string, string, string, string)
+  nameWithType.vb: IInstaller.InstallAsync(String, String, String, String, String, String)
+  fullName.vb: Qomicex.Core.Modules.Helpers.Installers.IInstaller.InstallAsync(String, String, String, String, String, String)
+  name.vb: InstallAsync(String, String, String, String, String, String)
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.IInstaller.InstallAsync(System.String,System.String,System.String,System.String,System.String,System.String)
+    name: InstallAsync
+    href: Qomicex.Core.Modules.Helpers.Installers.IInstaller.html#Qomicex_Core_Modules_Helpers_Installers_IInstaller_InstallAsync_System_String_System_String_System_String_System_String_System_String_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.IInstaller.InstallAsync(System.String,System.String,System.String,System.String,System.String,System.String)
+    name: InstallAsync
+    href: Qomicex.Core.Modules.Helpers.Installers.IInstaller.html#Qomicex_Core_Modules_Helpers_Installers_IInstaller_InstallAsync_System_String_System_String_System_String_System_String_System_String_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.InstallQuiltAsync*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.InstallQuiltAsync
+  href: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.html#Qomicex_Core_Modules_Helpers_Installers_QuiltInstaller_InstallQuiltAsync_System_String_System_String_System_String_System_String_
+  name: InstallQuiltAsync
+  nameWithType: QuiltInstaller.InstallQuiltAsync
+  fullName: Qomicex.Core.Modules.Helpers.Installers.QuiltInstaller.InstallQuiltAsync
+- uid: System.Threading.Tasks.Task{System.Boolean}
+  commentId: T:System.Threading.Tasks.Task{System.Boolean}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<bool>
+  nameWithType: Task<bool>
+  fullName: System.Threading.Tasks.Task<bool>
+  nameWithType.vb: Task(Of Boolean)
+  fullName.vb: System.Threading.Tasks.Task(Of Boolean)
+  name.vb: Task(Of Boolean)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: System.Threading.Tasks.Task`1
+  commentId: T:System.Threading.Tasks.Task`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<TResult>
+  nameWithType: Task<TResult>
+  fullName: System.Threading.Tasks.Task<TResult>
+  nameWithType.vb: Task(Of TResult)
+  fullName.vb: System.Threading.Tasks.Task(Of TResult)
+  name.vb: Task(Of TResult)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks

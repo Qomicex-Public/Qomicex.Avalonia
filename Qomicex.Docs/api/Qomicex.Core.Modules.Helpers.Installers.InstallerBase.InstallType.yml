@@ -1,0 +1,260 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+  id: InstallerBase.InstallType
+  parent: Qomicex.Core.Modules.Helpers.Installers
+  children:
+  - Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.Fabric
+  - Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.Forge
+  - Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.LiteLoader
+  - Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.NeoForge
+  - Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.OptiFine
+  - Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.Quilt
+  langs:
+  - csharp
+  - vb
+  name: InstallerBase.InstallType
+  nameWithType: InstallerBase.InstallType
+  fullName: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+  type: Enum
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Installers/InstallerBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: InstallType
+    path: ../Qomicex.Core/Modules/Helpers/Installers/InstallerBase.cs
+    startLine: 10
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Installers
+  syntax:
+    content: public enum InstallerBase.InstallType
+    content.vb: Public Enum InstallerBase.InstallType
+- uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.Forge
+  commentId: F:Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.Forge
+  id: Forge
+  parent: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+  langs:
+  - csharp
+  - vb
+  name: Forge
+  nameWithType: InstallerBase.InstallType.Forge
+  fullName: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.Forge
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Installers/InstallerBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Forge
+    path: ../Qomicex.Core/Modules/Helpers/Installers/InstallerBase.cs
+    startLine: 12
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Installers
+  syntax:
+    content: Forge = 0
+    return:
+      type: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+- uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.Fabric
+  commentId: F:Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.Fabric
+  id: Fabric
+  parent: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+  langs:
+  - csharp
+  - vb
+  name: Fabric
+  nameWithType: InstallerBase.InstallType.Fabric
+  fullName: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.Fabric
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Installers/InstallerBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Fabric
+    path: ../Qomicex.Core/Modules/Helpers/Installers/InstallerBase.cs
+    startLine: 13
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Installers
+  syntax:
+    content: Fabric = 1
+    return:
+      type: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+- uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.NeoForge
+  commentId: F:Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.NeoForge
+  id: NeoForge
+  parent: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+  langs:
+  - csharp
+  - vb
+  name: NeoForge
+  nameWithType: InstallerBase.InstallType.NeoForge
+  fullName: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.NeoForge
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Installers/InstallerBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: NeoForge
+    path: ../Qomicex.Core/Modules/Helpers/Installers/InstallerBase.cs
+    startLine: 14
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Installers
+  syntax:
+    content: NeoForge = 2
+    return:
+      type: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+- uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.Quilt
+  commentId: F:Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.Quilt
+  id: Quilt
+  parent: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+  langs:
+  - csharp
+  - vb
+  name: Quilt
+  nameWithType: InstallerBase.InstallType.Quilt
+  fullName: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.Quilt
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Installers/InstallerBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Quilt
+    path: ../Qomicex.Core/Modules/Helpers/Installers/InstallerBase.cs
+    startLine: 15
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Installers
+  syntax:
+    content: Quilt = 3
+    return:
+      type: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+- uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.LiteLoader
+  commentId: F:Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.LiteLoader
+  id: LiteLoader
+  parent: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+  langs:
+  - csharp
+  - vb
+  name: LiteLoader
+  nameWithType: InstallerBase.InstallType.LiteLoader
+  fullName: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.LiteLoader
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Installers/InstallerBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: LiteLoader
+    path: ../Qomicex.Core/Modules/Helpers/Installers/InstallerBase.cs
+    startLine: 16
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Installers
+  syntax:
+    content: LiteLoader = 4
+    return:
+      type: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+- uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.OptiFine
+  commentId: F:Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.OptiFine
+  id: OptiFine
+  parent: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+  langs:
+  - csharp
+  - vb
+  name: OptiFine
+  nameWithType: InstallerBase.InstallType.OptiFine
+  fullName: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.OptiFine
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Installers/InstallerBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: OptiFine
+    path: ../Qomicex.Core/Modules/Helpers/Installers/InstallerBase.cs
+    startLine: 17
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Installers
+  syntax:
+    content: OptiFine = 5
+    return:
+      type: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+references:
+- uid: Qomicex.Core.Modules.Helpers.Installers
+  commentId: N:Qomicex.Core.Modules.Helpers.Installers
+  href: Qomicex.html
+  name: Qomicex.Core.Modules.Helpers.Installers
+  nameWithType: Qomicex.Core.Modules.Helpers.Installers
+  fullName: Qomicex.Core.Modules.Helpers.Installers
+  spec.csharp:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers
+    name: Installers
+    href: Qomicex.Core.Modules.Helpers.Installers.html
+  spec.vb:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers
+    name: Installers
+    href: Qomicex.Core.Modules.Helpers.Installers.html
+- uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+  commentId: T:Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+  parent: Qomicex.Core.Modules.Helpers.Installers
+  href: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.html
+  name: InstallerBase.InstallType
+  nameWithType: InstallerBase.InstallType
+  fullName: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase
+    name: InstallerBase
+    href: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+    name: InstallType
+    href: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase
+    name: InstallerBase
+    href: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType
+    name: InstallType
+    href: Qomicex.Core.Modules.Helpers.Installers.InstallerBase.InstallType.html

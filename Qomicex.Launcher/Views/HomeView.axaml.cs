@@ -20,7 +20,7 @@ public partial class HomeView : UserControl
     private async void Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
         var analyzer = new MinecraftLogAnalyzer();
-        var result = await analyzer.AnalyzeAsync(@"E:\Download\latest.log");
+        var result = await analyzer.AnalyzeAsync(@"M:\Downloads\wUvczmC.txt");
 
         // 使用规范表格风格输出（推荐：清晰、对齐、一目了然）
         PrintResult(result);  // 直接调用已有的 PrintResult 方法（用 Debug.WriteLine 替换 Console）

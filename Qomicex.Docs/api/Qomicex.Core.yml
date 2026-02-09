@@ -1,0 +1,321 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core
+  commentId: N:Qomicex.Core
+  id: Qomicex.Core
+  children:
+  - Qomicex.Core.Class1
+  - Qomicex.Core.DataModules
+  - Qomicex.Core.DataModules.DataDetails
+  - Qomicex.Core.DataModules.DataDetails.Account
+  - Qomicex.Core.DataModules.DataDetails.Java
+  - Qomicex.Core.DataModules.DataDetails.Launcher
+  - Qomicex.Core.DataModules.DataDetails.Launcher.WindowSize
+  - Qomicex.Core.DataModules.DataDetails.Version
+  - Qomicex.Core.DataModules.State
+  - Qomicex.Core.DataModules.State.StateCode
+  - Qomicex.Core.DataModules.SystemInfo
+  langs:
+  - csharp
+  - vb
+  name: Qomicex.Core
+  nameWithType: Qomicex.Core
+  fullName: Qomicex.Core
+  type: Namespace
+  assemblies:
+  - Qomicex.Core
+references:
+- uid: Qomicex.Core.Class1
+  commentId: T:Qomicex.Core.Class1
+  href: Qomicex.Core.Class1.html
+  name: Class1
+  nameWithType: Class1
+  fullName: Qomicex.Core.Class1
+- uid: Qomicex.Core.DataModules
+  commentId: T:Qomicex.Core.DataModules
+  href: Qomicex.Core.DataModules.html
+  name: DataModules
+  nameWithType: DataModules
+  fullName: Qomicex.Core.DataModules
+- uid: Qomicex.Core.DataModules.DataDetails
+  commentId: T:Qomicex.Core.DataModules.DataDetails
+  href: Qomicex.Core.DataModules.html
+  name: DataModules.DataDetails
+  nameWithType: DataModules.DataDetails
+  fullName: Qomicex.Core.DataModules.DataDetails
+  spec.csharp:
+  - uid: Qomicex.Core.DataModules
+    name: DataModules
+    href: Qomicex.Core.DataModules.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails
+    name: DataDetails
+    href: Qomicex.Core.DataModules.DataDetails.html
+  spec.vb:
+  - uid: Qomicex.Core.DataModules
+    name: DataModules
+    href: Qomicex.Core.DataModules.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails
+    name: DataDetails
+    href: Qomicex.Core.DataModules.DataDetails.html
+- uid: Qomicex.Core.DataModules.DataDetails.Account
+  commentId: T:Qomicex.Core.DataModules.DataDetails.Account
+  parent: Qomicex.Core
+  href: Qomicex.Core.DataModules.html
+  name: DataModules.DataDetails.Account
+  nameWithType: DataModules.DataDetails.Account
+  fullName: Qomicex.Core.DataModules.DataDetails.Account
+  spec.csharp:
+  - uid: Qomicex.Core.DataModules
+    name: DataModules
+    href: Qomicex.Core.DataModules.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails
+    name: DataDetails
+    href: Qomicex.Core.DataModules.DataDetails.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails.Account
+    name: Account
+    href: Qomicex.Core.DataModules.DataDetails.Account.html
+  spec.vb:
+  - uid: Qomicex.Core.DataModules
+    name: DataModules
+    href: Qomicex.Core.DataModules.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails
+    name: DataDetails
+    href: Qomicex.Core.DataModules.DataDetails.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails.Account
+    name: Account
+    href: Qomicex.Core.DataModules.DataDetails.Account.html
+- uid: Qomicex.Core.DataModules.DataDetails.Java
+  commentId: T:Qomicex.Core.DataModules.DataDetails.Java
+  parent: Qomicex.Core
+  href: Qomicex.Core.DataModules.html
+  name: DataModules.DataDetails.Java
+  nameWithType: DataModules.DataDetails.Java
+  fullName: Qomicex.Core.DataModules.DataDetails.Java
+  spec.csharp:
+  - uid: Qomicex.Core.DataModules
+    name: DataModules
+    href: Qomicex.Core.DataModules.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails
+    name: DataDetails
+    href: Qomicex.Core.DataModules.DataDetails.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails.Java
+    name: Java
+    href: Qomicex.Core.DataModules.DataDetails.Java.html
+  spec.vb:
+  - uid: Qomicex.Core.DataModules
+    name: DataModules
+    href: Qomicex.Core.DataModules.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails
+    name: DataDetails
+    href: Qomicex.Core.DataModules.DataDetails.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails.Java
+    name: Java
+    href: Qomicex.Core.DataModules.DataDetails.Java.html
+- uid: Qomicex.Core.DataModules.DataDetails.Launcher
+  commentId: T:Qomicex.Core.DataModules.DataDetails.Launcher
+  parent: Qomicex.Core
+  href: Qomicex.Core.DataModules.html
+  name: DataModules.DataDetails.Launcher
+  nameWithType: DataModules.DataDetails.Launcher
+  fullName: Qomicex.Core.DataModules.DataDetails.Launcher
+  spec.csharp:
+  - uid: Qomicex.Core.DataModules
+    name: DataModules
+    href: Qomicex.Core.DataModules.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails
+    name: DataDetails
+    href: Qomicex.Core.DataModules.DataDetails.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails.Launcher
+    name: Launcher
+    href: Qomicex.Core.DataModules.DataDetails.Launcher.html
+  spec.vb:
+  - uid: Qomicex.Core.DataModules
+    name: DataModules
+    href: Qomicex.Core.DataModules.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails
+    name: DataDetails
+    href: Qomicex.Core.DataModules.DataDetails.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails.Launcher
+    name: Launcher
+    href: Qomicex.Core.DataModules.DataDetails.Launcher.html
+- uid: Qomicex.Core.DataModules.DataDetails.Launcher.WindowSize
+  commentId: T:Qomicex.Core.DataModules.DataDetails.Launcher.WindowSize
+  href: Qomicex.Core.DataModules.html
+  name: DataModules.DataDetails.Launcher.WindowSize
+  nameWithType: DataModules.DataDetails.Launcher.WindowSize
+  fullName: Qomicex.Core.DataModules.DataDetails.Launcher.WindowSize
+  spec.csharp:
+  - uid: Qomicex.Core.DataModules
+    name: DataModules
+    href: Qomicex.Core.DataModules.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails
+    name: DataDetails
+    href: Qomicex.Core.DataModules.DataDetails.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails.Launcher
+    name: Launcher
+    href: Qomicex.Core.DataModules.DataDetails.Launcher.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails.Launcher.WindowSize
+    name: WindowSize
+    href: Qomicex.Core.DataModules.DataDetails.Launcher.WindowSize.html
+  spec.vb:
+  - uid: Qomicex.Core.DataModules
+    name: DataModules
+    href: Qomicex.Core.DataModules.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails
+    name: DataDetails
+    href: Qomicex.Core.DataModules.DataDetails.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails.Launcher
+    name: Launcher
+    href: Qomicex.Core.DataModules.DataDetails.Launcher.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails.Launcher.WindowSize
+    name: WindowSize
+    href: Qomicex.Core.DataModules.DataDetails.Launcher.WindowSize.html
+- uid: Qomicex.Core.DataModules.DataDetails.Version
+  commentId: T:Qomicex.Core.DataModules.DataDetails.Version
+  href: Qomicex.Core.DataModules.html
+  name: DataModules.DataDetails.Version
+  nameWithType: DataModules.DataDetails.Version
+  fullName: Qomicex.Core.DataModules.DataDetails.Version
+  spec.csharp:
+  - uid: Qomicex.Core.DataModules
+    name: DataModules
+    href: Qomicex.Core.DataModules.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails
+    name: DataDetails
+    href: Qomicex.Core.DataModules.DataDetails.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails.Version
+    name: Version
+    href: Qomicex.Core.DataModules.DataDetails.Version.html
+  spec.vb:
+  - uid: Qomicex.Core.DataModules
+    name: DataModules
+    href: Qomicex.Core.DataModules.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails
+    name: DataDetails
+    href: Qomicex.Core.DataModules.DataDetails.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.DataDetails.Version
+    name: Version
+    href: Qomicex.Core.DataModules.DataDetails.Version.html
+- uid: Qomicex.Core.DataModules.State
+  commentId: T:Qomicex.Core.DataModules.State
+  parent: Qomicex.Core
+  href: Qomicex.Core.DataModules.html
+  name: DataModules.State
+  nameWithType: DataModules.State
+  fullName: Qomicex.Core.DataModules.State
+  spec.csharp:
+  - uid: Qomicex.Core.DataModules
+    name: DataModules
+    href: Qomicex.Core.DataModules.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.State
+    name: State
+    href: Qomicex.Core.DataModules.State.html
+  spec.vb:
+  - uid: Qomicex.Core.DataModules
+    name: DataModules
+    href: Qomicex.Core.DataModules.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.State
+    name: State
+    href: Qomicex.Core.DataModules.State.html
+- uid: Qomicex.Core.DataModules.State.StateCode
+  commentId: T:Qomicex.Core.DataModules.State.StateCode
+  parent: Qomicex.Core
+  href: Qomicex.Core.DataModules.html
+  name: DataModules.State.StateCode
+  nameWithType: DataModules.State.StateCode
+  fullName: Qomicex.Core.DataModules.State.StateCode
+  spec.csharp:
+  - uid: Qomicex.Core.DataModules
+    name: DataModules
+    href: Qomicex.Core.DataModules.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.State
+    name: State
+    href: Qomicex.Core.DataModules.State.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.State.StateCode
+    name: StateCode
+    href: Qomicex.Core.DataModules.State.StateCode.html
+  spec.vb:
+  - uid: Qomicex.Core.DataModules
+    name: DataModules
+    href: Qomicex.Core.DataModules.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.State
+    name: State
+    href: Qomicex.Core.DataModules.State.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.State.StateCode
+    name: StateCode
+    href: Qomicex.Core.DataModules.State.StateCode.html
+- uid: Qomicex.Core.DataModules.SystemInfo
+  commentId: T:Qomicex.Core.DataModules.SystemInfo
+  parent: Qomicex.Core
+  href: Qomicex.Core.DataModules.html
+  name: DataModules.SystemInfo
+  nameWithType: DataModules.SystemInfo
+  fullName: Qomicex.Core.DataModules.SystemInfo
+  spec.csharp:
+  - uid: Qomicex.Core.DataModules
+    name: DataModules
+    href: Qomicex.Core.DataModules.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.SystemInfo
+    name: SystemInfo
+    href: Qomicex.Core.DataModules.SystemInfo.html
+  spec.vb:
+  - uid: Qomicex.Core.DataModules
+    name: DataModules
+    href: Qomicex.Core.DataModules.html
+  - name: .
+  - uid: Qomicex.Core.DataModules.SystemInfo
+    name: SystemInfo
+    href: Qomicex.Core.DataModules.SystemInfo.html
+- uid: Qomicex.Core
+  commentId: N:Qomicex.Core
+  href: Qomicex.html
+  name: Qomicex.Core
+  nameWithType: Qomicex.Core
+  fullName: Qomicex.Core
+  spec.csharp:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  spec.vb:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html

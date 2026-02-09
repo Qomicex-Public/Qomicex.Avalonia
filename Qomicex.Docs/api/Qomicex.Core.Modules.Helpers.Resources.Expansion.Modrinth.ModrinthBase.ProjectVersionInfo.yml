@@ -1,0 +1,1129 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo
+  id: ModrinthBase.ProjectVersionInfo
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  children:
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Changelog
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.DependenciesInfos
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.DownloadCount
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Files
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.GameVersionIds
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Id
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Loaders
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Name
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.ProjectId
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.PublishedAt
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.VersionNumber
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.VersionType
+  langs:
+  - csharp
+  - vb
+  name: ModrinthBase.ProjectVersionInfo
+  nameWithType: ModrinthBase.ProjectVersionInfo
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo
+  type: Class
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: ProjectVersionInfo
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 582
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: public class ModrinthBase.ProjectVersionInfo
+    content.vb: Public Class ModrinthBase.ProjectVersionInfo
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.GameVersionIds
+  commentId: P:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.GameVersionIds
+  id: GameVersionIds
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo
+  langs:
+  - csharp
+  - vb
+  name: GameVersionIds
+  nameWithType: ModrinthBase.ProjectVersionInfo.GameVersionIds
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.GameVersionIds
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: GameVersionIds
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 584
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: >-
+      [JsonProperty("game_versions")]
+
+      public List<string> GameVersionIds { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.List{System.String}
+    content.vb: >-
+      <JsonProperty("game_versions")>
+
+      Public Property GameVersionIds As List(Of String)
+  overload: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.GameVersionIds*
+  attributes:
+  - type: Newtonsoft.Json.JsonPropertyAttribute
+    ctor: Newtonsoft.Json.JsonPropertyAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: game_versions
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Loaders
+  commentId: P:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Loaders
+  id: Loaders
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo
+  langs:
+  - csharp
+  - vb
+  name: Loaders
+  nameWithType: ModrinthBase.ProjectVersionInfo.Loaders
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Loaders
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Loaders
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 587
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: >-
+      [JsonProperty("loaders")]
+
+      public List<string> Loaders { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.List{System.String}
+    content.vb: >-
+      <JsonProperty("loaders")>
+
+      Public Property Loaders As List(Of String)
+  overload: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Loaders*
+  attributes:
+  - type: Newtonsoft.Json.JsonPropertyAttribute
+    ctor: Newtonsoft.Json.JsonPropertyAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: loaders
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Id
+  commentId: P:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Id
+  id: Id
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo
+  langs:
+  - csharp
+  - vb
+  name: Id
+  nameWithType: ModrinthBase.ProjectVersionInfo.Id
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Id
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Id
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 590
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: >-
+      [JsonProperty("id")]
+
+      public string Id { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: >-
+      <JsonProperty("id")>
+
+      Public Property Id As String
+  overload: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Id*
+  attributes:
+  - type: Newtonsoft.Json.JsonPropertyAttribute
+    ctor: Newtonsoft.Json.JsonPropertyAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: id
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.ProjectId
+  commentId: P:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.ProjectId
+  id: ProjectId
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo
+  langs:
+  - csharp
+  - vb
+  name: ProjectId
+  nameWithType: ModrinthBase.ProjectVersionInfo.ProjectId
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.ProjectId
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: ProjectId
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 593
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: >-
+      [JsonProperty("project_id")]
+
+      public string ProjectId { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: >-
+      <JsonProperty("project_id")>
+
+      Public Property ProjectId As String
+  overload: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.ProjectId*
+  attributes:
+  - type: Newtonsoft.Json.JsonPropertyAttribute
+    ctor: Newtonsoft.Json.JsonPropertyAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: project_id
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Name
+  commentId: P:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Name
+  id: Name
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo
+  langs:
+  - csharp
+  - vb
+  name: Name
+  nameWithType: ModrinthBase.ProjectVersionInfo.Name
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Name
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Name
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 596
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: >-
+      [JsonProperty("name")]
+
+      public string Name { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: >-
+      <JsonProperty("name")>
+
+      Public Property Name As String
+  overload: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Name*
+  attributes:
+  - type: Newtonsoft.Json.JsonPropertyAttribute
+    ctor: Newtonsoft.Json.JsonPropertyAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: name
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.VersionNumber
+  commentId: P:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.VersionNumber
+  id: VersionNumber
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo
+  langs:
+  - csharp
+  - vb
+  name: VersionNumber
+  nameWithType: ModrinthBase.ProjectVersionInfo.VersionNumber
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.VersionNumber
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: VersionNumber
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 599
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: >-
+      [JsonProperty("version_number")]
+
+      public string VersionNumber { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: >-
+      <JsonProperty("version_number")>
+
+      Public Property VersionNumber As String
+  overload: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.VersionNumber*
+  attributes:
+  - type: Newtonsoft.Json.JsonPropertyAttribute
+    ctor: Newtonsoft.Json.JsonPropertyAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: version_number
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Changelog
+  commentId: P:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Changelog
+  id: Changelog
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo
+  langs:
+  - csharp
+  - vb
+  name: Changelog
+  nameWithType: ModrinthBase.ProjectVersionInfo.Changelog
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Changelog
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Changelog
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 602
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: >-
+      [JsonProperty("changelog")]
+
+      public string Changelog { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: >-
+      <JsonProperty("changelog")>
+
+      Public Property Changelog As String
+  overload: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Changelog*
+  attributes:
+  - type: Newtonsoft.Json.JsonPropertyAttribute
+    ctor: Newtonsoft.Json.JsonPropertyAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: changelog
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.PublishedAt
+  commentId: P:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.PublishedAt
+  id: PublishedAt
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo
+  langs:
+  - csharp
+  - vb
+  name: PublishedAt
+  nameWithType: ModrinthBase.ProjectVersionInfo.PublishedAt
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.PublishedAt
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: PublishedAt
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 605
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: >-
+      [JsonProperty("date_published")]
+
+      public DateTime PublishedAt { get; set; }
+    parameters: []
+    return:
+      type: System.DateTime
+    content.vb: >-
+      <JsonProperty("date_published")>
+
+      Public Property PublishedAt As Date
+  overload: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.PublishedAt*
+  attributes:
+  - type: Newtonsoft.Json.JsonPropertyAttribute
+    ctor: Newtonsoft.Json.JsonPropertyAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: date_published
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.DownloadCount
+  commentId: P:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.DownloadCount
+  id: DownloadCount
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo
+  langs:
+  - csharp
+  - vb
+  name: DownloadCount
+  nameWithType: ModrinthBase.ProjectVersionInfo.DownloadCount
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.DownloadCount
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: DownloadCount
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 608
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: >-
+      [JsonProperty("downloads")]
+
+      public int DownloadCount { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: >-
+      <JsonProperty("downloads")>
+
+      Public Property DownloadCount As Integer
+  overload: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.DownloadCount*
+  attributes:
+  - type: Newtonsoft.Json.JsonPropertyAttribute
+    ctor: Newtonsoft.Json.JsonPropertyAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: downloads
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.VersionType
+  commentId: P:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.VersionType
+  id: VersionType
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo
+  langs:
+  - csharp
+  - vb
+  name: VersionType
+  nameWithType: ModrinthBase.ProjectVersionInfo.VersionType
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.VersionType
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: VersionType
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 611
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: >-
+      [JsonProperty("version_type")]
+
+      public string VersionType { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: >-
+      <JsonProperty("version_type")>
+
+      Public Property VersionType As String
+  overload: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.VersionType*
+  attributes:
+  - type: Newtonsoft.Json.JsonPropertyAttribute
+    ctor: Newtonsoft.Json.JsonPropertyAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: version_type
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Files
+  commentId: P:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Files
+  id: Files
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo
+  langs:
+  - csharp
+  - vb
+  name: Files
+  nameWithType: ModrinthBase.ProjectVersionInfo.Files
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Files
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Files
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 614
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: >-
+      [JsonProperty("files")]
+
+      public List<ModrinthBase.VersionFileInfo> Files { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.List{Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.VersionFileInfo}
+    content.vb: >-
+      <JsonProperty("files")>
+
+      Public Property Files As List(Of ModrinthBase.VersionFileInfo)
+  overload: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Files*
+  attributes:
+  - type: Newtonsoft.Json.JsonPropertyAttribute
+    ctor: Newtonsoft.Json.JsonPropertyAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: files
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.DependenciesInfos
+  commentId: P:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.DependenciesInfos
+  id: DependenciesInfos
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo
+  langs:
+  - csharp
+  - vb
+  name: DependenciesInfos
+  nameWithType: ModrinthBase.ProjectVersionInfo.DependenciesInfos
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.DependenciesInfos
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: DependenciesInfos
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/Modrinth/ModrinthBase.cs
+    startLine: 617
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  syntax:
+    content: >-
+      [JsonProperty("dependencies")]
+
+      public List<ModrinthBase.DependenciesInfo> DependenciesInfos { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.List{Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.DependenciesInfo}
+    content.vb: >-
+      <JsonProperty("dependencies")>
+
+      Public Property DependenciesInfos As List(Of ModrinthBase.DependenciesInfo)
+  overload: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.DependenciesInfos*
+  attributes:
+  - type: Newtonsoft.Json.JsonPropertyAttribute
+    ctor: Newtonsoft.Json.JsonPropertyAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: dependencies
+references:
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  commentId: N:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  href: Qomicex.html
+  name: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  nameWithType: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+  spec.csharp:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources
+    name: Resources
+    href: Qomicex.Core.Modules.Helpers.Resources.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion
+    name: Expansion
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+    name: Modrinth
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.html
+  spec.vb:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources
+    name: Resources
+    href: Qomicex.Core.Modules.Helpers.Resources.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion
+    name: Expansion
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
+    name: Modrinth
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.GameVersionIds*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.GameVersionIds
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.html#Qomicex_Core_Modules_Helpers_Resources_Expansion_Modrinth_ModrinthBase_ProjectVersionInfo_GameVersionIds
+  name: GameVersionIds
+  nameWithType: ModrinthBase.ProjectVersionInfo.GameVersionIds
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.GameVersionIds
+- uid: System.Collections.Generic.List{System.String}
+  commentId: T:System.Collections.Generic.List{System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<string>
+  nameWithType: List<string>
+  fullName: System.Collections.Generic.List<string>
+  nameWithType.vb: List(Of String)
+  fullName.vb: System.Collections.Generic.List(Of String)
+  name.vb: List(Of String)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Loaders*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Loaders
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.html#Qomicex_Core_Modules_Helpers_Resources_Expansion_Modrinth_ModrinthBase_ProjectVersionInfo_Loaders
+  name: Loaders
+  nameWithType: ModrinthBase.ProjectVersionInfo.Loaders
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Loaders
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Id*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Id
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.html#Qomicex_Core_Modules_Helpers_Resources_Expansion_Modrinth_ModrinthBase_ProjectVersionInfo_Id
+  name: Id
+  nameWithType: ModrinthBase.ProjectVersionInfo.Id
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Id
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.ProjectId*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.ProjectId
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.html#Qomicex_Core_Modules_Helpers_Resources_Expansion_Modrinth_ModrinthBase_ProjectVersionInfo_ProjectId
+  name: ProjectId
+  nameWithType: ModrinthBase.ProjectVersionInfo.ProjectId
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.ProjectId
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Name*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Name
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.html#Qomicex_Core_Modules_Helpers_Resources_Expansion_Modrinth_ModrinthBase_ProjectVersionInfo_Name
+  name: Name
+  nameWithType: ModrinthBase.ProjectVersionInfo.Name
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Name
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.VersionNumber*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.VersionNumber
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.html#Qomicex_Core_Modules_Helpers_Resources_Expansion_Modrinth_ModrinthBase_ProjectVersionInfo_VersionNumber
+  name: VersionNumber
+  nameWithType: ModrinthBase.ProjectVersionInfo.VersionNumber
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.VersionNumber
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Changelog*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Changelog
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.html#Qomicex_Core_Modules_Helpers_Resources_Expansion_Modrinth_ModrinthBase_ProjectVersionInfo_Changelog
+  name: Changelog
+  nameWithType: ModrinthBase.ProjectVersionInfo.Changelog
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Changelog
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.PublishedAt*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.PublishedAt
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.html#Qomicex_Core_Modules_Helpers_Resources_Expansion_Modrinth_ModrinthBase_ProjectVersionInfo_PublishedAt
+  name: PublishedAt
+  nameWithType: ModrinthBase.ProjectVersionInfo.PublishedAt
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.PublishedAt
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.DownloadCount*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.DownloadCount
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.html#Qomicex_Core_Modules_Helpers_Resources_Expansion_Modrinth_ModrinthBase_ProjectVersionInfo_DownloadCount
+  name: DownloadCount
+  nameWithType: ModrinthBase.ProjectVersionInfo.DownloadCount
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.DownloadCount
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.VersionType*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.VersionType
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.html#Qomicex_Core_Modules_Helpers_Resources_Expansion_Modrinth_ModrinthBase_ProjectVersionInfo_VersionType
+  name: VersionType
+  nameWithType: ModrinthBase.ProjectVersionInfo.VersionType
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.VersionType
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Files*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Files
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.html#Qomicex_Core_Modules_Helpers_Resources_Expansion_Modrinth_ModrinthBase_ProjectVersionInfo_Files
+  name: Files
+  nameWithType: ModrinthBase.ProjectVersionInfo.Files
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.Files
+- uid: System.Collections.Generic.List{Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.VersionFileInfo}
+  commentId: T:System.Collections.Generic.List{Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.VersionFileInfo}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<ModrinthBase.VersionFileInfo>
+  nameWithType: List<ModrinthBase.VersionFileInfo>
+  fullName: System.Collections.Generic.List<Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.VersionFileInfo>
+  nameWithType.vb: List(Of ModrinthBase.VersionFileInfo)
+  fullName.vb: System.Collections.Generic.List(Of Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.VersionFileInfo)
+  name.vb: List(Of ModrinthBase.VersionFileInfo)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase
+    name: ModrinthBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.VersionFileInfo
+    name: VersionFileInfo
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.VersionFileInfo.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase
+    name: ModrinthBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.VersionFileInfo
+    name: VersionFileInfo
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.VersionFileInfo.html
+  - name: )
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.DependenciesInfos*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.DependenciesInfos
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.html#Qomicex_Core_Modules_Helpers_Resources_Expansion_Modrinth_ModrinthBase_ProjectVersionInfo_DependenciesInfos
+  name: DependenciesInfos
+  nameWithType: ModrinthBase.ProjectVersionInfo.DependenciesInfos
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.ProjectVersionInfo.DependenciesInfos
+- uid: System.Collections.Generic.List{Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.DependenciesInfo}
+  commentId: T:System.Collections.Generic.List{Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.DependenciesInfo}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<ModrinthBase.DependenciesInfo>
+  nameWithType: List<ModrinthBase.DependenciesInfo>
+  fullName: System.Collections.Generic.List<Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.DependenciesInfo>
+  nameWithType.vb: List(Of ModrinthBase.DependenciesInfo)
+  fullName.vb: System.Collections.Generic.List(Of Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.DependenciesInfo)
+  name.vb: List(Of ModrinthBase.DependenciesInfo)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase
+    name: ModrinthBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.DependenciesInfo
+    name: DependenciesInfo
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.DependenciesInfo.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase
+    name: ModrinthBase
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.DependenciesInfo
+    name: DependenciesInfo
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth.ModrinthBase.DependenciesInfo.html
+  - name: )

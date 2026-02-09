@@ -1,0 +1,987 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult
+  commentId: T:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult
+  id: LogAnalysisResult
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  children:
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.AnalysisTime
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.CrashTime
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.ErrorMessage
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.FilePath
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.IsGameCrashed
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.IsSuccess
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.Issues
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.LoadedMods
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.MinecraftVersion
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.ModLoader
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.RawLogExcerpt
+  - Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.StackTrace
+  langs:
+  - csharp
+  - vb
+  name: LogAnalysisResult
+  nameWithType: LogAnalysisResult
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult
+  type: Class
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: LogAnalysisResult
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+    startLine: 8
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 日志分析结果
+  example: []
+  syntax:
+    content: public class LogAnalysisResult
+    content.vb: Public Class LogAnalysisResult
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.FilePath
+  commentId: P:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.FilePath
+  id: FilePath
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult
+  langs:
+  - csharp
+  - vb
+  name: FilePath
+  nameWithType: LogAnalysisResult.FilePath
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.FilePath
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: FilePath
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+    startLine: 11
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 分析的文件路径
+  example: []
+  syntax:
+    content: public string FilePath { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property FilePath As String
+  overload: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.FilePath*
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.AnalysisTime
+  commentId: P:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.AnalysisTime
+  id: AnalysisTime
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult
+  langs:
+  - csharp
+  - vb
+  name: AnalysisTime
+  nameWithType: LogAnalysisResult.AnalysisTime
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.AnalysisTime
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: AnalysisTime
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+    startLine: 14
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 分析执行时间
+  example: []
+  syntax:
+    content: public DateTime AnalysisTime { get; set; }
+    parameters: []
+    return:
+      type: System.DateTime
+    content.vb: Public Property AnalysisTime As Date
+  overload: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.AnalysisTime*
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.CrashTime
+  commentId: P:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.CrashTime
+  id: CrashTime
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult
+  langs:
+  - csharp
+  - vb
+  name: CrashTime
+  nameWithType: LogAnalysisResult.CrashTime
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.CrashTime
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: CrashTime
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+    startLine: 17
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 崩溃发生时间（从文件名或日志内容提取）
+  example: []
+  syntax:
+    content: public DateTime CrashTime { get; set; }
+    parameters: []
+    return:
+      type: System.DateTime
+    content.vb: Public Property CrashTime As Date
+  overload: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.CrashTime*
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.MinecraftVersion
+  commentId: P:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.MinecraftVersion
+  id: MinecraftVersion
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult
+  langs:
+  - csharp
+  - vb
+  name: MinecraftVersion
+  nameWithType: LogAnalysisResult.MinecraftVersion
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.MinecraftVersion
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: MinecraftVersion
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+    startLine: 20
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: Minecraft版本
+  example: []
+  syntax:
+    content: public string MinecraftVersion { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property MinecraftVersion As String
+  overload: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.MinecraftVersion*
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.ModLoader
+  commentId: P:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.ModLoader
+  id: ModLoader
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult
+  langs:
+  - csharp
+  - vb
+  name: ModLoader
+  nameWithType: LogAnalysisResult.ModLoader
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.ModLoader
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: ModLoader
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+    startLine: 23
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: Mod加载器类型（Forge/Fabric/Quilt等）
+  example: []
+  syntax:
+    content: public string ModLoader { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property ModLoader As String
+  overload: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.ModLoader*
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.Issues
+  commentId: P:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.Issues
+  id: Issues
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult
+  langs:
+  - csharp
+  - vb
+  name: Issues
+  nameWithType: LogAnalysisResult.Issues
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.Issues
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Issues
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+    startLine: 26
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 检测到的问题列表
+  example: []
+  syntax:
+    content: public List<DetectedIssue> Issues { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.List{Qomicex.Core.Modules.Helpers.LogAnalysis.Models.DetectedIssue}
+    content.vb: Public Property Issues As List(Of DetectedIssue)
+  overload: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.Issues*
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.LoadedMods
+  commentId: P:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.LoadedMods
+  id: LoadedMods
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult
+  langs:
+  - csharp
+  - vb
+  name: LoadedMods
+  nameWithType: LogAnalysisResult.LoadedMods
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.LoadedMods
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: LoadedMods
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+    startLine: 29
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 加载的Mod列表
+  example: []
+  syntax:
+    content: public List<ModInfo> LoadedMods { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.List{Qomicex.Core.Modules.Helpers.LogAnalysis.Models.ModInfo}
+    content.vb: Public Property LoadedMods As List(Of ModInfo)
+  overload: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.LoadedMods*
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.StackTrace
+  commentId: P:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.StackTrace
+  id: StackTrace
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult
+  langs:
+  - csharp
+  - vb
+  name: StackTrace
+  nameWithType: LogAnalysisResult.StackTrace
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.StackTrace
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: StackTrace
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+    startLine: 32
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 异常堆栈追踪
+  example: []
+  syntax:
+    content: public List<string> StackTrace { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.List{System.String}
+    content.vb: Public Property StackTrace As List(Of String)
+  overload: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.StackTrace*
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.RawLogExcerpt
+  commentId: P:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.RawLogExcerpt
+  id: RawLogExcerpt
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult
+  langs:
+  - csharp
+  - vb
+  name: RawLogExcerpt
+  nameWithType: LogAnalysisResult.RawLogExcerpt
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.RawLogExcerpt
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: RawLogExcerpt
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+    startLine: 35
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 原始日志摘录（前100行关键内容）
+  example: []
+  syntax:
+    content: public string RawLogExcerpt { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property RawLogExcerpt As String
+  overload: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.RawLogExcerpt*
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.IsGameCrashed
+  commentId: P:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.IsGameCrashed
+  id: IsGameCrashed
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult
+  langs:
+  - csharp
+  - vb
+  name: IsGameCrashed
+  nameWithType: LogAnalysisResult.IsGameCrashed
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.IsGameCrashed
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: IsGameCrashed
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+    startLine: 38
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 是否检测到游戏崩溃
+  example: []
+  syntax:
+    content: public bool IsGameCrashed { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property IsGameCrashed As Boolean
+  overload: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.IsGameCrashed*
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.IsSuccess
+  commentId: P:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.IsSuccess
+  id: IsSuccess
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult
+  langs:
+  - csharp
+  - vb
+  name: IsSuccess
+  nameWithType: LogAnalysisResult.IsSuccess
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.IsSuccess
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: IsSuccess
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+    startLine: 41
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 分析是否成功完成
+  example: []
+  syntax:
+    content: public bool IsSuccess { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property IsSuccess As Boolean
+  overload: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.IsSuccess*
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.ErrorMessage
+  commentId: P:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.ErrorMessage
+  id: ErrorMessage
+  parent: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult
+  langs:
+  - csharp
+  - vb
+  name: ErrorMessage
+  nameWithType: LogAnalysisResult.ErrorMessage
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.ErrorMessage
+  type: Property
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: ErrorMessage
+    path: ../Qomicex.Core/Modules/Helpers/LogAnalysis/Models/LogAnalysisResult.cs
+    startLine: 44
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  summary: 分析过程中的错误信息
+  example: []
+  syntax:
+    content: public string ErrorMessage { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property ErrorMessage As String
+  overload: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.ErrorMessage*
+references:
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  commentId: N:Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  href: Qomicex.html
+  name: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  nameWithType: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+  spec.csharp:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis
+    name: LogAnalysis
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+    name: Models
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.html
+  spec.vb:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis
+    name: LogAnalysis
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models
+    name: Models
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.FilePath*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.FilePath
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.html#Qomicex_Core_Modules_Helpers_LogAnalysis_Models_LogAnalysisResult_FilePath
+  name: FilePath
+  nameWithType: LogAnalysisResult.FilePath
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.FilePath
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.AnalysisTime*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.AnalysisTime
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.html#Qomicex_Core_Modules_Helpers_LogAnalysis_Models_LogAnalysisResult_AnalysisTime
+  name: AnalysisTime
+  nameWithType: LogAnalysisResult.AnalysisTime
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.AnalysisTime
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.CrashTime*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.CrashTime
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.html#Qomicex_Core_Modules_Helpers_LogAnalysis_Models_LogAnalysisResult_CrashTime
+  name: CrashTime
+  nameWithType: LogAnalysisResult.CrashTime
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.CrashTime
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.MinecraftVersion*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.MinecraftVersion
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.html#Qomicex_Core_Modules_Helpers_LogAnalysis_Models_LogAnalysisResult_MinecraftVersion
+  name: MinecraftVersion
+  nameWithType: LogAnalysisResult.MinecraftVersion
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.MinecraftVersion
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.ModLoader*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.ModLoader
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.html#Qomicex_Core_Modules_Helpers_LogAnalysis_Models_LogAnalysisResult_ModLoader
+  name: ModLoader
+  nameWithType: LogAnalysisResult.ModLoader
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.ModLoader
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.Issues*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.Issues
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.html#Qomicex_Core_Modules_Helpers_LogAnalysis_Models_LogAnalysisResult_Issues
+  name: Issues
+  nameWithType: LogAnalysisResult.Issues
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.Issues
+- uid: System.Collections.Generic.List{Qomicex.Core.Modules.Helpers.LogAnalysis.Models.DetectedIssue}
+  commentId: T:System.Collections.Generic.List{Qomicex.Core.Modules.Helpers.LogAnalysis.Models.DetectedIssue}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<DetectedIssue>
+  nameWithType: List<DetectedIssue>
+  fullName: System.Collections.Generic.List<Qomicex.Core.Modules.Helpers.LogAnalysis.Models.DetectedIssue>
+  nameWithType.vb: List(Of DetectedIssue)
+  fullName.vb: System.Collections.Generic.List(Of Qomicex.Core.Modules.Helpers.LogAnalysis.Models.DetectedIssue)
+  name.vb: List(Of DetectedIssue)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.DetectedIssue
+    name: DetectedIssue
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.DetectedIssue.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.DetectedIssue
+    name: DetectedIssue
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.DetectedIssue.html
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.LoadedMods*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.LoadedMods
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.html#Qomicex_Core_Modules_Helpers_LogAnalysis_Models_LogAnalysisResult_LoadedMods
+  name: LoadedMods
+  nameWithType: LogAnalysisResult.LoadedMods
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.LoadedMods
+- uid: System.Collections.Generic.List{Qomicex.Core.Modules.Helpers.LogAnalysis.Models.ModInfo}
+  commentId: T:System.Collections.Generic.List{Qomicex.Core.Modules.Helpers.LogAnalysis.Models.ModInfo}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<ModInfo>
+  nameWithType: List<ModInfo>
+  fullName: System.Collections.Generic.List<Qomicex.Core.Modules.Helpers.LogAnalysis.Models.ModInfo>
+  nameWithType.vb: List(Of ModInfo)
+  fullName.vb: System.Collections.Generic.List(Of Qomicex.Core.Modules.Helpers.LogAnalysis.Models.ModInfo)
+  name.vb: List(Of ModInfo)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.ModInfo
+    name: ModInfo
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.ModInfo.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.ModInfo
+    name: ModInfo
+    href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.ModInfo.html
+  - name: )
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.StackTrace*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.StackTrace
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.html#Qomicex_Core_Modules_Helpers_LogAnalysis_Models_LogAnalysisResult_StackTrace
+  name: StackTrace
+  nameWithType: LogAnalysisResult.StackTrace
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.StackTrace
+- uid: System.Collections.Generic.List{System.String}
+  commentId: T:System.Collections.Generic.List{System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<string>
+  nameWithType: List<string>
+  fullName: System.Collections.Generic.List<string>
+  nameWithType.vb: List(Of String)
+  fullName.vb: System.Collections.Generic.List(Of String)
+  name.vb: List(Of String)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.RawLogExcerpt*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.RawLogExcerpt
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.html#Qomicex_Core_Modules_Helpers_LogAnalysis_Models_LogAnalysisResult_RawLogExcerpt
+  name: RawLogExcerpt
+  nameWithType: LogAnalysisResult.RawLogExcerpt
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.RawLogExcerpt
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.IsGameCrashed*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.IsGameCrashed
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.html#Qomicex_Core_Modules_Helpers_LogAnalysis_Models_LogAnalysisResult_IsGameCrashed
+  name: IsGameCrashed
+  nameWithType: LogAnalysisResult.IsGameCrashed
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.IsGameCrashed
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.IsSuccess*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.IsSuccess
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.html#Qomicex_Core_Modules_Helpers_LogAnalysis_Models_LogAnalysisResult_IsSuccess
+  name: IsSuccess
+  nameWithType: LogAnalysisResult.IsSuccess
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.IsSuccess
+- uid: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.ErrorMessage*
+  commentId: Overload:Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.ErrorMessage
+  href: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.html#Qomicex_Core_Modules_Helpers_LogAnalysis_Models_LogAnalysisResult_ErrorMessage
+  name: ErrorMessage
+  nameWithType: LogAnalysisResult.ErrorMessage
+  fullName: Qomicex.Core.Modules.Helpers.LogAnalysis.Models.LogAnalysisResult.ErrorMessage

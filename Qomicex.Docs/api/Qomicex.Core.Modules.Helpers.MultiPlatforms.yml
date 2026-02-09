@@ -1,0 +1,23 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core.Modules.Helpers.MultiPlatforms
+  commentId: N:Qomicex.Core.Modules.Helpers.MultiPlatforms
+  id: Qomicex.Core.Modules.Helpers.MultiPlatforms
+  children:
+  - Qomicex.Core.Modules.Helpers.MultiPlatforms.SystemMemoryHelper
+  langs:
+  - csharp
+  - vb
+  name: Qomicex.Core.Modules.Helpers.MultiPlatforms
+  nameWithType: Qomicex.Core.Modules.Helpers.MultiPlatforms
+  fullName: Qomicex.Core.Modules.Helpers.MultiPlatforms
+  type: Namespace
+  assemblies:
+  - Qomicex.Core
+references:
+- uid: Qomicex.Core.Modules.Helpers.MultiPlatforms.SystemMemoryHelper
+  commentId: T:Qomicex.Core.Modules.Helpers.MultiPlatforms.SystemMemoryHelper
+  href: Qomicex.Core.Modules.Helpers.MultiPlatforms.SystemMemoryHelper.html
+  name: SystemMemoryHelper
+  nameWithType: SystemMemoryHelper
+  fullName: Qomicex.Core.Modules.Helpers.MultiPlatforms.SystemMemoryHelper

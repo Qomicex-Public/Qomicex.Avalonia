@@ -1,0 +1,1383 @@
+### YamlMime:ManagedReference
+items:
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  id: Mods.Category
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  children:
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Addons
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.AdventureAndRpg
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.ApiAndLibrary
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.AppliedEnergistics2
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.ArmorAndToolsAndAndWeapons
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Automation
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Biomes
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.BloodMagic
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.BugFixes
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Buildcraft
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Cosmetic
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.CraftTweaker
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Create
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Dimensions
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Education
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Energy
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.EnergyAndFluidAndAndItemTransport
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Farming
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Food
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Forestry
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Galacticraft
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Genetics
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.IndustrialCraft
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.IntegratedDynamics
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Kubejs
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Magic
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.MapAndInformation
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Mcreator
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Miscellaneous
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Mobs
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.OresAndResources
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Performance
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.PlayerTransport
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Processing
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Redstone
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.ServerUtility
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Skyblock
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Storage
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Structures
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Technology
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.ThaumCraft
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.ThermalExpansion
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.TinkersConstruct
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.TwilightForest
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.TwitchIntegration
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.UtilityAndQol
+  - Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.WorldGen
+  langs:
+  - csharp
+  - vb
+  name: Mods.Category
+  nameWithType: Mods.Category
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  type: Enum
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Category
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 70
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: public enum Mods.Category
+    content.vb: Public Enum Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Food
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Food
+  id: Food
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Food
+  nameWithType: Mods.Category.Food
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Food
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Food
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 72
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Food = 436
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.OresAndResources
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.OresAndResources
+  id: OresAndResources
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: OresAndResources
+  nameWithType: Mods.Category.OresAndResources
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.OresAndResources
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: OresAndResources
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 73
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: OresAndResources = 408
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Miscellaneous
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Miscellaneous
+  id: Miscellaneous
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Miscellaneous
+  nameWithType: Mods.Category.Miscellaneous
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Miscellaneous
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Miscellaneous
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 74
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Miscellaneous = 425
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.ThermalExpansion
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.ThermalExpansion
+  id: ThermalExpansion
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: ThermalExpansion
+  nameWithType: Mods.Category.ThermalExpansion
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.ThermalExpansion
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: ThermalExpansion
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 75
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: ThermalExpansion = 427
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Cosmetic
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Cosmetic
+  id: Cosmetic
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Cosmetic
+  nameWithType: Mods.Category.Cosmetic
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Cosmetic
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Cosmetic
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 76
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Cosmetic = 424
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Education
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Education
+  id: Education
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Education
+  nameWithType: Mods.Category.Education
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Education
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Education
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 77
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Education = 5299
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Buildcraft
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Buildcraft
+  id: Buildcraft
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Buildcraft
+  nameWithType: Mods.Category.Buildcraft
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Buildcraft
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Buildcraft
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 78
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Buildcraft = 432
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Processing
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Processing
+  id: Processing
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Processing
+  nameWithType: Mods.Category.Processing
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Processing
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Processing
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 79
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Processing = 413
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.TinkersConstruct
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.TinkersConstruct
+  id: TinkersConstruct
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: TinkersConstruct
+  nameWithType: Mods.Category.TinkersConstruct
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.TinkersConstruct
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: TinkersConstruct
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 80
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: TinkersConstruct = 428
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.MapAndInformation
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.MapAndInformation
+  id: MapAndInformation
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: MapAndInformation
+  nameWithType: Mods.Category.MapAndInformation
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.MapAndInformation
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: MapAndInformation
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 81
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: MapAndInformation = 423
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.IndustrialCraft
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.IndustrialCraft
+  id: IndustrialCraft
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: IndustrialCraft
+  nameWithType: Mods.Category.IndustrialCraft
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.IndustrialCraft
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: IndustrialCraft
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 82
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: IndustrialCraft = 429
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Farming
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Farming
+  id: Farming
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Farming
+  nameWithType: Mods.Category.Farming
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Farming
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Farming
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 83
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Farming = 416
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Technology
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Technology
+  id: Technology
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Technology
+  nameWithType: Mods.Category.Technology
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Technology
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Technology
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 84
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Technology = 412
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Genetics
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Genetics
+  id: Genetics
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Genetics
+  nameWithType: Mods.Category.Genetics
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Genetics
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Genetics
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 85
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Genetics = 418
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Structures
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Structures
+  id: Structures
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Structures
+  nameWithType: Mods.Category.Structures
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Structures
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Structures
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 86
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Structures = 409
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Mobs
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Mobs
+  id: Mobs
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Mobs
+  nameWithType: Mods.Category.Mobs
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Mobs
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Mobs
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 87
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Mobs = 411
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Magic
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Magic
+  id: Magic
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Magic
+  nameWithType: Mods.Category.Magic
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Magic
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Magic
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 88
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Magic = 419
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Addons
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Addons
+  id: Addons
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Addons
+  nameWithType: Mods.Category.Addons
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Addons
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Addons
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 89
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Addons = 426
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Dimensions
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Dimensions
+  id: Dimensions
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Dimensions
+  nameWithType: Mods.Category.Dimensions
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Dimensions
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Dimensions
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 90
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Dimensions = 410
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.ArmorAndToolsAndAndWeapons
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.ArmorAndToolsAndAndWeapons
+  id: ArmorAndToolsAndAndWeapons
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: ArmorAndToolsAndAndWeapons
+  nameWithType: Mods.Category.ArmorAndToolsAndAndWeapons
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.ArmorAndToolsAndAndWeapons
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: ArmorAndToolsAndAndWeapons
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 91
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: ArmorAndToolsAndAndWeapons = 434
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.WorldGen
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.WorldGen
+  id: WorldGen
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: WorldGen
+  nameWithType: Mods.Category.WorldGen
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.WorldGen
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: WorldGen
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 92
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: WorldGen = 406
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.ServerUtility
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.ServerUtility
+  id: ServerUtility
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: ServerUtility
+  nameWithType: Mods.Category.ServerUtility
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.ServerUtility
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: ServerUtility
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 93
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: ServerUtility = 435
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.EnergyAndFluidAndAndItemTransport
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.EnergyAndFluidAndAndItemTransport
+  id: EnergyAndFluidAndAndItemTransport
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: EnergyAndFluidAndAndItemTransport
+  nameWithType: Mods.Category.EnergyAndFluidAndAndItemTransport
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.EnergyAndFluidAndAndItemTransport
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: EnergyAndFluidAndAndItemTransport
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 94
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: EnergyAndFluidAndAndItemTransport = 415
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.AppliedEnergistics2
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.AppliedEnergistics2
+  id: AppliedEnergistics2
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: AppliedEnergistics2
+  nameWithType: Mods.Category.AppliedEnergistics2
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.AppliedEnergistics2
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: AppliedEnergistics2
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 95
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: AppliedEnergistics2 = 4545
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.PlayerTransport
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.PlayerTransport
+  id: PlayerTransport
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: PlayerTransport
+  nameWithType: Mods.Category.PlayerTransport
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.PlayerTransport
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: PlayerTransport
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 96
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: PlayerTransport = 414
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Energy
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Energy
+  id: Energy
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Energy
+  nameWithType: Mods.Category.Energy
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Energy
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Energy
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 97
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Energy = 417
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Biomes
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Biomes
+  id: Biomes
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Biomes
+  nameWithType: Mods.Category.Biomes
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Biomes
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Biomes
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 98
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Biomes = 407
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.AdventureAndRpg
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.AdventureAndRpg
+  id: AdventureAndRpg
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: AdventureAndRpg
+  nameWithType: Mods.Category.AdventureAndRpg
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.AdventureAndRpg
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: AdventureAndRpg
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 99
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: AdventureAndRpg = 422
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Forestry
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Forestry
+  id: Forestry
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Forestry
+  nameWithType: Mods.Category.Forestry
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Forestry
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Forestry
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 100
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Forestry = 433
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.ApiAndLibrary
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.ApiAndLibrary
+  id: ApiAndLibrary
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: ApiAndLibrary
+  nameWithType: Mods.Category.ApiAndLibrary
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.ApiAndLibrary
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: ApiAndLibrary
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 101
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: ApiAndLibrary = 421
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Storage
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Storage
+  id: Storage
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Storage
+  nameWithType: Mods.Category.Storage
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Storage
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Storage
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 102
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Storage = 420
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Redstone
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Redstone
+  id: Redstone
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Redstone
+  nameWithType: Mods.Category.Redstone
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Redstone
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Redstone
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 103
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Redstone = 4558
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.BloodMagic
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.BloodMagic
+  id: BloodMagic
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: BloodMagic
+  nameWithType: Mods.Category.BloodMagic
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.BloodMagic
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: BloodMagic
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 104
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: BloodMagic = 4485
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.ThaumCraft
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.ThaumCraft
+  id: ThaumCraft
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: ThaumCraft
+  nameWithType: Mods.Category.ThaumCraft
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.ThaumCraft
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: ThaumCraft
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 105
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: ThaumCraft = 430
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Automation
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Automation
+  id: Automation
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Automation
+  nameWithType: Mods.Category.Automation
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Automation
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Automation
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 106
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Automation = 4843
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.TwitchIntegration
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.TwitchIntegration
+  id: TwitchIntegration
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: TwitchIntegration
+  nameWithType: Mods.Category.TwitchIntegration
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.TwitchIntegration
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: TwitchIntegration
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 107
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: TwitchIntegration = 4671
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.CraftTweaker
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.CraftTweaker
+  id: CraftTweaker
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: CraftTweaker
+  nameWithType: Mods.Category.CraftTweaker
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.CraftTweaker
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: CraftTweaker
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 108
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: CraftTweaker = 4773
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Mcreator
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Mcreator
+  id: Mcreator
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Mcreator
+  nameWithType: Mods.Category.Mcreator
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Mcreator
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Mcreator
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 109
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Mcreator = 4906
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Kubejs
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Kubejs
+  id: Kubejs
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Kubejs
+  nameWithType: Mods.Category.Kubejs
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Kubejs
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Kubejs
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 110
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Kubejs = 5314
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.UtilityAndQol
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.UtilityAndQol
+  id: UtilityAndQol
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: UtilityAndQol
+  nameWithType: Mods.Category.UtilityAndQol
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.UtilityAndQol
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: UtilityAndQol
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 111
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: UtilityAndQol = 5191
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Galacticraft
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Galacticraft
+  id: Galacticraft
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Galacticraft
+  nameWithType: Mods.Category.Galacticraft
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Galacticraft
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Galacticraft
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 112
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Galacticraft = 5232
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Skyblock
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Skyblock
+  id: Skyblock
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Skyblock
+  nameWithType: Mods.Category.Skyblock
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Skyblock
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Skyblock
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 113
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Skyblock = 6145
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Create
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Create
+  id: Create
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Create
+  nameWithType: Mods.Category.Create
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Create
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Create
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 114
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Create = 6484
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.IntegratedDynamics
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.IntegratedDynamics
+  id: IntegratedDynamics
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: IntegratedDynamics
+  nameWithType: Mods.Category.IntegratedDynamics
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.IntegratedDynamics
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: IntegratedDynamics
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 115
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: IntegratedDynamics = 6954
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Performance
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Performance
+  id: Performance
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: Performance
+  nameWithType: Mods.Category.Performance
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.Performance
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: Performance
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 116
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: Performance = 6814
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.BugFixes
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.BugFixes
+  id: BugFixes
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: BugFixes
+  nameWithType: Mods.Category.BugFixes
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.BugFixes
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: BugFixes
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 117
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: BugFixes = 6821
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.TwilightForest
+  commentId: F:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.TwilightForest
+  id: TwilightForest
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  langs:
+  - csharp
+  - vb
+  name: TwilightForest
+  nameWithType: Mods.Category.TwilightForest
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.TwilightForest
+  type: Field
+  source:
+    remote:
+      path: Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+      branch: main
+      repo: https://github.com/TheMyceliumOfAntan/Qomicex.Avalonia.git
+    id: TwilightForest
+    path: ../Qomicex.Core/Modules/Helpers/Resources/Expansion/CurseForge/Mods.cs
+    startLine: 118
+  assemblies:
+  - Qomicex.Core
+  namespace: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  syntax:
+    content: TwilightForest = 7669
+    return:
+      type: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+references:
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  commentId: N:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  href: Qomicex.html
+  name: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  nameWithType: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  spec.csharp:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources
+    name: Resources
+    href: Qomicex.Core.Modules.Helpers.Resources.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion
+    name: Expansion
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+    name: CurseForge
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.html
+  spec.vb:
+  - uid: Qomicex
+    name: Qomicex
+    href: Qomicex.html
+  - name: .
+  - uid: Qomicex.Core
+    name: Core
+    href: Qomicex.Core.html
+  - name: .
+  - uid: Qomicex.Core.Modules
+    name: Modules
+    href: Qomicex.Core.Modules.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers
+    name: Helpers
+    href: Qomicex.Core.Modules.Helpers.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources
+    name: Resources
+    href: Qomicex.Core.Modules.Helpers.Resources.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion
+    name: Expansion
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+    name: CurseForge
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.html
+- uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  commentId: T:Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  parent: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
+  href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.html
+  name: Mods.Category
+  nameWithType: Mods.Category
+  fullName: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+  spec.csharp:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods
+    name: Mods
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+    name: Category
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.html
+  spec.vb:
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods
+    name: Mods
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.html
+  - name: .
+  - uid: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category
+    name: Category
+    href: Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.Mods.Category.html
