@@ -5,12 +5,18 @@
     href: Development/BeforeWeStart/README.md
   - name: 安装并配置 Qomicex.Core
     href: Development/InstallationAndConfig/README.md
+  - name: 统一通行证登录
+    href: Development/UnifiedPassport/README.md
   - name: 验证模型
     href: Development/Authenticators/README.md
   - name: 安装器
     href: Development/Installers/README.md
   - name: 资源补全器
     href: Development/ResourceCompleter/README.md
+  - name: 启动器
+    href: Development/Launch/README.md
+  - name: 扩展资源管理解析
+    href: Development/Expansion/README.md
 - name: 功能模块
   href:
   items:
