@@ -1,10 +1,10 @@
 name: Sync Qomicex.Docs/_site to qomicex-core-docs
 
 on:
-  workflow_dispatch:   # 手动触发
+  workflow_dispatch:
   push:
     branches:
-      - main           # 当 main 分支更新时触发
+      - main
 
 jobs:
   sync:
@@ -13,8 +13,6 @@ jobs:
     steps:
       - name: Checkout Qomicex.Avalonia
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Prepare site content
         run: |
@@ -24,8 +22,7 @@ jobs:
       - name: Push to qomicex-core-docs
         uses: peaceiris/actions-gh-pages@v4
         with:
-          github_token: ${{ secrets.PAT_TOKEN }}
+          deploy_key: ${{ secrets.DEPLOY_KEY }}
           publish_dir: ./sync-dir
           external_repository: TheMyceliumOfAntan/qomicex-core-docs
           publish_branch: main
-
