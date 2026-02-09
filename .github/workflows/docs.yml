@@ -28,3 +28,4 @@ jobs:
           publish_dir: ./sync-dir
           external_repository: TheMyceliumOfAntan/qomicex-core-docs
           publish_branch: main
+
