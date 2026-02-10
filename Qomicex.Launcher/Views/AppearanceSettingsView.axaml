@@ -1,4 +1,4 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -13,19 +13,19 @@
 
 		<Border Background="{DynamicResource BgCard}" Padding="20" CornerRadius="12">
 			<DockPanel>
-				<StackPanel Spacing="5">
-					<TextBlock Text="深色模式" FontWeight="Bold"/>
-					<TextBlock Text="切换界面的亮度偏好" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+<StackPanel Spacing="5">
+					<TextBlock Text="{m:L Settings_DarkMode}" FontWeight="Bold"/>
+					<TextBlock Text="{m:L Settings_DarkModeDesc}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
 				</StackPanel>
 				<ToggleSwitch HorizontalAlignment="Right"
 							  IsChecked="{Binding IsDarkMode}"
-							  OnContent="开启" OffContent="关闭"/>
+							  OnContent="{m:L Button_On}" OffContent="{m:L Button_Off}"/>
 			</DockPanel>
 		</Border>
 
 		<Border Background="{DynamicResource BgCard}" Padding="20" CornerRadius="12">
 			<StackPanel Spacing="15">
-				<TextBlock Text="强调色" FontWeight="Bold"/>
+				<TextBlock Text="{m:L Settings_AccentColor}" FontWeight="Bold"/>
 				<ItemsControl ItemsSource="{Binding PresetColors}">
 					<ItemsControl.ItemsPanel>
 						<ItemsPanelTemplate>
@@ -47,7 +47,7 @@
 
 		<Border Background="{DynamicResource BgCard}" Padding="20" CornerRadius="12">
 			<DockPanel>
-				<TextBlock Text="语言 (Language)" VerticalAlignment="Center" FontWeight="Bold"/>
+				<TextBlock Text="{m:L Settings_Languages}" VerticalAlignment="Center" FontWeight="Bold"/>
 				<ComboBox ItemsSource="{Binding Languages}"
 						  SelectedItem="{Binding SelectedLanguage}"
 						  DisplayMemberBinding="{Binding Name}"

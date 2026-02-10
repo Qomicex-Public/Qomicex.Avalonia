@@ -1,10 +1,11 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 			 xmlns:services="using:Qomicex.Launcher.Services"
 			 xmlns:c="using:Qomicex.Launcher.Controls"
 			 xmlns:converters="using:Qomicex.Launcher.Converters"
+			 xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
 			 xmlns:ic="using:FluentIcons.Avalonia"
 			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="100"
 			 x:Name="Root"
@@ -96,7 +97,7 @@
 						</TextBlock.Text>					
 					</TextBlock>
 				</StackPanel>
-				<TextBlock Text="最近：今天" Foreground="#666" FontSize="12"/>
+				<TextBlock Text="{m:L Instance_LastPlayed}" Foreground="#666" FontSize="12"/>
 			</StackPanel>
 
 			<Button Name="SettingsButton" Grid.Column="3"
@@ -116,7 +117,7 @@
 
 				<StackPanel Orientation="Horizontal" Spacing="8">
 					<ic:SymbolIcon Symbol="Play" FontSize="16"/>
-					<TextBlock Text="启动"/>
+					<TextBlock Text="{m:L Button_Launch}"/>
 				</StackPanel>
 			</Button>
 
@@ -133,20 +134,20 @@
 
 				<Button.Flyout>
 					<MenuFlyout Placement="BottomEdgeAlignedRight">
-						<MenuItem Header="打开文件夹" Command="{Binding OpenFolderCommand}">
+						<MenuItem Header="{m:L Instance_OpenFolder}" Command="{Binding OpenFolderCommand}">
 							<MenuItem.Icon>
 								<ic:SymbolIcon Symbol="FolderOpen" FontSize="16"/>
 							</MenuItem.Icon>
 						</MenuItem>
 
-						<MenuItem Header="复制实例" Command="{Binding CopyInstanceCommand}">
+						<MenuItem Header="{m:L Instance_CopyInstance}" Command="{Binding CopyInstanceCommand}">
 							<MenuItem.Icon>
 								<ic:SymbolIcon Symbol="Copy" FontSize="16"/>
 							</MenuItem.Icon>
 						</MenuItem>
 
 						<Separator />
-						<MenuItem Header="删除实例"
+						<MenuItem Header="{m:L Instance_DeleteInstance}"
 								  Foreground="#FF4D4F"
 								  Command="{Binding DeleteInstanceCommand}">
 							<MenuItem.Icon>
