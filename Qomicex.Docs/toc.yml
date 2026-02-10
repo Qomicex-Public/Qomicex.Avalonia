@@ -1,4 +1,29 @@
-- name: Docs
-  href: docs/
-- name: API
+# Qomicex.Core 文档站点结构
+
+- name: 首页
+  href: index.md
+- name: 入门指南
+  href: docs/getting-started.md
+- name: 项目介绍
+  href: docs/introduction.md
+- name: API 参考
   href: api/
+- name: 核心模块
+  href: docs/
+  items:
+    - name: 数据模块
+      href: docs/DataModules/
+    - name: 辅助工具
+      href: docs/Helpers/
+    - name: 账户认证
+      href: docs/Account/
+    - name: 安装器
+      href: docs/Installers/
+    - name: 资源管理
+      href: docs/Resources/
+    - name: 扩展资源
+      href: docs/Expansion/
+    - name: 日志分析
+      href: docs/LogAnalysis/
+    - name: 游戏启动
+      href: docs/Launcher/
