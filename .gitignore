@@ -453,3 +453,5 @@ $RECYCLE.BIN/
 !.vscode/launch.json
 !.vscode/extensions.json
 /Qomicex.Core/nul
+/Qomicex.Launcher/nul
+/nul

@@ -1,0 +1,64 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+					xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+	<Design.PreviewWith>
+		<UniformGrid Columns="2">
+			<StackPanel Margin="10">
+				<TextBlock Text="深色主题预览" FontWeight="Bold" Margin="0,0,0,10"/>
+				<Border Width="100" Height="40" Background="{StaticResource BgCard}" Margin="0,5"/>
+				<Border Width="100" Height="40" Background="{StaticResource AccentBrush}" Margin="0,5"/>
+			</StackPanel>
+		</UniformGrid>
+	</Design.PreviewWith>
+
+	<!-- ============================================ -->
+	<!-- 基础色彩系统（动态更新）-->
+	<!-- ============================================ -->
+
+	<!-- 背景层级 -->
+	<SolidColorBrush x:Key="BgPrimary" Color="#0D0D0F"/>
+	<SolidColorBrush x:Key="BgSecondary" Color="#161618"/>
+	<SolidColorBrush x:Key="BgCard" Color="#1A1A1C"/>
+	<SolidColorBrush x:Key="BgCardHover" Color="#252527"/>
+	<SolidColorBrush x:Key="BorderDefault" Color="#2D2D2F"/>
+
+	<!-- 侧边栏和主背景 -->
+	<SolidColorBrush x:Key="SideBarBackground" Color="#121214"/>
+	<SolidColorBrush x:Key="MainBackground" Color="#0D0D0F"/>
+	<SolidColorBrush x:Key="CardBackground" Color="#1A1A1C"/>
+
+	<!-- 文本颜色 -->
+	<Color x:Key="TextPrimaryColor">#FFFFFF</Color>
+	<Color x:Key="TextSecondaryColor">#888888</Color>
+	<Color x:Key="TextMutedColor">#444444</Color>
+	<SolidColorBrush x:Key="TextPrimary" Color="{StaticResource TextPrimaryColor}"/>
+	<SolidColorBrush x:Key="TextSecondary" Color="{StaticResource TextSecondaryColor}"/>
+	<SolidColorBrush x:Key="TextMuted" Color="{StaticResource TextMutedColor}"/>
+
+	<!-- 强调色（动态更新）-->
+	<Color x:Key="AccentColor">#2ECC71</Color>
+	<SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+	<SolidColorBrush x:Key="AccentLowBrush" Color="#1E3A2B"/>
+	<SolidColorBrush x:Key="AccentHoverBrush" Color="#3DDC81"/>
+	<SolidColorBrush x:Key="AccentPressedBrush" Color="#25B565"/>
+	<Color x:Key="TextOnAccentColor">#FFFFFF</Color>
+	<SolidColorBrush x:Key="TextOnAccent" Color="{StaticResource TextOnAccentColor}"/>
+
+	<!-- ============================================ -->
+	<!-- 预设主题色定义（参考用）-->
+	<!-- ============================================ -->
+
+	<!--
+	预设主题：
+	1. Emerald 翠绿  #2ECC71 - 默认护眼
+	2. Ocean   海洋蓝 #3498DB - 专业商务
+	3. Berry   浆果紫 #9B59B6 - 创意设计
+	4. Coral   珊瑚红 #FF6B6B - 活力热情
+	5. Gold    金色   #F1C40F - 温暖阳光
+	6. Teal    青色   #1ABC9C - 清新自然
+	-->
+
+	<!-- 深色模式颜色调整（由 ThemeManager 动态计算）-->
+	<!-- 浅色模式颜色调整（由 ThemeManager 动态计算）-->
+
+</ResourceDictionary>
