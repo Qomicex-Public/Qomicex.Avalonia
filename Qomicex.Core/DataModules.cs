@@ -19,12 +19,12 @@ namespace Qomicex.Core
             }
             public class Java
             {
-                public string Name = string.Empty;
-                public string Path = string.Empty;
-                public string Version = string.Empty;
-                public int VersionID = 0;
-                public string Type = string.Empty;
-                public string Arch = string.Empty;
+                public string Name { get; set; } = string.Empty;
+                public string Path { get; set; } = string.Empty;
+                public string Version { get; set; } = string.Empty;
+                public int VersionID { get; set; } = 0;
+                public string Type { get; set; } = string.Empty;
+                public string Arch { get; set; } = string.Empty;
             }
             public class Launcher
             {

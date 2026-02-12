@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.IO;
 
 namespace Qomicex.Core.Modules.Helpers.MultiPlatforms
 {
@@ -94,16 +95,17 @@ namespace Qomicex.Core.Modules.Helpers.MultiPlatforms
             public ulong ullAvailExtendedVirtual;
         }
 
-        private static ulong GetTotalMemoryWindows() 
-        { 
-            MEMORYSTATUSEX memStatus = new MEMORYSTATUSEX(); 
-            if (GlobalMemoryStatusEx(memStatus)) 
-            { 
-                return memStatus.ullTotalPhys; 
-            } 
-            return 0; 
+        private static ulong GetTotalMemoryWindows()
+        {
+            var memStatus = new MEMORYSTATUSEX();
+            memStatus.dwLength = (uint)Marshal.SizeOf(typeof(MEMORYSTATUSEX));
+            if (GlobalMemoryStatusEx(ref memStatus))
+            {
+                return memStatus.ullTotalPhys;
+            }
+            return 0;
         }
-        [DllImport("kernel32.dll", CharSet = CharSet.Auto, SetLastError = true)] private static extern bool GlobalMemoryStatusEx([In, Out] MEMORYSTATUSEX lpBuffer);
+
         #endregion
 
         #region Linux
@@ -111,48 +113,58 @@ namespace Qomicex.Core.Modules.Helpers.MultiPlatforms
         private static long GetAvailableMemoryLinux()
         {
             // /proc/meminfo 中的 MemAvailable 是最靠谱的
-            foreach (var line in File.ReadLines("/proc/meminfo"))
+            try
             {
-                if (line.StartsWith("MemAvailable:", StringComparison.Ordinal))
+                foreach (var line in File.ReadLines("/proc/meminfo"))
                 {
-                    var parts = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-                    if (parts.Length >= 2 && long.TryParse(parts[1], out var kb))
-                        return kb * 1024;
+                    if (line.StartsWith("MemAvailable:", StringComparison.Ordinal))
+                    {
+                        var parts = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                        if (parts.Length >= 2 && long.TryParse(parts[1], out var kb))
+                            return kb * 1024;
+                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"读取 /proc/meminfo 失败: {ex}");
             }
             return -1;
         }
 
         private static ulong GetTotalMemoryLinux()
         {
-            foreach (var line in File.ReadLines("/proc/meminfo"))
+            try
             {
-                if (line.StartsWith("MemTotal"))
+                foreach (var line in File.ReadLines("/proc/meminfo"))
                 {
-                    var parts = line.Split(' ', StringSplitOptions.RemoveEmptyEntries); if (parts.Length >= 2 && ulong.TryParse(parts[1], out ulong kb))
+                    if (line.StartsWith("MemTotal", StringComparison.Ordinal))
                     {
-                        return kb * 1024; // KB → Bytes
-                    } 
-                } 
-            } 
-            return 0; 
+                        var parts = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                        if (parts.Length >= 2 && ulong.TryParse(parts[1], out ulong kb))
+                        {
+                            return kb * 1024; // KB → Bytes
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"读取 /proc/meminfo 失败: {ex}");
+            }
+            return 0;
         }
         #endregion
 
         #region macOS
 
         [DllImport("libc")]
-        private static extern int sysctlbyname(
-            string property,
-            IntPtr output,
-            ref IntPtr oldLen,
-            IntPtr newp,
-            uint newlen);
+        private static extern int sysctlbyname([MarshalAs(UnmanagedType.LPStr)] string property, IntPtr output, ref IntPtr oldLen, IntPtr newp, uint newlen);
 
         private static long GetAvailableMemoryMacOS()
         {
             // 获取页面大小
-            IntPtr size = (IntPtr)sizeof(long);
+            IntPtr size = (IntPtr)Marshal.SizeOf(typeof(long));
             IntPtr pageSizePtr = Marshal.AllocHGlobal(sizeof(long));
             try
             {
@@ -186,6 +198,11 @@ namespace Qomicex.Core.Modules.Helpers.MultiPlatforms
 
                 return (freePages + inactivePages) * pageSize;
             }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"获取 macOS 可用内存失败: {ex}");
+                return -1;
+            }
             finally
             {
                 Marshal.FreeHGlobal(pageSizePtr);
@@ -202,26 +219,31 @@ namespace Qomicex.Core.Modules.Helpers.MultiPlatforms
             return long.TryParse(number, out var pages) ? pages : 0;
         }
 
-        private static ulong GetTotalMemoryMac() 
-        { 
-            IntPtr oldp = IntPtr.Zero; 
-            IntPtr oldlenp = (IntPtr)sizeof(ulong); 
-            oldp = Marshal.AllocHGlobal(oldlenp); 
-            try 
-            { 
-                if (sysctlbyname("hw.memsize", oldp, ref oldlenp, IntPtr.Zero, IntPtr.Zero) == 0) 
-                { 
-                    return (ulong)Marshal.ReadInt64(oldp); 
-                } 
-            } 
-            finally 
-            { 
-                Marshal.FreeHGlobal(oldp); 
-            } 
-            return 0; 
+        private static ulong GetTotalMemoryMac()
+        {
+            IntPtr oldp = IntPtr.Zero;
+            IntPtr oldlenp = (IntPtr)sizeof(ulong);
+            oldp = Marshal.AllocHGlobal(oldlenp);
+            try
+            {
+                if (sysctlbyname("hw.memsize", oldp, ref oldlenp, IntPtr.Zero, 0) == 0)
+                {
+                    return (ulong)Marshal.ReadInt64(oldp);
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"获取 macOS 总内存失败: {ex}");
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(oldp);
+            }
+            return 0;
         }
-        [DllImport("libc")] private static extern int sysctlbyname([MarshalAs(UnmanagedType.LPStr)] string name, IntPtr oldp, ref IntPtr oldlenp, IntPtr newp, IntPtr newlen);
+
         #endregion
     }
 }
+
 

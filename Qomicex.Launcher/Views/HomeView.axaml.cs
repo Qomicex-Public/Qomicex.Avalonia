@@ -22,8 +22,15 @@ public partial class HomeView : UserControl
         var analyzer = new MinecraftLogAnalyzer();
         var result = await analyzer.AnalyzeAsync(@"E:\App\Mc\.minecraft\versions\Fabulously Optimized\crash-reports\crash-2026-02-10_21.14.19-client.txt");
 
-        // 使用规范表格风格输出（推荐：清晰、对齐、一目了然）
-        PrintResult(result);  // 直接调用已有的 PrintResult 方法（用 Debug.WriteLine 替换 Console）
+        // 检查分析结果是否成功
+        if (result.IsSuccess)
+        {
+            PrintResult(result.Value);  // 传递实际的 LogAnalysisResult
+        }
+        else
+        {
+            Debug.WriteLine($"日志分析失败: {result.Error.Message}");
+        }
     }
 
     // 将 PrintResult 修改为使用 Debug.WriteLine，并优化为更专业的表格输出

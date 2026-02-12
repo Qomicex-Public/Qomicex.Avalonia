@@ -1,4 +1,4 @@
-{
+﻿{
   "App_Title": "Qomicex Minecraft Launcher",
   "App_Name": "QML",
   "App_Subtitle": "Pro Launcher",
@@ -20,6 +20,8 @@
   "Settings_Appearance": "外观",
   "Settings_About": "关于",
   "Settings_GameSettings": "游戏设置",
+  "Settings_LauncherSettings": "启动器设置",
+  "Settings_JavaManager": "Java 管理",
   "Settings_JavaRuntime": "Java 运行时",
   "Settings_JavaPath": "Java 路径",
   "Settings_ManageJava": "管理 Java 运行时",

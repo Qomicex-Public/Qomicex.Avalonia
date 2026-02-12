@@ -1,58 +1,62 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+﻿<UserControl xmlns="https://github.com/avaloniaui"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 			 xmlns:vm="using:Qomicex.Launcher.ViewModels"
-			 xmlns:m="using:Qomicex.Launcher.MarkupExtensions" 
+			 xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
 			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
 			 x:DataType="vm:AppearanceSettingsViewModel"
 			 x:Class="Qomicex.Launcher.Views.AppearanceSettingsView">
-	<StackPanel Spacing="25">
+	<ScrollViewer VerticalScrollBarVisibility="Auto"
+				  HorizontalScrollBarVisibility="Disabled">
 
-		<TextBlock Text="{m:L Settings_Appearance}" FontSize="20" FontWeight="Bold"/>
+		<StackPanel Spacing="25">
 
-		<Border Background="{DynamicResource BgCard}" Padding="20" CornerRadius="12">
-			<DockPanel>
-<StackPanel Spacing="5">
-					<TextBlock Text="{m:L Settings_DarkMode}" FontWeight="Bold"/>
-					<TextBlock Text="{m:L Settings_DarkModeDesc}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+			<TextBlock Text="{m:L Settings_Appearance}" FontSize="20" FontWeight="Bold"/>
+
+			<Border Background="{DynamicResource BgCard}" Padding="20" CornerRadius="12">
+				<DockPanel>
+					<StackPanel Spacing="5">
+						<TextBlock Text="{m:L Settings_DarkMode}" FontWeight="Bold"/>
+						<TextBlock Text="{m:L Settings_DarkModeDesc}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+					</StackPanel>
+					<ToggleSwitch HorizontalAlignment="Right"
+								  IsChecked="{Binding IsDarkMode}"
+								  OnContent="{m:L Button_On}" OffContent="{m:L Button_Off}"/>
+				</DockPanel>
+			</Border>
+
+			<Border Background="{DynamicResource BgCard}" Padding="20" CornerRadius="12">
+				<StackPanel Spacing="15">
+					<TextBlock Text="{m:L Settings_AccentColor}" FontWeight="Bold"/>
+					<ItemsControl ItemsSource="{Binding PresetColors}">
+						<ItemsControl.ItemsPanel>
+							<ItemsPanelTemplate>
+								<WrapPanel ItemSpacing="10"/>
+							</ItemsPanelTemplate>
+						</ItemsControl.ItemsPanel>
+						<ItemsControl.ItemTemplate>
+							<DataTemplate>
+								<Button Width="32" Height="32" CornerRadius="16"
+										Background="{Binding}"
+										Command="{Binding $parent[UserControl].((vm:AppearanceSettingsViewModel)DataContext).ChangeAccentCommand}"
+										CommandParameter="{Binding}">
+								</Button>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
 				</StackPanel>
-				<ToggleSwitch HorizontalAlignment="Right"
-							  IsChecked="{Binding IsDarkMode}"
-							  OnContent="{m:L Button_On}" OffContent="{m:L Button_Off}"/>
-			</DockPanel>
-		</Border>
+			</Border>
 
-		<Border Background="{DynamicResource BgCard}" Padding="20" CornerRadius="12">
-			<StackPanel Spacing="15">
-				<TextBlock Text="{m:L Settings_AccentColor}" FontWeight="Bold"/>
-				<ItemsControl ItemsSource="{Binding PresetColors}">
-					<ItemsControl.ItemsPanel>
-						<ItemsPanelTemplate>
-							<WrapPanel ItemSpacing="10"/>
-						</ItemsPanelTemplate>
-					</ItemsControl.ItemsPanel>
-					<ItemsControl.ItemTemplate>
-						<DataTemplate>
-							<Button Width="32" Height="32" CornerRadius="16"
-									Background="{Binding}"
-									Command="{Binding $parent[UserControl].((vm:AppearanceSettingsViewModel)DataContext).ChangeAccentCommand}"
-									CommandParameter="{Binding}">
-							</Button>
-						</DataTemplate>
-					</ItemsControl.ItemTemplate>
-				</ItemsControl>
-			</StackPanel>
-		</Border>
-
-		<Border Background="{DynamicResource BgCard}" Padding="20" CornerRadius="12">
-			<DockPanel>
-				<TextBlock Text="{m:L Settings_Languages}" VerticalAlignment="Center" FontWeight="Bold"/>
-				<ComboBox ItemsSource="{Binding Languages}"
-						  SelectedItem="{Binding SelectedLanguage}"
-						  DisplayMemberBinding="{Binding Name}"
-						  HorizontalAlignment="Right" Width="150"/>
-			</DockPanel>
-		</Border>
-	</StackPanel>
+			<Border Background="{DynamicResource BgCard}" Padding="20" CornerRadius="12">
+				<DockPanel>
+					<TextBlock Text="{m:L Settings_Languages}" VerticalAlignment="Center" FontWeight="Bold"/>
+					<ComboBox ItemsSource="{Binding Languages}"
+							  SelectedItem="{Binding SelectedLanguage}"
+							  DisplayMemberBinding="{Binding Name}"
+							  HorizontalAlignment="Right" Width="150"/>
+				</DockPanel>
+			</Border>
+		</StackPanel>
+	</ScrollViewer>
 </UserControl>

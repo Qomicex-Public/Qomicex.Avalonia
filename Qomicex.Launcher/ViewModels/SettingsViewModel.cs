@@ -1,4 +1,4 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FluentIcons.Common;
 using Qomicex.Launcher.Models;
@@ -14,11 +14,16 @@ namespace Qomicex.Launcher.ViewModels
         // 当前选中的左侧分类
         [ObservableProperty] private SettingCategory? _selectedCategory;
 
-        public ObservableCollection<SettingCategory> Categories { get; } = [
+        public ObservableCollection<SettingCategory> Categories { get; } = new ObservableCollection<SettingCategory>
+        {
             new SettingCategory("Settings_Appearance", Symbol.DarkTheme, "Appearance"),
-        new SettingCategory("Settings_GameSettings", Symbol.Games, "Game"),
-        new SettingCategory("Settings_About", Symbol.Info, "About")
-        ];
+            new SettingCategory("Settings_GameSettings", Symbol.Games, "Game"),
+            new SettingCategory("Settings_LauncherSettings", Symbol.LauncherSettings, "Launcher"),
+            new SettingCategory("Settings_JavaManager", Symbol.DrinkCoffee, "JavaManager"),
+            new SettingCategory("Settings_About", Symbol.Info, "About")
+        };
+
+        private readonly System.Collections.Generic.Dictionary<string, ViewModelBase> _moduleCache = new();
 
         public SettingsViewModel()
         {
@@ -36,13 +41,27 @@ namespace Qomicex.Launcher.ViewModels
 
         private void SwitchModule(string tag)
         {
-            CurrentModule = tag switch
+            if (string.IsNullOrEmpty(tag))
+                return;
+
+            if (_moduleCache.TryGetValue(tag, out var vm))
+            {
+                CurrentModule = vm;
+                return;
+            }
+
+            vm = tag switch
             {
                 "Appearance" => new AppearanceSettingsViewModel(),
                 "Game" => new GameSettingsViewModel(),
+                "Launcher" => new LauncherSettingsViewModel(),
+                "JavaManager" => new JavaManagerViewModel(),
                 "About" => new AboutSettingsViewModel(),
                 _ => new AppearanceSettingsViewModel()
             };
+
+            _moduleCache[tag] = vm;
+            CurrentModule = vm;
         }
     }
 }

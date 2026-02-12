@@ -1,0 +1,372 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:ic="using:FluentIcons.Avalonia"
+			 xmlns:vm="using:Qomicex.Launcher.ViewModels"
+			 xmlns:core="using:Qomicex.Core"
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+			 x:Class="Qomicex.Launcher.Views.JavaManagerView"
+			 x:DataType="vm:JavaManagerViewModel">
+
+	<UserControl.Styles>
+		<Style Selector="Border.header-card">
+			<Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefault}" />
+			<Setter Property="CornerRadius" Value="12" />
+			<Setter Property="Padding" Value="24,20" />
+			<Setter Property="Margin" Value="0,0,0,20" />
+			<Setter Property="BoxShadow" Value="0 2 8 0 #10000000" />
+		</Style>
+
+		<Style Selector="Border.java-card">
+			<Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefault}" />
+			<Setter Property="CornerRadius" Value="12" />
+			<Setter Property="Padding" Value="16" />
+			<Setter Property="Margin" Value="0,0,0,12" />
+			<Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefault}" />
+			<Setter Property="BorderThickness" Value="1" />
+			<Setter Property="Transitions">
+				<Transitions>
+					<TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2" />
+					<BrushTransition Property="Background" Duration="0:0:0.2" />
+				</Transitions>
+			</Setter>
+		</Style>
+
+		<Style Selector="Border.java-card:pointerover">
+			<Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorSecondary}" />
+			<Setter Property="BoxShadow" Value="0 4 16 0 #15000000" />
+		</Style>
+
+		<Style Selector="Border.java-card.selected">
+			<Setter Property="BorderBrush" Value="{DynamicResource TextPrimary}" />
+			<Setter Property="BorderThickness" Value="2" />
+			<Setter Property="Background" Value="{DynamicResource AccentFillColorTertiary}" />
+		</Style>
+
+		<Style Selector="TextBlock.stat-number">
+			<Setter Property="FontSize" Value="24" />
+			<Setter Property="FontWeight" Value="Bold" />
+			<Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+		</Style>
+
+		<Style Selector="TextBlock.stat-label">
+			<Setter Property="FontSize" Value="12" />
+			<Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
+			<Setter Property="Margin" Value="0,2,0,0" />
+		</Style>
+
+		<Style Selector="Button.action-button">
+			<Setter Property="Height" Value="36" />
+			<Setter Property="Padding" Value="12,0" />
+			<Setter Property="CornerRadius" Value="8" />
+			<Setter Property="Margin" Value="0,4,8,4" />
+		</Style>
+
+		<Style Selector="SplitButton.action-button">
+			<Setter Property="Height" Value="36" />
+			<Setter Property="Padding" Value="12,0" />
+			<Setter Property="CornerRadius" Value="8" />
+			<Setter Property="Margin" Value="0,4,8,4" />
+		</Style>
+
+		<Style Selector="Button.icon-button">
+			<Setter Property="Width" Value="32" />
+			<Setter Property="Height" Value="32" />
+			<Setter Property="Padding" Value="0" />
+			<Setter Property="CornerRadius" Value="6" />
+			<Setter Property="Background" Value="Transparent" />
+		</Style>
+
+		<Style Selector="Border.badge">
+			<Setter Property="CornerRadius" Value="12" />
+			<Setter Property="Padding" Value="10,4" />
+			<Setter Property="Margin" Value="0,0,8,0" />
+		</Style>
+		<Style Selector="Border.badge.default">
+			<Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+		</Style>
+		<Style Selector="Border.badge.auto">
+			<Setter Property="Background" Value="#4CAF50" />
+		</Style>
+		<Style Selector="Border.badge.manual">
+			<Setter Property="Background" Value="#FF9800" />
+		</Style>
+		<Style Selector="Border.badge.unavailable">
+			<Setter Property="Background" Value="#F44336" />
+		</Style>
+	</UserControl.Styles>
+
+	<Grid RowDefinitions="Auto,*,Auto" Margin="16,16">
+		<Border Grid.Row="0" Classes="header-card">
+			<WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+
+				<StackPanel Orientation="Horizontal" Spacing="16" Margin="0,0,24,16" VerticalAlignment="Center">
+					<Border Width="48" Height="48"
+							Background="{DynamicResource AccentFillColorDefaultBrush}"
+							CornerRadius="12">
+						<ic:SymbolIcon Symbol="CodeBlock"
+									   FontSize="24"
+									   Foreground="White" />
+					</Border>
+
+					<StackPanel VerticalAlignment="Center">
+						<TextBlock Text="Java 环境管理"
+								   FontSize="20"
+								   FontWeight="Bold" />
+						<TextBlock Text="配置 Java 运行环境"
+								   FontSize="12"
+								   Foreground="{DynamicResource TextSecondary}"
+								   Margin="0,2,0,0" />
+					</StackPanel>
+				</StackPanel>
+
+				<StackPanel Orientation="Horizontal" Spacing="24" Margin="0,0,24,16" VerticalAlignment="Center">
+					<StackPanel>
+						<TextBlock Text="{Binding TotalVersionsCount}"
+								   Classes="stat-number"
+								   HorizontalAlignment="Center" />
+						<TextBlock Text="总版本"
+								   Classes="stat-label"
+								   HorizontalAlignment="Center" />
+					</StackPanel>
+
+					<Border Width="1" Height="30"
+							Background="{DynamicResource DividerStrokeColorDefault}" />
+
+					<StackPanel>
+						<TextBlock Text="{Binding AvailableVersionsCount}"
+								   Classes="stat-number"
+								   HorizontalAlignment="Center" />
+						<TextBlock Text="可用"
+								   Classes="stat-label"
+								   HorizontalAlignment="Center" />
+					</StackPanel>
+				</StackPanel>
+
+				<WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+					<SplitButton Classes="action-button"
+								 Command="{Binding QuickScanJavaCommand}"
+								 IsEnabled="{Binding !IsScanning}">
+						<StackPanel Orientation="Horizontal" Spacing="8">
+							<ic:SymbolIcon Symbol="Search" FontSize="16" />
+							<TextBlock Text="扫描" VerticalAlignment="Center" />
+						</StackPanel>
+
+						<SplitButton.Flyout>
+							<MenuFlyout Placement="BottomEdgeAlignedLeft">
+								<MenuItem Header="快速扫描"
+										  Command="{Binding QuickScanJavaCommand}">
+									<MenuItem.Icon>
+										<ic:SymbolIcon Symbol="Search" />
+									</MenuItem.Icon>
+								</MenuItem>
+								<MenuItem Header="深度扫描"
+										  Command="{Binding DeepScanJavaCommand}">
+									<MenuItem.Icon>
+										<ic:SymbolIcon Symbol="ZoomIn" />
+									</MenuItem.Icon>
+
+								</MenuItem>
+							</MenuFlyout>
+						</SplitButton.Flyout>
+					</SplitButton>
+
+					<Button Classes="action-button"
+							Command="{Binding AddManualJavaCommand}"
+							Theme="{StaticResource AccentButtonTheme}">
+						<StackPanel Orientation="Horizontal" Spacing="8">
+							<ic:SymbolIcon Symbol="Add" FontSize="16" />
+							<TextBlock Text="添加" VerticalAlignment="Center" />
+						</StackPanel>
+					</Button>
+
+					<Button Classes="action-button"
+							Command="{Binding DownloadRecommendedJavaCommand}">
+						<StackPanel Orientation="Horizontal" Spacing="8">
+							<ic:SymbolIcon Symbol="ArrowDownload" FontSize="16" />
+							<TextBlock Text="下载" VerticalAlignment="Center" />
+						</StackPanel>
+					</Button>
+
+					<Button Classes="icon-button"
+							Command="{Binding RefreshCommand}"
+							Margin="4,0,0,0"
+							ToolTip.Tip="刷新列表">
+						<ic:SymbolIcon Symbol="ArrowSync" FontSize="16" />
+					</Button>
+				</WrapPanel>
+			</WrapPanel>
+		</Border>
+
+		<ScrollViewer Grid.Row="1"
+					  VerticalScrollBarVisibility="Auto"
+					  HorizontalScrollBarVisibility="Disabled">
+
+			<StackPanel Spacing="0">
+
+				<Border IsVisible="{Binding IsLoading}"
+						Background="{DynamicResource CardBackgroundFillColorDefault}"
+						CornerRadius="12" Padding="24" HorizontalAlignment="Center" Margin="0,24">
+					<StackPanel Spacing="16" HorizontalAlignment="Center">
+						<ProgressBar Theme="{DynamicResource ProgressRing}" IsIndeterminate="True" />
+						<TextBlock Text="加载中..." Foreground="{DynamicResource TextSecondary}" />
+					</StackPanel>
+				</Border>
+
+				<Border IsVisible="{Binding IsScanning}"
+						Background="{DynamicResource AccentFillColorTertiary}"
+						CornerRadius="12" Padding="16" Margin="0,0,0,16">
+					<StackPanel Orientation="Horizontal" Spacing="16">
+						<ProgressBar Theme="{DynamicResource ProgressRing}" Width="20" Height="20" IsIndeterminate="True" />
+						<TextBlock Text="正在扫描..." VerticalAlignment="Center" FontWeight="SemiBold" />
+					</StackPanel>
+				</Border>
+				<ItemsControl ItemsSource="{Binding JavaVersions}"
+							  IsVisible="{Binding !IsLoading}">
+					<ItemsControl.ItemTemplate>
+						<DataTemplate x:DataType="core:DataModules+DataDetails+Java">
+							<Border Classes="java-card">
+								<Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto">
+
+									<Border Grid.Column="0" Grid.RowSpan="2"
+											Width="48" Height="48"
+											Background="{DynamicResource AccentFillColorTertiary}"
+											CornerRadius="10"
+											Margin="0,0,16,0"
+											VerticalAlignment="Top">
+										<TextBlock Text="☕"
+												   FontSize="24"
+												   HorizontalAlignment="Center"
+												   VerticalAlignment="Center" />
+									</Border>
+
+									<StackPanel Grid.Column="1" Grid.Row="0" Spacing="4">
+										<WrapPanel Orientation="Horizontal">
+											<TextBlock Text="{Binding Name}"
+													   FontSize="16"
+													   FontWeight="SemiBold"
+													   VerticalAlignment="Center"
+													   Margin="0,0,12,0" />
+
+											<Border Classes="badge auto" VerticalAlignment="Center">
+												<TextBlock Text="{Binding Type}"
+														   FontSize="10"
+														   FontWeight="SemiBold"
+														   Foreground="White" />
+											</Border>
+										</WrapPanel>
+
+										<StackPanel Orientation="Horizontal" Spacing="12">
+											<StackPanel Orientation="Horizontal" Spacing="6">
+												<ic:SymbolIcon Symbol="Tag" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+												<TextBlock Text="{Binding Version}" FontSize="12" Foreground="{DynamicResource TextSecondary}" />
+											</StackPanel>
+											<StackPanel Orientation="Horizontal" Spacing="6">
+												<ic:SymbolIcon Symbol="Desktop" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+												<TextBlock Text="{Binding Arch}" FontSize="12" Foreground="{DynamicResource TextSecondary}" />
+											</StackPanel>
+										</StackPanel>
+									</StackPanel>
+
+									<StackPanel Grid.Column="2" Grid.Row="0"
+												Orientation="Horizontal"
+												VerticalAlignment="Top"
+												Spacing="2">
+
+										<Button Classes="icon-button"
+												Command="{Binding $parent[ItemsControl].((vm:JavaManagerViewModel)DataContext).SetAsDefaultCommand}"
+												CommandParameter="{Binding}"
+												ToolTip.Tip="设为默认">
+											<ic:SymbolIcon Symbol="StarAdd" FontSize="16" />
+										</Button>
+
+										<Button Classes="icon-button"
+												Command="{Binding $parent[ItemsControl].((vm:JavaManagerViewModel)DataContext).OpenJavaDirectoryCommand}"
+												CommandParameter="{Binding}"
+												ToolTip.Tip="打开目录">
+											<ic:SymbolIcon Symbol="FolderOpen" FontSize="16" />
+										</Button>
+
+										<Border Width="1" Height="20" Background="{DynamicResource DividerStrokeColorDefault}" Margin="4,0" />
+
+										<Button Classes="icon-button"
+												Command="{Binding $parent[ItemsControl].((vm:JavaManagerViewModel)DataContext).DeleteJavaVersionCommand}"
+												CommandParameter="{Binding}"
+												ToolTip.Tip="删除">
+											<ic:SymbolIcon Symbol="Delete" FontSize="16" Foreground="#F44336" />
+										</Button>
+									</StackPanel>
+
+									<Grid Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="1" Margin="0,8,0,0">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition Width="Auto" />
+											<ColumnDefinition Width="*" />
+										</Grid.ColumnDefinitions>
+
+										<ic:SymbolIcon Symbol="Folder"
+													   FontSize="14"
+													   Foreground="{DynamicResource TextSecondary}"
+													   Margin="0,1,8,0"
+													   VerticalAlignment="Top"/>
+
+										<TextBlock Grid.Column="1"
+												   Text="{Binding Path}"
+												   FontSize="12"
+												   Foreground="{DynamicResource TextSecondary}"
+												   TextTrimming="CharacterEllipsis"
+												   ToolTip.Tip="{Binding Path}"
+												   VerticalAlignment="Center" />
+									</Grid>
+								</Grid>
+							</Border>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+
+				<Border IsVisible="{Binding JavaVersions.Count, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=0}"
+						Background="{DynamicResource CardBackgroundFillColorDefault}"
+						CornerRadius="12"
+						Padding="24"
+						Margin="0,24">
+					<StackPanel Spacing="16" HorizontalAlignment="Center">
+						<ic:SymbolIcon Symbol="BoxSearch" FontSize="48" Foreground="{DynamicResource TextPrimary}"/>
+						<TextBlock Text="未找到 Java 环境" FontWeight="SemiBold"/>
+						<Button Command="{Binding QuickScanJavaCommand}" Content="立即扫描" />
+					</StackPanel>
+				</Border>
+			</StackPanel>
+		</ScrollViewer>
+
+		<Border Grid.Row="2"
+				Background="{DynamicResource CardBackgroundFillColorDefault}"
+				CornerRadius="12"
+				Padding="16,10"
+				Margin="0,12,0,0"
+				BoxShadow="0 -2 8 0 #08000000">
+			<WrapPanel Orientation="Horizontal">
+				<StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Margin="0,0,16,0">
+					<ic:SymbolIcon Symbol="Info" FontSize="14" Foreground="{DynamicResource AccentFillColorDefaultBrush}" />
+					<TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="{DynamicResource TextSecondary}" />
+				</StackPanel>
+
+				<TextBlock FontSize="11"
+						   Foreground="{DynamicResource TextSecondary}"
+						   VerticalAlignment="Center"
+						   TextWrapping="Wrap"
+						   IsVisible="{Binding AvailableVersionsCount, Converter={x:Static ObjectConverters.NotEqual}, ConverterParameter=0}">
+					<Run Text="当前已配置 " />
+					<Run Text="{Binding AvailableVersionsCount}" FontWeight="SemiBold" />
+					<Run Text=" 个可用的 Java 环境" />
+				</TextBlock>
+
+				<TextBlock FontSize="11"
+						   Foreground="{DynamicResource TextSecondary}"
+						   VerticalAlignment="Center"
+						   IsVisible="{Binding AvailableVersionsCount, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=0}">
+					<Run Text="推荐使用 Java 17 或 21" />
+				</TextBlock>
+			</WrapPanel>
+		</Border>
+	</Grid>
+</UserControl>
