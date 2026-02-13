@@ -1,4 +1,4 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+﻿<UserControl xmlns="https://github.com/avaloniaui"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -13,6 +13,7 @@
 			 x:DataType="c:InstanceCard">
 	<UserControl.Resources>
 		<converters:InstancePlayTimeConverter x:Key="InstancePlayTimeConverter"/>
+		<converters:StringIsNotEmptyConverter x:Key="StringIsNotEmptyConverter"/>
 	</UserControl.Resources>
 
 	<UserControl.Styles>
@@ -38,8 +39,8 @@
 		</Style>
 
 		<Style Selector="Button#LaunchBtn:pointerover /template/ ContentPresenter">
-			<Setter Property="Background" Value="#4ADE80"/>
-			<Setter Property="TextBlock.Foreground" Value="Black"/>
+			<Setter Property="Background" Value="{DynamicResource AccentHoverBrush}"/>
+			<Setter Property="TextBlock.Foreground" Value="{DynamicResource TextInverse}"/>
 			<Setter Property="BoxShadow" Value="0 0 15 0 #402ECC71"/>
 		</Style>
 
@@ -66,25 +67,28 @@
 			Margin="0,0,0,12">
 		<Grid ColumnDefinitions="Auto, *, Auto, Auto, Auto, Auto">
 			<Border Grid.Column="0" CornerRadius="8" ClipToBounds="True" Width="48" Height="48">
-				<Image Source="/Assets/avalonia-logo.ico" />
+				<Image Source="{Binding Icon, ElementName=Root}" />
 			</Border>
 
 			<StackPanel Grid.Column="1" Margin="16,0" VerticalAlignment="Center">
-				<TextBlock Text="{Binding Title, ElementName=Root}" FontWeight="Bold" FontSize="15" Foreground="White"/>
+				<TextBlock Text="{Binding Title, ElementName=Root}" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource TextPrimary}"/>
 				<StackPanel Margin="0,4,0,0" Spacing="8" Orientation="Horizontal">
-					<Border Background="#1E3A2B" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left" >
-						<TextBlock Text="1.21.0" Foreground="#2ECC71" FontSize="11"/>
+					<Border Background="{DynamicResource AccentLowBrush}" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left" IsVisible="{Binding Tag1, ElementName=Root, Converter={StaticResource StringIsNotEmptyConverter}}">
+						<TextBlock Text="{Binding Tag1, ElementName=Root}" Foreground="{DynamicResource AccentBrush}" FontSize="11"/>
 					</Border>
-					<Border Background="#1A2533" Padding="6,2" CornerRadius="4">
-						<TextBlock Text="Fabric" FontSize="11" Foreground="#60A5FA" FontWeight="SemiBold"/>
+					<Border Background="{DynamicResource InfoLightBrush}" Padding="6,2" CornerRadius="4" IsVisible="{Binding Tag2, ElementName=Root, Converter={StaticResource StringIsNotEmptyConverter}}">
+						<TextBlock Text="{Binding Tag2, ElementName=Root}" FontSize="11" Foreground="{DynamicResource InfoBrush}" FontWeight="SemiBold"/>
 					</Border>
-			</StackPanel>
+					<Border Background="{DynamicResource WarningLightBrush}" Padding="6,2" CornerRadius="4" IsVisible="{Binding Tag3, ElementName=Root, Converter={StaticResource StringIsNotEmptyConverter}}">
+						<TextBlock Text="{Binding Tag3, ElementName=Root}" FontSize="11" Foreground="{DynamicResource WarningBrush}" FontWeight="SemiBold"/>
+					</Border>
+				</StackPanel>
 			</StackPanel>
 
 			<StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="0,0,20,0" Orientation="Horizontal" Spacing="15">
 				<StackPanel Orientation="Horizontal" Spacing="5">
-					<ic:SymbolIcon Symbol="History" FontSize="14" Foreground="#666"/>
-					<TextBlock Foreground="#666"
+					<ic:SymbolIcon Symbol="History" FontSize="14" Foreground="{DynamicResource TextMuted}"/>
+					<TextBlock Foreground="{DynamicResource TextMuted}"
 							   FontSize="12">
 						<TextBlock.Text>
 							<MultiBinding Converter="{StaticResource InstancePlayTimeConverter}">
@@ -97,18 +101,21 @@
 						</TextBlock.Text>					
 					</TextBlock>
 				</StackPanel>
-				<TextBlock Text="{m:L Instance_LastPlayed}" Foreground="#666" FontSize="12"/>
+				<TextBlock Text="{m:L Instance_LastPlayed}" Foreground="{DynamicResource TextMuted}" FontSize="12"/>
 			</StackPanel>
 
 			<Button Name="SettingsButton" Grid.Column="3"
 					Command="{Binding SettingsCommand, ElementName=Root}"
-					Background="#252527" BorderBrush="#3D3D3F"
+					Background="{DynamicResource BgSecondary}"
+					BorderBrush="{DynamicResource BorderHover}"
 					Width="36" Height="36" Padding="0" Margin="0,0,10,0"
 					CornerRadius="8">
-				<ic:SymbolIcon Symbol="Settings" FontSize="18" Foreground="White"/>
+				<ic:SymbolIcon Symbol="Settings" FontSize="18" Foreground="{DynamicResource TextPrimary}"/>
 			</Button>
 
-			<Button Name="LaunchBtn" Grid.Column="4" Background="#2ECC71" Foreground="Black"
+			<Button Name="LaunchBtn" Grid.Column="4" 
+					Background="{DynamicResource AccentBrush}" 
+					Foreground="{DynamicResource TextInverse}"
 					Command="{Binding LaunchCommand, ElementName=Root}"
 					FontWeight="Bold" Padding="18,8" CornerRadius="8">
 				<Button.Effect>
@@ -130,7 +137,7 @@
 					Padding="0" Margin="10, 0, 0, 0"
 					VerticalAlignment="Center">
 
-				<ic:SymbolIcon Symbol="MoreHorizontal" FontSize="18" Foreground="#666"/>
+				<ic:SymbolIcon Symbol="MoreHorizontal" FontSize="18" Foreground="{DynamicResource TextMuted}"/>
 
 				<Button.Flyout>
 					<MenuFlyout Placement="BottomEdgeAlignedRight">
@@ -148,10 +155,10 @@
 
 						<Separator />
 						<MenuItem Header="{m:L Instance_DeleteInstance}"
-								  Foreground="#FF4D4F"
+								  Foreground="{DynamicResource ErrorBrush}"
 								  Command="{Binding DeleteInstanceCommand}">
 							<MenuItem.Icon>
-								<ic:SymbolIcon Symbol="Delete" FontSize="16" Foreground="#FF4D4F"/>
+								<ic:SymbolIcon Symbol="Delete" FontSize="16" Foreground="{DynamicResource ErrorBrush}"/>
 							</MenuItem.Icon>
 						</MenuItem>
 					</MenuFlyout>

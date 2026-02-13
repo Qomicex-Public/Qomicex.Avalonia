@@ -8,13 +8,13 @@
 		xmlns:ic="using:FluentIcons.Avalonia"
 		x:Class="Qomicex.Launcher.Views.MainWindow"
 		x:DataType="vm:MainWindowViewModel"
-		Background="{DynamicResource BgPrimary}"
 		ExtendClientAreaToDecorationsHint="True"
 		WindowStartupLocation="CenterScreen"
 		Icon="/Assets/avalonia-logo.ico"
 		IsFullScreenButtonVisible="{OnPlatform {x:True}, macOS={x:False}}"
         IsManagedResizerVisible="{OnPlatform {x:False}, Linux={x:True}}"
 		Width="1100" Height="700"
+		MinWidth="1080" MinHeight="650"
 		Title="{m:L App_Title}">
 
 	<Design.DataContext>
@@ -92,7 +92,6 @@
 	<Grid ColumnDefinitions="Auto, *">
 			<Border Name="SideBar"
 					Grid.Column="0"
-					Background="{DynamicResource SideBarBackground}"
 					BorderBrush="{DynamicResource BorderDefault}"
 					BorderThickness="0,0,1,0">
 
@@ -107,13 +106,13 @@
 						</Button>
 
 						<StackPanel Name="LogoPanel" Spacing="12">
-							<Border Width="32" Height="32" CornerRadius="10" Background="{DynamicResource AccentBrush}">
-								<ic:SymbolIcon Symbol="Cube" FontSize="16" Foreground="Black"/>
-							</Border>
+<Border Width="32" Height="32" CornerRadius="10" Background="{DynamicResource AccentBrush}">
+							<ic:SymbolIcon Symbol="Cube" FontSize="16" Foreground="{DynamicResource TextInverse}"/>
+						</Border>
 
-							<StackPanel Name="LogoText" VerticalAlignment="Center">
-								<TextBlock Text="{m:L App_Name}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
-								<TextBlock Text="{m:L App_Subtitle}" FontSize="10" Foreground="{DynamicResource TextSecondary}"/>
+						<StackPanel Name="LogoText" VerticalAlignment="Center">
+							<TextBlock Text="{m:L App_Name}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
+							<TextBlock Text="{m:L App_Subtitle}" FontSize="10" Foreground="{DynamicResource TextSecondary}"/>
 							</StackPanel>
 						</StackPanel>
 					</StackPanel>
@@ -121,28 +120,8 @@
 					<ListBox Grid.Row="1"
 							 ItemsSource="{Binding NavItems}"
 							 SelectedItem="{Binding SelectedNavItem}"
+							 Classes="Nav"
 							 Background="Transparent">
-
-						<ListBox.Styles>
-							<Style Selector="ListBoxItem">
-								<Setter Property="Padding" Value="12,10"/>
-								<Setter Property="CornerRadius" Value="8"/>
-								<Setter Property="Margin" Value="8,2"/>
-								<Setter Property="Background" Value="Transparent"/>
-								<Setter Property="Foreground" Value="#888"/>
-							</Style>
-							<Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
-								<Setter Property="Background" Value="#1F1F21"/>
-								<Setter Property="Foreground" Value="White"/>
-							</Style>
-							<Style Selector="ListBoxItem:selected /template/ ContentPresenter">
-								<Setter Property="Background" Value="{DynamicResource AccentLowBrush}"/>
-								<Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
-							</Style>
-							<Style Selector="ListBoxItem:selected Border#Indicator">
-								<Setter Property="IsVisible" Value="True"/>
-							</Style>
-						</ListBox.Styles>
 
 						<ListBox.ItemTemplate>
 							<DataTemplate>
@@ -170,14 +149,14 @@
 								<Image Source="/Assets/avalonia-logo.ico"/>
 							</Border>
 
-							<StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center" IsVisible="{Binding IsPaneOpen}">
-								<TextBlock Text="{m:L User_DefaultName}" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
-								<TextBlock Text="{m:L User_OnlineStatus}" FontSize="10" Foreground="{DynamicResource AccentBrush}"/>
-							</StackPanel>
+<StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center" IsVisible="{Binding IsPaneOpen}">
+							<TextBlock Text="{m:L User_DefaultName}" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+							<TextBlock Text="{m:L User_OnlineStatus}" FontSize="10" Foreground="{DynamicResource AccentBrush}"/>
+						</StackPanel>
 
-							<Button Grid.Column="2" Classes="Ghost" Padding="4" IsVisible="{Binding IsPaneOpen}">
-								<ic:SymbolIcon Symbol="SignOut" FontSize="16" Foreground="#666"/>
-							</Button>
+						<Button Grid.Column="2" Classes="Ghost" Padding="4" IsVisible="{Binding IsPaneOpen}">
+							<ic:SymbolIcon Symbol="SignOut" FontSize="16" Foreground="{DynamicResource TextMuted}"/>
+						</Button>
 						</Grid>
 					</Border>
 				</Grid>

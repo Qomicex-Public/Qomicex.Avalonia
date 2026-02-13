@@ -1,18 +1,18 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+﻿<UserControl xmlns="https://github.com/avaloniaui"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 			 xmlns:ic="using:FluentIcons.Avalonia"
 			 xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
 			 xmlns:c="using:Qomicex.Launcher.Controls"
-			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
 			 x:Class="Qomicex.Launcher.Views.InstancesView">
 	<Grid RowDefinitions="Auto,Auto,*">
 
 		<Grid Grid.Row="0" Margin="24,24,24,10" ColumnDefinitions="*, Auto">
 			<StackPanel>
-				<TextBlock Text="{m:L Nav_Instances}" FontSize="24" FontWeight="Bold" Foreground="White" />
-				<TextBlock Text="{m:L Instances_Count}" FontSize="12" Foreground="#666" Margin="0,4,0,0"/>
+			<TextBlock Text="{m:L Nav_Instances}" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" />
+				<TextBlock Text="{m:L Instances_Count}" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,4,0,0"/>
 			</StackPanel>
 
 			<Button Grid.Column="1" Classes="Accent" Padding="12,8">
@@ -26,12 +26,12 @@
 		<Grid Grid.Row="1" Margin="24,10" ColumnDefinitions="*, Auto">
 			<TextBox Watermark="{m:L Instances_Search}"
 					 Classes="ClearButton"
-					 Background="#161618"
-					 BorderBrush="#252526"
+					 Background="{DynamicResource BgSecondary}"
+					 BorderBrush="{DynamicResource BorderDefault}"
 					 CornerRadius="8"
 					 Padding="10,8">
 				<TextBox.InnerLeftContent>
-					<ic:SymbolIcon Symbol="Search" FontSize="18" Foreground="#666"/>
+					<ic:SymbolIcon Symbol="Search" FontSize="18" Foreground="{DynamicResource TextMuted}"/>
 				</TextBox.InnerLeftContent>
 			</TextBox>
 
@@ -47,9 +47,9 @@
 
 		<ScrollViewer Grid.Row="2">
 			<StackPanel Margin="24,10">
-				<c:InstanceCard Title="Minecraft 1.21.0"  PlayTimeSeconds="3600"/>
-				<c:InstanceCard Title="Minecraft 1.21.0" PlayTimeSeconds="60"/>
-				<c:InstanceCard Title="Fabric 1.21.0" PlayTimeSeconds="120"/>
+				<c:InstanceCard Title="Minecraft 1.12.2" Tag1="1.12.2" Tag2="Forge 14.23.5.2860" Tag3="OptiFine_G5"  PlayTimeSeconds="3600"/>
+				<c:InstanceCard Title="Minecraft 1.21.0" Tag1="1.21" Tag2="未知加载器" PlayTimeSeconds="60"/>
+				<c:InstanceCard Title="Fabric 1.21.0" Tag1="1.21.0" PlayTimeSeconds="120"/>
 			</StackPanel>
 		</ScrollViewer>
 	</Grid>

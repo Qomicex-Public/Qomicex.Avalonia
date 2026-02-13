@@ -2,7 +2,7 @@
 using Avalonia.Styling;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Qomicex.Launcher.Helper;
+using Qomicex.Launcher.Helpers;
 using Qomicex.Launcher.Services;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
