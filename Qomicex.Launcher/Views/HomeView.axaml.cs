@@ -15,7 +15,6 @@ namespace Qomicex.Launcher.Views;
 
 public partial class HomeView : UserControl
 {
-    private HomeViewModel? _viewModel;
     public HomeView()
     {
         InitializeComponent();

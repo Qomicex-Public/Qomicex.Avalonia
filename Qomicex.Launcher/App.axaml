@@ -15,6 +15,7 @@
 	<Application.Styles>
 		<semi:SemiTheme Locale="zh-CN" />
 		<u-semi:SemiTheme Locale="zh-CN"/>
+		<StyleInclude Source="avares://Qomicex.Launcher/Styles/NavListBoxStyles.axaml"/>
 	</Application.Styles>
 
 	<Application.Resources>
@@ -24,9 +25,15 @@
 			</ResourceDictionary.MergedDictionaries>
 			<ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Light">
+                    <ResourceDictionary.MergedDictionaries>
+                        <ResourceInclude Source="avares://Qomicex.Launcher/Themes/Light/LightTheme.axaml"/>
+                    </ResourceDictionary.MergedDictionaries>
                     <SolidColorBrush x:Key="ButtonDefaultPrimaryForeground" Color="{DynamicResource TextPrimaryColor}"/>
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
+                    <ResourceDictionary.MergedDictionaries>
+                        <ResourceInclude Source="avares://Qomicex.Launcher/Themes/Dark/DarkTheme.axaml"/>
+                    </ResourceDictionary.MergedDictionaries>
                     <SolidColorBrush x:Key="ButtonDefaultPrimaryForeground" Color="{DynamicResource TextPrimaryColor}"/>
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>

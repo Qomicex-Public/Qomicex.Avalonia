@@ -2,7 +2,7 @@
 using Avalonia.Styling;
 using System.Diagnostics;
 
-namespace Qomicex.Launcher.Helper
+namespace Qomicex.Launcher.Helpers
 {
     public static class ThemeHelper
     {
