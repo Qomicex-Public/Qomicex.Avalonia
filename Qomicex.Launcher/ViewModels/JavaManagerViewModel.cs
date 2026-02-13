@@ -59,7 +59,7 @@ namespace Qomicex.Launcher.ViewModels
         {
             _fileSelectionService = fileSelectionService;
             // 初始化时加载 Java 版本
-            _ = LoadJavaVersionsAsync();
+            _ = LoadJavaVersionsAsync(true);
         }
 
         #endregion
@@ -194,6 +194,10 @@ namespace Qomicex.Launcher.ViewModels
             // 这里应该显示确认对话框
             // 为了示例，直接删除
             JavaVersions.Remove(version);
+
+            ConfigHelper.DeleteProtobufConfig("JavaList");
+            ConfigHelper.SaveConfigProtobuf(JavaVersions.ToList(), "JavaList");
+
             UpdateCounts();
             StatusMessage = $"已删除 {version.Name}";
 
@@ -254,7 +258,17 @@ namespace Qomicex.Launcher.ViewModels
             {
                 await Task.Delay(300);
 
-                var results = await DetectSystemJavaVersionsAsync();
+                var results = await DetectConfigJavaVersionsAsync();
+                var systemResults = await DetectSystemJavaVersionsAsync();
+
+                foreach (var item in systemResults)
+                {
+                    if (!results.Contains(item))
+                    {
+                        results.Add(item);
+                    }
+                }
+
                 int newCount = 0;
 
                 foreach (var version in results)
@@ -265,6 +279,10 @@ namespace Qomicex.Launcher.ViewModels
                         newCount++;
                     }
                 }
+
+                //DetectSystemJavaVersionsAsync会覆盖之前的配置，所以这里需要重新保存合并后的结果
+                ConfigHelper.DeleteProtobufConfig("JavaList");
+                ConfigHelper.SaveConfigProtobuf(JavaVersions.ToList(), "JavaList");
 
                 UpdateCounts();
                 StatusMessage = newCount > 0 ? $"刷新完成，找到 {newCount} 个新版本" : "刷新完成，无新版本";
@@ -309,10 +327,14 @@ namespace Qomicex.Launcher.ViewModels
 
         #region Private Methods
 
+        private async Task LoadJavaVersionsAsync()
+        {
+            await LoadJavaVersionsAsync(false);
+        }
         /// <summary>
         /// 加载 Java 版本列表
         /// </summary>
-        private async Task LoadJavaVersionsAsync()
+        private async Task LoadJavaVersionsAsync(bool loadFromConfig)
         {
             IsLoading = true;
             StatusMessage = "正在加载 Java 版本...";
@@ -322,8 +344,14 @@ namespace Qomicex.Launcher.ViewModels
                 await Task.Delay(300);
 
                 JavaVersions.Clear();
-
-                var results = await DetectSystemJavaVersionsAsync();
+                List<DataDetails.Java> results = new List<DataDetails.Java>();
+                if (loadFromConfig )
+                    results = await DetectConfigJavaVersionsAsync();
+                else
+                {
+                    ConfigHelper.DeleteProtobufConfig("JavaList");
+                    results = await DetectSystemJavaVersionsAsync();
+                }
 
                 foreach (var version in results)
                 {
@@ -341,6 +369,41 @@ namespace Qomicex.Launcher.ViewModels
             {
                 IsLoading = false;
             }
+        }
+
+        private async Task<List<DataDetails.Java>> DetectConfigJavaVersionsAsync(JavaHelper.JavaSearchMode mode = JavaHelper.JavaSearchMode.Quick)
+        {
+            var detected = new List<DataDetails.Java>();
+
+            await Task.Run(() =>
+            {
+                try
+                {
+
+                    // 使用 JavaHelper 进行实际的检测
+                    var javaInfos = ConfigHelper.LoadConfigProtobuf<List<JavaHelper.JavaInfoExtended>>("JavaList") ?? new List<JavaHelper.JavaInfoExtended>();
+
+                    foreach (var javaInfo in javaInfos)
+                    {
+                        var java = new DataDetails.Java
+                        {
+                            Name = javaInfo.Name,
+                            Path = javaInfo.Path,
+                            Version = javaInfo.Version,
+                            VersionID = javaInfo.VersionID,
+                            Type = javaInfo.Type,
+                            Arch = javaInfo.Arch
+                        };
+                        detected.Add(java);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine($"System Java detection failed: {ex.Message}");
+                }
+            });
+
+            return detected;
         }
 
         /// <summary>
@@ -364,6 +427,7 @@ namespace Qomicex.Launcher.ViewModels
 
                     // 使用 JavaHelper 进行实际的检测
                     var javaInfos = JavaHelper.SearchJava(options);
+                    ConfigHelper.SaveConfigProtobuf(javaInfos,"JavaList");
                     
                     foreach (var javaInfo in javaInfos)
                     {
