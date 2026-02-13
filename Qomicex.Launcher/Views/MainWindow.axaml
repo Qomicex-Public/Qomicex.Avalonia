@@ -1,195 +1,194 @@
-﻿<Window xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="using:Qomicex.Launcher.ViewModels"
-        xmlns:views="using:Qomicex.Launcher.Views"
-        xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
-        xmlns:ic="using:FluentIcons.Avalonia"
-        x:Class="Qomicex.Launcher.Views.MainWindow"
-        x:DataType="vm:MainWindowViewModel"
-        Background="{DynamicResource BgPrimary}"
-        ExtendClientAreaToDecorationsHint="True"
-        WindowStartupLocation="CenterScreen"
-        Icon="/Assets/avalonia-logo.ico"
-        Width="1100" Height="700"
-        Title="{m:L App_Title}"
-        x:Name="RootWindow">
+﻿<u:UrsaWindow 
+		xmlns="https://github.com/avaloniaui"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:vm="using:Qomicex.Launcher.ViewModels"
+		xmlns:views="using:Qomicex.Launcher.Views"
+		xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+		xmlns:u="https://irihi.tech/ursa"
+		xmlns:ic="using:FluentIcons.Avalonia"
+		x:Class="Qomicex.Launcher.Views.MainWindow"
+		x:DataType="vm:MainWindowViewModel"
+		Background="{DynamicResource BgPrimary}"
+		ExtendClientAreaToDecorationsHint="True"
+		WindowStartupLocation="CenterScreen"
+		Icon="/Assets/avalonia-logo.ico"
+		IsFullScreenButtonVisible="{OnPlatform {x:True}, macOS={x:False}}"
+        IsManagedResizerVisible="{OnPlatform {x:False}, Linux={x:True}}"
+		Width="1100" Height="700"
+		Title="{m:L App_Title}">
 
-    <Design.DataContext>
-        <vm:MainWindowViewModel/>
-    </Design.DataContext>
+	<Design.DataContext>
+		<vm:MainWindowViewModel/>
+	</Design.DataContext>
 
-    <Classes.collapsed>
-        <Binding Path="!IsPaneOpen"/>
-    </Classes.collapsed>
+	<Classes.collapsed>
+		<Binding Path="!IsPaneOpen"/>
+	</Classes.collapsed>
 
-    <Window.DataTemplates>
-        <DataTemplate DataType="{x:Type vm:HomeViewModel}">
-            <views:HomeView />
-        </DataTemplate>
-        <DataTemplate DataType="{x:Type vm:InstancesViewModel}">
-            <views:InstancesView />
-        </DataTemplate>
-        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
-            <views:SettingsView />
-        </DataTemplate>
-    </Window.DataTemplates>
+	<Window.DataTemplates>
+		<DataTemplate DataType="{x:Type vm:HomeViewModel}">
+			<views:HomeView />
+		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:InstancesViewModel}">
+			<views:InstancesView />
+		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+			<views:SettingsView />
+		</DataTemplate>
+	</Window.DataTemplates>
 
-    <Window.Styles>
-        <Style Selector="Border#SideBar">
-            <Setter Property="Width" Value="240"/>
-            <Setter Property="Transitions">
-                <Transitions>
-                    <DoubleTransition Property="Width" Duration="0:0:0.3" Easing="QuarticEaseOut"/>
-                </Transitions>
-            </Setter>
-        </Style>
-        <Style Selector="Window.collapsed Border#SideBar">
-            <Setter Property="Width" Value="80"/>
-        </Style>
+<Window.Styles>
+    <Style Selector="Border#SideBar">
+        <Setter Property="Width" Value="240"/>
+        <Setter Property="Transitions">
+            <Transitions>
+                <DoubleTransition Property="Width" Duration="0:0:0.3" Easing="QuarticEaseOut"/>
+            </Transitions>
+        </Setter>
+    </Style>
 
-        <Style Selector="Button#ToggleBtn">
-            <Setter Property="HorizontalAlignment" Value="Left"/>
-            <Setter Property="Margin" Value="12,0,0,10"/>
-        </Style>
-        <Style Selector="Window.collapsed Button#ToggleBtn">
-            <Setter Property="HorizontalAlignment" Value="Center"/>
-            <Setter Property="Margin" Value="0,0,0,10"/>
-        </Style>
+    <Style Selector=":is(Window).collapsed Border#SideBar">
+        <Setter Property="Width" Value="80"/>
+    </Style>
 
-        <Style Selector="StackPanel#LogoPanel">
-            <Setter Property="Margin" Value="24,0,0,30"/>
-            <Setter Property="Orientation" Value="Horizontal"/>
-        </Style>
-        <Style Selector="Window.collapsed StackPanel#LogoPanel">
-            <Setter Property="Margin" Value="0,0,0,30"/>
-            <Setter Property="HorizontalAlignment" Value="Center"/>
-        </Style>
-        <Style Selector="Window.collapsed StackPanel#LogoText">
-            <Setter Property="IsVisible" Value="False"/>
-        </Style>
+    <Style Selector="Button#ToggleBtn">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Margin" Value="12,0,0,10"/>
+    </Style>
+    <Style Selector=":is(Window).collapsed Button#ToggleBtn">
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="Margin" Value="0,0,0,10"/>
+    </Style>
 
-<!--        <Style Selector="Window.collapsed ListBoxItem">
-            <Setter Property="Padding" Value="0"/>
-        </Style>-->
-        
-        <Style Selector="Window.collapsed Border#SideBar TextBlock.NavText">
-            <Setter Property="IsVisible" Value="False"/>
-        </Style>
-        
-        <Style Selector="Window.collapsed Border#SideBar StackPanel.NavItemPanel">
-            <Setter Property="Margin" Value="0"/>
-            <Setter Property="HorizontalAlignment" Value="Center"/>
-        </Style>
+    <Style Selector="StackPanel#LogoPanel">
+        <Setter Property="Margin" Value="24,0,0,30"/>
+        <Setter Property="Orientation" Value="Horizontal"/>
+    </Style>
+    <Style Selector=":is(Window).collapsed StackPanel#LogoPanel">
+        <Setter Property="Margin" Value="0,0,0,30"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector=":is(Window).collapsed StackPanel#LogoText">
+        <Setter Property="IsVisible" Value="False"/>
+    </Style>
 
-        <Style Selector="Window.collapsed Border#UserCard">
-            <Setter Property="Padding" Value="0"/>
-            <Setter Property="Background" Value="Transparent"/>
-        </Style>
-        <Style Selector="Window.collapsed Grid#UserGrid">
-            <Setter Property="HorizontalAlignment" Value="Center"/>
-        </Style>
-    </Window.Styles>
+    <Style Selector=":is(Window).collapsed Border#SideBar TextBlock.NavText">
+        <Setter Property="IsVisible" Value="False"/>
+    </Style>
 
-    <Grid ColumnDefinitions="Auto, *">
-        <Border Name="SideBar" 
-                Grid.Column="0" 
-                Background="{DynamicResource SideBarBackground}" 
-                BorderBrush="{DynamicResource BorderDefault}" 
-                BorderThickness="0,0,1,0">
-            
-            <Grid RowDefinitions="Auto, *, Auto" Margin="0,24">
+    <Style Selector=":is(Window).collapsed Border#SideBar StackPanel.NavItemPanel">
+        <Setter Property="Margin" Value="0"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+    </Style>
 
-                <StackPanel Grid.Row="0">
-                    <Button Name="ToggleBtn" 
-                            Command="{Binding TogglePaneCommand}" 
-                            Background="Transparent" 
-                            Padding="8">
-                        <ic:SymbolIcon Symbol="Navigation" FontSize="20"/>
-                    </Button>
+    <Style Selector=":is(Window).collapsed Border#UserCard">
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Background" Value="Transparent"/>
+    </Style>
+    <Style Selector=":is(Window).collapsed Grid#UserGrid">
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+    </Style>
+</Window.Styles>
+	<Grid ColumnDefinitions="Auto, *">
+			<Border Name="SideBar"
+					Grid.Column="0"
+					Background="{DynamicResource SideBarBackground}"
+					BorderBrush="{DynamicResource BorderDefault}"
+					BorderThickness="0,0,1,0">
 
-                    <StackPanel Name="LogoPanel" Spacing="12">
-                        <Border Width="32" Height="32" CornerRadius="10" Background="{DynamicResource AccentBrush}">
-                            <ic:SymbolIcon Symbol="Cube" FontSize="16" Foreground="Black"/>
-                        </Border>
-                        
-                        <StackPanel Name="LogoText" VerticalAlignment="Center">
-<TextBlock Text="{m:L App_Name}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
-                            <TextBlock Text="{m:L App_Subtitle}" FontSize="10" Foreground="{DynamicResource TextSecondary}"/>
-                        </StackPanel>
-                    </StackPanel>
-                </StackPanel>
+				<Grid RowDefinitions="Auto, *, Auto" Margin="0,24">
 
-                <ListBox Grid.Row="1"
-                         ItemsSource="{Binding NavItems}"
-                         SelectedItem="{Binding SelectedNavItem}"
-                         Background="Transparent">
-                    
-                    <ListBox.Styles>
-                        <Style Selector="ListBoxItem">
-                            <Setter Property="Padding" Value="12,10"/>
-                            <Setter Property="CornerRadius" Value="8"/>
-                            <Setter Property="Margin" Value="8,2"/>
-                            <Setter Property="Background" Value="Transparent"/>
-                            <Setter Property="Foreground" Value="#888"/>
-                        </Style>
-                        <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#1F1F21"/>
-                            <Setter Property="Foreground" Value="White"/>
-                        </Style>
-                        <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
-                            <Setter Property="Background" Value="{DynamicResource AccentLowBrush}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
-                        </Style>
-                        <Style Selector="ListBoxItem:selected Border#Indicator">
-                            <Setter Property="IsVisible" Value="True"/>
-                        </Style>
-                    </ListBox.Styles>
+					<StackPanel Grid.Row="0">
+						<Button Name="ToggleBtn"
+								Command="{Binding TogglePaneCommand}"
+								Background="Transparent"
+								Padding="8">
+							<ic:SymbolIcon Symbol="Navigation" FontSize="20"/>
+						</Button>
 
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <Grid ToolTip.Tip="{Binding Title}"> 
-                                <Border Name="Indicator"
-                                        Width="3" Height="16"
-                                        Background="{DynamicResource AccentBrush}"
-                                        CornerRadius="2"
-                                        HorizontalAlignment="Left"
-                                        IsVisible="False"
-                                        Margin="-6,0,0,0"/>
+						<StackPanel Name="LogoPanel" Spacing="12">
+							<Border Width="32" Height="32" CornerRadius="10" Background="{DynamicResource AccentBrush}">
+								<ic:SymbolIcon Symbol="Cube" FontSize="16" Foreground="Black"/>
+							</Border>
 
-                                <StackPanel Classes="NavItemPanel" Orientation="Horizontal" Spacing="14">
-                                    <ic:SymbolIcon Symbol="{Binding Icon}" FontSize="20"/>
-                                    <TextBlock Classes="NavText" Text="{Binding Title}" VerticalAlignment="Center" FontWeight="Medium"/>
-                                </StackPanel>
-                            </Grid>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
+							<StackPanel Name="LogoText" VerticalAlignment="Center">
+								<TextBlock Text="{m:L App_Name}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
+								<TextBlock Text="{m:L App_Subtitle}" FontSize="10" Foreground="{DynamicResource TextSecondary}"/>
+							</StackPanel>
+						</StackPanel>
+					</StackPanel>
 
-                <Border Grid.Row="2" Name="UserCard" Margin="12,0" Background="{DynamicResource CardBackground}" CornerRadius="12" Padding="12">
-                    <Grid Name="UserGrid" ColumnDefinitions="Auto, *, Auto">
-                        <Border Grid.Column="0" Width="36" Height="36" CornerRadius="8" ClipToBounds="True">
-                            <Image Source="/Assets/avalonia-logo.ico"/>
-                        </Border>
-                        
-                        <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center" IsVisible="{Binding IsPaneOpen}">
-<TextBlock Text="{m:L User_DefaultName}" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
-                            <TextBlock Text="{m:L User_OnlineStatus}" FontSize="10" Foreground="{DynamicResource AccentBrush}"/>
-                        </StackPanel>
+					<ListBox Grid.Row="1"
+							 ItemsSource="{Binding NavItems}"
+							 SelectedItem="{Binding SelectedNavItem}"
+							 Background="Transparent">
 
-                        <Button Grid.Column="2" Classes="Ghost" Padding="4" IsVisible="{Binding IsPaneOpen}">
-                            <ic:SymbolIcon Symbol="SignOut" FontSize="16" Foreground="#666"/>
-                        </Button>
-                    </Grid>
-                </Border>
-            </Grid>
-        </Border>
+						<ListBox.Styles>
+							<Style Selector="ListBoxItem">
+								<Setter Property="Padding" Value="12,10"/>
+								<Setter Property="CornerRadius" Value="8"/>
+								<Setter Property="Margin" Value="8,2"/>
+								<Setter Property="Background" Value="Transparent"/>
+								<Setter Property="Foreground" Value="#888"/>
+							</Style>
+							<Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
+								<Setter Property="Background" Value="#1F1F21"/>
+								<Setter Property="Foreground" Value="White"/>
+							</Style>
+							<Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+								<Setter Property="Background" Value="{DynamicResource AccentLowBrush}"/>
+								<Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+							</Style>
+							<Style Selector="ListBoxItem:selected Border#Indicator">
+								<Setter Property="IsVisible" Value="True"/>
+							</Style>
+						</ListBox.Styles>
 
-        <Grid Grid.Column="1" Margin="30">
-            <TransitioningContentControl Content="{Binding CurrentPage}">
-                <TransitioningContentControl.PageTransition>
-                    <CrossFade Duration="0:0:0.25" />
-                </TransitioningContentControl.PageTransition>
-            </TransitioningContentControl>
-        </Grid>
-    </Grid>
-</Window>
+						<ListBox.ItemTemplate>
+							<DataTemplate>
+								<Grid ToolTip.Tip="{Binding Title}">
+									<Border Name="Indicator"
+											Width="3" Height="16"
+											Background="{DynamicResource AccentBrush}"
+											CornerRadius="2"
+											HorizontalAlignment="Left"
+											IsVisible="False"
+											Margin="-6,0,0,0"/>
+
+									<StackPanel Classes="NavItemPanel" Orientation="Horizontal" Spacing="14">
+										<ic:SymbolIcon Symbol="{Binding Icon}" FontSize="20"/>
+										<TextBlock Classes="NavText" Text="{Binding Title}" VerticalAlignment="Center" FontWeight="Medium"/>
+									</StackPanel>
+								</Grid>
+							</DataTemplate>
+						</ListBox.ItemTemplate>
+					</ListBox>
+
+					<Border Grid.Row="2" Name="UserCard" Margin="12,0" Background="{DynamicResource CardBackground}" CornerRadius="12" Padding="12">
+						<Grid Name="UserGrid" ColumnDefinitions="Auto, *, Auto">
+							<Border Grid.Column="0" Width="36" Height="36" CornerRadius="8" ClipToBounds="True">
+								<Image Source="/Assets/avalonia-logo.ico"/>
+							</Border>
+
+							<StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center" IsVisible="{Binding IsPaneOpen}">
+								<TextBlock Text="{m:L User_DefaultName}" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+								<TextBlock Text="{m:L User_OnlineStatus}" FontSize="10" Foreground="{DynamicResource AccentBrush}"/>
+							</StackPanel>
+
+							<Button Grid.Column="2" Classes="Ghost" Padding="4" IsVisible="{Binding IsPaneOpen}">
+								<ic:SymbolIcon Symbol="SignOut" FontSize="16" Foreground="#666"/>
+							</Button>
+						</Grid>
+					</Border>
+				</Grid>
+			</Border>
+
+			<Grid Grid.Column="1" Margin="30">
+				<TransitioningContentControl Content="{Binding CurrentPage}">
+					<TransitioningContentControl.PageTransition>
+						<CrossFade Duration="0:0:0.25" />
+					</TransitioningContentControl.PageTransition>
+				</TransitioningContentControl>
+			</Grid>
+		</Grid>
+</u:UrsaWindow >

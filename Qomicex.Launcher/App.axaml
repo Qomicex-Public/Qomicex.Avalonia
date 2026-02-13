@@ -1,8 +1,9 @@
-	<Application xmlns="https://github.com/avaloniaui"
+﻿	<Application xmlns="https://github.com/avaloniaui"
 				 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 				 x:Class="Qomicex.Launcher.App"
 				 xmlns:local="using:Qomicex.Launcher"
 				 xmlns:semi="https://irihi.tech/semi"
+				 xmlns:u-semi="https://irihi.tech/ursa/themes/semi"
 				 xmlns:converters="using:Qomicex.Launcher.Converters"
 				 RequestedThemeVariant="Dark">
 	<!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
@@ -12,8 +13,8 @@
 	</Application.DataTemplates>
 
 	<Application.Styles>
-		<!--<FluentTheme />-->
 		<semi:SemiTheme Locale="zh-CN" />
+		<u-semi:SemiTheme Locale="zh-CN"/>
 	</Application.Styles>
 
 	<Application.Resources>

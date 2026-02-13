@@ -24,6 +24,8 @@
     </PackageReference>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
     <PackageReference Include="FluentIcons.Avalonia" Version="2.0.317" />
+    <PackageReference Include="Irihi.Ursa" Version="1.15.0" />
+    <PackageReference Include="Irihi.Ursa.Themes.Semi" Version="1.15.0" />
     <PackageReference Include="Semi.Avalonia" Version="11.3.7.2" />
   </ItemGroup>
 

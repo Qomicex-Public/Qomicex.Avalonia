@@ -4,14 +4,17 @@ using Avalonia.Markup.Xaml;
 using Qomicex.Core.Modules.Helpers;
 using Qomicex.Core.Modules.Helpers.LogAnalysis;
 using Qomicex.Core.Modules.Helpers.LogAnalysis.Models;
+using Qomicex.Launcher.ViewModels;
 using System;
 using System.Diagnostics;
 using System.Linq;
+using Ursa.Controls;
 
 namespace Qomicex.Launcher.Views;
 
 public partial class HomeView : UserControl
 {
+    private HomeViewModel? _viewModel;
     public HomeView()
     {
         InitializeComponent();
@@ -90,4 +93,5 @@ public partial class HomeView : UserControl
         Debug.WriteLine($"\n📋 分析摘要: {MinecraftLogAnalyzer.GenerateSummary(result)}");
         Debug.WriteLine(new string('=', 60));
     }
+
 }
