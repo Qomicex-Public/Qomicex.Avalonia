@@ -19,6 +19,8 @@ jobs:
             target: linux-x64
           - os: macos-latest
             target: osx-x64
+          - os: macos-latest
+            target: osx-arm64
 
     steps:
       - name: 检出代码
