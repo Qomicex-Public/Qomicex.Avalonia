@@ -40,7 +40,8 @@ jobs:
             --self-contained false \
             -p:PublishSingleFile=true \
             -p:IncludeAllContentForSelfExtract=true \
-            -p:TrimUnusedDependencies=true \
+            -p:PublishTrimmed=true \
+            -p:TrimMode=link \
             -p:DebugType=None \
             -p:DebugSymbols=false \
             -o ./publish/${{ matrix.target }}
