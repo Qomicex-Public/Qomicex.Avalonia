@@ -19,6 +19,13 @@ public partial class HomeView : UserControl
     {
         InitializeComponent();
 
+        //Modrinth整合包
+        //var mpHelper = new ModpackHelper(@"K:\Deskep\Temp\publish\Fabulously.Optimized-v12.0.2.mrpack");
+        //var info = mpHelper.GetModpackInfo();
+        //CurseForge整合包
+        //mpHelper = new ModpackHelper(@"K:\Deskep\Temp\publish\Boosted FPS Fabric-1.21.11-1.6.7.zip");
+        //info = mpHelper.GetModpackInfo();
+
         Debug.WriteLine($"Machine Code:{CryptHelper.GetMachineCode()}");
     }
 
