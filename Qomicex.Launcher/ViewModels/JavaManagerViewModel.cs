@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Qomicex.Core.Modules.Helpers;
 using Qomicex.Launcher.Helpers;
@@ -62,6 +62,31 @@ namespace Qomicex.Launcher.ViewModels
             _ = LoadJavaVersionsAsync(true);
         }
 
+        /// <summary>
+        /// 检查是否已配置文件选择服务
+        /// </summary>
+        public bool HasFileSelectionService => _fileSelectionService != null;
+
+        /// <summary>
+        /// 从另一个 ViewModel 复制数据
+        /// </summary>
+        public void CopyFrom(JavaManagerViewModel other)
+        {
+            if (other == null) return;
+
+            JavaVersions.Clear();
+            foreach (var version in other.JavaVersions)
+            {
+                JavaVersions.Add(version);
+            }
+
+            SelectedJavaVersion = other.SelectedJavaVersion;
+            TotalVersionsCount = other.TotalVersionsCount;
+            AvailableVersionsCount = other.AvailableVersionsCount;
+            LastScanFoundCount = other.LastScanFoundCount;
+            StatusMessage = other.StatusMessage;
+        }
+
         #endregion
 
         #region Commands
@@ -109,9 +134,12 @@ namespace Qomicex.Launcher.ViewModels
 
                 LastScanFoundCount = newCount;
                 UpdateCounts();
-                
+
+                // 保存到配置
                 if (newCount > 0)
                 {
+                    ConfigHelper.DeleteProtobufConfig("JavaList");
+                    ConfigHelper.SaveConfigProtobuf(JavaVersions.ToList(), "JavaList");
                     StatusMessage = $"{modeName}完成，找到 {newCount} 个新的 Java 版本";
                 }
                 else
@@ -175,6 +203,11 @@ namespace Qomicex.Launcher.ViewModels
 
                 JavaVersions.Add(javaInfo);
                 UpdateCounts();
+
+                // 保存到配置
+                ConfigHelper.DeleteProtobufConfig("JavaList");
+                ConfigHelper.SaveConfigProtobuf(JavaVersions.ToList(), "JavaList");
+
                 StatusMessage = $"已添加 {javaInfo.Name}";
             }
             catch (Exception ex)

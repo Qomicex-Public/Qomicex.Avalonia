@@ -1,4 +1,4 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -21,17 +21,55 @@
 				<StackPanel Spacing="15">
 					<TextBlock Text="{m:L Settings_JavaRuntime}" FontWeight="Bold" FontSize="16" Foreground="{DynamicResource TextPrimary}"/>
 
-					<DockPanel>
-						<TextBlock Text="{m:L Settings_JavaPath}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}" Margin="0,0,12,0"/>
-						<TextBox Text="{Binding JavaPath}"
-								 Watermark="{m:L Watermark_AutoDetect}"
-								 IsReadOnly="True"
-								 VerticalAlignment="Center"/>
+					<!-- Java 选择模式 -->
+					<StackPanel Spacing="10">
+						<RadioButton Content="自动选择" IsChecked="{Binding IsAutoSelectJava}" GroupName="JavaSelectionMode"/>
+						<RadioButton Content="手动选择" IsChecked="{Binding !IsAutoSelectJava}" GroupName="JavaSelectionMode"/>
+					</StackPanel>
+
+					<DockPanel IsEnabled="{Binding !IsAutoSelectJava}">
+						<TextBlock Text="{m:L Settings_JavaPath}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}" Margin="0,0,12,0" Width="80"/>
+						<ComboBox ItemsSource="{Binding AvailableJavaVersions}"
+								  SelectedItem="{Binding SelectedJava}"
+								  HorizontalAlignment="Stretch"
+								  VerticalAlignment="Center">
+							<ComboBox.ItemTemplate>
+								<DataTemplate>
+									<StackPanel Orientation="Horizontal" Spacing="8">
+										<TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+										<TextBlock Text="{Binding Version}" Foreground="{DynamicResource TextSecondary}" FontSize="12"/>
+										<TextBlock Text="{Binding Arch}" Foreground="{DynamicResource TextSecondary}" FontSize="12"/>
+									</StackPanel>
+								</DataTemplate>
+							</ComboBox.ItemTemplate>
+						</ComboBox>
 						<Button Content="{m:L Settings_ManageJava}"
 								HorizontalAlignment="Right"
+								Margin="12,0,0,0"
 								Command="{Binding ManageJavaCommand}"
 								Theme="{StaticResource SolidButton}"/>
 					</DockPanel>
+
+					<!-- 当前选中的 Java 信息 -->
+					<Border Background="{DynamicResource BgSecondary}" 
+							CornerRadius="8" 
+							Padding="12" 
+							IsVisible="{Binding SelectedJava, Converter={x:Static ObjectConverters.IsNotNull}}">
+						<StackPanel Spacing="6">
+							<TextBlock Text="当前配置" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextPrimary}"/>
+							<StackPanel Orientation="Horizontal" Spacing="8">
+								<ic:SymbolIcon Symbol="CodeBlock" FontSize="14" Foreground="{DynamicResource AccentBrush}"/>
+								<TextBlock Text="{Binding SelectedJava.Name}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+								<TextBlock Text="•" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+								<TextBlock Text="{Binding SelectedJava.Version}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+							</StackPanel>
+							<TextBlock Text="{Binding SelectedJava.Path}" 
+								   FontSize="11" 
+								   Foreground="{DynamicResource TextSecondary}"
+								   TextTrimming="CharacterEllipsis"
+								   ToolTip.Tip="{Binding SelectedJava.Path}"/>
+						</StackPanel>
+					</Border>
 				</StackPanel>
 			</Border>
 

@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FluentIcons.Common;
 using Qomicex.Launcher.Models;
@@ -47,13 +47,20 @@ namespace Qomicex.Launcher.ViewModels
             if (_moduleCache.TryGetValue(tag, out var vm))
             {
                 CurrentModule = vm;
+
+                // 如果是游戏设置页面，刷新 Java 列表
+                if (vm is GameSettingsViewModel gameSettingsViewModel)
+                {
+                    _ = gameSettingsViewModel.RefreshJavaListAsync();
+                }
+
                 return;
             }
 
             vm = tag switch
             {
                 "Appearance" => new AppearanceSettingsViewModel(),
-                "Game" => new GameSettingsViewModel(),
+                "Game" => CreateGameSettingsViewModel(),
                 "Launcher" => new LauncherSettingsViewModel(),
                 "JavaManager" => new JavaManagerViewModel(),
                 "About" => new AboutSettingsViewModel(),
@@ -62,6 +69,17 @@ namespace Qomicex.Launcher.ViewModels
 
             _moduleCache[tag] = vm;
             CurrentModule = vm;
+        }
+
+        private GameSettingsViewModel CreateGameSettingsViewModel()
+        {
+            var viewModel = new GameSettingsViewModel();
+            viewModel.OnNavigateToJavaManager = () =>
+            {
+                // 跳转到 Java 管理页面
+                SelectedCategory = Categories.FirstOrDefault(c => c.Tag == "JavaManager");
+            };
+            return viewModel;
         }
     }
 }
