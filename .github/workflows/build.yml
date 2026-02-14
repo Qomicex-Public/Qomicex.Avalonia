@@ -42,12 +42,11 @@ jobs:
             --self-contained false \
             -p:PublishSingleFile=true \
             -p:IncludeAllContentForSelfExtract=true \
-            -p:PublishTrimmed=true \
-            -p:TrimMode=link \
+            -p:TrimUnusedDependencies=true \
             -p:DebugType=None \
             -p:DebugSymbols=false \
             -o ./publish/${{ matrix.target }}
-
+            
       - name: 上传产物
         uses: actions/upload-artifact@v4
         with:
