@@ -32,6 +32,7 @@ jobs:
           dotnet-version: '10.x'
 
       - name: 构建发布
+        shell: bash
         run: |
           dotnet publish Qomicex.Launcher/Qomicex.Launcher.csproj \
             -c Release \
