@@ -4,6 +4,7 @@ using Avalonia.Markup.Xaml;
 using Qomicex.Core.Modules.Helpers;
 using Qomicex.Core.Modules.Helpers.LogAnalysis;
 using Qomicex.Core.Modules.Helpers.LogAnalysis.Models;
+using Qomicex.Launcher.Helpers;
 using Qomicex.Launcher.ViewModels;
 using System;
 using System.Diagnostics;
@@ -17,6 +18,8 @@ public partial class HomeView : UserControl
     public HomeView()
     {
         InitializeComponent();
+
+        Debug.WriteLine($"Machine Code:{CryptHelper.GetMachineCode()}");
     }
 
     private async void Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)

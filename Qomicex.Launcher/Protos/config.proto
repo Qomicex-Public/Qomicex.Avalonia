@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+option csharp_namespace = "Qomicex.Launcher.Protos";
+
+// 配置容器 - 存储配置的二进制数据
+message ConfigContainer {
+  // 配置数据（JSON序列化后的字节数组，可能已加密）
+  bytes data = 1;
+}
+
+// 配置头信息 - 存储元数据
+message ConfigHeader {
+  // 文件格式版本号
+  int32 version = 1;
+
+  // 创建时间戳（Unix时间戳，秒）
+  int64 created_at = 2;
+
+  // 最后修改时间戳（Unix时间戳，秒）
+  int64 modified_at = 3;
+
+  // 配置类型名称（用于验证）
+  string config_type = 4;
+
+  // 保留字段，用于将来扩展
+  reserved 5 to 10;
+}
+
+// 完整的配置文件结构
+message ConfigFile {
+  // 魔数标识 (QMCX)
+  fixed32 magic = 1;
+
+  // 文件格式版本
+  int32 format_version = 2;
+
+  // 标志位 (bit 0: 是否加密, bit 1: 是否压缩)
+  int32 flags = 3;
+
+  // 配置头信息（protobuf序列化）
+  bytes header = 4;
+
+  // 配置数据容器（protobuf序列化，可能加密）
+  bytes payload = 5;
+}
