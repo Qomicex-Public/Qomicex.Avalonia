@@ -1,4 +1,4 @@
-using Avalonia.Controls.Notifications;
+﻿using Avalonia.Controls.Notifications;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Newtonsoft.Json.Linq;
@@ -345,26 +345,51 @@ namespace Qomicex.Launcher.ViewModels
                 GameDir = gameDir,
                 VersionDir = versionDir,
                 State = state.Name,
-                StateDescription = state.Describe
+                StateDescription = state.Describe,
+                Tags = new List<InstanceTag>()
             };
 
-            // FIXME: Loader解析错误，建议Tag以ListView显示显示
+            // 添加游戏版本标签
+            instance.Tags.Add(new InstanceTag
+            {
+                Text = instance.GetVanillaVersion(),
+                Type = InstanceTagType.Version
+            });
+
             // 解析加载器类型
             if (loaderTypes.Count > 0)
             {
                 instance.LoaderType = loaderTypes[0];
-                // 如果有版本信息，尝试解析
                 if (loaderTypes.Count > 1)
                 {
                     instance.LoaderVersion = loaderTypes[1];
                 }
+
+                // 添加加载器标签
+                var loaderTag = string.IsNullOrEmpty(instance.LoaderVersion) 
+                    ? instance.LoaderType 
+                    : $"{instance.LoaderType} {instance.LoaderVersion}";
+                instance.Tags.Add(new InstanceTag
+                {
+                    Text = loaderTag,
+                    Type = InstanceTagType.Loader
+                });
             }
 
-            // 检查是否有 OptiFine
-            var optifineType = loaderTypes.FirstOrDefault(t => t.Contains("OptiFine"));
-            if (optifineType != null)
+            // 只有当有其他加载器（Forge/Fabric/Quilt）同时存在 OptiFine 时，才添加额外的 OptiFine 标签
+            var hasOptiFine = loaderTypes.Any(t => t.Contains("OptiFine"));
+            var hasOtherLoader = loaderTypes.Any(t => t.Contains("Forge") || t.Contains("Fabric") || t.Contains("Quilt"));
+            if (hasOptiFine && hasOtherLoader)
             {
-                instance.Tag3 = optifineType;
+                var optifineType = loaderTypes.FirstOrDefault(t => t.Contains("OptiFine"));
+                if (!string.IsNullOrEmpty(optifineType))
+                {
+                    instance.Tags.Add(new InstanceTag
+                    {
+                        Text = optifineType,
+                        Type = InstanceTagType.Extra
+                    });
+                }
             }
 
             // 加载实例元数据（从启动器配置）

@@ -126,9 +126,7 @@
 					<ItemsControl.ItemTemplate>
 						<DataTemplate x:DataType="models:InstanceModel">
 							<c:InstanceCard Title="{Binding Name}"
-											Tag1="{Binding Tag1}"
-											Tag2="{Binding Tag2}"
-											Tag3="{Binding Tag3}"
+											Tags="{Binding Tags}"
 											PlayTimeSeconds="{Binding PlayTimeSeconds}"
 											LaunchCommand="{Binding $parent[ItemsControl].((vm:InstancesViewModel)DataContext).LaunchInstanceCommand}"
 											LaunchCommandParameter="{Binding}"

@@ -1,9 +1,26 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using System;
+using System.Collections.Generic;
 using System.IO;
 
 namespace Qomicex.Launcher.Models
 {
+    /// <summary>
+    /// 实例标签信息
+    /// </summary>
+    public class InstanceTag
+    {
+        public string Text { get; set; } = string.Empty;
+        public InstanceTagType Type { get; set; } = InstanceTagType.Version;
+    }
+
+    public enum InstanceTagType
+    {
+        Version,      // 游戏版本 - 蓝色
+        Loader,       // 加载器 - 绿色
+        Extra         // 额外信息 - 黄色
+    }
+
     /// <summary>
     /// 实例模型，用于实例管理页面的数据绑定
     /// </summary>
@@ -35,6 +52,12 @@ namespace Qomicex.Launcher.Models
 
         [ObservableProperty]
         private string _stateDescription = "正常运行";
+
+        /// <summary>
+        /// 实例标签列表（自动渲染为标签）
+        /// </summary>
+        [ObservableProperty]
+        private List<InstanceTag> _tags = new();
 
         /// <summary>
         /// 实例元数据（从启动器配置加载）
@@ -96,27 +119,22 @@ namespace Qomicex.Launcher.Models
         public int LaunchCount => Metadata?.LaunchCount ?? 0;
 
         /// <summary>
-        /// 显示用的标签1：游戏版本（如 1.20.1）
+        /// 获取游戏原版版本号（如 1.20.1）
         /// </summary>
-        public string Tag1 => string.IsNullOrEmpty(Version) ? VersionId : Version;
-
-        /// <summary>
-        /// 显示用的标签2：加载器类型和版本
-        /// </summary>
-        public string Tag2
+        public string GetVanillaVersion()
         {
-            get
+            var version = string.IsNullOrEmpty(Version) ? VersionId : Version;
+            
+            if (version.Contains('-'))
             {
-                if (string.IsNullOrEmpty(LoaderVersion))
-                    return LoaderType == "Vanilla" ? "" : LoaderType;
-                return $"{LoaderType} {LoaderVersion}";
+                var parts = version.Split('-');
+                if (parts.Length > 0 && parts[0].StartsWith("1.") && parts[0].Contains('.'))
+                {
+                    return parts[0];
+                }
             }
+            return version;
         }
-
-        /// <summary>
-        /// 显示用的标签3：额外信息（如 OptiFine）
-        /// </summary>
-        public string Tag3 { get; set; } = string.Empty;
 
         /// <summary>
         /// 实例路径
