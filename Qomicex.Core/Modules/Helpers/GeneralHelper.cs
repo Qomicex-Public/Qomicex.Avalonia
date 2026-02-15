@@ -12,8 +12,8 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 namespace Qomicex.Core.Modules.Helpers
 {
     public class GeneralHelper
-    { 
-        public string[] GetModLoaderType(string Version, string GameDir) //添加异步因为Json解析可能会比较耗时
+    {
+        public List<string> GetModLoaderType(string Version, string GameDir) //添加异步因为Json解析可能会比较耗时
         {
             List<string> types = new List<string>();
             string jsonPath = Path.Combine(GameDir, "versions", Version, $"{Version}.json");
@@ -26,212 +26,195 @@ namespace Qomicex.Core.Modules.Helpers
             bool FabricFound = false;
             bool QuiltFound = false;
 
-            // 检查文件是否存在
-            if (!File.Exists(jsonPath))
-            {
-                Debug.WriteLine($"[GetModLoaderType] Version file not found: {jsonPath}");
-                return new string[] { "Vanilla" };
-            }
-
-            try
+            if (File.Exists(jsonPath))
             {
                 jsonContent = File.ReadAllText(jsonPath);
+            }
+            else
+            {
+                throw new FileNotFoundException($"Version file not found: {jsonPath}");
+            }
 
-                // 检查内容是否为空
-                if (string.IsNullOrWhiteSpace(jsonContent))
-                {
-                    Debug.WriteLine($"[GetModLoaderType] Version file is empty: {jsonPath}");
-                    return new string[] { "Vanilla" };
-                }
+            JObject data = JObject.Parse(jsonContent);
+            if (data == null)
+            {
+                throw new FileLoadException("Invalid Json file");
+            }
 
-                JObject? data = JObject.Parse(jsonContent);
-                if (data == null)
-                {
-                    Debug.WriteLine($"[GetModLoaderType] Failed to parse JSON: {jsonPath}");
-                    return new string[] { "Vanilla" };
-                }
+            if (!data.TryGetValue("libraries", out var librariesToken) || !(librariesToken is JArray libraries))
+            {
+                throw new Exception("libraries字段不存在或格式错误");
+            }
 
-                // 获取 libraries 数组，如果不存在则继续处理其他字段
-                JArray? libraries = null;
-                if (data.TryGetValue("libraries", out var librariesToken) && librariesToken is JArray arr)
+            //通过libraries字段获取mod加载器类型
+            if (data.ContainsKey("libraries"))
+            {
+                foreach (var library in libraries)
                 {
-                    libraries = arr;
-                }
-
-                //通过libraries字段获取mod加载器类型
-                if (libraries != null)
-                {
-                    foreach (var library in libraries)
+                    var obj = library as JObject;
+                    if (obj != null && obj.ContainsKey("name"))
                     {
-                        var obj = library as JObject;
-                        if (obj != null && obj.ContainsKey("name"))
+                        string name = obj["name"]?.ToString().ToLower() ?? string.Empty;
+                        if (name != null)
                         {
-                            string name = obj["name"]?.ToString().ToLower() ?? string.Empty;
-                            if (!string.IsNullOrEmpty(name))
+                            //识别OptiFine
+                            if (name.Contains("optifine"))
                             {
-                                //识别OptiFine
-                                if (name.Contains("optifine"))
+                                var nameParts = name.Split(':');
+                                if (nameParts.Length == 3)
                                 {
-                                    var nameParts = name.Split(':');
-                                    if (nameParts.Length == 3)
+                                    if (nameParts[1] == "optifine")
                                     {
-                                        if (nameParts[1] == "optifine")
-                                        {
-                                            OptiFineFound = true;
-                                            types.Add($"OptiFine {nameParts[2]}");
-                                        }
+                                        OptiFineFound = true;
+                                        types.Add($"OptiFine {nameParts[2]}");
                                     }
                                 }
-                                //识别LiteLoader
-                                if (name.Contains("liteloader"))
+                            }
+                            //识别LiteLoader
+                            if (name.Contains("liteloader"))
+                            {
+                                var nameParts = name.Split(':');
+                                if (nameParts.Length == 3)
                                 {
-                                    var nameParts = name.Split(':');
-                                    if (nameParts.Length == 3)
+                                    if (nameParts[1] == "liteloader")
                                     {
-                                        if (nameParts[1] == "liteloader")
-                                        {
-                                            LiteLoaderFound = true;
-                                            types.Add($"LiteLoader {nameParts[2]}");
-                                        }
+                                        LiteLoaderFound = true;
+                                        types.Add($"LiteLoader {nameParts[2]}");
                                     }
                                 }
-                                //识别旧版本Forge
-                                if (name.Contains("forge"))
+                            }
+                            //识别旧版本Forge
+                            if (name.Contains("forge"))
+                            {
+                                var nameParts = name.Split(':');
+                                if (nameParts.Length == 3)
                                 {
-                                    var nameParts = name.Split(':');
-                                    if (nameParts.Length == 3)
+                                    if (nameParts[1] == "forge")
                                     {
-                                        if (nameParts[1] == "forge")
-                                        {
-                                            ForgeFound = true;
-                                            types.Add($"Forge {nameParts[2]}");
-                                        }
+                                        ForgeFound = true;
+                                        types.Add($"Forge {nameParts[2]}");
                                     }
                                 }
-                                //识别新版本Forge
-                                if (name.Contains("minecraftforge"))
+                            }
+                            //识别新版本Forge
+                            if (name.Contains("minecraftforge"))
+                            {
+                                var nameParts = name.Split(':');
+                                if (nameParts.Length == 3)
                                 {
-                                    var nameParts = name.Split(':');
-                                    if (nameParts.Length == 3)
+                                    if (nameParts[1] == "fmlloader")
                                     {
-                                        if (nameParts[1] == "fmlloader")
-                                        {
-                                            ForgeFound = true;
-                                            types.Add($"Forge {nameParts[2]}");
-                                        }
+                                        ForgeFound = true;
+                                        types.Add($"Forge {nameParts[2]}");
                                     }
                                 }
-                                //识别Fabric
-                                if (name.Contains("fabric"))
+                            }
+                            //识别Fabric
+                            if (name.Contains("fabric"))
+                            {
+                                var nameParts = name.Split(':');
+                                if (nameParts.Length == 3)
                                 {
-                                    var nameParts = name.Split(':');
-                                    if (nameParts.Length == 3)
+                                    if (nameParts[1] == "fabric")
                                     {
-                                        if (nameParts[1] == "fabric")
-                                        {
-                                            FabricFound = true;
-                                            types.Add($"Fabric {nameParts[2]}");
-                                        }
+                                        FabricFound = true;
+                                        types.Add($"Fabric {nameParts[2]}");
                                     }
                                 }
-                                //识别Quilt
-                                if (name.Contains("quilt"))
+                            }
+                            //识别Quilt
+                            if (name.Contains("quilt"))
+                            {
+                                var nameParts = name.Split(':');
+                                if (nameParts.Length == 3)
                                 {
-                                    var nameParts = name.Split(':');
-                                    if (nameParts.Length == 3)
+                                    if (nameParts[1] == "quilt")
                                     {
-                                        if (nameParts[1] == "quilt")
-                                        {
-                                            QuiltFound = true;
-                                            types.Add($"Quilt {nameParts[2]}");
-                                        }
+                                        QuiltFound = true;
+                                        types.Add($"Quilt {nameParts[2]}");
                                     }
                                 }
                             }
                         }
                     }
                 }
+            }
 
-                //当Libraries字段中没有找到任何mod加载器时，尝试从arguments参数中获取
-                if (data.TryGetValue("arguments", out var argsToken) && argsToken is JObject argData)
+            //当Libraries字段中没有找到任何mod加载器时，尝试从arguments参数中获取
+            if (data.ContainsKey("arguments"))
+            {
+                var argData = (JObject)data["arguments"]!;
+                if (argData!.ContainsKey("game"))
                 {
-                    if (argData.TryGetValue("game", out var gameToken) && gameToken is JArray gameList)
+                    JArray? gameList = argData["game"] as JArray;
+
+                    for (int i = 0; i < gameList!.Count; i++)
                     {
-                        for (int i = 0; i < gameList.Count; i++)
+                        var item = gameList[i];
+                        if (item.Type == JTokenType.String)
                         {
-                            var item = gameList[i];
-                            if (item.Type == JTokenType.String)
+                            string value = item.ToString();
+                            //识别NeoForge
+                            if (value == "--fml.neoForgeVersion")
                             {
-                                string value = item.ToString();
-                                //识别NeoForge
-                                if (value == "--fml.neoForgeVersion")
+                                // 获取下一个元素作为版本号
+                                if (i + 1 < gameList.Count && gameList[i + 1].Type == JTokenType.String)
                                 {
-                                    // 获取下一个元素作为版本号
-                                    if (i + 1 < gameList.Count && gameList[i + 1].Type == JTokenType.String)
-                                    {
-                                        string ver = gameList[i + 1].ToString();
-                                        types.Add($"NeoForge {ver}");
-                                        NeoForgeFound = true;
-                                    }
-                                    else
-                                    {
-                                        types.Add("NeoForge");
-                                        NeoForgeFound = true;
-                                    }
+                                    string ver = gameList[i + 1].ToString();
+                                    types.Add($"NeoForge {ver}");
+                                    NeoForgeFound = true;
+                                }
+                                else
+                                {
+                                    types.Add("NeoForge");
+                                    NeoForgeFound = true;
                                 }
                             }
                         }
                     }
                 }
-
-                // 如果没有找到任何mod加载器类型，则判断MainClass
-                string mainClass = data["mainClass"]?.ToString().ToLower() ?? string.Empty;
-
-                if (mainClass == "net.minecraft.client.main.Main")
-                {
-                    return new string[] { "Vanilla" };
-                }
-                if (!QuiltFound && mainClass == "org.quiltmc.loader.impl.launch.knot.KnotClient")
-                {
-                    QuiltFound = true;
-                    types.Add("Quilt");
-                }
-                if (!(NeoForgeFound || ForgeFound) && mainClass == "cpw.mods.bootstraplauncher.BootstrapLauncher")
-                {
-                    NeoForgeFound = true;
-                    types.Add("NeoForge");
-                }
-                if (!FabricFound && mainClass == "net.fabricmc.loader.impl.launch.knot.KnotClient")
-                {
-                    FabricFound = true;
-                    types.Add("Fabric");
-                }
-                if (!ForgeFound && mainClass == "net.minecraftforge.bootstrap.BootstrapLauncher")
-                {
-                    ForgeFound = true;
-                    types.Add("Forge");
-                }
-
-                if (!(OptiFineFound || ForgeFound || NeoForgeFound || LiteLoaderFound || FabricFound || QuiltFound))
-                {
-                    if (mainClass == "net.minecraft.launchwrapper.Launch")
-                    {
-                        return new string[] { "Vanilla" };
-                    }
-                }
             }
-            catch (Exception ex)
+
+            // 如果没有找到任何mod加载器类型，则判断MainClass
+            string mainClass = data["mainClass"]?.ToString().ToLower() ?? string.Empty;
+
+            if (mainClass == "net.minecraft.client.main.main")
             {
-                Debug.WriteLine($"[GetModLoaderType] Error processing {jsonPath}: {ex.Message}");
-                return new string[] { "Vanilla" };
+                return new List<string> { "Vanilla" };
+            }
+            if (!QuiltFound && mainClass == "org.quiltmc.loader.impl.launch.knot.knotclient")
+            {
+                QuiltFound = true;
+                types.Add("Quilt");
+            }
+            if (!(NeoForgeFound || ForgeFound) && mainClass == "cpw.mods.bootstraplauncher.bootstraplauncher")
+            {
+                NeoForgeFound = true;
+                types.Add("NeoForge");
+            }
+            if (!FabricFound && mainClass == "net.fabricmc.loader.impl.launch.knot.knotclient")
+            {
+                FabricFound = true;
+                types.Add("Fabric");
+            }
+            if (!ForgeFound && mainClass == "net.minecraftforge.bootstrap.bootstraplauncher")
+            {
+                ForgeFound = true;
+                types.Add("Forge");
             }
 
-            string[] typesR = types.ToArray();
-            if (typesR.Length == 0)
+            if (!(OptiFineFound || ForgeFound || NeoForgeFound || LiteLoaderFound || FabricFound || QuiltFound))
             {
-                typesR = new string[] { "Vanilla" };
+                if (mainClass == "net.minecraft.launchwrapper.Launch")
+                {
+                    return new List<string> { "Vanilla" };
+                }
             }
-            return typesR;
+            if (types.Count == 0)
+            {
+                return new List<string> { "Unknown" };
+            }
+            return types;
         }
 
         public static List<string> ExtractFolderFromZip(string zipPath, string targetFolderInZip, string outputDirectory)

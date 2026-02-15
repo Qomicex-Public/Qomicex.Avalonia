@@ -348,12 +348,13 @@ namespace Qomicex.Launcher.ViewModels
                 StateDescription = state.Describe
             };
 
+            // FIXME: Loader解析错误，建议Tag以ListView显示显示
             // 解析加载器类型
-            if (loaderTypes.Length > 0)
+            if (loaderTypes.Count > 0)
             {
                 instance.LoaderType = loaderTypes[0];
                 // 如果有版本信息，尝试解析
-                if (loaderTypes.Length > 1)
+                if (loaderTypes.Count > 1)
                 {
                     instance.LoaderVersion = loaderTypes[1];
                 }

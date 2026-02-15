@@ -68,11 +68,11 @@ namespace Qomicex.Core
                         }
                         else
                         {
-                            Type = new string[0];
+                            Type = new List<string>();
                         }
                     }
                 }
-                public string[] Type = new string[0];
+                public List<string> Type = new List<string>();
                 public string GameVersion = string.Empty;
                 public string VersionDir = string.Empty;
                 public string State = "Available";
