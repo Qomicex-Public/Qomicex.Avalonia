@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO.Compression;
+using System.Runtime.ConstrainedExecution;
 using System.Security.Cryptography;
 using System.Text;
 using static Qomicex.Core.DataModules;
@@ -167,10 +168,10 @@ namespace Qomicex.Core.Modules.Helpers
                                 var nameParts = name.Split(':');
                                 if (nameParts.Length == 3)
                                 {
-                                    if (nameParts[1] == "fabric")
+                                    if (nameParts[1] == "fabric" || nameParts[1] == "fabric-loader")
                                     {
                                         FabricFound = true;
-                                        string ver = string.Empty;
+                                        /*string ver = string.Empty;
                                         if (nameParts[2].Contains('-'))
                                         {
                                             var verParts = nameParts[2].Split('-');
@@ -183,7 +184,8 @@ namespace Qomicex.Core.Modules.Helpers
                                         }
                                         else
                                             ver = nameParts[2];
-                                        types.Add($"Fabric {ver}");
+                                        types.Add($"Fabric {ver}");*/
+                                        types.Add($"Fabric {nameParts[2]}");
                                     }
                                 }
                             }
@@ -193,23 +195,10 @@ namespace Qomicex.Core.Modules.Helpers
                                 var nameParts = name.Split(':');
                                 if (nameParts.Length == 3)
                                 {
-                                    if (nameParts[1] == "quilt")
+                                    if (nameParts[1] == "quilt" || nameParts[1] == "quilt-loader")
                                     {
                                         QuiltFound = true;
-                                        string ver = string.Empty;
-                                        if (nameParts[2].Contains('-'))
-                                        {
-                                            var verParts = nameParts[2].Split('-');
-                                            if (verParts.Length == 2)
-                                            {
-                                                ver = verParts[1];
-                                            }
-                                            else
-                                                ver = nameParts[2];
-                                        }
-                                        else
-                                            ver = nameParts[2];
-                                        types.Add($"Quilt {ver}");
+                                        types.Add($"Quilt {nameParts[2]}");
                                     }
                                 }
                             }
@@ -217,6 +206,9 @@ namespace Qomicex.Core.Modules.Helpers
                     }
                 }
             }
+
+            //虽然还不判断mainClass，但后面要用，所以先获取
+            string mainClass = data["mainClass"]?.ToString().ToLower() ?? string.Empty;
 
             //当Libraries字段中没有找到任何mod加载器时，尝试从arguments参数中获取
             if (data.ContainsKey("arguments"))
@@ -248,13 +240,30 @@ namespace Qomicex.Core.Modules.Helpers
                                     NeoForgeFound = true;
                                 }
                             }
+                            if (value == "--fml.forgeVersion")
+                            {
+                                if (!(NeoForgeFound || ForgeFound) && mainClass == "cpw.mods.bootstraplauncher.bootstraplauncher")
+                                {
+                                    // 获取下一个元素作为版本号
+                                    if (i + 1 < gameList.Count && gameList[i + 1].Type == JTokenType.String)
+                                    {
+                                        string ver = gameList[i + 1].ToString();
+                                        types.Add($"NeoForge {ver}");
+                                        NeoForgeFound = true;
+                                    }
+                                    else
+                                    {
+                                        types.Add("NeoForge");
+                                        NeoForgeFound = true;
+                                    }
+                                }
+                            }
                         }
                     }
                 }
             }
 
             // 如果没有找到任何mod加载器类型，则判断MainClass
-            string mainClass = data["mainClass"]?.ToString().ToLower() ?? string.Empty;
 
             if (mainClass == "net.minecraft.client.main.main")
             {
