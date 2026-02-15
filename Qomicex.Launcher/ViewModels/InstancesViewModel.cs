@@ -359,38 +359,46 @@ namespace Qomicex.Launcher.ViewModels
             // 解析加载器类型
             if (loaderTypes.Count > 0)
             {
-                instance.LoaderType = loaderTypes[0];
-                if (loaderTypes.Count > 1)
+                foreach (var loaderType in loaderTypes)
                 {
-                    instance.LoaderVersion = loaderTypes[1];
+                    // 添加加载器标签（排除 OptiFine 主标签）
+                    if (loaderType.Type != "OptiFine")
+                    {
+                        var loaderTag = string.IsNullOrEmpty(loaderType.Version)
+                            ? loaderType.Type
+                            : $"{loaderType.Type} {loaderType.Version}";
+                        instance.Tags.Add(new InstanceTag
+                        {
+                            Text = loaderTag,
+                            Type = InstanceTagType.Loader
+                        });
+                    }
                 }
 
-                // 添加加载器标签
-                var loaderTag = string.IsNullOrEmpty(instance.LoaderVersion) 
-                    ? instance.LoaderType 
-                    : $"{instance.LoaderType} {instance.LoaderVersion}";
-                instance.Tags.Add(new InstanceTag
-                {
-                    Text = loaderTag,
-                    Type = InstanceTagType.Loader
-                });
+                // 保留第一个作为主加载器（可选）
+                //instance.LoaderType = loaderTypes[0].Type;
+                //instance.LoaderVersion = loaderTypes[0].Version;
             }
 
             // 只有当有其他加载器（Forge/Fabric/Quilt）同时存在 OptiFine 时，才添加额外的 OptiFine 标签
-            var hasOptiFine = loaderTypes.Any(t => t.Contains("OptiFine"));
-            var hasOtherLoader = loaderTypes.Any(t => t.Contains("Forge") || t.Contains("Fabric") || t.Contains("Quilt"));
+            var hasOptiFine = loaderTypes.Any(t => t.Type.Contains("OptiFine"));
+            var hasOtherLoader = loaderTypes.Any(t => t.Type.Contains("Forge") || t.Type.Contains("Fabric") || t.Type.Contains("Quilt"));
             if (hasOptiFine && hasOtherLoader)
             {
-                var optifineType = loaderTypes.FirstOrDefault(t => t.Contains("OptiFine"));
-                if (!string.IsNullOrEmpty(optifineType))
+                var optifineType = loaderTypes.FirstOrDefault(t => t.Type.Contains("OptiFine"));
+                if (!string.IsNullOrEmpty(optifineType.Type))
                 {
+                    var optifineTag = string.IsNullOrEmpty(optifineType.Version)
+                        ? optifineType.Type
+                        : $"{optifineType.Type} {optifineType.Version}";
                     instance.Tags.Add(new InstanceTag
                     {
-                        Text = optifineType,
+                        Text = optifineTag,
                         Type = InstanceTagType.Extra
                     });
                 }
             }
+
 
             // 加载实例元数据（从启动器配置）
             var metadata = GetOrCreateMetadata(gameDir, version.Name);

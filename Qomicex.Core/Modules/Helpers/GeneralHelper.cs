@@ -14,9 +14,9 @@ namespace Qomicex.Core.Modules.Helpers
 {
     public class GeneralHelper
     {
-        public List<string> GetModLoaderType(string Version, string GameDir) //添加异步因为Json解析可能会比较耗时
+        public List<LoaderInfo> GetModLoaderType(string Version, string GameDir) //添加异步因为Json解析可能会比较耗时
         {
-            List<string> types = new List<string>();
+            List<LoaderInfo> types = new List<LoaderInfo>();
             string jsonPath = Path.Combine(GameDir, "versions", Version, $"{Version}.json");
             string jsonContent = string.Empty;
 
@@ -80,7 +80,7 @@ namespace Qomicex.Core.Modules.Helpers
                                         }
                                         else
                                             ver = nameParts[2];
-                                        types.Add($"OptiFine {ver}");
+                                        types.Add(new LoaderInfo{ Type = "OptiFine",Version = ver});
                                     }
                                 }
                             }
@@ -106,7 +106,7 @@ namespace Qomicex.Core.Modules.Helpers
                                         }
                                         else
                                             ver = nameParts[2];
-                                        types.Add($"LiteLoader {ver}");
+                                        types.Add(new LoaderInfo { Type = "LiteLoader", Version = ver });
                                     }
                                 }
                             }
@@ -132,7 +132,8 @@ namespace Qomicex.Core.Modules.Helpers
                                         }
                                         else
                                             ver = nameParts[2];
-                                        types.Add($"Forge {ver}");
+                                        //types.Add($"Forge {ver}");
+                                        types.Add(new LoaderInfo { Type = "Forge", Version = ver });
                                     }
                                 }
                             }
@@ -158,7 +159,8 @@ namespace Qomicex.Core.Modules.Helpers
                                         }
                                         else
                                             ver = nameParts[2];
-                                        types.Add($"Forge {ver}");
+                                        //types.Add($"Forge {ver}");
+                                        types.Add(new LoaderInfo { Type = "Forge", Version = ver });
                                     }
                                 }
                             }
@@ -185,7 +187,8 @@ namespace Qomicex.Core.Modules.Helpers
                                         else
                                             ver = nameParts[2];
                                         types.Add($"Fabric {ver}");*/
-                                        types.Add($"Fabric {nameParts[2]}");
+                                        //types.Add($"Fabric {nameParts[2]}");
+                                        types.Add(new LoaderInfo { Type = "Fabric", Version = nameParts[2] });
                                     }
                                 }
                             }
@@ -198,7 +201,8 @@ namespace Qomicex.Core.Modules.Helpers
                                     if (nameParts[1] == "quilt" || nameParts[1] == "quilt-loader")
                                     {
                                         QuiltFound = true;
-                                        types.Add($"Quilt {nameParts[2]}");
+                                        //types.Add($"Quilt {nameParts[2]}");
+                                        types.Add(new LoaderInfo { Type = "Quilt", Version = nameParts[2] });
                                     }
                                 }
                             }
@@ -231,12 +235,14 @@ namespace Qomicex.Core.Modules.Helpers
                                 if (i + 1 < gameList.Count && gameList[i + 1].Type == JTokenType.String)
                                 {
                                     string ver = gameList[i + 1].ToString();
-                                    types.Add($"NeoForge {ver}");
+                                    //types.Add($"NeoForge {ver}");
+                                    types.Add(new LoaderInfo { Type = "NeoForge", Version = ver });
                                     NeoForgeFound = true;
                                 }
                                 else
                                 {
-                                    types.Add("NeoForge");
+                                    //types.Add("NeoForge");
+                                    types.Add(new LoaderInfo { Type = "NeoForge"});
                                     NeoForgeFound = true;
                                 }
                             }
@@ -248,12 +254,14 @@ namespace Qomicex.Core.Modules.Helpers
                                     if (i + 1 < gameList.Count && gameList[i + 1].Type == JTokenType.String)
                                     {
                                         string ver = gameList[i + 1].ToString();
-                                        types.Add($"NeoForge {ver}");
+                                        //types.Add($"NeoForge {ver}");
+                                        types.Add(new LoaderInfo { Type = "NeoForge", Version = ver });
                                         NeoForgeFound = true;
                                     }
                                     else
                                     {
-                                        types.Add("NeoForge");
+                                        //types.Add("NeoForge");
+                                        types.Add(new LoaderInfo { Type = "NeoForge"});
                                         NeoForgeFound = true;
                                     }
                                 }
@@ -267,39 +275,43 @@ namespace Qomicex.Core.Modules.Helpers
 
             if (mainClass == "net.minecraft.client.main.main")
             {
-                return new List<string> { "Vanilla" };
+                return new List<LoaderInfo> { new LoaderInfo {Type = "Vanilla" }};
             }
             if (!QuiltFound && mainClass == "org.quiltmc.loader.impl.launch.knot.knotclient")
             {
                 QuiltFound = true;
-                types.Add("Quilt");
+                //types.Add("Quilt");
+                types.Add(new LoaderInfo { Type = "Quilt"});
             }
             if (!(NeoForgeFound || ForgeFound) && mainClass == "cpw.mods.bootstraplauncher.bootstraplauncher")
             {
                 NeoForgeFound = true;
-                types.Add("NeoForge");
+                //types.Add("NeoForge");
+                types.Add(new LoaderInfo {Type = "NeoForge" });
             }
             if (!FabricFound && mainClass == "net.fabricmc.loader.impl.launch.knot.knotclient")
             {
                 FabricFound = true;
-                types.Add("Fabric");
+                //types.Add("Fabric");
+                types.Add(new LoaderInfo {Type = "Fabric" });
             }
             if (!ForgeFound && mainClass == "net.minecraftforge.bootstrap.bootstraplauncher")
             {
                 ForgeFound = true;
-                types.Add("Forge");
+                //types.Add("Forge");
+                types.Add(new LoaderInfo {Type = "Forge" });
             }
 
             if (!(OptiFineFound || ForgeFound || NeoForgeFound || LiteLoaderFound || FabricFound || QuiltFound))
             {
                 if (mainClass == "net.minecraft.launchwrapper.Launch")
                 {
-                    return new List<string> { "Vanilla" };
+                    return new List<LoaderInfo> { new LoaderInfo { Type = "Vanilla" } };
                 }
             }
             if (types.Count == 0)
             {
-                return new List<string> { "Unknown" };
+                return new List<LoaderInfo> { new LoaderInfo { Type = "Unknown" } };
             }
             return types;
         }

@@ -68,11 +68,11 @@ namespace Qomicex.Core
                         }
                         else
                         {
-                            Type = new List<string>();
+                            Type = new List<LoaderInfo>();
                         }
                     }
                 }
-                public List<string> Type = new List<string>();
+                public List<LoaderInfo> Type = new List<LoaderInfo>();
                 public string GameVersion = string.Empty;
                 public string VersionDir = string.Empty;
                 public string State = "Available";
@@ -110,6 +110,14 @@ namespace Qomicex.Core
             public SystemInfo()
             {
             }
+        }
+
+        public struct LoaderInfo
+        {
+            public LoaderInfo() { }
+            public LoaderInfo(string type, string version) { Type = type; Version = version; }
+            public string Type = string.Empty;
+            public string Version = string.Empty;
         }
     }
     
