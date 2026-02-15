@@ -1,0 +1,50 @@
+name: Build Qomicex Launcher
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: win-x64
+          - os: ubuntu-latest
+            target: linux-x64
+          - os: macos-latest
+            target: osx-x64
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 安装 .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.x'
+
+      - name: 构建发布
+        shell: bash
+        run: |
+          dotnet publish Qomicex.Launcher/Qomicex.Launcher.csproj \
+            -c Release \
+            -r ${{ matrix.target }} \
+            --self-contained false \
+            -p:PublishSingleFile=false \
+            -p:PublishTrimmed=false \
+            -p:DebugType=None \
+            -p:DebugSymbols=false \
+            -o ./publish/${{ matrix.target }}
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: Qomicex.Launcher-${{ matrix.target }}
+          path: ./publish/${{ matrix.target }}/*
+          retention-days: 30
+          if-no-files-found: error
