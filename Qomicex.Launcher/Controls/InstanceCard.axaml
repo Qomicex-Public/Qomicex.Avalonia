@@ -7,6 +7,7 @@
 			 xmlns:converters="using:Qomicex.Launcher.Converters"
 			 xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
 			 xmlns:ic="using:FluentIcons.Avalonia"
+			 xmlns:models="using:Qomicex.Launcher.Models"
 			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="100"
 			 x:Name="Root"
 			 x:Class="Qomicex.Launcher.Controls.InstanceCard"
@@ -15,6 +16,9 @@
 		<converters:InstancePlayTimeConverter x:Key="InstancePlayTimeConverter"/>
 		<converters:StringIsNotEmptyConverter x:Key="StringIsNotEmptyConverter"/>
 		<converters:IconPathConverter x:Key="IconPathConverter" />
+		<converters:IsVersionTagConverter x:Key="IsVersionTagConverter"/>
+		<converters:IsLoaderTagConverter x:Key="IsLoaderTagConverter"/>
+		<converters:IsExtraTagConverter x:Key="IsExtraTagConverter"/>
 	</UserControl.Resources>
 
 	<UserControl.Styles>
@@ -73,17 +77,37 @@
 
 			<StackPanel Grid.Column="1" Margin="16,0" VerticalAlignment="Center" HorizontalAlignment="Left">
 				<TextBlock Text="{Binding Title, ElementName=Root}" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource TextPrimary}" TextTrimming="CharacterEllipsis" MaxWidth="300" ToolTip.Tip="{Binding Title, ElementName=Root}"/>
-				<WrapPanel Margin="0,4,0,0" Orientation="Horizontal">
-					<Border Background="{DynamicResource AccentLowBrush}" CornerRadius="4" Padding="6,2" Margin="0,0,8,4" IsVisible="{Binding Tag1, ElementName=Root, Converter={StaticResource StringIsNotEmptyConverter}}">
-						<TextBlock Text="{Binding Tag1, ElementName=Root}" Foreground="{DynamicResource AccentBrush}" FontSize="11" TextTrimming="CharacterEllipsis" MaxWidth="80" ToolTip.Tip="{Binding Tag1, ElementName=Root}"/>
-					</Border>
-					<Border Background="{DynamicResource InfoLightBrush}" Padding="6,2" CornerRadius="4" Margin="0,0,8,4" IsVisible="{Binding Tag2, ElementName=Root, Converter={StaticResource StringIsNotEmptyConverter}}">
-						<TextBlock Text="{Binding Tag2, ElementName=Root}" FontSize="11" Foreground="{DynamicResource InfoBrush}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" MaxWidth="150" ToolTip.Tip="{Binding Tag2, ElementName=Root}"/>
-					</Border>
-					<Border Background="{DynamicResource WarningLightBrush}" Padding="6,2" CornerRadius="4" Margin="0,0,8,4" IsVisible="{Binding Tag3, ElementName=Root, Converter={StaticResource StringIsNotEmptyConverter}}">
-						<TextBlock Text="{Binding Tag3, ElementName=Root}" FontSize="11" Foreground="{DynamicResource WarningBrush}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" MaxWidth="120" ToolTip.Tip="{Binding Tag3, ElementName=Root}"/>
-					</Border>
-				</WrapPanel>
+				<ItemsControl ItemsSource="{Binding Tags, ElementName=Root}" Margin="0,4,0,0">
+					<ItemsControl.ItemsPanel>
+						<ItemsPanelTemplate>
+							<WrapPanel Orientation="Horizontal"/>
+						</ItemsPanelTemplate>
+					</ItemsControl.ItemsPanel>
+					<ItemsControl.ItemTemplate>
+						<DataTemplate x:DataType="models:InstanceTag">
+							<Panel>
+								<!-- Version Tag -->
+								<Border CornerRadius="4" Padding="6,2" Margin="0,0,8,4" 
+										Background="{DynamicResource AccentLowBrush}"
+										IsVisible="{Binding Type, Converter={StaticResource IsVersionTagConverter}}">
+									<TextBlock Text="{Binding Text}" FontSize="11" Foreground="{DynamicResource AccentBrush}" TextTrimming="CharacterEllipsis" MaxWidth="120" ToolTip.Tip="{Binding Text}"/>
+								</Border>
+								<!-- Loader Tag -->
+								<Border CornerRadius="4" Padding="6,2" Margin="0,0,8,4" 
+										Background="{DynamicResource InfoLightBrush}"
+										IsVisible="{Binding Type, Converter={StaticResource IsLoaderTagConverter}}">
+									<TextBlock Text="{Binding Text}" FontSize="11" Foreground="{DynamicResource InfoBrush}" TextTrimming="CharacterEllipsis" MaxWidth="120" ToolTip.Tip="{Binding Text}"/>
+								</Border>
+								<!-- Extra Tag -->
+								<Border CornerRadius="4" Padding="6,2" Margin="0,0,8,4" 
+										Background="{DynamicResource WarningLightBrush}"
+										IsVisible="{Binding Type, Converter={StaticResource IsExtraTagConverter}}">
+									<TextBlock Text="{Binding Text}" FontSize="11" Foreground="{DynamicResource WarningBrush}" TextTrimming="CharacterEllipsis" MaxWidth="120" ToolTip.Tip="{Binding Text}"/>
+								</Border>
+							</Panel>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
 			</StackPanel>
 
 			<StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="0,0,20,0" Orientation="Horizontal" Spacing="15">

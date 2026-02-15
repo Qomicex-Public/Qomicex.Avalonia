@@ -1,7 +1,9 @@
-﻿using Avalonia;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
+using Qomicex.Launcher.Models;
+using System.Collections.Generic;
 using System.Windows.Input;
 
 namespace Qomicex.Launcher.Controls;
@@ -15,27 +17,15 @@ public partial class InstanceCard : UserControl
         get => GetValue(TitleProperty);
         set => SetValue(TitleProperty, value);
     }
-    public static readonly StyledProperty<string> Tag1Property =
-    AvaloniaProperty.Register<InstanceCard, string>(nameof(Tag1));
-    public string Tag1
+
+    public static readonly StyledProperty<List<InstanceTag>> TagsProperty =
+        AvaloniaProperty.Register<InstanceCard, List<InstanceTag>>(nameof(Tags));
+    public List<InstanceTag> Tags
     {
-        get => GetValue(Tag1Property);
-        set => SetValue(Tag1Property, value);
+        get => GetValue(TagsProperty);
+        set => SetValue(TagsProperty, value);
     }
-    public static readonly StyledProperty<string> Tag2Property =
-    AvaloniaProperty.Register<InstanceCard, string>(nameof(Tag2));
-    public string Tag2
-    {
-        get => GetValue(Tag2Property);
-        set => SetValue(Tag2Property, value);
-    }
-    public static readonly StyledProperty<string> Tag3Property =
-    AvaloniaProperty.Register<InstanceCard, string>(nameof(Tag3));
-    public string Tag3
-    {
-        get => GetValue(Tag3Property);
-        set => SetValue(Tag3Property, value);
-    }
+
     public static readonly StyledProperty<IImage> IconProperty =
         AvaloniaProperty.Register<InstanceCard, IImage>(nameof(Icon));
     public IImage Icon
