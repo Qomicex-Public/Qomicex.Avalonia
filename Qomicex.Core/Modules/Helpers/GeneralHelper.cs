@@ -66,7 +66,20 @@ namespace Qomicex.Core.Modules.Helpers
                                     if (nameParts[1] == "optifine")
                                     {
                                         OptiFineFound = true;
-                                        types.Add($"OptiFine {nameParts[2]}");
+                                        string ver = string.Empty;
+                                        if (nameParts[2].Contains('-'))
+                                        {
+                                            var verParts = nameParts[2].Split('-');
+                                            if (verParts.Length == 2)
+                                            {
+                                                ver = verParts[1];
+                                            }
+                                            else
+                                                ver = nameParts[2];
+                                        }
+                                        else
+                                            ver = nameParts[2];
+                                        types.Add($"OptiFine {ver}");
                                     }
                                 }
                             }
@@ -79,7 +92,20 @@ namespace Qomicex.Core.Modules.Helpers
                                     if (nameParts[1] == "liteloader")
                                     {
                                         LiteLoaderFound = true;
-                                        types.Add($"LiteLoader {nameParts[2]}");
+                                        string ver = string.Empty;
+                                        if (nameParts[2].Contains('-'))
+                                        {
+                                            var verParts = nameParts[2].Split('-');
+                                            if (verParts.Length == 2)
+                                            {
+                                                ver = verParts[1];
+                                            }
+                                            else
+                                                ver = nameParts[2];
+                                        }
+                                        else
+                                            ver = nameParts[2];
+                                        types.Add($"LiteLoader {ver}");
                                     }
                                 }
                             }
@@ -92,7 +118,20 @@ namespace Qomicex.Core.Modules.Helpers
                                     if (nameParts[1] == "forge")
                                     {
                                         ForgeFound = true;
-                                        types.Add($"Forge {nameParts[2]}");
+                                        string ver = string.Empty;
+                                        if (nameParts[2].Contains('-'))
+                                        {
+                                            var verParts = nameParts[2].Split('-');
+                                            if (verParts.Length == 2)
+                                            {
+                                                ver = verParts[1];
+                                            }
+                                            else
+                                                ver = nameParts[2];
+                                        }
+                                        else
+                                            ver = nameParts[2];
+                                        types.Add($"Forge {ver}");
                                     }
                                 }
                             }
@@ -105,7 +144,20 @@ namespace Qomicex.Core.Modules.Helpers
                                     if (nameParts[1] == "fmlloader")
                                     {
                                         ForgeFound = true;
-                                        types.Add($"Forge {nameParts[2]}");
+                                        string ver = string.Empty;
+                                        if (nameParts[2].Contains('-'))
+                                        {
+                                            var verParts = nameParts[2].Split('-');
+                                            if (verParts.Length == 2)
+                                            {
+                                                ver = verParts[1];
+                                            }
+                                            else
+                                                ver = nameParts[2];
+                                        }
+                                        else
+                                            ver = nameParts[2];
+                                        types.Add($"Forge {ver}");
                                     }
                                 }
                             }
@@ -118,7 +170,20 @@ namespace Qomicex.Core.Modules.Helpers
                                     if (nameParts[1] == "fabric")
                                     {
                                         FabricFound = true;
-                                        types.Add($"Fabric {nameParts[2]}");
+                                        string ver = string.Empty;
+                                        if (nameParts[2].Contains('-'))
+                                        {
+                                            var verParts = nameParts[2].Split('-');
+                                            if (verParts.Length == 2)
+                                            {
+                                                ver = verParts[1];
+                                            }
+                                            else
+                                                ver = nameParts[2];
+                                        }
+                                        else
+                                            ver = nameParts[2];
+                                        types.Add($"Fabric {ver}");
                                     }
                                 }
                             }
@@ -131,7 +196,20 @@ namespace Qomicex.Core.Modules.Helpers
                                     if (nameParts[1] == "quilt")
                                     {
                                         QuiltFound = true;
-                                        types.Add($"Quilt {nameParts[2]}");
+                                        string ver = string.Empty;
+                                        if (nameParts[2].Contains('-'))
+                                        {
+                                            var verParts = nameParts[2].Split('-');
+                                            if (verParts.Length == 2)
+                                            {
+                                                ver = verParts[1];
+                                            }
+                                            else
+                                                ver = nameParts[2];
+                                        }
+                                        else
+                                            ver = nameParts[2];
+                                        types.Add($"Quilt {ver}");
                                     }
                                 }
                             }
