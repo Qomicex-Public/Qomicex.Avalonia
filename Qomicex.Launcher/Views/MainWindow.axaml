@@ -167,7 +167,7 @@
 					<TransitioningContentControl.PageTransition>
 						<CrossFade Duration="0:0:0.25" />
 					</TransitioningContentControl.PageTransition>
-				</TransitioningContentControl>
+		</TransitioningContentControl>
 			</Grid>
 		</Grid>
-</u:UrsaWindow >
+	</u:UrsaWindow >

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -62,7 +62,7 @@ namespace Qomicex.Core
                         if (GameDir != string.Empty)
                         {
                             Type = helper.GetModLoaderType(_name, GameDir);
-                            var state = helper.CheckVersionAvailablity(_name, GameDir);
+                            var state = helper.CheckVersionAvailablity(GameDir, _name);
                             State = state.Name;
                             StateDescribe = state.Describe;
                         }

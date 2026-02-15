@@ -1,55 +1,174 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 			 xmlns:ic="using:FluentIcons.Avalonia"
 			 xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
 			 xmlns:c="using:Qomicex.Launcher.Controls"
+			 xmlns:vm="using:Qomicex.Launcher.ViewModels"
+			 xmlns:models="using:Qomicex.Launcher.Models"
+			 xmlns:config="using:Qomicex.Launcher.Models.Config"
 			 mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
+			 x:DataType="vm:InstancesViewModel"
 			 x:Class="Qomicex.Launcher.Views.InstancesView">
-	<Grid RowDefinitions="Auto,Auto,*">
+	<Grid RowDefinitions="Auto,Auto,Auto,*">
 
 		<Grid Grid.Row="0" Margin="24,24,24,10" ColumnDefinitions="*, Auto">
 			<StackPanel>
-			<TextBlock Text="{m:L Nav_Instances}" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" />
-				<TextBlock Text="{m:L Instances_Count}" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,4,0,0"/>
+				<TextBlock Text="{m:L Nav_Instances}" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" />
+				<StackPanel Orientation="Horizontal" Spacing="12">
+					<TextBlock Text="{Binding InstanceCount, StringFormat='{}{0} 个实例'}" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,4,0,0"/>
+					<!-- 游戏运行状态指示器 -->
+					<StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding IsGameRunning}" Margin="8,4,0,0">
+						<Border Width="8" Height="8" CornerRadius="4" Background="#E74C3C">
+							<Border.Transitions>
+								<Transitions>
+									<DoubleTransition Property="Opacity" Duration="0:0:0.5"/>
+								</Transitions>
+							</Border.Transitions>
+						</Border>
+						<TextBlock Text="{Binding RunningInstanceName, StringFormat='正在运行: {0}'}" FontSize="12" Foreground="#E74C3C" FontWeight="SemiBold"/>
+					</StackPanel>
+				</StackPanel>
 			</StackPanel>
 
-			<Button Grid.Column="1" Classes="Accent" Padding="12,8">
-				<StackPanel Orientation="Horizontal" Spacing="8">
-					<ic:SymbolIcon Symbol="Add" FontSize="18"/>
-					<TextBlock Text="{m:L Instances_CreateNew}" VerticalAlignment="Center"/>
-				</StackPanel>
-			</Button>
+			<StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+				<!-- 停止游戏按钮 -->
+				<Button IsVisible="{Binding IsGameRunning}"
+						Command="{Binding StopGameCommand}"
+						Background="#E74C3C"
+						Foreground="White"
+						Padding="12,8"
+						CornerRadius="8">
+					<StackPanel Orientation="Horizontal" Spacing="8">
+						<ic:SymbolIcon Symbol="Stop" FontSize="18"/>
+						<TextBlock Text="停止游戏" VerticalAlignment="Center"/>
+					</StackPanel>
+				</Button>
+				
+				<Button Classes="Accent" 
+						Padding="12,8"
+						Command="{Binding CreateNewInstanceCommand}">
+					<StackPanel Orientation="Horizontal" Spacing="8">
+						<ic:SymbolIcon Symbol="Add" FontSize="18"/>
+						<TextBlock Text="{m:L Instances_CreateNew}" VerticalAlignment="Center"/>
+					</StackPanel>
+				</Button>
+			</StackPanel>
 		</Grid>
 
-		<Grid Grid.Row="1" Margin="24,10" ColumnDefinitions="*, Auto">
+		<!-- 目录选择行 -->
+		<Grid Grid.Row="1" Margin="24,10,24,0" ColumnDefinitions="*, Auto">
+			<ComboBox ItemsSource="{Binding GameDirectories}"
+					  SelectedItem="{Binding SelectedDirectory}"
+					  HorizontalAlignment="Stretch"
+					  VerticalAlignment="Center">
+				<ComboBox.ItemTemplate>
+					<DataTemplate x:DataType="config:GameDirectory">
+						<StackPanel Orientation="Horizontal" Spacing="8">
+							<ic:SymbolIcon Symbol="Folder" FontSize="14" />
+							<TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+							<TextBlock Text="{Binding Path}" Foreground="{DynamicResource TextSecondary}" FontSize="12"/>
+						</StackPanel>
+					</DataTemplate>
+				</ComboBox.ItemTemplate>
+			</ComboBox>
+
+			<StackPanel Grid.Column="1" Orientation="Horizontal" Margin="12,0,0,0" Spacing="8">
+				<Button Theme="{StaticResource ButtonOutline}" 
+						Padding="8"
+						Command="{Binding ManageDirectoriesCommand}">
+					<ic:SymbolIcon Symbol="FolderList" FontSize="20"/>
+				</Button>
+			</StackPanel>
+		</Grid>
+
+		<Grid Grid.Row="2" Margin="24,10" ColumnDefinitions="*, Auto">
 			<TextBox Watermark="{m:L Instances_Search}"
 					 Classes="ClearButton"
 					 Background="{DynamicResource BgSecondary}"
 					 BorderBrush="{DynamicResource BorderDefault}"
 					 CornerRadius="8"
-					 Padding="10,8">
+					 Padding="10,8"
+					 Text="{Binding SearchText}">
 				<TextBox.InnerLeftContent>
 					<ic:SymbolIcon Symbol="Search" FontSize="18" Foreground="{DynamicResource TextMuted}"/>
 				</TextBox.InnerLeftContent>
 			</TextBox>
 
 			<StackPanel Grid.Column="1" Orientation="Horizontal" Margin="12,0,0,0" Spacing="8">
-				<Button Theme="{StaticResource ButtonOutline}" Padding="8">
-					<ic:SymbolIcon Symbol="Filter" FontSize="20"/>
-				</Button>
-				<Button Theme="{StaticResource ButtonOutline}" Padding="8">
-					<ic:SymbolIcon Symbol="Settings" FontSize="20"/>
+				<Button Theme="{StaticResource ButtonOutline}" 
+						Padding="8"
+						Command="{Binding LoadInstancesCommand}">
+					<ic:SymbolIcon Symbol="ArrowSync" FontSize="20"/>
 				</Button>
 			</StackPanel>
 		</Grid>
 
-		<ScrollViewer Grid.Row="2">
+		<ScrollViewer Grid.Row="3">
 			<StackPanel Margin="24,10">
-				<c:InstanceCard Title="Minecraft 1.12.2" Tag1="1.12.2" Tag2="Forge 14.23.5.2860" Tag3="OptiFine_G5"  PlayTimeSeconds="3600"/>
-				<c:InstanceCard Title="Minecraft 1.21.0" Tag1="1.21" Tag2="未知加载器" PlayTimeSeconds="60"/>
-				<c:InstanceCard Title="Fabric 1.21.0" Tag1="1.21.0" PlayTimeSeconds="120"/>
+				<!-- 加载中提示 -->
+				<Border IsVisible="{Binding IsLoading}"
+						Background="{DynamicResource BgCard}"
+						CornerRadius="12" 
+						Padding="24" 
+						HorizontalAlignment="Center" 
+						Margin="0,24">
+					<StackPanel Spacing="16" HorizontalAlignment="Center">
+						<ProgressBar Theme="{DynamicResource ProgressRing}" IsIndeterminate="True" />
+						<TextBlock Text="加载中..." Foreground="{DynamicResource TextSecondary}" />
+					</StackPanel>
+				</Border>
+
+				<!-- 实例列表 -->
+				<ItemsControl ItemsSource="{Binding FilteredInstances}"
+							  IsVisible="{Binding !IsLoading}">
+					<ItemsControl.ItemTemplate>
+						<DataTemplate x:DataType="models:InstanceModel">
+							<c:InstanceCard Title="{Binding Name}"
+											Tag1="{Binding Tag1}"
+											Tag2="{Binding Tag2}"
+											Tag3="{Binding Tag3}"
+											PlayTimeSeconds="{Binding PlayTimeSeconds}"
+											LaunchCommand="{Binding $parent[ItemsControl].((vm:InstancesViewModel)DataContext).LaunchInstanceCommand}"
+											LaunchCommandParameter="{Binding}"
+											SettingsCommand="{Binding $parent[ItemsControl].((vm:InstancesViewModel)DataContext).OpenSettingsCommand}"
+											SettingsCommandParameter="{Binding}"
+											OpenFolderCommand="{Binding $parent[ItemsControl].((vm:InstancesViewModel)DataContext).OpenFolderCommand}"
+											OpenFolderCommandParameter="{Binding}"
+											CopyInstanceCommand="{Binding $parent[ItemsControl].((vm:InstancesViewModel)DataContext).CopyInstanceCommand}"
+											CopyInstanceCommandParameter="{Binding}"
+											DeleteInstanceCommand="{Binding $parent[ItemsControl].((vm:InstancesViewModel)DataContext).DeleteInstanceCommand}"
+											DeleteInstanceCommandParameter="{Binding}"/>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+
+				<!-- 空状态 -->
+				<Border IsVisible="{Binding FilteredInstances.Count, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=0}"
+						Background="{DynamicResource BgCard}"
+						CornerRadius="12"
+						Padding="24"
+						Margin="0,24">
+					<StackPanel Spacing="16" HorizontalAlignment="Center">
+						<ic:SymbolIcon Symbol="BoxSearch" FontSize="48" Foreground="{DynamicResource TextPrimary}"/>
+						<TextBlock Text="未找到实例" FontWeight="SemiBold"/>
+						<Button Command="{Binding LoadInstancesCommand}" Content="刷新列表" />
+					</StackPanel>
+				</Border>
+
+				<!-- 状态栏 -->
+				<Border Background="{DynamicResource BgCard}"
+						CornerRadius="12"
+						Padding="16,10"
+						Margin="0,12,0,0"
+						BoxShadow="{DynamicResource ShadowMd}"
+						IsVisible="{Binding !IsLoading}">
+					<StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+						<ic:SymbolIcon Symbol="Info" FontSize="14" Foreground="{DynamicResource AccentBrush}" />
+						<TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="{DynamicResource TextSecondary}" />
+					</StackPanel>
+				</Border>
 			</StackPanel>
 		</ScrollViewer>
 	</Grid>

@@ -1,0 +1,129 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
+             mc:Ignorable="d" d:DesignWidth="550" d:DesignHeight="500"
+             x:DataType="vm:InstanceSettingsDialogViewModel"
+             x:Class="Qomicex.Launcher.Views.Dialogs.InstanceSettingsDialog">
+    <!-- 只有设置内容，标题和按钮由 DefaultDialogControl 提供 -->
+    <ScrollViewer>
+        <StackPanel Spacing="20">
+            <!-- 基本信息 -->
+            <Border Background="{DynamicResource BgSecondary}" 
+                    CornerRadius="8" 
+                    Padding="16">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="基本信息" 
+                               FontWeight="SemiBold" 
+                               FontSize="14"/>
+                    
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="实例名称" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                        <TextBox Text="{Binding InstanceName}"
+                                 Background="{DynamicResource BgTertiary}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Java 设置 -->
+            <Border Background="{DynamicResource BgSecondary}" 
+                    CornerRadius="8" 
+                    Padding="16">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Java 设置" 
+                               FontWeight="SemiBold" 
+                               FontSize="14"/>
+                    
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="最大内存 (MB)" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                        <TextBox Text="{Binding MaxMemory}"
+                                 Background="{DynamicResource BgTertiary}"
+                                 HorizontalAlignment="Left"
+                                 Width="200"/>
+                    </StackPanel>
+
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Java 路径（可选）" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBox Grid.Column="0" 
+                                     Text="{Binding JavaPath}"
+                                     Watermark="使用自动检测的 Java"
+                                     Background="{DynamicResource BgTertiary}"/>
+                            <Button Grid.Column="1" 
+                                    Theme="{StaticResource ButtonOutline}"
+                                    Margin="8,0,0,0"
+                                    Command="{Binding BrowseJavaCommand}">
+                                <ic:SymbolIcon Symbol="Search" FontSize="16"/>
+                            </Button>
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="JVM 参数（可选）" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                        <TextBox Text="{Binding JvmArguments}"
+                                 Watermark="例如：-XX:+UseG1GC"
+                                 Background="{DynamicResource BgTertiary}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- 窗口设置 -->
+            <Border Background="{DynamicResource BgSecondary}" 
+                    CornerRadius="8" 
+                    Padding="16">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="窗口设置" 
+                               FontWeight="SemiBold" 
+                               FontSize="14"/>
+                    
+                    <CheckBox Content="全屏模式"
+                              IsChecked="{Binding FullScreen}"/>
+
+                    <Grid ColumnDefinitions="*,*" 
+                          IsVisible="{Binding FullScreen, Converter={x:Static BoolConverters.Not}}"
+                          IsEnabled="{Binding FullScreen, Converter={x:Static BoolConverters.Not}}"
+                          Opacity="{Binding FullScreen, Converter={x:Static BoolConverters.Not}}">
+                        <StackPanel Grid.Column="0" Spacing="6" Margin="0,0,8,0">
+                            <TextBlock Text="窗口宽度" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                            <TextBox Text="{Binding WindowWidth}"
+                                     Background="{DynamicResource BgTertiary}"/>
+                        </StackPanel>
+                        
+                        <StackPanel Grid.Column="1" Spacing="6" Margin="8,0,0,0">
+                            <TextBlock Text="窗口高度" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                            <TextBox Text="{Binding WindowHeight}"
+                                     Background="{DynamicResource BgTertiary}"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 优化设置 -->
+            <Border Background="{DynamicResource BgSecondary}" 
+                    CornerRadius="8" 
+                    Padding="16">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="优化设置" 
+                               FontWeight="SemiBold" 
+                               FontSize="14"/>
+                    
+                    <CheckBox Content="启用启动优化"
+                              IsChecked="{Binding EnableOptimization}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 错误提示 -->
+            <Border IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                    Background="{DynamicResource ErrorLightBrush}"
+                    CornerRadius="6"
+                    Padding="12,8">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <ic:SymbolIcon Symbol="ErrorCircle" FontSize="16" Foreground="{DynamicResource ErrorBrush}"/>
+                    <TextBlock Text="{Binding ErrorMessage}" Foreground="{DynamicResource ErrorBrush}"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

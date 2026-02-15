@@ -1,4 +1,5 @@
-﻿using Avalonia.Controls;
+using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Platform.Storage;
 using System;
 using System.Collections.Generic;
@@ -9,14 +10,18 @@ namespace Qomicex.Launcher.Services
 {
     /// <summary>
     /// 文件选择服务实现
+    /// 使用 Avalonia 的 TopLevel.GetTopLevel 动态获取当前顶级窗口
     /// </summary>
     public class FileSelectionService : IFileSelectionService
     {
-        private readonly TopLevel _topLevel;
-
-        public FileSelectionService(TopLevel topLevel)
+        private TopLevel? GetTopLevel()
         {
-            _topLevel = topLevel ?? throw new ArgumentNullException(nameof(topLevel));
+            // 获取当前应用程序的主窗口或顶级控件
+            if (Application.Current?.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop)
+            {
+                return desktop.MainWindow;
+            }
+            return null;
         }
 
         /// <summary>
@@ -26,7 +31,14 @@ namespace Qomicex.Launcher.Services
         {
             try
             {
-                var storageProvider = _topLevel.StorageProvider;
+                var topLevel = GetTopLevel();
+                if (topLevel == null)
+                {
+                    System.Diagnostics.Debug.WriteLine("No TopLevel available for file selection.");
+                    return new List<string>();
+                }
+
+                var storageProvider = topLevel.StorageProvider;
 
                 var fileTypeFilter = fileFilter == null ? null : new[]
                 {
@@ -52,6 +64,37 @@ namespace Qomicex.Launcher.Services
             {
                 System.Diagnostics.Debug.WriteLine($"File selection failed: {ex.Message}");
                 return new List<string>();
+            }
+        }
+
+        /// <summary>
+        /// 打开文件夹选择对话框
+        /// </summary>
+        public async Task<string?> PickFolderAsync(string title)
+        {
+            try
+            {
+                var topLevel = GetTopLevel();
+                if (topLevel == null)
+                {
+                    System.Diagnostics.Debug.WriteLine("No TopLevel available for folder selection.");
+                    return null;
+                }
+
+                var storageProvider = topLevel.StorageProvider;
+
+                var folders = await storageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
+                {
+                    Title = title,
+                    AllowMultiple = false
+                });
+
+                return folders.Count > 0 ? folders[0].Path.LocalPath : null;
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Folder selection failed: {ex.Message}");
+                return null;
             }
         }
     }

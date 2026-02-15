@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
 		<TargetFramework>net10.0</TargetFramework>
@@ -27,6 +27,7 @@
 		<PackageReference Include="FluentIcons.Avalonia" Version="2.0.317" />
 		<PackageReference Include="Irihi.Ursa" Version="1.15.0" />
 		<PackageReference Include="Irihi.Ursa.Themes.Semi" Version="1.15.0" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.3" />
 		<PackageReference Include="Semi.Avalonia" Version="11.3.7.2" />
 		<PackageReference Include="Google.Protobuf" Version="3.29.3" />
 		<PackageReference Include="Grpc.Tools" Version="2.69.0">

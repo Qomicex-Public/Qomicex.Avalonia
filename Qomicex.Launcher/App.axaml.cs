@@ -3,8 +3,13 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Data.Core;
 using Avalonia.Data.Core.Plugins;
 using Avalonia.Markup.Xaml;
+using Microsoft.Extensions.DependencyInjection;
+using Qomicex.Launcher.Interfaces;
+using Qomicex.Launcher.Services;
 using Qomicex.Launcher.ViewModels;
 using Qomicex.Launcher.Views;
+using System;
+using System.Diagnostics;
 using System.Linq;
 
 namespace Qomicex.Launcher
@@ -15,18 +20,59 @@ namespace Qomicex.Launcher
         {
             AvaloniaXamlLoader.Load(this);
         }
-
+        public IServiceProvider Services { get; private set; } = null!;
         public override void OnFrameworkInitializationCompleted()
         {
             if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
             {
                 // Avoid duplicate validations from both Avalonia and the CommunityToolkit. 
                 // More info: https://docs.avaloniaui.net/docs/guides/development-guides/data-validation#manage-validationplugins
-                DisableAvaloniaDataAnnotationValidation();
-                desktop.MainWindow = new MainWindow
+
+                var services = new ServiceCollection();
+
+                services.AddSingleton<IToastService, UrsaToastService>();
+
+                // 注册配置文件服务（使用 Protobuf 格式）
+                services.AddSingleton<IConfigurationService, ConfigurationService>();
+
+                // 注册文件选择服务（动态获取 TopLevel）
+                services.AddSingleton<IFileSelectionService, FileSelectionService>();
+
+                //一定不要忘记AddSingleton啊啊啊啊啊啊，否则会导致每次请求都会创建一个新的实例，无法共享状态并且还特么内存泄露，窗口无法显示
+                services.AddSingleton<MainWindowViewModel>();
+                services.AddSingleton<HomeViewModel>();
+                services.AddSingleton<InstancesViewModel>();
+                services.AddSingleton<SettingsViewModel>();
+                services.AddSingleton<LauncherSettingsViewModel>();
+                services.AddSingleton<AboutSettingsViewModel>();
+                services.AddSingleton<GameSettingsViewModel>();
+                services.AddSingleton<AccountManagementViewModel>();
+                services.AddSingleton<AppearanceSettingsViewModel>();
+                services.AddSingleton<JavaManagerViewModel>();
+                services.AddSingleton(sp => sp);
+                Services = services.BuildServiceProvider();
+                if (Services == null)
                 {
-                    DataContext = new MainWindowViewModel(),
+                    throw new InvalidOperationException("Services 未初始化");
+                }
+                DisableAvaloniaDataAnnotationValidation();
+                var mainWindow = new MainWindow
+                {
+                    DataContext = Services.GetRequiredService<MainWindowViewModel>()
                 };
+
+                var manager = MainWindow.GlobalToastManager;
+                if (manager != null)
+                {
+                    var toastService = Services.GetRequiredService<IToastService>() as UrsaToastService;
+                    toastService?.SetManager(manager);
+                }
+                else
+                {
+                    Debug.WriteLine("Failed to get GlobalToastManager from MainWindow.");
+                }
+                desktop.MainWindow = mainWindow;
+                mainWindow.Show();
             }
 
             base.OnFrameworkInitializationCompleted();

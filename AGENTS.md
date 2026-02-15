@@ -20,26 +20,34 @@ dotnet pack Qomicex.Core/Qomicex.Core.csproj --configuration Release
 dotnet run --project Qomicex.Launcher/Qomicex.Launcher.csproj
 ```
 
+## Lint/Format Commands
+
+```bash
+# Format code (dry run)
+dotnet format --verify-no-changes
+
+# Format code (apply fixes)
+dotnet format
+
+# Format specific project
+dotnet format Qomicex.Core/Qomicex.Core.csproj
+dotnet format Qomicex.Launcher/Qomicex.Launcher.csproj
+```
+
 ## Test Commands
 
 ```bash
-# Run all tests (when test project exists)
-dotnet test
+# Note: Tests are in Qomicex.Core/Tests/ folder as regular C# files
+# NOT a test project - run directly via:
 
-# Run specific test class
-dotnet test --filter "FullyQualifiedName~DebugLogAnalysisTest"
-
-# Run specific test method
-dotnet test --filter "FullyQualifiedName~AnalyzeWithDetails"
-
-# Run with verbosity
-dotnet test --verbosity normal
+# Run test method directly (add Program.cs entry point temporarily)
+dotnet run --project Qomicex.Core/Qomicex.Core.csproj
 ```
 
 ## Project Structure
 
-- **Qomicex.Core** - Core library with Minecraft launcher logic
-- **Qomicex.Launcher** - Avalonia UI application
+- **Qomicex.Core** - Core library with Minecraft launcher logic (file-scoped namespaces preferred)
+- **Qomicex.Launcher** - Avalonia UI application (block namespaces)
 - **Qomicex.Downloader** - Download utilities
 - **Qomicex.ScaffoldingConnector** - Scaffolding connector
 
@@ -50,7 +58,9 @@ dotnet test --verbosity normal
 - **Target Framework**: .NET 10.0
 - **Nullable**: Enabled (`<Nullable>enable</Nullable>`)
 - **Implicit Usings**: Enabled in Core, disabled in Launcher
-- **File-scoped namespaces**: Not used - use traditional block namespaces
+- **Namespaces**: 
+  - Core: Prefer file-scoped (`namespace X;`), older files may use block
+  - Launcher: Always use block namespaces (`namespace X { }`)
 
 ### Naming Conventions
 
@@ -87,6 +97,7 @@ using Qomicex.Launcher.ViewModels;
 - ViewModels are in `ViewModels/` folder
 - Use compiled bindings: `x:DataType="vm:MainWindowViewModel"`
 - ViewLocator maps ViewModel -> View by name convention
+- Register ViewModels as singletons in DI container
 
 ### Type Guidelines
 
@@ -94,6 +105,8 @@ using Qomicex.Launcher.ViewModels;
 - Use nullable reference types properly (`string?`, `NavItem?`)
 - Use C# 12+ collection expressions: `[]` instead of `new List<T>()`
 - Use pattern matching and switch expressions
+- Use `record struct` for value types (see Result types)
+- Use `required` keyword for init-only properties
 
 ### Error Handling
 
@@ -112,6 +125,9 @@ catch (Exception ex)
     // Handle or log
     throw;
 }
+
+// Use Result<T> types for Railway-Oriented Programming (Core project)
+return Result<string>.Success(value);
 ```
 
 ### Documentation
@@ -134,12 +150,6 @@ public class CrashReportAnalyzer
 - Use DynamicResource for theming: `{DynamicResource BgPrimary}`
 - Prefer custom MarkupExtensions for localization: `{m:L App_Title}`
 
-## Testing
-
-- Tests are in `[Project]/Tests/` folder
-- Use descriptive Chinese comments for test purpose
-- Tests use static methods (current pattern in DebugLogAnalysisTest)
-
 ## Localization
 
 - Use `LanguageManager` for runtime localization
@@ -152,5 +162,7 @@ Key packages:
 - Avalonia 11.3.11 (UI framework)
 - CommunityToolkit.Mvvm 8.4.0 (MVVM support)
 - FluentIcons.Avalonia 2.0.317 (Icons)
-- Semi.Avalonia 11.3.7.2 (Theme)
+- Semi.Avalonia 11.3.7.2 / Irihi.Ursa 1.15.0 (Themes)
 - Newtonsoft.Json 13.0.4 (JSON)
+- Microsoft.Extensions.DependencyInjection 10.0.3 (DI)
+- Google.Protobuf 3.29.3 + Grpc.Tools 2.69.0 (Protobuf)

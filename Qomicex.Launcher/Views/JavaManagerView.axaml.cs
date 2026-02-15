@@ -12,24 +12,24 @@ public partial class JavaManagerView : UserControl
     {
         InitializeComponent();
 
-        // 为 ViewModel 注入文件选择服务
+        // FileSelectionService 现在使用无参数构造函数，从 DI 容器获取
+        // 如果需要手动创建，使用无参数构造函数
         this.Loaded += (s, e) =>
         {
-            var topLevel = TopLevel.GetTopLevel(this);
-            if (topLevel == null) return;
-
-            var fileSelectionService = new FileSelectionService(topLevel);
-
             switch (this.DataContext)
             {
                 case null:
-                    // 没有 ViewModel，创建新的
-                    this.DataContext = new JavaManagerViewModel(fileSelectionService);
+                    // 没有 ViewModel，从 DI 容器获取
+                    var app = Application.Current as App;
+                    var fileService = app?.Services.GetService(typeof(IFileSelectionService)) as IFileSelectionService;
+                    this.DataContext = new JavaManagerViewModel(fileService ?? new FileSelectionService());
                     break;
 
                 case JavaManagerViewModel viewModel when !viewModel.HasFileSelectionService:
                     // 现有的 ViewModel 没有服务，重新创建并保留数据
-                    var newViewModel = new JavaManagerViewModel(fileSelectionService);
+                    var app2 = Application.Current as App;
+                    var fileService2 = app2?.Services.GetService(typeof(IFileSelectionService)) as IFileSelectionService;
+                    var newViewModel = new JavaManagerViewModel(fileService2 ?? new FileSelectionService());
                     newViewModel.CopyFrom(viewModel);
                     this.DataContext = newViewModel;
                     break;

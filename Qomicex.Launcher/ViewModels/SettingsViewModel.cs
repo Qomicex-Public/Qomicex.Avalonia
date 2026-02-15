@@ -1,7 +1,9 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FluentIcons.Common;
+using Microsoft.Extensions.DependencyInjection;
 using Qomicex.Launcher.Models;
+using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 
@@ -25,9 +27,11 @@ namespace Qomicex.Launcher.ViewModels
 
         private readonly System.Collections.Generic.Dictionary<string, ViewModelBase> _moduleCache = new();
 
-        public SettingsViewModel()
+        private readonly IServiceProvider _serviceProvider;
+
+        public SettingsViewModel(IServiceProvider serviceProvider)
         {
-            // 默认选中第一项
+            _serviceProvider = serviceProvider;
             SelectedCategory = Categories.FirstOrDefault();
         }
 
@@ -59,27 +63,26 @@ namespace Qomicex.Launcher.ViewModels
 
             vm = tag switch
             {
-                "Appearance" => new AppearanceSettingsViewModel(),
-                "Game" => CreateGameSettingsViewModel(),
-                "Launcher" => new LauncherSettingsViewModel(),
-                "JavaManager" => new JavaManagerViewModel(),
-                "About" => new AboutSettingsViewModel(),
-                _ => new AppearanceSettingsViewModel()
+                "Appearance" => _serviceProvider.GetRequiredService<AppearanceSettingsViewModel>(),
+                "Game" => CreateGameSettingsViewModelWithDI(),
+                "Launcher" => _serviceProvider.GetRequiredService<LauncherSettingsViewModel>(),
+                "JavaManager" => _serviceProvider.GetRequiredService<JavaManagerViewModel>(),
+                "About" => _serviceProvider.GetRequiredService<AboutSettingsViewModel>(),
+                _ => _serviceProvider.GetRequiredService<AppearanceSettingsViewModel>()
             };
 
             _moduleCache[tag] = vm;
             CurrentModule = vm;
         }
 
-        private GameSettingsViewModel CreateGameSettingsViewModel()
+        private GameSettingsViewModel CreateGameSettingsViewModelWithDI()
         {
-            var viewModel = new GameSettingsViewModel();
-            viewModel.OnNavigateToJavaManager = () =>
+            var vm = _serviceProvider.GetRequiredService<GameSettingsViewModel>();
+            vm.OnNavigateToJavaManager = () =>
             {
-                // 跳转到 Java 管理页面
                 SelectedCategory = Categories.FirstOrDefault(c => c.Tag == "JavaManager");
             };
-            return viewModel;
+            return vm;
         }
     }
 }

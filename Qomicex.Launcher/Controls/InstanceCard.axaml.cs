@@ -37,11 +37,19 @@ public partial class InstanceCard : UserControl
         set => SetValue(Tag3Property, value);
     }
     public static readonly StyledProperty<IImage> IconProperty =
-    AvaloniaProperty.Register<InstanceCard, IImage>(nameof(Icon));
+        AvaloniaProperty.Register<InstanceCard, IImage>(nameof(Icon));
     public IImage Icon
     {
         get => GetValue(IconProperty);
         set => SetValue(IconProperty, value);
+    }
+
+    public static readonly StyledProperty<string> IconPathProperty =
+        AvaloniaProperty.Register<InstanceCard, string>(nameof(IconPath));
+    public string IconPath
+    {
+        get => GetValue(IconPathProperty);
+        set => SetValue(IconPathProperty, value);
     }
     public static readonly StyledProperty<double> PlayTimeSecondsProperty =
         AvaloniaProperty.Register<InstanceCard, double>(nameof(PlayTimeSeconds));
@@ -57,6 +65,14 @@ public partial class InstanceCard : UserControl
         get => GetValue(LaunchCommandProperty);
         set => SetValue(LaunchCommandProperty, value);
     }
+
+    public static readonly StyledProperty<object?> LaunchCommandParameterProperty =
+        AvaloniaProperty.Register<InstanceCard, object?>(nameof(LaunchCommandParameter));
+    public object? LaunchCommandParameter
+    {
+        get => GetValue(LaunchCommandParameterProperty);
+        set => SetValue(LaunchCommandParameterProperty, value);
+    }
     public static readonly StyledProperty<ICommand> SettingsCommandProperty =
         AvaloniaProperty.Register<InstanceCard, ICommand>(nameof(SettingsCommand));
 
@@ -65,12 +81,28 @@ public partial class InstanceCard : UserControl
         get => GetValue(SettingsCommandProperty);
         set => SetValue(SettingsCommandProperty, value);
     }
+
+    public static readonly StyledProperty<object?> SettingsCommandParameterProperty =
+        AvaloniaProperty.Register<InstanceCard, object?>(nameof(SettingsCommandParameter));
+    public object? SettingsCommandParameter
+    {
+        get => GetValue(SettingsCommandParameterProperty);
+        set => SetValue(SettingsCommandParameterProperty, value);
+    }
     public static readonly StyledProperty<ICommand> OpenFolderCommandProperty =
         AvaloniaProperty.Register<InstanceCard, ICommand>(nameof(OpenFolderCommand));
     public ICommand OpenFolderCommand
     {
         get => GetValue(OpenFolderCommandProperty);
         set => SetValue(OpenFolderCommandProperty, value);
+    }
+
+    public static readonly StyledProperty<object?> OpenFolderCommandParameterProperty =
+        AvaloniaProperty.Register<InstanceCard, object?>(nameof(OpenFolderCommandParameter));
+    public object? OpenFolderCommandParameter
+    {
+        get => GetValue(OpenFolderCommandParameterProperty);
+        set => SetValue(OpenFolderCommandParameterProperty, value);
     }
     public static readonly StyledProperty<ICommand> CopyInstanceCommandProperty =
         AvaloniaProperty.Register<InstanceCard, ICommand>(nameof(CopyInstanceCommand));
@@ -79,12 +111,28 @@ public partial class InstanceCard : UserControl
         get => GetValue(CopyInstanceCommandProperty);
         set => SetValue(CopyInstanceCommandProperty, value);
     }
+
+    public static readonly StyledProperty<object?> CopyInstanceCommandParameterProperty =
+        AvaloniaProperty.Register<InstanceCard, object?>(nameof(CopyInstanceCommandParameter));
+    public object? CopyInstanceCommandParameter
+    {
+        get => GetValue(CopyInstanceCommandParameterProperty);
+        set => SetValue(CopyInstanceCommandParameterProperty, value);
+    }
     public static readonly StyledProperty<ICommand> DeleteInstanceCommandProperty =
         AvaloniaProperty.Register<InstanceCard, ICommand>(nameof(DeleteInstanceCommand));
     public ICommand DeleteInstanceCommand
     {
         get => GetValue(DeleteInstanceCommandProperty);
         set => SetValue(DeleteInstanceCommandProperty, value);
+    }
+
+    public static readonly StyledProperty<object?> DeleteInstanceCommandParameterProperty =
+        AvaloniaProperty.Register<InstanceCard, object?>(nameof(DeleteInstanceCommandParameter));
+    public object? DeleteInstanceCommandParameter
+    {
+        get => GetValue(DeleteInstanceCommandParameterProperty);
+        set => SetValue(DeleteInstanceCommandParameterProperty, value);
     }
 
     public InstanceCard()

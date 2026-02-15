@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -228,7 +228,7 @@ namespace Qomicex.Launcher.ViewModels
                     await Dispatcher.UIThread.InvokeAsync(() =>
                     {
                         // 直接修改私有变量并手动触发通知，避免触发 OnAllocatedMemoryChanged 里的逻辑
-                        _allocatedMemory = currentVal;
+                        AllocatedMemory = currentVal;
                         NotifyMemoryUI();
                     });
 

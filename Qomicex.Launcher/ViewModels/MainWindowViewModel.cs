@@ -1,7 +1,9 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FluentIcons.Common;
+using Microsoft.Extensions.DependencyInjection;
 using Qomicex.Launcher.Services;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -21,9 +23,13 @@ namespace Qomicex.Launcher.ViewModels
         private PageViewModelBase? _currentPage;
         private readonly Dictionary<string, PageViewModelBase> _pageCache = new();
 
-        public MainWindowViewModel()
+        private readonly IServiceProvider _serviceProvider;
+
+        public MainWindowViewModel(IServiceProvider serviceProvider)
         {
-            // 初始化选中首页导航项
+            _serviceProvider = serviceProvider;
+
+            // 初始化选中首页
             SelectedNavItem = NavItems.FirstOrDefault(x => x.Tag == "Home");
         }
 
@@ -86,21 +92,17 @@ namespace Qomicex.Launcher.ViewModels
         /// <param name="tag">页面标识，不可为null/空白字符串</param>
         private void Navigate(string tag)
         {
-            // 校验tag为null或空白字符串时，默认跳转首页
-            if (string.IsNullOrWhiteSpace(tag))
-            {
-                tag = "Home";
-            }
+            if (string.IsNullOrWhiteSpace(tag)) tag = "Home";
 
-            // 缓存不存在则创建对应页面ViewModel
             if (!_pageCache.ContainsKey(tag))
             {
                 _pageCache[tag] = tag switch
                 {
-                    "Home" => new HomeViewModel(),
-                    "Instances" => new InstancesViewModel(),
-                    "Settings" => new SettingsViewModel(),
-                    _ => new HomeViewModel()
+                    "Home" => _serviceProvider.GetRequiredService<HomeViewModel>(),
+                    "Instances" => _serviceProvider.GetRequiredService<InstancesViewModel>(),
+                    //"Download" => _serviceProvider.GetRequiredService<DownloadViewModel>(),
+                    "Settings" => _serviceProvider.GetRequiredService<SettingsViewModel>(),
+                    _ => _serviceProvider.GetRequiredService<HomeViewModel>()
                 };
             }
 
