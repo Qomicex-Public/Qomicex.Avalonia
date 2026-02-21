@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Newtonsoft.Json.Linq;
 using Qomicex.Core.Modules.Helpers;
+using Qomicex.Core.Modules.Helpers.LogAnalysis.Models;
 using Qomicex.Launcher.Helpers;
 using Qomicex.Launcher.Interfaces;
 using Qomicex.Launcher.Models;
@@ -31,6 +32,7 @@ namespace Qomicex.Launcher.ViewModels
         private readonly RunningInstanceManager _runningInstanceManager;
         private readonly GeneralHelper _helper;
         private Dictionary<string, InstanceMetadata> _instanceMetadataCache = new();
+        private LaunchHelper? _currentLauncher;
 
         // 配置键常量
         private const string LAUNCHER_CONFIG_KEY = "LauncherConfig";
@@ -578,11 +580,9 @@ namespace Qomicex.Launcher.ViewModels
                         DevideVersion = gameSettings.EnableVersionIsolation
                     };
 
-                    runningInfo.LaunchParam = param;
-
-                    // 创建 Launcher 实例
-                    var launcher = new Core.Modules.Launcher.Launcher();
-
+                    // 创建 Launcher 实例并设置事件
+                    _currentLauncher = new LaunchHelper();
+                    
                     // 订阅事件以监控游戏状态
                     launcher.OnOutput += (output) =>
                     {
@@ -594,25 +594,51 @@ namespace Qomicex.Launcher.ViewModels
                     {
                         Debug.WriteLine($"[MC-ERR-{instanceId}] {error}");
                     };
-
-                    launcher.OnExited += (exitCode) =>
+                    
+                    _currentLauncher.OnExited += (exitCode) =>
                     {
-                        _runningInstanceManager.MarkInstanceExited(instanceId, exitCode);
-                    };
-
-                    launcher.OnCrashDetected += (crashInfo) =>
-                    {
-                        _runningInstanceManager.ReportCrash(instanceId, crashInfo);
                         Avalonia.Threading.Dispatcher.UIThread.InvokeAsync(() =>
                         {
-                            // TODO: 显示崩溃分析对话框
-                            StatusMessage = $"{instance.Name} 检测到崩溃";
+                            // 确保状态总是被重置，即使在异常情况下
+                            try
+                            {
+                                IsGameRunning = false;
+                                RunningInstanceName = string.Empty;
+
+                                if (exitCode == 0)
+                                {
+                                    StatusMessage = $"{instance.Name} 已正常退出";
+                                }
+                                else
+                                {
+                                    StatusMessage = $"{instance.Name} 异常退出 (代码: {exitCode})";
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                Debug.WriteLine($"OnExited 处理程序出错: {ex}");
+                                // 确保即使出错也重置状态
+                                IsGameRunning = false;
+                                RunningInstanceName = string.Empty;
+                            }
+                        });
+                    };
+                    
+                    _currentLauncher.OnCrashAnalyzed += async (analysisResult) =>
+                    {
+                        await Avalonia.Threading.Dispatcher.UIThread.InvokeAsync(async () =>
+                        {
+                            StatusMessage = $"{instance.Name} 崩溃分析完成";
+
+                            // 显示崩溃分析对话框
+                            var dialogVm = new CrashAnalysisDialogViewModel(analysisResult);
+                            await ShowCrashAnalysisDialogAsync(dialogVm);
                         });
                     };
 
                     // 启动游戏
-                    bool success = launcher.Launch(param);
-
+                    bool success = _currentLauncher.Launch(param, "Qomicex");
+                    
                     if (success)
                     {
                         // 设置进程信息
@@ -1306,6 +1332,32 @@ namespace Qomicex.Launcher.ViewModels
                     CanLightDismiss = true,
                     CanDragMove = true
                 });
+        }
+
+        /// <summary>
+        /// 显示崩溃分析对话框
+        /// </summary>
+        private async Task ShowCrashAnalysisDialogAsync(CrashAnalysisDialogViewModel viewModel)
+        {
+            try
+            {
+                await OverlayDialog.ShowModal<Views.Dialogs.CrashAnalysisDialog, CrashAnalysisDialogViewModel>(
+                    vm: viewModel,
+                    options: new OverlayDialogOptions
+                    {
+                        Title = "游戏崩溃分析",
+                        Buttons = DialogButton.OK,
+                        HorizontalAnchor = HorizontalPosition.Center,
+                        VerticalAnchor = VerticalPosition.Center,
+                        CanLightDismiss = false,  // 禁用点击背景关闭
+                        CanDragMove = true
+                    });
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"显示崩溃分析对话框失败: {ex}");
+                StatusMessage = "无法显示崩溃分析对话框";
+            }
         }
     }
 }
