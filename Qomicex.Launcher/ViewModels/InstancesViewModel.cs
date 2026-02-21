@@ -580,71 +580,44 @@ namespace Qomicex.Launcher.ViewModels
                         DevideVersion = gameSettings.EnableVersionIsolation
                     };
 
-                    // 创建 Launcher 实例并设置事件
+                    // 创建 Launcher 实例
                     _currentLauncher = new LaunchHelper();
-                    
+
                     // 订阅事件以监控游戏状态
-                    launcher.OnOutput += (output) =>
+                    _currentLauncher.OnOutput += (output) =>
                     {
                         Debug.WriteLine($"[MC-OUT-{instanceId}] {output}");
                         _runningInstanceManager.LogOutput(instanceId, output);
                     };
 
-                    launcher.OnError += (error) =>
+                    _currentLauncher.OnError += (error) =>
                     {
                         Debug.WriteLine($"[MC-ERR-{instanceId}] {error}");
                     };
-                    
+
                     _currentLauncher.OnExited += (exitCode) =>
                     {
+                        _runningInstanceManager.MarkInstanceExited(instanceId, exitCode);
+                    };
+
+                    _currentLauncher.OnCrashDetected += (crashInfo) =>
+                    {
+                        _runningInstanceManager.ReportCrash(instanceId, crashInfo);
                         Avalonia.Threading.Dispatcher.UIThread.InvokeAsync(() =>
                         {
-                            // 确保状态总是被重置，即使在异常情况下
-                            try
-                            {
-                                IsGameRunning = false;
-                                RunningInstanceName = string.Empty;
-
-                                if (exitCode == 0)
-                                {
-                                    StatusMessage = $"{instance.Name} 已正常退出";
-                                }
-                                else
-                                {
-                                    StatusMessage = $"{instance.Name} 异常退出 (代码: {exitCode})";
-                                }
-                            }
-                            catch (Exception ex)
-                            {
-                                Debug.WriteLine($"OnExited 处理程序出错: {ex}");
-                                // 确保即使出错也重置状态
-                                IsGameRunning = false;
-                                RunningInstanceName = string.Empty;
-                            }
-                        });
-                    };
-                    
-                    _currentLauncher.OnCrashAnalyzed += async (analysisResult) =>
-                    {
-                        await Avalonia.Threading.Dispatcher.UIThread.InvokeAsync(async () =>
-                        {
-                            StatusMessage = $"{instance.Name} 崩溃分析完成";
-
-                            // 显示崩溃分析对话框
-                            var dialogVm = new CrashAnalysisDialogViewModel(analysisResult);
-                            await ShowCrashAnalysisDialogAsync(dialogVm);
+                            StatusMessage = $"{instance.Name} 检测到崩溃";
                         });
                     };
 
                     // 启动游戏
                     bool success = _currentLauncher.Launch(param, "Qomicex");
-                    
+
                     if (success)
                     {
                         // 设置进程信息
-                        _runningInstanceManager.SetInstanceProcess(instanceId, launcher.GetType()
+                        _runningInstanceManager.SetInstanceProcess(instanceId, _currentLauncher.GetType()
                             .GetField("_process", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
-                            ?.GetValue(launcher) as System.Diagnostics.Process);
+                            ?.GetValue(_currentLauncher) as System.Diagnostics.Process);
 
                         _runningInstanceManager.UpdateInstanceState(instanceId, InstanceRunningState.Running, "运行中");
 
