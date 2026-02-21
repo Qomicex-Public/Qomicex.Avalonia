@@ -9,12 +9,12 @@ namespace Qomicex.Launcher.Models.Config
         /// 跟随系统
         /// </summary>
         System,
-        
+
         /// <summary>
         /// 浅色模式
         /// </summary>
         Light,
-        
+
         /// <summary>
         /// 深色模式
         /// </summary>

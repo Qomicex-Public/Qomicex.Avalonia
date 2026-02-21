@@ -1,0 +1,209 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+             xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
+             xmlns:models="using:Qomicex.Launcher.Models"
+             mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="500"
+             x:DataType="vm:RunningInstancesDialogViewModel"
+             x:Class="Qomicex.Launcher.Views.Dialogs.RunningInstancesDialog">
+
+  <UserControl.Styles>
+    <Style Selector="Button.StopBtn">
+      <Setter Property="Background" Value="{DynamicResource ErrorBrush}"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Padding" Value="12,6"/>
+      <Setter Property="CornerRadius" Value="6"/>
+    </Style>
+    <Style Selector="Button.StopBtn:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource ErrorHoverBrush}"/>
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,*,Auto">
+    <!-- 标题栏 -->
+    <Border Grid.Row="0" 
+            Background="{DynamicResource BgSecondary}" 
+            BorderBrush="{DynamicResource BorderDefault}"
+            BorderThickness="0,0,0,1"
+            Padding="20,16">
+      <Grid ColumnDefinitions="*,Auto,Auto">
+        <StackPanel Grid.Column="0" Spacing="4">
+          <TextBlock Text="{m:L Running_Title}" 
+                     FontSize="18" 
+                     FontWeight="Bold" 
+                     Foreground="{DynamicResource TextPrimary}"/>
+          <StackPanel Orientation="Horizontal" Spacing="4">
+            <TextBlock Text="{Binding RunningCount}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+            <TextBlock Text="{m:L Running_InstancesRunning}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+          </StackPanel>
+        </StackPanel>
+        
+        <StackPanel Grid.Column="1" 
+                    Orientation="Horizontal" 
+                    Spacing="8"
+                    VerticalAlignment="Center"
+                    Margin="0,0,16,0">
+          <TextBlock Text="{m:L Running_TotalTime}" 
+                     FontSize="12" 
+                     Foreground="{DynamicResource TextSecondary}"
+                     VerticalAlignment="Center"/>
+          <TextBlock Text="{Binding TotalRunningTime}" 
+                     FontSize="14" 
+                     FontWeight="SemiBold"
+                     Foreground="{DynamicResource AccentBrush}"
+                     VerticalAlignment="Center"/>
+        </StackPanel>
+
+                <Button Grid.Column="2"
+                Command="{Binding StopAllInstancesCommand}"
+                Classes="StopBtn">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <ic:SymbolIcon Symbol="Stop" FontSize="14"/>
+            <TextBlock Text="{m:L Running_StopAll}" FontSize="12"/>
+          </StackPanel>
+        </Button>
+      </Grid>
+    </Border>
+
+    <!-- 实例列表 -->
+    <ScrollViewer Grid.Row="1" 
+                  MaxHeight="400"
+                  Margin="16">
+      <StackPanel Spacing="8">
+        <!-- 空状态 -->
+        <Border IsVisible="{Binding !HasRunningInstances}"
+                Background="{DynamicResource BgCard}"
+                BorderBrush="{DynamicResource BorderDefault}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="40,60">
+          <StackPanel Spacing="16" HorizontalAlignment="Center">
+            <ic:SymbolIcon Symbol="Games" FontSize="48" Foreground="{DynamicResource TextMuted}"/>
+            <TextBlock Text="{m:L Running_NoInstances}" 
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextSecondary}"/>
+            <TextBlock Text="{m:L Running_StartHint}" 
+                       FontSize="12"
+                       Foreground="{DynamicResource TextMuted}"/>
+          </StackPanel>
+        </Border>
+
+        <!-- 运行中实例列表 -->
+        <ItemsControl ItemsSource="{Binding RunningInstances}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="models:RunningInstanceInfo">
+              <Border Background="{DynamicResource BgCard}"
+                      BorderBrush="{DynamicResource BorderDefault}"
+                      BorderThickness="1"
+                      CornerRadius="12"
+                      Padding="16"
+                      Margin="0,4">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                  <!-- 状态图标 -->
+                  <TextBlock Grid.Column="0" 
+                             Text="{Binding StateIcon}" 
+                             FontSize="24" 
+                             VerticalAlignment="Center"
+                             Margin="0,0,12,0"/>
+
+                  <!-- 实例信息 -->
+                  <StackPanel Grid.Column="1" Spacing="4">
+                    <TextBlock Text="{Binding InstanceName}" 
+                               FontWeight="SemiBold" 
+                               FontSize="14"
+                               Foreground="{DynamicResource TextPrimary}"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <TextBlock Text="{Binding StateDescription}" 
+                                 FontSize="12" 
+                                 Foreground="{DynamicResource AccentBrush}"/>
+                      <TextBlock Text="|" 
+                                 FontSize="12" 
+                                 Foreground="{DynamicResource TextMuted}"/>
+                      <TextBlock Text="{Binding RunningDurationText}" 
+                                 FontSize="12" 
+                                 Foreground="{DynamicResource TextMuted}"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding LastLogOutput}" 
+                               FontSize="11" 
+                               Foreground="{DynamicResource TextMuted}"
+                               TextTrimming="CharacterEllipsis"
+                               MaxWidth="300"
+                               IsVisible="{Binding LastLogOutput, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                  </StackPanel>
+
+                  <!-- 进程ID -->
+                <StackPanel Grid.Column="2" 
+                            Orientation="Horizontal" 
+                            Spacing="4"
+                            VerticalAlignment="Center"
+                            Margin="16,0">
+                  <TextBlock Text="{m:L Running_PID}" 
+                             FontSize="11" 
+                             Foreground="{DynamicResource TextMuted}"/>
+                  <TextBlock Text="{Binding ProcessId}" 
+                             FontSize="11" 
+                             Foreground="{DynamicResource TextSecondary}"
+                             FontWeight="SemiBold"/>
+                </StackPanel>
+
+                <!-- 停止按钮 -->
+                <Button Grid.Column="3"
+                        Command="{Binding $parent[ItemsControl].((vm:RunningInstancesDialogViewModel)DataContext).StopSessionCommand}"
+                        CommandParameter="{Binding}"
+                        IsVisible="{Binding CanStop}"
+                        Classes="StopBtn">
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <ic:SymbolIcon Symbol="Stop" FontSize="12"/>
+                    <TextBlock Text="{m:L Running_Stop}" FontSize="12"/>
+                  </StackPanel>
+                </Button>
+
+                <!-- 已停止标记 -->
+                <Border Grid.Column="3"
+                        Background="{DynamicResource SuccessLightBrush}"
+                        CornerRadius="6"
+                        Padding="12,6"
+                        IsVisible="{Binding IsCompleted}">
+                  <TextBlock Text="{m:L Running_Completed}" 
+                             FontSize="12"
+                             Foreground="{DynamicResource SuccessBrush}"/>
+                </Border>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- 底部按钮 -->
+    <Border Grid.Row="2"
+            Background="{DynamicResource BgSecondary}"
+            BorderBrush="{DynamicResource BorderDefault}"
+            BorderThickness="0,1,0,0"
+            Padding="20,16">
+      <StackPanel Orientation="Horizontal" 
+                  HorizontalAlignment="Right" 
+                  Spacing="12">
+        <Button Command="{Binding CleanupCompletedCommand}"
+                Theme="{StaticResource ButtonOutline}"
+                Padding="12,8">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <ic:SymbolIcon Symbol="Broom" FontSize="14"/>
+            <TextBlock Text="{m:L Running_Cleanup}" FontSize="12"/>
+          </StackPanel>
+        </Button>
+
+        <Button Command="{Binding ConfirmCommand}"
+                Classes="Accent"
+                Padding="20,8"
+                CornerRadius="8">
+          <TextBlock Text="{m:L Running_Close}" FontSize="12"/>
+        </Button>
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

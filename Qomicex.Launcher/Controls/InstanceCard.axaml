@@ -19,9 +19,24 @@
 		<converters:IsVersionTagConverter x:Key="IsVersionTagConverter"/>
 		<converters:IsLoaderTagConverter x:Key="IsLoaderTagConverter"/>
 		<converters:IsExtraTagConverter x:Key="IsExtraTagConverter"/>
+		<converters:IsRunningConverter x:Key="IsRunningConverter"/>
+		<converters:InverseBooleanConverter x:Key="InverseBooleanConverter"/>
 	</UserControl.Resources>
 
 	<UserControl.Styles>
+		<Style Selector="Border#MainContainer">
+			<Setter Property="Transitions">
+				<Transitions>
+					<BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.2"/>
+					<BrushTransition Property="BorderBrush" Duration="0:0:0.15"/>
+				</Transitions>
+			</Setter>
+		</Style>
+		<Style Selector="Border#MainContainer:pointerover">
+			<Setter Property="BoxShadow" Value="{DynamicResource ShadowCard}"/>
+			<Setter Property="BorderBrush" Value="{DynamicResource BorderHover}"/>
+		</Style>
+
 		<Style Selector="Border#MainContainer:pointerover Button#SettingsButton">
 			<Setter Property="Opacity" Value="1"/>
 		</Style>
@@ -31,8 +46,12 @@
 			<Setter Property="Transitions">
 				<Transitions>
 					<DoubleTransition Property="Opacity" Duration="0:0:0.2"/>
+					<BrushTransition Property="Background" Duration="0:0:0.15"/>
 				</Transitions>
 			</Setter>
+		</Style>
+		<Style Selector="Button#SettingsButton:pointerover">
+			<Setter Property="Background" Value="{DynamicResource BgCardHover}"/>
 		</Style>
 		<Style Selector="Button#LaunchBtn">
 			<Setter Property="Transitions">
@@ -46,10 +65,28 @@
 		<Style Selector="Button#LaunchBtn:pointerover /template/ ContentPresenter">
 			<Setter Property="Background" Value="{DynamicResource AccentHoverBrush}"/>
 			<Setter Property="TextBlock.Foreground" Value="{DynamicResource TextInverse}"/>
-			<Setter Property="BoxShadow" Value="0 0 15 0 #402ECC71"/>
 		</Style>
 
 		<Style Selector="Button#LaunchBtn:pressed">
+			<Setter Property="RenderTransform" Value="scale(0.95)"/>
+		</Style>
+
+		<!-- 停止按钮样式 -->
+		<Style Selector="Button#StopBtn">
+			<Setter Property="Transitions">
+				<Transitions>
+					<BrushTransition Property="Background" Duration="0:0:0.2"/>
+					<DoubleTransition Property="Opacity" Duration="0:0:0.2"/>
+				</Transitions>
+			</Setter>
+		</Style>
+
+		<Style Selector="Button#StopBtn:pointerover /template/ ContentPresenter">
+			<Setter Property="Background" Value="{DynamicResource ErrorHoverBrush}"/>
+			<Setter Property="TextBlock.Foreground" Value="{DynamicResource TextInverse}"/>
+		</Style>
+
+		<Style Selector="Button#StopBtn:pressed">
 			<Setter Property="RenderTransform" Value="scale(0.95)"/>
 		</Style>
 		<Style Selector="MenuFlyoutPresenter">
@@ -111,7 +148,21 @@
 			</StackPanel>
 
 			<StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="0,0,20,0" Orientation="Horizontal" Spacing="15">
-				<StackPanel Orientation="Horizontal" Spacing="5">
+				<!-- 运行状态显示 -->
+				<StackPanel Orientation="Horizontal" Spacing="5"
+							IsVisible="{Binding RunningState, ElementName=Root, Converter={StaticResource IsRunningConverter}}">
+					<TextBlock Text="{Binding RunningStateIcon, ElementName=Root}" FontSize="12"/>
+					<TextBlock Text="{Binding RunningStateDescription, ElementName=Root}" 
+							   FontSize="12" Foreground="{DynamicResource AccentBrush}"/>
+					<TextBlock Text="(" FontSize="12" Foreground="{DynamicResource TextMuted}"/>
+					<TextBlock Text="{Binding RunningDurationText, ElementName=Root}" 
+							   FontSize="12" Foreground="{DynamicResource TextMuted}"/>
+					<TextBlock Text=")" FontSize="12" Foreground="{DynamicResource TextMuted}"/>
+				</StackPanel>
+				
+				<!-- 游戏时长（未运行时显示） -->
+				<StackPanel Orientation="Horizontal" Spacing="5"
+							IsVisible="{Binding RunningState, ElementName=Root, Converter={StaticResource IsRunningConverter}, ConverterParameter=Inverse}">
 					<ic:SymbolIcon Symbol="History" FontSize="14" Foreground="{DynamicResource TextMuted}"/>
 					<TextBlock Foreground="{DynamicResource TextMuted}"
 							   FontSize="12">
@@ -126,7 +177,6 @@
 						</TextBlock.Text>					
 					</TextBlock>
 				</StackPanel>
-				<TextBlock Text="{m:L Instance_LastPlayed}" Foreground="{DynamicResource TextMuted}" FontSize="12"/>
 			</StackPanel>
 
 			<Button Name="SettingsButton" Grid.Column="3"
@@ -139,19 +189,33 @@
 				<ic:SymbolIcon Symbol="Settings" FontSize="18" Foreground="{DynamicResource TextPrimary}"/>
 			</Button>
 
+			<!-- 启动按钮（未运行时显示） -->
 			<Button Name="LaunchBtn" Grid.Column="4" 
 					Background="{DynamicResource AccentBrush}" 
 					Foreground="{DynamicResource TextInverse}"
 					Command="{Binding LaunchCommand, ElementName=Root}"
 					CommandParameter="{Binding LaunchCommandParameter, ElementName=Root}"
-					FontWeight="Bold" Padding="18,8" CornerRadius="8">
-				<Button.Effect>
-					<DropShadowEffect Color="#2ECC71" BlurRadius="10" Opacity="0.3" OffsetX="0" OffsetY="0" />
-				</Button.Effect>
+					FontWeight="Bold" Padding="18,8" CornerRadius="8"
+					IsVisible="{Binding RunningState, ElementName=Root, Converter={StaticResource IsRunningConverter}, ConverterParameter=Inverse}">
 
 				<StackPanel Orientation="Horizontal" Spacing="8">
 					<ic:SymbolIcon Symbol="Play" FontSize="16"/>
 					<TextBlock Text="{m:L Button_Launch}"/>
+				</StackPanel>
+			</Button>
+
+			<!-- 停止按钮（运行时显示） -->
+			<Button Name="StopBtn" Grid.Column="4" 
+					Background="{DynamicResource ErrorBrush}" 
+					Foreground="{DynamicResource TextInverse}"
+					Command="{Binding StopCommand, ElementName=Root}"
+					CommandParameter="{Binding StopCommandParameter, ElementName=Root}"
+					FontWeight="Bold" Padding="18,8" CornerRadius="8"
+					IsVisible="{Binding RunningState, ElementName=Root, Converter={StaticResource IsRunningConverter}}">
+
+				<StackPanel Orientation="Horizontal" Spacing="8">
+					<ic:SymbolIcon Symbol="Stop" FontSize="16"/>
+					<TextBlock Text="{m:L Running_Stop}"/>
 				</StackPanel>
 			</Button>
 

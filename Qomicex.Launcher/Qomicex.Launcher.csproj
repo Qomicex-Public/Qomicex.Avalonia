@@ -45,6 +45,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<Compile Update="Views\AccountManagementView.axaml.cs">
+		  <DependentUpon>AccountManagementView.axaml</DependentUpon>
+		</Compile>
 		<Compile Update="Views\GameSettingsView.axaml.cs">
 			<DependentUpon>GameSettingsView.axaml</DependentUpon>
 		</Compile>

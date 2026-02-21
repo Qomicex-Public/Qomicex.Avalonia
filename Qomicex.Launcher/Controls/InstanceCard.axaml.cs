@@ -125,6 +125,66 @@ public partial class InstanceCard : UserControl
         set => SetValue(DeleteInstanceCommandParameterProperty, value);
     }
 
+    // 运行状态相关属性
+    public static readonly StyledProperty<Models.InstanceRunningState> RunningStateProperty =
+        AvaloniaProperty.Register<InstanceCard, Models.InstanceRunningState>(nameof(RunningState));
+    public Models.InstanceRunningState RunningState
+    {
+        get => GetValue(RunningStateProperty);
+        set => SetValue(RunningStateProperty, value);
+    }
+
+    public static readonly StyledProperty<string> RunningStateDescriptionProperty =
+        AvaloniaProperty.Register<InstanceCard, string>(nameof(RunningStateDescription));
+    public string RunningStateDescription
+    {
+        get => GetValue(RunningStateDescriptionProperty);
+        set => SetValue(RunningStateDescriptionProperty, value);
+    }
+
+    public static readonly StyledProperty<string> RunningDurationTextProperty =
+        AvaloniaProperty.Register<InstanceCard, string>(nameof(RunningDurationText));
+    public string RunningDurationText
+    {
+        get => GetValue(RunningDurationTextProperty);
+        set => SetValue(RunningDurationTextProperty, value);
+    }
+
+    public static readonly StyledProperty<ICommand> StopCommandProperty =
+        AvaloniaProperty.Register<InstanceCard, ICommand>(nameof(StopCommand));
+    public ICommand StopCommand
+    {
+        get => GetValue(StopCommandProperty);
+        set => SetValue(StopCommandProperty, value);
+    }
+
+    public static readonly StyledProperty<object?> StopCommandParameterProperty =
+        AvaloniaProperty.Register<InstanceCard, object?>(nameof(StopCommandParameter));
+    public object? StopCommandParameter
+    {
+        get => GetValue(StopCommandParameterProperty);
+        set => SetValue(StopCommandParameterProperty, value);
+    }
+
+    /// <summary>
+    /// 根据运行状态返回对应的图标
+    /// </summary>
+    public string RunningStateIcon
+    {
+        get
+        {
+            return RunningState switch
+            {
+                Models.InstanceRunningState.Starting => "🚀",
+                Models.InstanceRunningState.Running => "▶️",
+                Models.InstanceRunningState.Stopping => "⏹️",
+                Models.InstanceRunningState.Stopped => "",
+                Models.InstanceRunningState.Crashed => "💥",
+                _ => ""
+            };
+        }
+    }
+
     public InstanceCard()
     {
         InitializeComponent();

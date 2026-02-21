@@ -234,7 +234,7 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
             var item = Directories[sourceIndex];
             Directories.RemoveAt(sourceIndex);
             Directories.Insert(targetIndex, item);
-            
+
             UpdateOrder();
             HasChanges = true;
         }

@@ -1,66 +1,132 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
+using Qomicex.Core;
+using Qomicex.Core.Modules.Helpers.Account;
 using Qomicex.Launcher.Models;
+using Qomicex.Launcher.Models.Config;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
+using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Text;
-using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace Qomicex.Launcher.Services
 {
-    /// <summary>
-    /// 账号管理服务
-    /// 负责账号的存储、加载和管理
-    /// </summary>
     public partial class AccountService : ObservableObject
     {
-        private readonly string _accountsFilePath;
+        private const string AccountsConfigKey = "accounts";
+        private const string LauncherConfigKey = "launcher";
+
+        private readonly IConfigurationService _configService;
         private readonly ObservableCollection<AccountModel> _accounts;
 
-        /// <summary>
-        /// 所有账号集合
-        /// </summary>
         public ObservableCollection<AccountModel> Accounts => _accounts;
 
-        /// <summary>
-        /// 当前选中的账号
-        /// </summary>
         [ObservableProperty]
         private AccountModel? _selectedAccount;
 
-        /// <summary>
-        /// 账号数量
-        /// </summary>
+        [ObservableProperty]
+        private string _microsoftClientId = string.Empty;
+
         public int AccountCount => _accounts.Count;
 
-        /// <summary>
-        /// 服务实例 (单例)
-        /// </summary>
         public static AccountService Instance { get; private set; } = null!;
 
-        public AccountService()
+        public AccountService(IConfigurationService configService)
         {
             Instance = this;
+            _configService = configService;
             _accounts = new ObservableCollection<AccountModel>();
 
-            // 设置账号文件存储路径
-            var appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-            var launcherPath = Path.Combine(appDataPath, "MinecraftLauncher");
-            Directory.CreateDirectory(launcherPath);
-            _accountsFilePath = Path.Combine(launcherPath, "accounts.json");
-
-            // 加载已保存的账号
+            LoadConfig();
             LoadAccounts();
         }
 
-        /// <summary>
-        /// 添加新账号
-        /// </summary>
-        /// <param name="account">要添加的账号</param>
-        /// <returns>是否添加成功</returns>
+        private void LoadConfig()
+        {
+            try
+            {
+                var config = _configService.Load<AccountStorageConfig>(LauncherConfigKey);
+                if (config != null)
+                {
+                    MicrosoftClientId = config.MicrosoftClientId ?? string.Empty;
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"加载配置失败: {ex.Message}");
+            }
+        }
+
+        private void SaveConfig()
+        {
+            try
+            {
+                var config = new AccountStorageConfig
+                {
+                    MicrosoftClientId = MicrosoftClientId
+                };
+                _configService.Save(config, LauncherConfigKey, encrypt: true, compress: true);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"保存配置失败: {ex.Message}");
+            }
+        }
+
+        public void SaveLauncherConfig()
+        {
+            SaveConfig();
+        }
+
+        private void LoadAccounts()
+        {
+            try
+            {
+                var storage = _configService.Load<AccountStorageConfig>(AccountsConfigKey);
+                if (storage?.Accounts != null)
+                {
+                    _accounts.Clear();
+                    foreach (var data in storage.Accounts)
+                    {
+                        var account = data.ToModel();
+                        _accounts.Add(account);
+
+                        if (account.IsSelected)
+                        {
+                            SelectedAccount = account;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"加载账号失败: {ex.Message}");
+            }
+
+            OnPropertyChanged(nameof(AccountCount));
+        }
+
+        private void SaveAccounts()
+        {
+            try
+            {
+                var storage = new AccountStorageConfig
+                {
+                    Accounts = _accounts.Select(AccountData.FromModel).ToList(),
+                    LastModified = DateTime.UtcNow
+                };
+                _configService.Save(storage, AccountsConfigKey, encrypt: true, compress: true);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"保存账号失败: {ex.Message}");
+            }
+        }
+
         public bool AddAccount(AccountModel account)
         {
             if (string.IsNullOrWhiteSpace(account.Username))
@@ -68,13 +134,11 @@ namespace Qomicex.Launcher.Services
                 return false;
             }
 
-            // 检查用户名是否已存在
-            if (_accounts.Any(a => a.Username.Equals(account.Username, StringComparison.OrdinalIgnoreCase)))
+            if (_accounts.Any(a => a.Uuid.Equals(account.Uuid, StringComparison.OrdinalIgnoreCase)))
             {
                 return false;
             }
 
-            // 如果是第一个账号，自动选中
             if (_accounts.Count == 0)
             {
                 account.IsSelected = true;
@@ -88,11 +152,6 @@ namespace Qomicex.Launcher.Services
             return true;
         }
 
-        /// <summary>
-        /// 移除账号
-        /// </summary>
-        /// <param name="account">要移除的账号</param>
-        /// <returns>是否移除成功</returns>
         public bool RemoveAccount(AccountModel account)
         {
             if (account == null)
@@ -105,7 +164,6 @@ namespace Qomicex.Launcher.Services
 
             if (removed)
             {
-                // 如果移除的是当前选中账号，选择第一个账号
                 if (wasSelected && _accounts.Count > 0)
                 {
                     SelectAccount(_accounts[0]);
@@ -122,19 +180,13 @@ namespace Qomicex.Launcher.Services
             return removed;
         }
 
-        /// <summary>
-        /// 选择账号
-        /// </summary>
-        /// <param name="account">要选择的账号</param>
         public void SelectAccount(AccountModel? account)
         {
-            // 取消之前选中的账号
             foreach (var acc in _accounts)
             {
                 acc.IsSelected = false;
             }
 
-            // 选中新账号
             if (account != null)
             {
                 account.IsSelected = true;
@@ -145,41 +197,22 @@ namespace Qomicex.Launcher.Services
             SaveAccounts();
         }
 
-        /// <summary>
-        /// 更新账号信息
-        /// </summary>
-        /// <param name="account">要更新的账号</param>
         public void UpdateAccount(AccountModel account)
         {
             account.LastUsedAt = DateTime.Now;
             SaveAccounts();
         }
 
-        /// <summary>
-        /// 根据ID获取账号
-        /// </summary>
-        /// <param name="id">账号ID</param>
-        /// <returns>账号对象或null</returns>
         public AccountModel? GetAccountById(Guid id)
         {
             return _accounts.FirstOrDefault(a => a.Id == id);
         }
 
-        /// <summary>
-        /// 根据用户名获取账号
-        /// </summary>
-        /// <param name="username">用户名</param>
-        /// <returns>账号对象或null</returns>
         public AccountModel? GetAccountByUsername(string username)
         {
             return _accounts.FirstOrDefault(a => a.Username.Equals(username, StringComparison.OrdinalIgnoreCase));
         }
 
-        /// <summary>
-        /// 验证账号 (刷新令牌)
-        /// </summary>
-        /// <param name="account">要验证的账号</param>
-        /// <returns>验证是否成功</returns>
         public async Task<bool> RefreshAccountAsync(AccountModel account)
         {
             try
@@ -187,18 +220,13 @@ namespace Qomicex.Launcher.Services
                 switch (account.AccountType)
                 {
                     case AccountType.Microsoft:
-                        // TODO: 实现微软账号刷新逻辑
-                        await Task.Delay(100); // 模拟网络请求
-                        return true;
+                        return await RefreshMicrosoftAccountAsync(account);
 
                     case AccountType.External:
-                        // TODO: 实现外置验证刷新逻辑
-                        await Task.Delay(100);
-                        return true;
+                        return await RefreshExternalAccountAsync(account);
 
                     case AccountType.Offline:
                     default:
-                        // 离线账号无需刷新
                         return true;
                 }
             }
@@ -209,79 +237,191 @@ namespace Qomicex.Launcher.Services
             }
         }
 
-        /// <summary>
-        /// 保存账号到文件
-        /// </summary>
-        private void SaveAccounts()
+        private async Task<bool> RefreshMicrosoftAccountAsync(AccountModel account)
         {
+            if (string.IsNullOrWhiteSpace(account.RefreshToken) || string.IsNullOrWhiteSpace(MicrosoftClientId))
+            {
+                account.Status = AccountStatus.Expired;
+                return false;
+            }
+
             try
             {
-                var options = new JsonSerializerOptions
+                using var http = new HttpClient();
+                var formData = new Dictionary<string, string>
                 {
-                    WriteIndented = true
+                    { "client_id", MicrosoftClientId },
+                    { "grant_type", "refresh_token" },
+                    { "scope", "XboxLive.signin offline_access" },
+                    { "refresh_token", account.RefreshToken }
+                };
+                var content = new FormUrlEncodedContent(formData);
+
+                var response = await http.PostAsync("https://login.microsoftonline.com/consumers/oauth2/v2.0/token", content);
+                string result = await response.Content.ReadAsStringAsync();
+
+                if (!response.IsSuccessStatusCode)
+                {
+                    account.Status = AccountStatus.Expired;
+                    return false;
+                }
+
+                var data = Newtonsoft.Json.Linq.JObject.Parse(result);
+                var newAccessToken = data["access_token"]?.ToString();
+                var newRefreshToken = data["refresh_token"]?.ToString();
+
+                if (string.IsNullOrEmpty(newAccessToken))
+                {
+                    account.Status = AccountStatus.Expired;
+                    return false;
+                }
+
+                var userInfo = await GetMinecraftProfileAsync(newAccessToken, newRefreshToken ?? account.RefreshToken);
+                if (userInfo != null)
+                {
+                    account.AccessToken = userInfo.Token;
+                    account.RefreshToken = userInfo.RefreshToken;
+                    account.Status = AccountStatus.Verified;
+                    account.LastUsedAt = DateTime.Now;
+                    SaveAccounts();
+                    return true;
+                }
+
+                account.Status = AccountStatus.Expired;
+                return false;
+            }
+            catch
+            {
+                account.Status = AccountStatus.Failed;
+                return false;
+            }
+        }
+
+        private async Task<DataModules.DataDetails.Account?> GetMinecraftProfileAsync(string msAccessToken, string refreshToken)
+        {
+            using var http = new HttpClient();
+
+            var payload = new Newtonsoft.Json.Linq.JObject
+            {
+                ["Properties"] = new Newtonsoft.Json.Linq.JObject
+                {
+                    ["AuthMethod"] = "RPS",
+                    ["SiteName"] = "user.auth.xboxlive.com",
+                    ["RpsTicket"] = $"d={msAccessToken}"
+                },
+                ["RelyingParty"] = "http://auth.xboxlive.com",
+                ["TokenType"] = "JWT"
+            };
+
+            var content = new StringContent(payload.ToString(), Encoding.UTF8, "application/json");
+            var response = await http.PostAsync("https://user.auth.xboxlive.com/user/authenticate", content);
+
+            if (!response.IsSuccessStatusCode) return null;
+
+            var result = await response.Content.ReadAsStringAsync();
+            var xboxObj = Newtonsoft.Json.Linq.JObject.Parse(result);
+            var xboxToken = xboxObj["Token"]?.ToString();
+            var xboxUhs = xboxObj["DisplayClaims"]?["xui"]?[0]?["uhs"]?.ToString();
+
+            if (string.IsNullOrEmpty(xboxToken) || string.IsNullOrEmpty(xboxUhs)) return null;
+
+            var xstsPayload = new Newtonsoft.Json.Linq.JObject
+            {
+                ["Properties"] = new Newtonsoft.Json.Linq.JObject
+                {
+                    ["SandboxId"] = "RETAIL",
+                    ["UserTokens"] = new Newtonsoft.Json.Linq.JArray(xboxToken)
+                },
+                ["RelyingParty"] = "rp://api.minecraftservices.com/",
+                ["TokenType"] = "JWT"
+            };
+
+            var xstsContent = new StringContent(xstsPayload.ToString(), Encoding.UTF8, "application/json");
+            var xstsResponse = await http.PostAsync("https://xsts.auth.xboxlive.com/xsts/authorize", xstsContent);
+
+            if (!xstsResponse.IsSuccessStatusCode) return null;
+
+            var xstsResult = await xstsResponse.Content.ReadAsStringAsync();
+            var xstsObj = Newtonsoft.Json.Linq.JObject.Parse(xstsResult);
+            var xstsToken = xstsObj["Token"]?.ToString();
+            var userHash = xstsObj["DisplayClaims"]?["xui"]?[0]?["uhs"]?.ToString();
+
+            var minecraftPayload = new Newtonsoft.Json.Linq.JObject
+            {
+                ["identityToken"] = $"XBL3.0 x={userHash};{xstsToken}"
+            };
+            var minecraftContent = new StringContent(minecraftPayload.ToString(), Encoding.UTF8, "application/json");
+            var minecraftResponse = await http.PostAsync("https://api.minecraftservices.com/authentication/login_with_xbox", minecraftContent);
+
+            if (!minecraftResponse.IsSuccessStatusCode) return null;
+
+            var minecraftResult = await minecraftResponse.Content.ReadAsStringAsync();
+            var minecraftObj = Newtonsoft.Json.Linq.JObject.Parse(minecraftResult);
+            var minecraftAccessToken = minecraftObj["access_token"]?.ToString();
+
+            http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", minecraftAccessToken);
+            var profileResponse = await http.GetAsync("https://api.minecraftservices.com/minecraft/profile");
+
+            if (!profileResponse.IsSuccessStatusCode) return null;
+
+            var profileData = await profileResponse.Content.ReadAsStringAsync();
+            var profileObj = Newtonsoft.Json.Linq.JObject.Parse(profileData);
+
+            return new DataModules.DataDetails.Account
+            {
+                Name = profileObj["name"]?.ToString() ?? string.Empty,
+                Uuid = profileObj["id"]?.ToString() ?? string.Empty,
+                Token = minecraftAccessToken ?? string.Empty,
+                RefreshToken = refreshToken,
+                LoginMethod = "Microsoft"
+            };
+        }
+
+        private async Task<bool> RefreshExternalAccountAsync(AccountModel account)
+        {
+            if (string.IsNullOrWhiteSpace(account.AccessToken) || string.IsNullOrWhiteSpace(account.AuthServerUrl))
+            {
+                account.Status = AccountStatus.Expired;
+                return false;
+            }
+
+            try
+            {
+                var yggdrasilAccount = new Yggdrasil.YggdrasilAccount
+                {
+                    AccessToken = account.AccessToken,
+                    ClientToken = account.RefreshToken,
+                    Uuid = account.Uuid,
+                    Name = account.Username
                 };
 
-                var json = JsonSerializer.Serialize(_accounts, options);
-                File.WriteAllText(_accountsFilePath, json);
+                using var yggdrasil = new Yggdrasil(account.AuthServerUrl, "", "");
+                var refreshed = await yggdrasil.RefreshTokenAsync(yggdrasilAccount);
+
+                account.AccessToken = refreshed.AccessToken ?? string.Empty;
+                account.RefreshToken = refreshed.ClientToken ?? string.Empty;
+                account.Status = AccountStatus.Verified;
+                account.LastUsedAt = DateTime.Now;
+                SaveAccounts();
+
+                return true;
             }
-            catch (Exception ex)
+            catch
             {
-                Console.WriteLine($"保存账号失败: {ex.Message}");
+                account.Status = AccountStatus.Failed;
+                return false;
             }
         }
 
-        /// <summary>
-        /// 从文件加载账号
-        /// </summary>
-        private void LoadAccounts()
-        {
-            try
-            {
-                if (!File.Exists(_accountsFilePath))
-                {
-                    return;
-                }
-
-                var json = File.ReadAllText(_accountsFilePath);
-                var accounts = JsonSerializer.Deserialize<List<AccountModel>>(json);
-
-                if (accounts != null)
-                {
-                    _accounts.Clear();
-                    foreach (var account in accounts)
-                    {
-                        _accounts.Add(account);
-
-                        // 恢复选中状态
-                        if (account.IsSelected)
-                        {
-                            SelectedAccount = account;
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"加载账号失败: {ex.Message}");
-            }
-
-            OnPropertyChanged(nameof(AccountCount));
-        }
-
-        /// <summary>
-        /// 导出账号列表
-        /// </summary>
-        /// <param name="filePath">导出文件路径</param>
         public void ExportAccounts(string filePath)
         {
             try
             {
-                var options = new JsonSerializerOptions
+                var storage = new AccountStorageConfig
                 {
-                    WriteIndented = true
+                    Accounts = _accounts.Select(AccountData.FromModel).ToList()
                 };
-
-                var json = JsonSerializer.Serialize(_accounts, options);
+                var json = System.Text.Json.JsonSerializer.Serialize(storage, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
                 File.WriteAllText(filePath, json);
             }
             catch (Exception ex)
@@ -290,33 +430,29 @@ namespace Qomicex.Launcher.Services
             }
         }
 
-        /// <summary>
-        /// 导入账号列表
-        /// </summary>
-        /// <param name="filePath">导入文件路径</param>
-        /// <returns>导入的账号数量</returns>
         public int ImportAccounts(string filePath)
         {
             try
             {
                 var json = File.ReadAllText(filePath);
-                var accounts = JsonSerializer.Deserialize<List<AccountModel>>(json);
+                var storage = System.Text.Json.JsonSerializer.Deserialize<AccountStorageConfig>(json);
 
-                if (accounts == null)
+                if (storage?.Accounts == null)
                 {
                     return 0;
                 }
 
                 var importedCount = 0;
-                foreach (var account in accounts)
+                foreach (var data in storage.Accounts)
                 {
-                    // 跳过已存在的账号
-                    if (_accounts.Any(a => a.Username.Equals(account.Username, StringComparison.OrdinalIgnoreCase)))
+                    var account = data.ToModel();
+
+                    if (_accounts.Any(a => a.Uuid.Equals(account.Uuid, StringComparison.OrdinalIgnoreCase)))
                     {
                         continue;
                     }
 
-                    account.Id = Guid.NewGuid(); // 生成新ID避免冲突
+                    account.Id = Guid.NewGuid();
                     _accounts.Add(account);
                     importedCount++;
                 }
@@ -335,9 +471,6 @@ namespace Qomicex.Launcher.Services
             }
         }
 
-        /// <summary>
-        /// 清空所有账号
-        /// </summary>
         public void ClearAllAccounts()
         {
             _accounts.Clear();

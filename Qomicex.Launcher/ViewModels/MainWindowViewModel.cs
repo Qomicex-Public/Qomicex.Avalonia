@@ -70,9 +70,10 @@ namespace Qomicex.Launcher.ViewModels
         public ObservableCollection<NavItem> NavItems { get; } =
         [
             new NavItem("Nav_Home", Symbol.Home, "Home"),
-        new NavItem("Nav_Instances", Symbol.Games, "Instances"),
-        new NavItem("Nav_Download", Symbol.ArrowDownload, "Download"),
-        new NavItem("Nav_Settings", Symbol.Settings, "Settings")
+            new NavItem("Nav_Instances", Symbol.Games, "Instances"),
+            new NavItem("Nav_Download", Symbol.ArrowDownload, "Download"),
+            new NavItem("Nav_Accounts",Symbol.Person,"Accounts"),
+            new NavItem("Nav_Settings", Symbol.Settings, "Settings")
         ];
         partial void OnSelectedNavItemChanged(NavItem? value)
         {
@@ -102,6 +103,7 @@ namespace Qomicex.Launcher.ViewModels
                     "Instances" => _serviceProvider.GetRequiredService<InstancesViewModel>(),
                     //"Download" => _serviceProvider.GetRequiredService<DownloadViewModel>(),
                     "Settings" => _serviceProvider.GetRequiredService<SettingsViewModel>(),
+                    "Accounts" => _serviceProvider.GetRequiredService<AccountManagementViewModel>(),
                     _ => _serviceProvider.GetRequiredService<HomeViewModel>()
                 };
             }

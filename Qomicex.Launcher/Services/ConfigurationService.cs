@@ -333,14 +333,14 @@ namespace Qomicex.Launcher.Services
                 var userName = Environment.UserName;
                 var osVersion = Environment.OSVersion.Version.ToString();
                 var processorCount = Environment.ProcessorCount.ToString();
-                
+
                 // 尝试获取应用数据目录的创建时间作为额外熵
                 string appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
                 var dirInfo = new DirectoryInfo(appDataPath);
                 var creationTime = dirInfo.CreationTimeUtc.Ticks.ToString();
-                
+
                 var combined = $"{machineName}-{userName}-{osVersion}-{processorCount}-{creationTime}";
-                
+
                 using var sha256 = SHA256.Create();
                 var hash = sha256.ComputeHash(Encoding.UTF8.GetBytes(combined));
                 return Convert.ToHexString(hash);

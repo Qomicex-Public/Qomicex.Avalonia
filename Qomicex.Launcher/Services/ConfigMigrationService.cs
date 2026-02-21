@@ -28,7 +28,7 @@ namespace Qomicex.Launcher.Services
         public static async Task<bool> MigrateAsync(LauncherConfig config, Func<MigrationInfo, Task<bool>>? confirmCallback = null)
         {
             var fromVersion = config.ConfigVersion;
-            
+
             if (fromVersion == CurrentVersion)
             {
                 return true; // 无需迁移
@@ -54,10 +54,10 @@ namespace Qomicex.Launcher.Services
             // 执行迁移
             PerformMigration(config, fromVersion);
             config.ConfigVersion = CurrentVersion;
-            
+
             // 保存迁移后的配置
             ConfigService.Instance.SaveConfig();
-            
+
             return true;
         }
 
@@ -96,13 +96,13 @@ namespace Qomicex.Launcher.Services
                     // 0.9 -> 1.0 的迁移逻辑
                     MigrateFrom09(config);
                     break;
-                    
+
                 case "0.8":
                     // 0.8 -> 0.9 -> 1.0
                     MigrateFrom08(config);
                     MigrateFrom09(config);
                     break;
-                    
+
                 default:
                     // 未知版本，初始化默认值
                     InitializeDefaults(config);

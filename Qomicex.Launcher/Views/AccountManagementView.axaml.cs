@@ -4,9 +4,9 @@ using Avalonia.Markup.Xaml;
 
 namespace Qomicex.Launcher.Views;
 
-public partial class AccountManagement : UserControl
+public partial class AccountManagementView : UserControl
 {
-    public AccountManagement()
+    public AccountManagementView()
     {
         InitializeComponent();
     }

@@ -42,7 +42,7 @@ namespace Qomicex.Launcher.Helpers
                 };
 
                 var javaInfoList = await Task.Run(() => JavaHelper.SearchJava(options).ToList());
-                
+
                 if (javaInfoList.Count == 0)
                 {
                     return null;

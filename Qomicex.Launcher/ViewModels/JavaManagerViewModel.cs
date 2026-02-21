@@ -1,7 +1,8 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Qomicex.Core.Modules.Helpers;
 using Qomicex.Launcher.Helpers;
+using Qomicex.Launcher.Interfaces;
 using Qomicex.Launcher.Services;
 using System;
 using System.Collections.Generic;
@@ -11,6 +12,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Ursa.Controls;
 using static Qomicex.Core.DataModules;
 
 namespace Qomicex.Launcher.ViewModels
@@ -21,6 +23,7 @@ namespace Qomicex.Launcher.ViewModels
     public partial class JavaManagerViewModel : ViewModelBase
     {
         private readonly IFileSelectionService? _fileSelectionService;
+        private readonly IToastService? _toast;
 
         #region Observable Properties
 
@@ -55,11 +58,17 @@ namespace Qomicex.Launcher.ViewModels
 
         #region Constructor
 
-        public JavaManagerViewModel(IFileSelectionService? fileSelectionService = null)
+        public JavaManagerViewModel(IToastService toast, IFileSelectionService? fileSelectionService = null)
         {
             _fileSelectionService = fileSelectionService;
+            _toast = toast;
             // 初始化时加载 Java 版本
             _ = LoadJavaVersionsAsync(true);
+        }
+
+        public JavaManagerViewModel(IFileSelectionService fileSelectionService)
+        {
+            _fileSelectionService = fileSelectionService;
         }
 
         /// <summary>
@@ -224,17 +233,29 @@ namespace Qomicex.Launcher.ViewModels
         {
             if (version == null) return;
 
-            // 这里应该显示确认对话框
-            // 为了示例，直接删除
-            JavaVersions.Remove(version);
+            var result = await MessageBox.ShowOverlayAsync(
+                    "确定要删除吗？",
+                    "确认删除",
+                    icon: MessageBoxIcon.Warning,
+                    button: MessageBoxButton.OKCancel);
+            if (result == MessageBoxResult.OK)
+            {
+                JavaVersions.Remove(version);
 
-            ConfigHelper.DeleteProtobufConfig("JavaList");
-            ConfigHelper.SaveConfigProtobuf(JavaVersions.ToList(), "JavaList");
+                ConfigHelper.DeleteProtobufConfig("JavaList");
+                ConfigHelper.SaveConfigProtobuf(JavaVersions.ToList(), "JavaList");
 
-            UpdateCounts();
-            StatusMessage = $"已删除 {version.Name}";
+                UpdateCounts();
+                StatusMessage = $"已删除 {version.Name}";
+                _toast?.Success($"已删除 {version.Name}");
 
-            await Task.CompletedTask;
+                await Task.CompletedTask;
+
+            }
+            else
+            {
+                StatusMessage = "删除已取消";
+            }
         }
 
         /// <summary>
@@ -263,18 +284,26 @@ namespace Qomicex.Launcher.ViewModels
 
             try
             {
-                if (Directory.Exists(version.Path))
+                string targetPath = version.Path.Trim();
+
+                string? folderPath = Path.GetDirectoryName(targetPath);
+
+                if (!string.IsNullOrEmpty(folderPath) && Directory.Exists(folderPath))
                 {
                     Process.Start(new ProcessStartInfo
                     {
-                        FileName = version.Path,
+                        FileName = folderPath,
                         UseShellExecute = true
                     });
+                }
+                else
+                {
+                    StatusMessage = $"文件夹不存在: {folderPath ?? targetPath}";
                 }
             }
             catch (Exception ex)
             {
-                StatusMessage = $"无法打开目录: {ex.Message}";
+                StatusMessage = $"无法打开文件夹: {ex.Message}";
             }
         }
 
@@ -378,7 +407,7 @@ namespace Qomicex.Launcher.ViewModels
 
                 JavaVersions.Clear();
                 List<DataDetails.Java> results = new List<DataDetails.Java>();
-                if (loadFromConfig )
+                if (loadFromConfig)
                     results = await DetectConfigJavaVersionsAsync();
                 else
                 {
@@ -460,8 +489,8 @@ namespace Qomicex.Launcher.ViewModels
 
                     // 使用 JavaHelper 进行实际的检测
                     var javaInfos = JavaHelper.SearchJava(options);
-                    ConfigHelper.SaveConfigProtobuf(javaInfos,"JavaList");
-                    
+                    ConfigHelper.SaveConfigProtobuf(javaInfos, "JavaList");
+
                     foreach (var javaInfo in javaInfos)
                     {
                         var java = new DataDetails.Java

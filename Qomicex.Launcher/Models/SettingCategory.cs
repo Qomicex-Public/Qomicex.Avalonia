@@ -29,6 +29,6 @@ namespace Qomicex.Launcher.Models
                     OnPropertyChanged(nameof(Name));
                 }
             };
+        }
     }
-}
 }

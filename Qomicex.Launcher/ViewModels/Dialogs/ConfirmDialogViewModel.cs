@@ -1,4 +1,4 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Ursa.Controls;
 
@@ -37,15 +37,17 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
         }
 
         [RelayCommand]
-        private void ConfirmInternal()
+        private void Confirm()
         {
-            DialogResult = DialogResult.OK;
+            DialogResult = Ursa.Controls.DialogResult.OK;
+            Close();
         }
 
         [RelayCommand]
-        private void CancelInternal()
+        private void Cancel()
         {
-            DialogResult = DialogResult.Cancel;
+            DialogResult = Ursa.Controls.DialogResult.Cancel;
+            Close();
         }
     }
 }

@@ -1,48 +1,49 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
 
-  <ItemGroup>
-    <None Remove="nul" />
-    <None Remove="Resources\java_launch_wrapper-1.4.4.jar" />
-  </ItemGroup>
+	<ItemGroup>
+		<None Remove="nul" />
+		<None Remove="Resources\java_launch_wrapper-1.4.4.jar" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.5-beta1" />
-  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.5-beta1" />
+		<PackageReference Include="SkiaSharp" Version="2.88.7" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <Resource Include="Resources\java_launch_wrapper-1.4.4.jar" />
-    <EmbeddedResource Include="Resources\LogAnalysis\error-patterns.json">
-      <LogicalName>Qomicex.Core.Resources.LogAnalysis.error-patterns.json</LogicalName>
-    </EmbeddedResource>
-  </ItemGroup>
+	<ItemGroup>
+		<Resource Include="Resources\java_launch_wrapper-1.4.4.jar" />
+		<EmbeddedResource Include="Resources\LogAnalysis\error-patterns.json">
+			<LogicalName>Qomicex.Core.Resources.LogAnalysis.error-patterns.json</LogicalName>
+		</EmbeddedResource>
+	</ItemGroup>
 
-  <ItemGroup>
-    <Compile Update="Resources\Resources.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Resources.resx</DependentUpon>
-    </Compile>
-  </ItemGroup>
+	<ItemGroup>
+		<Compile Update="Resources\Resources.Designer.cs">
+			<DesignTime>True</DesignTime>
+			<AutoGen>True</AutoGen>
+			<DependentUpon>Resources.resx</DependentUpon>
+		</Compile>
+	</ItemGroup>
 
-  <ItemGroup>
-    <EmbeddedResource Update="Resources\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-  </ItemGroup>
+	<ItemGroup>
+		<EmbeddedResource Update="Resources\Resources.resx">
+			<Generator>ResXFileCodeGenerator</Generator>
+			<LastGenOutput>Resources.Designer.cs</LastGenOutput>
+		</EmbeddedResource>
+	</ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Modules\Helpers\Account\" />
-  </ItemGroup>
+	<ItemGroup>
+		<Folder Include="Modules\Helpers\Account\" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\Qomicex.Downloader\Qomicex.Downloader.csproj" />
-  </ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Qomicex.Downloader\Qomicex.Downloader.csproj" />
+	</ItemGroup>
 
 </Project>

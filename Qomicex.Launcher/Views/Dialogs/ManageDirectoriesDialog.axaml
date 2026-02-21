@@ -3,13 +3,13 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
              xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
              xmlns:config="using:Qomicex.Launcher.Models.Config"
              mc:Ignorable="d" d:DesignWidth="650" d:DesignHeight="450"
              x:DataType="vm:ManageDirectoriesDialogViewModel"
              x:Class="Qomicex.Launcher.Views.Dialogs.ManageDirectoriesDialog"
              MaxWidth="800">
-    <!-- 只有内容区域，标题和按钮由 DefaultDialogControl 提供 -->
     <Grid RowDefinitions="*,Auto" Width="650">
         <!-- 空状态 -->
         <Border Grid.Row="0" 
@@ -19,11 +19,11 @@
                 Padding="40">
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                 <ic:SymbolIcon Symbol="Folder" FontSize="48" Foreground="{DynamicResource TextMuted}"/>
-                <TextBlock Text="暂无游戏目录" 
+                <TextBlock Text="{m:L Directory_Empty}" 
                            FontSize="16" 
                            HorizontalAlignment="Center"
                            Margin="0,16,0,4"/>
-                <TextBlock Text="点击下方按钮添加您的第一个目录" 
+                <TextBlock Text="{m:L Directory_AddHint}" 
                            FontSize="13" 
                            Foreground="{DynamicResource TextSecondary}"
                            HorizontalAlignment="Center"/>
@@ -37,7 +37,6 @@
                 CornerRadius="8"
                 Padding="8">
             <ScrollViewer>
-                <!-- 使用 ListBox 支持选择和拖拽 -->
                 <ListBox ItemsSource="{Binding Directories}" 
                          SelectedItem="{Binding SelectedDirectory}"
                          Background="Transparent"
@@ -50,27 +49,24 @@
                                   PointerPressed="OnItemPointerPressed"
                                   PointerMoved="OnItemPointerMoved"
                                   PointerReleased="OnItemPointerReleased">
-                                <!-- 拖拽手柄 -->
                                 <Border Grid.Column="0"
                                         Width="24"
                                         Height="24"
                                         Margin="0,0,8,0"
                                         Cursor="Hand"
                                         Background="Transparent"
-                                        ToolTip.Tip="按住拖拽以排序">
+                                        ToolTip.Tip="{m:L Directory_DragHint}">
                                     <ic:SymbolIcon Symbol="Drag" 
                                                   FontSize="16"
                                                   Foreground="{DynamicResource TextMuted}"/>
                                 </Border>
 
-                                <!-- 启用/禁用开关 -->
                                 <ToggleSwitch Grid.Column="0"
                                               IsChecked="{Binding IsEnabled, Mode=TwoWay}"
                                               Margin="28,0,12,0"
                                               IsEnabled="{Binding !IsDefault}"
                                               Click="OnToggleSwitchClick"/>
 
-                                <!-- 目录信息 -->
                                 <StackPanel Grid.Column="1" MaxWidth="300">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <TextBlock Text="{Binding Name}" 
@@ -82,7 +78,7 @@
                                                 CornerRadius="4"
                                                 Padding="4,2"
                                                 IsVisible="{Binding IsDefault}">
-                                            <TextBlock Text="默认" 
+                                            <TextBlock Text="{m:L Directory_Default}" 
                                                        FontSize="10"
                                                        Foreground="{DynamicResource AccentBrush}"/>
                                         </Border>
@@ -90,7 +86,7 @@
                                                 CornerRadius="4"
                                                 Padding="4,2"
                                                 IsVisible="{Binding !IsEnabled}">
-                                            <TextBlock Text="已禁用" 
+                                            <TextBlock Text="{m:L Directory_Disabled}" 
                                                        FontSize="10"
                                                        Foreground="{DynamicResource ErrorBrush}"/>
                                         </Border>
@@ -103,11 +99,9 @@
                                                ToolTip.Tip="{Binding Path}"/>
                                 </StackPanel>
 
-                                <!-- 操作按钮组 -->
                                 <StackPanel Grid.Column="2" 
                                             Orientation="Horizontal" 
                                             Spacing="4">
-                                    <!-- 上移 -->
                                     <Button Theme="{StaticResource ButtonOutline}"
                                             Padding="6"
                                             Command="{Binding $parent[ListBox].((vm:ManageDirectoriesDialogViewModel)DataContext).MoveUpCommand}"
@@ -115,7 +109,6 @@
                                         <ic:SymbolIcon Symbol="ChevronUp" FontSize="14"/>
                                     </Button>
 
-                                    <!-- 下移 -->
                                     <Button Theme="{StaticResource ButtonOutline}"
                                             Padding="6"
                                             Command="{Binding $parent[ListBox].((vm:ManageDirectoriesDialogViewModel)DataContext).MoveDownCommand}"
@@ -123,7 +116,6 @@
                                         <ic:SymbolIcon Symbol="ChevronDown" FontSize="14"/>
                                     </Button>
 
-                                    <!-- 打开文件夹 -->
                                     <Button Theme="{StaticResource ButtonOutline}"
                                             Padding="6"
                                             Command="{Binding $parent[ListBox].((vm:ManageDirectoriesDialogViewModel)DataContext).OpenFolderCommand}"
@@ -131,7 +123,6 @@
                                         <ic:SymbolIcon Symbol="FolderOpen" FontSize="14"/>
                                     </Button>
 
-                                    <!-- 编辑 -->
                                     <Button Theme="{StaticResource ButtonOutline}"
                                             Padding="6"
                                             Command="{Binding $parent[ListBox].((vm:ManageDirectoriesDialogViewModel)DataContext).EditDirectoryCommand}"
@@ -139,7 +130,6 @@
                                         <ic:SymbolIcon Symbol="Edit" FontSize="14"/>
                                     </Button>
 
-                                    <!-- 设为默认 -->
                                     <Button Theme="{StaticResource ButtonOutline}"
                                             Padding="6"
                                             Command="{Binding $parent[ListBox].((vm:ManageDirectoriesDialogViewModel)DataContext).SetAsDefaultCommand}"
@@ -148,7 +138,6 @@
                                         <ic:SymbolIcon Symbol="Star" FontSize="14"/>
                                     </Button>
 
-                                    <!-- 删除 -->
                                     <Button Theme="{StaticResource ButtonOutline}"
                                             Padding="6"
                                             Command="{Binding $parent[ListBox].((vm:ManageDirectoriesDialogViewModel)DataContext).RemoveDirectoryCommand}"
@@ -164,7 +153,6 @@
             </ScrollViewer>
         </Border>
 
-        <!-- 添加目录按钮 -->
         <Button Grid.Row="1"
                 Classes="Accent"
                 HorizontalAlignment="Center"
@@ -173,7 +161,7 @@
                 Command="{Binding AddNewDirectoryCommand}">
             <StackPanel Orientation="Horizontal" Spacing="8">
                 <ic:SymbolIcon Symbol="Add" FontSize="16"/>
-                <TextBlock Text="添加新目录"/>
+                <TextBlock Text="{m:L Directory_AddNew}"/>
             </StackPanel>
         </Button>
     </Grid>

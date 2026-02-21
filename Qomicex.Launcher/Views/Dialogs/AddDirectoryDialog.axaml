@@ -3,27 +3,27 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
              xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
              mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="240"
              x:DataType="vm:AddDirectoryDialogViewModel"
              x:Class="Qomicex.Launcher.Views.Dialogs.AddDirectoryDialog">
-    <!-- 只有表单内容，标题和按钮由 DefaultDialogControl 提供 -->
     <StackPanel Spacing="16">
         <!-- 目录名称 -->
         <StackPanel Spacing="6">
-            <TextBlock Text="目录名称" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
+            <TextBlock Text="{m:L Directory_Name}" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
             <TextBox Text="{Binding DirectoryName}"
-                     Watermark="例如：正式版目录"
+                     Watermark="{m:L Directory_NameHint}"
                      Background="{DynamicResource BgSecondary}"/>
         </StackPanel>
 
         <!-- 目录路径 -->
         <StackPanel Spacing="6">
-            <TextBlock Text="目录路径" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
+            <TextBlock Text="{m:L Directory_Path}" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
             <Grid ColumnDefinitions="*,Auto">
                 <TextBox Grid.Column="0" 
                          Text="{Binding DirectoryPath}"
-                         Watermark="选择 Minecraft 目录"
+                         Watermark="{m:L Directory_SelectHint}"
                          Background="{DynamicResource BgSecondary}"
                          IsReadOnly="True"/>
                 <Button Grid.Column="1" 
@@ -33,7 +33,7 @@
                         Command="{Binding BrowseDirectoryCommand}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <ic:SymbolIcon Symbol="FolderOpen" FontSize="16"/>
-                        <TextBlock Text="浏览"/>
+                        <TextBlock Text="{m:L Dialog_Browse}"/>
                     </StackPanel>
                 </Button>
             </Grid>

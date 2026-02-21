@@ -1,4 +1,4 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui"
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
   <Design.PreviewWith>
@@ -86,15 +86,16 @@
   <Color x:Key="AccentActiveColor">#166534</Color>
   <Color x:Key="AccentLowColor">#F0FDF4</Color>
   
-  <!-- 功能色 -->
-  <Color x:Key="SuccessColor">#16A34A</Color>
-  <Color x:Key="SuccessLightColor">#DCFCE7</Color>
-  <Color x:Key="WarningColor">#F59E0B</Color>
-  <Color x:Key="WarningLightColor">#FEF3C7</Color>
-  <Color x:Key="ErrorColor">#EF4444</Color>
-  <Color x:Key="ErrorLightColor">#FEE2E2</Color>
-  <Color x:Key="InfoColor">#3B82F6</Color>
-  <Color x:Key="InfoLightColor">#DBEAFE</Color>
+   <!-- 功能色 -->
+   <Color x:Key="SuccessColor">#16A34A</Color>
+   <Color x:Key="SuccessLightColor">#DCFCE7</Color>
+   <Color x:Key="WarningColor">#F59E0B</Color>
+   <Color x:Key="WarningLightColor">#FEF3C7</Color>
+   <Color x:Key="ErrorColor">#EF4444</Color>
+   <Color x:Key="ErrorHoverColor">#DC2626</Color>
+   <Color x:Key="ErrorLightColor">#FEE2E2</Color>
+   <Color x:Key="InfoColor">#3B82F6</Color>
+   <Color x:Key="InfoLightColor">#DBEAFE</Color>
   
   <!-- 遮罩层 -->
   <Color x:Key="OverlayColor">#000000</Color>
@@ -107,6 +108,7 @@
   <SolidColorBrush x:Key="BgCard" Color="{StaticResource BackgroundCardColor}"/>
   <SolidColorBrush x:Key="BgCardHover" Color="{StaticResource BackgroundCardHoverColor}"/>
   <SolidColorBrush x:Key="BgSidebar" Color="{StaticResource BackgroundSidebarColor}"/>
+  <SolidColorBrush x:Key="GlassCardBackground" Color="#1AFFFFFF" Opacity="0.85"/>
   <SolidColorBrush x:Key="BgMain" Color="{StaticResource BackgroundMainColor}"/>
   
   <!-- 兼容旧版命名 -->
@@ -143,15 +145,16 @@
   <SolidColorBrush x:Key="PrimaryLightBrush" Color="{StaticResource Primary100}"/>
   <SolidColorBrush x:Key="PrimaryForegroundBrush" Color="{StaticResource ForegroundInverseColor}"/>
   
-  <!-- 功能色画刷 -->
-  <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}"/>
-  <SolidColorBrush x:Key="SuccessLightBrush" Color="{StaticResource SuccessLightColor}"/>
-  <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
-  <SolidColorBrush x:Key="WarningLightBrush" Color="{StaticResource WarningLightColor}"/>
-  <SolidColorBrush x:Key="ErrorBrush" Color="{StaticResource ErrorColor}"/>
-  <SolidColorBrush x:Key="ErrorLightBrush" Color="{StaticResource ErrorLightColor}"/>
-  <SolidColorBrush x:Key="InfoBrush" Color="{StaticResource InfoColor}"/>
-  <SolidColorBrush x:Key="InfoLightBrush" Color="{StaticResource InfoLightColor}"/>
+   <!-- 功能色画刷 -->
+   <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}"/>
+   <SolidColorBrush x:Key="SuccessLightBrush" Color="{StaticResource SuccessLightColor}"/>
+   <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
+   <SolidColorBrush x:Key="WarningLightBrush" Color="{StaticResource WarningLightColor}"/>
+   <SolidColorBrush x:Key="ErrorBrush" Color="{StaticResource ErrorColor}"/>
+   <SolidColorBrush x:Key="ErrorHoverBrush" Color="{StaticResource ErrorHoverColor}"/>
+   <SolidColorBrush x:Key="ErrorLightBrush" Color="{StaticResource ErrorLightColor}"/>
+   <SolidColorBrush x:Key="InfoBrush" Color="{StaticResource InfoColor}"/>
+   <SolidColorBrush x:Key="InfoLightBrush" Color="{StaticResource InfoLightColor}"/>
   
   <!-- 遮罩层画刷 -->
   <SolidColorBrush x:Key="OverlayBrush" Color="{StaticResource OverlayColor}" Opacity="0.5"/>

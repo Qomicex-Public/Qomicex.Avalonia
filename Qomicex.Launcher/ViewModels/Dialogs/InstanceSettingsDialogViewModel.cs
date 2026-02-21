@@ -45,10 +45,10 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
         public InstanceSettingsDialogViewModel(InstanceModel instance)
         {
             _instance = instance;
-            
+
             // 加载现有设置
             InstanceName = instance.Name;
-            
+
             // TODO: 从配置加载其他设置
             // 这里可以从 instance.Metadata 或其他配置中读取
         }

@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Data.Core;
 using Avalonia.Data.Core.Plugins;
@@ -7,6 +7,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Qomicex.Launcher.Interfaces;
 using Qomicex.Launcher.Services;
 using Qomicex.Launcher.ViewModels;
+using Qomicex.Launcher.ViewModels.Dialogs;
 using Qomicex.Launcher.Views;
 using System;
 using System.Diagnostics;
@@ -32,11 +33,20 @@ namespace Qomicex.Launcher
 
                 services.AddSingleton<IToastService, UrsaToastService>();
 
-                // 注册配置文件服务（使用 Protobuf 格式）
+                // 注册配置文件服务（使用 Protobuf 格式，支持加密）
                 services.AddSingleton<IConfigurationService, ConfigurationService>();
+
+                // 注册头像服务
+                services.AddSingleton<IAvatarService, AvatarService>();
+
+                // 注册账号管理服务（依赖 ConfigurationService）
+                services.AddSingleton<AccountService>();
 
                 // 注册文件选择服务（动态获取 TopLevel）
                 services.AddSingleton<IFileSelectionService, FileSelectionService>();
+
+                // 注册多实例运行状态管理器
+                services.AddSingleton<RunningInstanceManager>();
 
                 //一定不要忘记AddSingleton啊啊啊啊啊啊，否则会导致每次请求都会创建一个新的实例，无法共享状态并且还特么内存泄露，窗口无法显示
                 services.AddSingleton<MainWindowViewModel>();
@@ -49,6 +59,7 @@ namespace Qomicex.Launcher
                 services.AddSingleton<AccountManagementViewModel>();
                 services.AddSingleton<AppearanceSettingsViewModel>();
                 services.AddSingleton<JavaManagerViewModel>();
+                services.AddSingleton<RunningInstancesDialogViewModel>();
                 services.AddSingleton(sp => sp);
                 Services = services.BuildServiceProvider();
                 if (Services == null)

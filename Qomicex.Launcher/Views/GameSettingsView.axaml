@@ -23,8 +23,8 @@
 
 					<!-- Java 选择模式 -->
 					<StackPanel Spacing="10">
-						<RadioButton Content="自动选择" IsChecked="{Binding IsAutoSelectJava}" GroupName="JavaSelectionMode"/>
-						<RadioButton Content="手动选择" IsChecked="{Binding !IsAutoSelectJava}" GroupName="JavaSelectionMode"/>
+						<RadioButton Content="{m:L Settings_AutoSelect}" IsChecked="{Binding IsAutoSelectJava}" GroupName="JavaSelectionMode"/>
+						<RadioButton Content="{m:L Settings_ManualSelect}" IsChecked="{Binding !IsAutoSelectJava}" GroupName="JavaSelectionMode"/>
 					</StackPanel>
 
 					<DockPanel IsEnabled="{Binding !IsAutoSelectJava}">
@@ -56,7 +56,7 @@
 							Padding="12" 
 							IsVisible="{Binding SelectedJava, Converter={x:Static ObjectConverters.IsNotNull}}">
 						<StackPanel Spacing="6">
-							<TextBlock Text="当前配置" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextPrimary}"/>
+							<TextBlock Text="{m:L Settings_CurrentConfig}" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextPrimary}"/>
 							<StackPanel Orientation="Horizontal" Spacing="8">
 								<ic:SymbolIcon Symbol="CodeBlock" FontSize="14" Foreground="{DynamicResource AccentBrush}"/>
 								<TextBlock Text="{Binding SelectedJava.Name}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>

@@ -3,23 +3,23 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
              xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
              mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="380"
              x:DataType="vm:CreateInstanceDialogViewModel"
              x:Class="Qomicex.Launcher.Views.Dialogs.CreateInstanceDialog">
-    <!-- 只有表单内容，标题和按钮由 DefaultDialogControl 提供 -->
     <StackPanel Spacing="16">
         <!-- 实例名称 -->
         <StackPanel Spacing="6">
-            <TextBlock Text="实例名称" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
+            <TextBlock Text="{m:L Dialog_InstanceName}" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
             <TextBox Text="{Binding InstanceName}"
-                     Watermark="例如：生存世界"
+                     Watermark="{m:L Dialog_ExampleName}"
                      Background="{DynamicResource BgSecondary}"/>
         </StackPanel>
 
         <!-- Minecraft 版本 -->
         <StackPanel Spacing="6">
-            <TextBlock Text="Minecraft 版本" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
+            <TextBlock Text="{m:L Dialog_MinecraftVersion}" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
             <ComboBox ItemsSource="{Binding AvailableVersions}"
                       SelectedItem="{Binding MinecraftVersion}"
                       HorizontalAlignment="Stretch"
@@ -34,7 +34,7 @@
 
         <!-- 加载器类型 -->
         <StackPanel Spacing="6">
-            <TextBlock Text="加载器类型" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
+            <TextBlock Text="{m:L Dialog_LoaderType}" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
             <ComboBox ItemsSource="{Binding LoaderTypes}"
                       SelectedItem="{Binding LoaderType}"
                       HorizontalAlignment="Stretch"
@@ -44,19 +44,19 @@
         <!-- 加载器版本（仅在非 Vanilla 时显示） -->
         <StackPanel Spacing="6" 
                     IsVisible="{Binding LoaderType, Converter={x:Static StringConverters.IsNotNullOrEmpty}, ConverterParameter=Vanilla}">
-            <TextBlock Text="加载器版本" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
+            <TextBlock Text="{m:L Dialog_LoaderVersion}" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
             <TextBox Text="{Binding LoaderVersion}"
-                     Watermark="例如：40.2.0"
+                     Watermark="{m:L Dialog_ExampleVersion}"
                      Background="{DynamicResource BgSecondary}"/>
         </StackPanel>
 
         <!-- 游戏目录 -->
         <StackPanel Spacing="6">
-            <TextBlock Text="游戏目录" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
+            <TextBlock Text="{m:L Dialog_GameDirectory}" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
             <Grid ColumnDefinitions="*,Auto">
                 <TextBox Grid.Column="0" 
                          Text="{Binding GameDirectory}"
-                         Watermark="选择游戏目录"
+                         Watermark="{m:L Dialog_SelectDirectory}"
                          Background="{DynamicResource BgSecondary}"
                          IsReadOnly="True"/>
                 <Button Grid.Column="1" 
@@ -66,7 +66,7 @@
                         Command="{Binding BrowseDirectoryCommand}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <ic:SymbolIcon Symbol="FolderOpen" FontSize="16"/>
-                        <TextBlock Text="浏览"/>
+                        <TextBlock Text="{m:L Dialog_Browse}"/>
                     </StackPanel>
                 </Button>
             </Grid>

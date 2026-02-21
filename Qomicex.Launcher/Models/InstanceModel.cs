@@ -124,7 +124,7 @@ namespace Qomicex.Launcher.Models
         public string GetVanillaVersion()
         {
             var version = string.IsNullOrEmpty(Version) ? VersionId : Version;
-            
+
             if (version.Contains('-'))
             {
                 var parts = version.Split('-');
@@ -153,5 +153,57 @@ namespace Qomicex.Launcher.Models
         {
             return $"{GameDir}::{VersionId}";
         }
+
+        /// <summary>
+        /// 当前运行状态（由RunningInstanceManager设置）
+        /// </summary>
+        [ObservableProperty]
+        private InstanceRunningState _runningState = InstanceRunningState.Stopped;
+
+        /// <summary>
+        /// 是否正在运行
+        /// </summary>
+        public bool IsRunning => RunningState == InstanceRunningState.Starting || RunningState == InstanceRunningState.Running || RunningState == InstanceRunningState.Stopping;
+
+        /// <summary>
+        /// 运行状态描述
+        /// </summary>
+        [ObservableProperty]
+        private string _runningStateDescription = string.Empty;
+
+        /// <summary>
+        /// 运行时长文本
+        /// </summary>
+        [ObservableProperty]
+        private string _runningDurationText = string.Empty;
+
+        /// <summary>
+        /// 当前运行进程ID
+        /// </summary>
+        [ObservableProperty]
+        private int _runningProcessId;
+
+        /// <summary>
+        /// 是否可以启动（未在运行且状态可用）
+        /// </summary>
+        public bool CanLaunch => !IsRunning && State == "Available";
+
+        /// <summary>
+        /// 是否可以停止
+        /// </summary>
+        public bool CanStop => RunningState == InstanceRunningState.Running || RunningState == InstanceRunningState.Starting;
+
+        /// <summary>
+        /// 运行状态对应的图标
+        /// </summary>
+        public string RunningStateIcon => RunningState switch
+        {
+            InstanceRunningState.Starting => "🚀",
+            InstanceRunningState.Running => "▶️",
+            InstanceRunningState.Stopping => "⏹️",
+            InstanceRunningState.Stopped => "",
+            InstanceRunningState.Crashed => "💥",
+            _ => ""
+        };
     }
 }

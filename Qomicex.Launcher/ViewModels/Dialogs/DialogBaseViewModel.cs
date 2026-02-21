@@ -1,5 +1,7 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Irihi.Avalonia.Shared.Contracts;
+using System;
 using Ursa.Controls;
 
 namespace Qomicex.Launcher.ViewModels.Dialogs
@@ -7,36 +9,11 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
     /// <summary>
     /// 对话框基类 ViewModel
     /// </summary>
-    public partial class DialogBaseViewModel : ObservableObject
+    public abstract class DialogBaseViewModel : ObservableObject, IDialogContext
     {
-        [ObservableProperty]
-        private DialogResult _dialogResult = DialogResult.None;
+        public event EventHandler<object?>? RequestClose;
+        protected object? DialogResult { get; set; }
 
-        /// <summary>
-        /// 关闭对话框并返回结果
-        /// </summary>
-        [RelayCommand]
-        protected void CloseDialog(DialogResult result)
-        {
-            DialogResult = result;
-        }
-
-        /// <summary>
-        /// 确认并关闭
-        /// </summary>
-        [RelayCommand]
-        protected virtual void Confirm()
-        {
-            DialogResult = DialogResult.OK;
-        }
-
-        /// <summary>
-        /// 取消并关闭
-        /// </summary>
-        [RelayCommand]
-        protected virtual void Cancel()
-        {
-            DialogResult = DialogResult.Cancel;
-        }
+        public void Close() => RequestClose?.Invoke(this, DialogResult);
     }
 }

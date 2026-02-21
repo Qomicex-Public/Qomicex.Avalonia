@@ -57,7 +57,7 @@ namespace Qomicex.Launcher.Services
                 {
                     var json = File.ReadAllText(_configPath);
                     var loadedConfig = JsonSerializer.Deserialize<LauncherConfig>(json);
-                    
+
                     if (loadedConfig != null)
                     {
                         _config = loadedConfig;

@@ -15,7 +15,7 @@ namespace Qomicex.Launcher.Helpers
             _modpackPath = modpackPath;
         }
 
-        
+
         public ModpackType GetModpackType(string path)
         {
             if (path == null)
@@ -122,11 +122,11 @@ namespace Qomicex.Launcher.Helpers
             else if (type == ModpackType.Modrinth)
             {
                 modpackInfo.Version = manifest["versionId"]?.Value<string>() ?? string.Empty;
-                
+
                 var deps = manifest["dependencies"] as JObject;
                 if (deps == null)
                 {
-                    modpackInfo.Modloaders.Add (new ModLoaderInfo { Type = ModLoaderType.Unknown, Version = string.Empty, Primary = false });
+                    modpackInfo.Modloaders.Add(new ModLoaderInfo { Type = ModLoaderType.Unknown, Version = string.Empty, Primary = false });
                 }
 
                 foreach (var prop in deps!.Properties())
@@ -151,7 +151,7 @@ namespace Qomicex.Launcher.Helpers
                         _ => ModLoaderType.Unknown
                     };
 
-                    modpackInfo.Modloaders.Add (new ModLoaderInfo { Type = loaderType, Version = version, Primary = true });
+                    modpackInfo.Modloaders.Add(new ModLoaderInfo { Type = loaderType, Version = version, Primary = true });
                 }
 
                 foreach (var file in manifest["files"] ?? new JArray())

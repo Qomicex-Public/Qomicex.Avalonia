@@ -3,166 +3,186 @@
 ## Build Commands
 
 ```bash
-# Build entire solution
 dotnet build Qomicex.Avalonia.slnx
-
-# Build specific project
-dotnet build Qomicex.Core/Qomicex.Core.csproj
-dotnet build Qomicex.Launcher/Qomicex.Launcher.csproj
-
-# Restore dependencies
 dotnet restore
-
-# Pack NuGet package (Core only)
 dotnet pack Qomicex.Core/Qomicex.Core.csproj --configuration Release
-
-# Run launcher
 dotnet run --project Qomicex.Launcher/Qomicex.Launcher.csproj
 ```
 
 ## Lint/Format Commands
 
 ```bash
-# Format code (dry run)
-dotnet format --verify-no-changes
-
-# Format code (apply fixes)
-dotnet format
-
-# Format specific project
-dotnet format Qomicex.Core/Qomicex.Core.csproj
-dotnet format Qomicex.Launcher/Qomicex.Launcher.csproj
+dotnet format --verify-no-changes  # dry run
+dotnet format                       # apply fixes
 ```
 
 ## Test Commands
 
-```bash
-# Note: Tests are in Qomicex.Core/Tests/ folder as regular C# files
-# NOT a test project - run directly via:
+Tests in `Qomicex.Core/Tests/` are regular C# files (not a test project).
 
-# Run test method directly (add Program.cs entry point temporarily)
+```bash
+# Create temporary Program.cs in Qomicex.Core/:
+# await Qomicex.Core.Tests.DebugLogAnalysisTest.AnalyzeWithDetails();
 dotnet run --project Qomicex.Core/Qomicex.Core.csproj
 ```
 
 ## Project Structure
 
-- **Qomicex.Core** - Core library with Minecraft launcher logic (file-scoped namespaces preferred)
-- **Qomicex.Launcher** - Avalonia UI application (block namespaces)
-- **Qomicex.Downloader** - Download utilities
-- **Qomicex.ScaffoldingConnector** - Scaffolding connector
+```
+Qomicex.Core/           # Core library (file-scoped namespaces)
+├── Common/             # Result types
+├── Modules/Helpers/    # Business logic
+├── Tests/              # Manual test files
+Qomicex.Launcher/       # Avalonia UI (block namespaces)
+├── ViewModels/         # MVVM ViewModels
+├── Views/              # AXAML views
+├── Services/           # DI services
+```
 
-## Code Style Guidelines
+## Code Style
 
 ### C# Conventions
 
-- **Target Framework**: .NET 10.0
-- **Nullable**: Enabled (`<Nullable>enable</Nullable>`)
-- **Implicit Usings**: Enabled in Core, disabled in Launcher
-- **Namespaces**: 
-  - Core: Prefer file-scoped (`namespace X;`), older files may use block
-  - Launcher: Always use block namespaces (`namespace X { }`)
+- **Framework**: .NET 10.0, Nullable enabled
+- **Implicit Usings**: Core (enabled), Launcher (disabled)
+- **Namespaces**: Core uses file-scoped (`namespace X;`), Launcher uses block (`namespace X { }`)
 
-### Naming Conventions
+### Naming
 
-- **Classes/Interfaces**: PascalCase (`MainWindowViewModel`, `IInstaller`)
-- **Methods**: PascalCase (`AnalyzeAsync`, `TogglePane`)
-- **Private fields**: `_camelCase` with underscore prefix (`_isPaneOpen`, `_pageCache`)
-- **Properties**: PascalCase (`IsPaneOpen`, `CurrentPage`)
-- **Constants**: PascalCase
-- **Async methods**: Suffix with `Async` (`AnalyzeAsync`, `ReadAllTextAsync`)
+| Element | Convention | Example |
+|---------|------------|---------|
+| Classes/Interfaces | PascalCase | `MainWindowViewModel`, `IInstaller` |
+| Methods | PascalCase | `AnalyzeAsync`, `TogglePane` |
+| Private fields | `_camelCase` | `_isPaneOpen`, `_pageCache` |
+| Properties | PascalCase | `IsPaneOpen`, `CurrentPage` |
+| Async methods | Suffix `Async` | `AnalyzeAsync` |
 
-### Imports Organization
+### Imports Order
 
 ```csharp
-// 1. System namespaces
+// 1. System
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-
-// 2. Third-party libraries
+// 2. Third-party
 using Avalonia;
-using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Newtonsoft.Json;
-
-// 3. Project namespaces
+// 3. Project
 using Qomicex.Core.Modules.Helpers;
 using Qomicex.Launcher.ViewModels;
 ```
 
-### MVVM Pattern (Launcher)
-
-- ViewModels inherit from `ObservableObject` or use `[ObservableProperty]`/`[RelayCommand]` attributes
-- Views are in `Views/` folder with `.axaml` and `.axaml.cs` files
-- ViewModels are in `ViewModels/` folder
-- Use compiled bindings: `x:DataType="vm:MainWindowViewModel"`
-- ViewLocator maps ViewModel -> View by name convention
-- Register ViewModels as singletons in DI container
-
-### Type Guidelines
-
-- Always use explicit types over `var` when type isn't obvious
-- Use nullable reference types properly (`string?`, `NavItem?`)
-- Use C# 12+ collection expressions: `[]` instead of `new List<T>()`
-- Use pattern matching and switch expressions
-- Use `record struct` for value types (see Result types)
-- Use `required` keyword for init-only properties
-
-### Error Handling
+### Types
 
 ```csharp
-// Use null checks with pattern matching
+// Explicit type when not obvious
+Dictionary<string, PageViewModelBase> _pageCache = new();
+// var when type obvious
+var lines = content.Split(['\r', '\n'], StringSplitOptions.None);
+// C# 12+ collection expressions
+public ObservableCollection<NavItem> NavItems { get; } = [];
+// Pattern matching
 if (value is not null && !string.IsNullOrWhiteSpace(value.Tag))
-
-// Prefer early returns
-try
-{
-    var content = await File.ReadAllTextAsync(filePath);
-    return AnalyzeContent(content, filePath);
-}
-catch (Exception ex)
-{
-    // Handle or log
-    throw;
-}
-
-// Use Result<T> types for Railway-Oriented Programming (Core project)
-return Result<string>.Success(value);
+// Record struct with required
+public readonly record struct LogAnalysisError { public required string Code { get; init; } }
 ```
 
-### Documentation
+### Result Type (Railway-Oriented Programming)
 
-- Use XML doc comments for public APIs:
 ```csharp
-/// <summary>
-/// 崩溃报告分析器
-/// 解析 crash-reports/*.txt 文件格式
-/// </summary>
-public class CrashReportAnalyzer
+// Returning
+public async Task<Result<LogAnalysisResult, LogAnalysisError>> AnalyzeAsync(string filePath)
+{
+    try
+    {
+        var content = await File.ReadAllTextAsync(filePath);
+        return Result<LogAnalysisResult, LogAnalysisError>.Success(result);
+    }
+    catch (Exception ex)
+    {
+        return Result<LogAnalysisResult, LogAnalysisError>.Failure(new LogAnalysisError
+        {
+            Code = "FILE_READ_ERROR",
+            Message = $"读取文件失败: {ex.Message}"
+        });
+    }
+}
+
+// Consuming with Match
+result.Match<Unit>(
+    onSuccess: r => { Console.WriteLine(r.MinecraftVersion); return Unit.Value; },
+    onFailure: e => { Console.WriteLine($"[{e.Code}] {e.Message}"); return Unit.Value; }
+);
+
+// Early return on failure
+if (crashInfo.IsFailure) return Result<LogAnalysisResult, LogAnalysisError>.Failure(crashInfo.Error);
 ```
-- Add inline comments in Chinese for business logic
 
-## Avalonia XAML Guidelines
+### MVVM (Launcher)
 
-- Use compiled bindings: `x:DataType` attribute
-- Organize xmlns declarations: Avalonia, x, vm, views, ic (FluentIcons)
-- Name elements with PascalCase: `x:Name="SideBar"`
-- Use DynamicResource for theming: `{DynamicResource BgPrimary}`
-- Prefer custom MarkupExtensions for localization: `{m:L App_Title}`
+```csharp
+public partial class MainWindowViewModel : ViewModelBase
+{
+    [ObservableProperty] private bool _isPaneOpen = true;
+    [ObservableProperty] private NavItem? _selectedNavItem;
 
-## Localization
+    [RelayCommand]
+    private void TogglePane() => IsPaneOpen = !IsPaneOpen;
 
-- Use `LanguageManager` for runtime localization
-- Keys are defined in `Assets/I18n/*.axaml` files
-- Access via markup extension: `{m:L KeyName}`
+    partial void OnSelectedNavItemChanged(NavItem? value)
+    {
+        if (value is not null && !string.IsNullOrWhiteSpace(value.Tag))
+            Navigate(value.Tag);
+    }
+}
+```
+
+### Dependency Injection (App.axaml.cs)
+
+```csharp
+var services = new ServiceCollection();
+services.AddSingleton<IToastService, UrsaToastService>();
+services.AddSingleton<MainWindowViewModel>();
+Services = services.BuildServiceProvider();
+```
+
+## Avalonia XAML
+
+```xml
+<UserControl x:Class="Qomicex.Launcher.Views.HomeView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Qomicex.Launcher.ViewModels"
+             x:DataType="vm:HomeViewModel">
+    <ListBox x:Name="ModList" />
+    <Border Background="{DynamicResource BgPrimary}" />
+    <TextBlock Text="{m:L Nav_Home}" />
+</UserControl>
+```
+
+- `x:DataType` for compiled bindings
+- xmlns order: Avalonia, x, vm, views, ic (FluentIcons)
+- PascalCase for `x:Name`
+- `{DynamicResource}` for theming, `{m:L}` for localization
+
+## Documentation
+
+- XML docs for public APIs (Chinese OK)
+- Inline comments in Chinese for business logic
 
 ## Dependencies
 
-Key packages:
-- Avalonia 11.3.11 (UI framework)
-- CommunityToolkit.Mvvm 8.4.0 (MVVM support)
-- FluentIcons.Avalonia 2.0.317 (Icons)
-- Semi.Avalonia 11.3.7.2 / Irihi.Ursa 1.15.0 (Themes)
-- Newtonsoft.Json 13.0.4 (JSON)
-- Microsoft.Extensions.DependencyInjection 10.0.3 (DI)
-- Google.Protobuf 3.29.3 + Grpc.Tools 2.69.0 (Protobuf)
+| Package | Version | Purpose |
+|---------|---------|---------|
+| Avalonia | 11.3.11 | UI framework |
+| CommunityToolkit.Mvvm | 8.4.0 | MVVM |
+| FluentIcons.Avalonia | 2.0.317 | Icons |
+| Semi.Avalonia / Irihi.Ursa | 1.15.0 | Themes |
+| Newtonsoft.Json | 13.0.5 | JSON |
+| Microsoft.Extensions.DependencyInjection | 10.0.3 | DI |
+| Google.Protobuf + Grpc.Tools | 3.29.3 / 2.69.0 | Protobuf |
+
+## Localization
+
+- Keys in `Assets/I18n/*.axaml`
+- Access: `LanguageManager.Instance[Key]` or `{m:L KeyName}`

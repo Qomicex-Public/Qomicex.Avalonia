@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using Newtonsoft.Json.Linq;
 using Qomicex.Core.Modules.Helpers;
 using Qomicex.Launcher.Helpers;
+using Qomicex.Launcher.Interfaces;
 using Qomicex.Launcher.Models;
 using Qomicex.Launcher.Models.Config;
 using Qomicex.Launcher.Services;
@@ -26,9 +27,10 @@ namespace Qomicex.Launcher.ViewModels
     {
         private readonly IConfigurationService _configurationService;
         private readonly IFileSelectionService _fileSelectionService;
+        private readonly IToastService? _toast;
+        private readonly RunningInstanceManager _runningInstanceManager;
         private readonly GeneralHelper _helper;
         private Dictionary<string, InstanceMetadata> _instanceMetadataCache = new();
-        private Core.Modules.Launcher.Launcher? _currentLauncher;
 
         // 配置键常量
         private const string LAUNCHER_CONFIG_KEY = "LauncherConfig";
@@ -62,17 +64,37 @@ namespace Qomicex.Launcher.ViewModels
         [ObservableProperty]
         private InstanceModel? _selectedInstance;
 
-        [ObservableProperty]
-        private bool _isGameRunning;
+        /// <summary>
+        /// 运行中的实例列表
+        /// </summary>
+        public ObservableCollection<RunningInstanceInfo> RunningInstances => _runningInstanceManager.Instances;
 
-        [ObservableProperty]
-        private string _runningInstanceName = string.Empty;
+        /// <summary>
+        /// 是否有实例在运行
+        /// </summary>
+        public bool HasRunningInstances => _runningInstanceManager.HasRunningInstances;
 
-        public InstancesViewModel(IConfigurationService configurationService, IFileSelectionService fileSelectionService)
+        /// <summary>
+        /// 运行中实例数量
+        /// </summary>
+        public int RunningCount => _runningInstanceManager.RunningCount;
+
+        public InstancesViewModel(
+            IConfigurationService configurationService,
+            IFileSelectionService fileSelectionService,
+            IToastService toast,
+            RunningInstanceManager runningInstanceManager)
         {
             _configurationService = configurationService;
             _fileSelectionService = fileSelectionService;
+            _toast = toast;
+            _runningInstanceManager = runningInstanceManager;
             _helper = new GeneralHelper();
+
+            // 订阅运行实例事件
+            _runningInstanceManager.InstanceStateChanged += OnInstanceStateChanged;
+            _runningInstanceManager.InstanceStarted += OnInstanceStarted;
+            _runningInstanceManager.InstanceStopped += OnInstanceStopped;
 
             // 加载实例元数据
             LoadInstanceMetadata();
@@ -82,6 +104,65 @@ namespace Qomicex.Launcher.ViewModels
 
             // 加载实例列表
             _ = LoadInstancesAsync();
+        }
+
+        /// <summary>
+        /// 实例状态变化处理
+        /// </summary>
+        private void OnInstanceStateChanged(object? sender, RunningInstanceInfo info)
+        {
+            var instance = Instances.FirstOrDefault(i => i.GetUniqueId() == info.InstanceId);
+            if (instance != null)
+            {
+                instance.RunningState = info.State;
+                instance.RunningStateDescription = info.StateDescription;
+                instance.RunningDurationText = info.RunningDurationText;
+                instance.RunningProcessId = info.ProcessId;
+            }
+
+            OnPropertyChanged(nameof(HasRunningInstances));
+            OnPropertyChanged(nameof(RunningCount));
+        }
+
+        /// <summary>
+        /// 实例启动处理
+        /// </summary>
+        private void OnInstanceStarted(object? sender, RunningInstanceInfo info)
+        {
+            var instance = Instances.FirstOrDefault(i => i.GetUniqueId() == info.InstanceId);
+            if (instance != null)
+            {
+                instance.RunningState = info.State;
+                instance.RunningStateDescription = info.StateDescription;
+            }
+
+            StatusMessage = $"{info.InstanceName} 正在启动...";
+            OnPropertyChanged(nameof(HasRunningInstances));
+            OnPropertyChanged(nameof(RunningCount));
+        }
+
+        /// <summary>
+        /// 实例停止处理
+        /// </summary>
+        private void OnInstanceStopped(object? sender, RunningInstanceInfo info)
+        {
+            var instance = Instances.FirstOrDefault(i => i.GetUniqueId() == info.InstanceId);
+            if (instance != null)
+            {
+                instance.RunningState = info.State;
+                instance.RunningStateDescription = info.StateDescription;
+
+                // 更新游戏时长
+                if (info.State != InstanceRunningState.Crashed)
+                {
+                    var duration = info.RunningDuration.TotalSeconds;
+                    UpdatePlayTime(instance, duration);
+                }
+            }
+
+            StatusMessage = $"{info.InstanceName} {info.StateDescription}";
+            OnPropertyChanged(nameof(HasRunningInstances));
+            OnPropertyChanged(nameof(RunningCount));
         }
 
         /// <summary>
@@ -167,7 +248,7 @@ namespace Qomicex.Launcher.ViewModels
         private void InitializeGameDirectories()
         {
             var config = LoadLauncherConfig();
-            
+
             // 如果配置为空，添加默认目录
             if (config.GameDirectories == null || config.GameDirectories.Count == 0)
             {
@@ -240,15 +321,15 @@ namespace Qomicex.Launcher.ViewModels
         private async Task LoadInstancesAsync()
         {
             if (IsLoading) return;
-            
+
             IsLoading = true;
             StatusMessage = "正在扫描实例...";
 
             try
             {
-                string currentGameDir = SelectedDirectory?.Path 
+                string currentGameDir = SelectedDirectory?.Path
                     ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), ".minecraft");
-                
+
                 await Task.Run(() =>
                 {
                     // 使用 Core 的 SearchVersions 获取完整的版本信息
@@ -321,7 +402,7 @@ namespace Qomicex.Launcher.ViewModels
                 var jsonContent = File.ReadAllText(jsonPath);
                 var data = JObject.Parse(jsonContent);
                 mcVersion = data["id"]?.ToString() ?? version.Name;
-                
+
                 // 如果有 inheritsFrom，获取基础版本
                 if (data.TryGetValue("inheritsFrom", out var inheritsFrom))
                 {
@@ -433,12 +514,12 @@ namespace Qomicex.Launcher.ViewModels
         }
 
         /// <summary>
-        /// 启动实例 - 使用 Core Launcher 类
+        /// 启动实例 - 使用多实例管理器支持同时运行多个实例
         /// </summary>
         [RelayCommand(CanExecute = nameof(CanLaunchInstance))]
         private async Task LaunchInstanceAsync(InstanceModel? instance)
         {
-            if (instance == null || IsGameRunning) return;
+            if (instance == null) return;
 
             // 检查实例状态
             if (instance.State != "Available")
@@ -447,14 +528,27 @@ namespace Qomicex.Launcher.ViewModels
                 return;
             }
 
+            // 检查是否已经在运行
+            if (_runningInstanceManager.IsInstanceRunning(instance.GetUniqueId()))
+            {
+                StatusMessage = $"{instance.Name} 已经在运行中";
+                return;
+            }
+
+            string instanceId = instance.GetUniqueId();
             StatusMessage = $"正在启动 {instance.Name}...";
-            IsGameRunning = true;
-            RunningInstanceName = instance.Name;
 
             try
             {
-                string gameDir = SelectedDirectory?.Path 
+                string gameDir = SelectedDirectory?.Path
                     ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), ".minecraft");
+
+                // 在运行管理器中注册实例
+                var runningInfo = _runningInstanceManager.RegisterInstance(
+                    instanceId,
+                    instance.Name,
+                    gameDir,
+                    instance.VersionDir);
 
                 await Task.Run(() =>
                 {
@@ -484,52 +578,50 @@ namespace Qomicex.Launcher.ViewModels
                         DevideVersion = gameSettings.EnableVersionIsolation
                     };
 
-                    // 创建 Launcher 实例并设置事件
-                    _currentLauncher = new Core.Modules.Launcher.Launcher();
-                    
+                    runningInfo.LaunchParam = param;
+
+                    // 创建 Launcher 实例
+                    var launcher = new Core.Modules.Launcher.Launcher();
+
                     // 订阅事件以监控游戏状态
-                    _currentLauncher.OnOutput += (output) =>
+                    launcher.OnOutput += (output) =>
                     {
-                        Debug.WriteLine($"[MC-OUT] {output}");
+                        Debug.WriteLine($"[MC-OUT-{instanceId}] {output}");
+                        _runningInstanceManager.LogOutput(instanceId, output);
                     };
-                    
-                    _currentLauncher.OnError += (error) =>
+
+                    launcher.OnError += (error) =>
                     {
-                        Debug.WriteLine($"[MC-ERR] {error}");
+                        Debug.WriteLine($"[MC-ERR-{instanceId}] {error}");
                     };
-                    
-                    _currentLauncher.OnExited += (exitCode) =>
+
+                    launcher.OnExited += (exitCode) =>
                     {
+                        _runningInstanceManager.MarkInstanceExited(instanceId, exitCode);
+                    };
+
+                    launcher.OnCrashDetected += (crashInfo) =>
+                    {
+                        _runningInstanceManager.ReportCrash(instanceId, crashInfo);
                         Avalonia.Threading.Dispatcher.UIThread.InvokeAsync(() =>
                         {
-                            IsGameRunning = false;
-                            RunningInstanceName = string.Empty;
-                            
-                            if (exitCode == 0)
-                            {
-                                StatusMessage = $"{instance.Name} 已正常退出";
-                            }
-                            else
-                            {
-                                StatusMessage = $"{instance.Name} 异常退出 (代码: {exitCode})";
-                            }
-                        });
-                    };
-                    
-                    _currentLauncher.OnCrashDetected += (crashInfo) =>
-                    {
-                        Avalonia.Threading.Dispatcher.UIThread.InvokeAsync(() =>
-                        {
-                            StatusMessage = $"{instance.Name} 检测到崩溃";
                             // TODO: 显示崩溃分析对话框
+                            StatusMessage = $"{instance.Name} 检测到崩溃";
                         });
                     };
 
                     // 启动游戏
-                    bool success = _currentLauncher.Launch(param);
-                    
+                    bool success = launcher.Launch(param);
+
                     if (success)
                     {
+                        // 设置进程信息
+                        _runningInstanceManager.SetInstanceProcess(instanceId, launcher.GetType()
+                            .GetField("_process", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                            ?.GetValue(launcher) as System.Diagnostics.Process);
+
+                        _runningInstanceManager.UpdateInstanceState(instanceId, InstanceRunningState.Running, "运行中");
+
                         // 记录启动
                         Avalonia.Threading.Dispatcher.UIThread.InvokeAsync(() =>
                         {
@@ -539,18 +631,16 @@ namespace Qomicex.Launcher.ViewModels
                     }
                     else
                     {
+                        _runningInstanceManager.UpdateInstanceState(instanceId, InstanceRunningState.Crashed, "启动失败");
                         throw new Exception("游戏启动失败");
                     }
                 });
             }
             catch (Exception ex)
             {
-                IsGameRunning = false;
-                RunningInstanceName = string.Empty;
+                _runningInstanceManager.UpdateInstanceState(instanceId, InstanceRunningState.Crashed, $"启动失败: {ex.Message}");
                 StatusMessage = $"启动失败: {ex.Message}";
-                
-                // 显示错误通知
-                // TODO: 使用 Toast 服务显示错误
+                _toast?.Error($"启动 {instance.Name} 失败: {ex.Message}");
             }
         }
 
@@ -559,20 +649,73 @@ namespace Qomicex.Launcher.ViewModels
         /// </summary>
         private bool CanLaunchInstance(InstanceModel? instance)
         {
-            return !IsGameRunning && instance != null && instance.State == "Available";
+            return instance != null && instance.State == "Available" && !instance.IsRunning;
         }
 
         /// <summary>
-        /// 停止正在运行的游戏
+        /// 停止指定的运行中实例
         /// </summary>
         [RelayCommand]
-        private void StopGame()
+        private async Task StopInstanceAsync(object? parameter)
         {
-            if (_currentLauncher != null)
+            if (parameter is InstanceModel instance)
             {
-                _currentLauncher.KillGame();
-                StatusMessage = "已请求停止游戏";
+                // 从实例卡片调用
+                if (!instance.IsRunning) return;
+
+                var instanceId = instance.GetUniqueId();
+                StatusMessage = $"正在停止 {instance.Name}...";
+
+                bool stopped = await _runningInstanceManager.StopInstanceAsync(instanceId);
+                if (stopped)
+                {
+                    StatusMessage = $"已停止 {instance.Name}";
+                }
+                else
+                {
+                    StatusMessage = $"停止 {instance.Name} 失败";
+                }
             }
+            else if (parameter is RunningInstanceInfo runningInfo)
+            {
+                // 从运行中实例列表调用
+                if (!runningInfo.CanStop) return;
+
+                StatusMessage = $"正在停止 {runningInfo.InstanceName}...";
+
+                bool stopped = await _runningInstanceManager.StopInstanceAsync(runningInfo.InstanceId);
+                if (stopped)
+                {
+                    StatusMessage = $"已停止 {runningInfo.InstanceName}";
+                }
+                else
+                {
+                    StatusMessage = $"停止 {runningInfo.InstanceName} 失败";
+                }
+            }
+        }
+
+        /// <summary>
+        /// 停止所有运行中的实例
+        /// </summary>
+        [RelayCommand]
+        private async Task StopAllInstancesAsync()
+        {
+            if (!_runningInstanceManager.HasRunningInstances) return;
+
+            StatusMessage = "正在停止所有实例...";
+            await _runningInstanceManager.StopAllInstancesAsync();
+            StatusMessage = "已停止所有实例";
+        }
+
+        /// <summary>
+        /// 清理已完成的实例记录
+        /// </summary>
+        [RelayCommand]
+        private void CleanupCompletedInstances()
+        {
+            _runningInstanceManager.CleanupCompletedInstances(TimeSpan.FromSeconds(30));
+            StatusMessage = "已清理完成的实例记录";
         }
 
         /// <summary>
@@ -590,7 +733,7 @@ namespace Qomicex.Launcher.ViewModels
         private DataDetails.Java? SelectBestJavaForInstance(InstanceModel instance, string gameDir)
         {
             var javaList = _configurationService.Load<List<JavaHelper.JavaInfoExtended>>(JAVA_LIST_KEY);
-            
+
             if (javaList == null || javaList.Count == 0)
             {
                 // 尝试搜索系统 Java
@@ -698,7 +841,7 @@ namespace Qomicex.Launcher.ViewModels
         {
             var config = LoadLauncherConfig();
             var gameDefaults = config.GameDefaults ?? new GameDefaults();
-            
+
             // 使用全局设置
             var settings = new GameSettings
             {
@@ -912,10 +1055,10 @@ namespace Qomicex.Launcher.ViewModels
             {
                 // 保存元数据
                 SaveInstanceMetadata();
-                
+
                 // 刷新列表显示
                 await LoadInstancesAsync();
-                
+
                 StatusMessage = $"已保存 {instance.Name} 的设置";
             }
         }
@@ -928,7 +1071,7 @@ namespace Qomicex.Launcher.ViewModels
         {
             var dialogVm = new CreateInstanceDialogViewModel
             {
-                GameDirectory = SelectedDirectory?.Path 
+                GameDirectory = SelectedDirectory?.Path
                     ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), ".minecraft")
             };
 
@@ -949,10 +1092,10 @@ namespace Qomicex.Launcher.ViewModels
                 try
                 {
                     StatusMessage = $"正在创建实例 {dialogVm.InstanceName}...";
-                    
+
                     // TODO: 实现实例创建逻辑
                     // 这里应该调用 Core 模块的实例创建功能
-                    
+
                     await LoadInstancesAsync();
                     StatusMessage = $"实例 {dialogVm.InstanceName} 创建成功";
                 }
@@ -1003,11 +1146,11 @@ namespace Qomicex.Launcher.ViewModels
                 {
                     updatedDirectories[i].Order = i;
                 }
-                
+
                 var config = LoadLauncherConfig();
                 config.GameDirectories = updatedDirectories;
                 SaveLauncherConfig(config);
-                
+
                 // 更新显示列表
                 GameDirectories.Clear();
                 foreach (var dir in updatedDirectories.OrderBy(d => d.Order))
@@ -1066,7 +1209,7 @@ namespace Qomicex.Launcher.ViewModels
             }
 
             var config = LoadLauncherConfig();
-            
+
             // 检查是否已存在
             if (config.GameDirectories.Any(d => d.Path.Equals(path, StringComparison.OrdinalIgnoreCase)))
             {
@@ -1088,7 +1231,7 @@ namespace Qomicex.Launcher.ViewModels
 
             config.GameDirectories.Add(newDir);
             SaveLauncherConfig(config);
-            
+
             GameDirectories.Add(newDir);
 
             StatusMessage = $"已添加目录: {dirName}";
@@ -1131,7 +1274,7 @@ namespace Qomicex.Launcher.ViewModels
                 var config = LoadLauncherConfig();
                 config.GameDirectories.Remove(directory);
                 SaveLauncherConfig(config);
-                
+
                 GameDirectories.Remove(directory);
 
                 // 如果移除的是当前选中的目录，切换到第一个
@@ -1142,6 +1285,27 @@ namespace Qomicex.Launcher.ViewModels
 
                 StatusMessage = $"已移除目录: {directory.Name}";
             }
+        }
+
+        /// <summary>
+        /// 打开运行中实例管理对话框
+        /// </summary>
+        [RelayCommand]
+        private async Task OpenRunningInstancesDialogAsync()
+        {
+            var dialogVm = new RunningInstancesDialogViewModel(_runningInstanceManager);
+
+            await OverlayDialog.ShowModal<RunningInstancesDialog, RunningInstancesDialogViewModel>(
+                vm: dialogVm,
+                options: new OverlayDialogOptions
+                {
+                    Title = "运行中实例管理",
+                    Buttons = DialogButton.None,
+                    HorizontalAnchor = HorizontalPosition.Center,
+                    VerticalAnchor = VerticalPosition.Center,
+                    CanLightDismiss = true,
+                    CanDragMove = true
+                });
         }
     }
 }

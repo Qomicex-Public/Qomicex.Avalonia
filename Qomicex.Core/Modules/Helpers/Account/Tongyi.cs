@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
@@ -253,8 +253,9 @@ namespace Qomicex.Core.Modules.Helpers.Account
         }
         public async Task<string?> GetSkinTextureAsync(string uuid, CancellationToken cancellationToken = default)
         {
-            var url = $"https://auth.mc-user.com:233/sessionserver/session/minecraft/profile/{uuid}";
-            Debug.WriteLine($"获取皮肤: {url}");
+            // 使用相对路径，BaseAddress 已包含服务器 ID
+            var url = $"sessionserver/session/minecraft/profile/{uuid}";
+            Debug.WriteLine($"获取皮肤: {_baseUrl}{url}");
             var response = await _httpClient.GetAsync(url, cancellationToken);
             if (!response.IsSuccessStatusCode)
             {

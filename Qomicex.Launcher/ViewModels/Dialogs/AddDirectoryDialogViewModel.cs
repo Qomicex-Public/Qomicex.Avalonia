@@ -77,11 +77,11 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
         private async Task BrowseDirectoryAsync()
         {
             var path = await _fileSelectionService.PickFolderAsync("选择 Minecraft 游戏目录");
-            
+
             if (!string.IsNullOrEmpty(path))
             {
                 DirectoryPath = path;
-                
+
                 // 如果名称为空，自动从路径提取
                 if (string.IsNullOrWhiteSpace(DirectoryName))
                 {

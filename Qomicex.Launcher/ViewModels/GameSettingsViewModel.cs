@@ -262,7 +262,8 @@ namespace Qomicex.Launcher.ViewModels
                 {
                     await Task.Delay(MEMORY_UPDATE_INTERVAL, _autoAllocateTokenSource.Token);
 
-                    await Dispatcher.UIThread.InvokeAsync(() => {
+                    await Dispatcher.UIThread.InvokeAsync(() =>
+                    {
                         RefreshSystemMemory();
                         if (IsAutoConfig) UpdateAutoAllocateMemory();
                     });

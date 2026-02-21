@@ -1,15 +1,346 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
              xmlns:vm="using:Qomicex.Launcher.ViewModels"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:models="using:Qomicex.Launcher.Models"
+             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="700"
              x:DataType="vm:HomeViewModel"
              x:Class="Qomicex.Launcher.Views.HomeView">
-    <StackPanel>
-  <Button Content="{m:L Button_ClickMe}" Width="100" Height="30" Click="Button_Click"/>
-  <Button Content="{m:L Button_ClickMe}" Width="100" Height="30" Command="{Binding ShowNormalCommand}"/>
-		
-    </StackPanel>
+
+    <UserControl.Styles>
+        <!-- 欢迎卡片样式 -->
+        <Style Selector="Border.welcome-card">
+            <Setter Property="Background" Value="{DynamicResource BgCard}"/>
+            <Setter Property="CornerRadius" Value="20"/>
+            <Setter Property="Padding" Value="32"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderDefault}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BoxShadow" Value="{DynamicResource ShadowCard}"/>
+        </Style>
+        
+        <!-- 统计卡片样式 -->
+        <Style Selector="Border.stat-card">
+            <Setter Property="Background" Value="{DynamicResource BgCard}"/>
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderDefault}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BoxShadow" Value="{DynamicResource ShadowCard}"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2"/>
+                    <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.2"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border.stat-card:pointerover">
+            <Setter Property="RenderTransform" Value="translate(0px, -4px)"/>
+            <Setter Property="BoxShadow" Value="{DynamicResource ShadowCardHover}"/>
+        </Style>
+        
+        <!-- 快捷操作卡片样式 -->
+        <Style Selector="Button.quick-action">
+            <Setter Property="Background" Value="{DynamicResource BgCard}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderDefault}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2"/>
+                    <BrushTransition Property="Background" Duration="0:0:0.15"/>
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.15"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.quick-action:pointerover">
+            <Setter Property="RenderTransform" Value="translate(0px, -4px)"/>
+            <Setter Property="Background" Value="{DynamicResource BgCardHover}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderHover}"/>
+        </Style>
+        
+        <!-- 快速启动按钮样式 -->
+        <Style Selector="Button.quick-launch">
+            <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextInverse}"/>
+            <Setter Property="Padding" Value="28,14"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.15"/>
+                    <BrushTransition Property="Background" Duration="0:0:0.15"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.quick-launch:pointerover">
+            <Setter Property="RenderTransform" Value="scale(1.02)"/>
+            <Setter Property="Background" Value="{DynamicResource AccentHoverBrush}"/>
+        </Style>
+        <Style Selector="Button.quick-launch:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.98)"/>
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="28" Margin="28">
+            
+            <!-- 欢迎区域 -->
+            <Border Classes="welcome-card">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Grid.Column="0" Spacing="10">
+                        <TextBlock Text="{Binding WelcomeText}" 
+                                   FontSize="26" 
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimary}"/>
+                        <TextBlock Text="{m:L Home_WhatToPlay}" 
+                                   FontSize="15"
+                                   Foreground="{DynamicResource TextSecondary}"/>
+                    </StackPanel>
+                    
+                    <Button Grid.Column="1"
+                            Classes="quick-launch"
+                            Command="{Binding QuickLaunchCommand}"
+                            VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <ic:SymbolIcon Symbol="Play" FontSize="20"/>
+                            <TextBlock Text="{m:L Home_QuickLaunch}"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- 统计概览 -->
+            <StackPanel Spacing="16">
+                <TextBlock Text="{m:L Home_QuickActions}" 
+                           FontSize="18" 
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextPrimary}"/>
+                
+                <Grid ColumnDefinitions="*,*,*,*">
+                    <!-- 总实例 -->
+                    <Border Classes="stat-card" Margin="0,0,12,0">
+                        <StackPanel Spacing="10">
+                            <Border Width="52" Height="52" CornerRadius="12" Background="{DynamicResource AccentLowBrush}">
+                                <ic:SymbolIcon Symbol="Box" FontSize="26" Foreground="{DynamicResource AccentBrush}"/>
+                            </Border>
+                            <TextBlock Text="{Binding TotalInstances}" 
+                                       FontSize="32" 
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBlock Text="{m:L Home_TotalInstances}" 
+                                       FontSize="13"
+                                       Foreground="{DynamicResource TextSecondary}"/>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- 总游戏时长 -->
+                    <Border Classes="stat-card" Margin="12,0">
+                        <StackPanel Spacing="10">
+                            <Border Width="52" Height="52" CornerRadius="12" Background="{DynamicResource WarningLightBrush}">
+                                <ic:SymbolIcon Symbol="Clock" FontSize="26" Foreground="{DynamicResource WarningBrush}"/>
+                            </Border>
+                            <TextBlock Text="{Binding TotalPlayTime}" 
+                                       FontSize="32" 
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBlock Text="{m:L Home_TotalPlayTime}" 
+                                       FontSize="13"
+                                       Foreground="{DynamicResource TextSecondary}"/>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- 运行中 -->
+                    <Border Classes="stat-card" Margin="12,0">
+                        <StackPanel Spacing="10">
+                            <Border Width="52" Height="52" CornerRadius="12" Background="{DynamicResource SuccessLightBrush}">
+                                <ic:SymbolIcon Symbol="PlayCircle" FontSize="26" Foreground="{DynamicResource SuccessBrush}"/>
+                            </Border>
+                            <TextBlock Text="{Binding RunningCount}" 
+                                       FontSize="32" 
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBlock Text="{m:L Home_Running}" 
+                                       FontSize="13"
+                                       Foreground="{DynamicResource TextSecondary}"/>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Java版本 -->
+                    <Border Classes="stat-card" Margin="12,0,0,0">
+                        <StackPanel Spacing="10">
+                            <Border Width="52" Height="52" CornerRadius="12" Background="{DynamicResource InfoLightBrush}">
+                                <ic:SymbolIcon Symbol="Code" FontSize="26" Foreground="{DynamicResource InfoBrush}"/>
+                            </Border>
+                            <TextBlock Text="{Binding JavaVersion}" 
+                                       FontSize="32" 
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBlock Text="{m:L Home_JavaVersion}" 
+                                       FontSize="13"
+                                       Foreground="{DynamicResource TextSecondary}"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </StackPanel>
+
+            <!-- 最近使用 -->
+            <StackPanel Spacing="16">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Grid.Column="0"
+                               Text="{m:L Home_RecentInstances}" 
+                               FontSize="18" 
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimary}"
+                               VerticalAlignment="Center"/>
+                    
+                    <Button Grid.Column="1"
+                            Theme="{StaticResource ButtonOutline}"
+                            Padding="14,8"
+                            CornerRadius="10">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="{m:L Home_ViewAll}" FontSize="13"/>
+                            <ic:SymbolIcon Symbol="ChevronRight" FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+                
+                <!-- 空状态 -->
+                <Border Background="{DynamicResource BgCard}"
+                        CornerRadius="16"
+                        Padding="48,56"
+                        BorderBrush="{DynamicResource BorderDefault}"
+                        BorderThickness="1"
+                        IsVisible="{Binding RecentInstances.Count, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=0}">
+                    <StackPanel Spacing="16" HorizontalAlignment="Center">
+                        <Border Width="80" Height="80" CornerRadius="20" Background="{DynamicResource BgSecondary}">
+                            <ic:SymbolIcon Symbol="Games" FontSize="40" Foreground="{DynamicResource TextMuted}"/>
+                        </Border>
+                        <TextBlock Text="{m:L Home_NoRecentInstances}" 
+                                   FontWeight="SemiBold"
+                                   FontSize="15"
+                                   Foreground="{DynamicResource TextSecondary}"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="{m:L Home_StartPlaying}" 
+                                   FontSize="13"
+                                   Foreground="{DynamicResource TextMuted}"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+                
+                <!-- 最近实例列表 -->
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" 
+                              VerticalScrollBarVisibility="Disabled"
+                              IsVisible="{Binding RecentInstances.Count, Converter={x:Static ObjectConverters.NotEqual}, ConverterParameter=0}">
+                    <StackPanel Orientation="Horizontal" Spacing="16">
+                        <Border Background="{DynamicResource BgCard}"
+                                CornerRadius="16"
+                                Padding="20"
+                                Width="200"
+                                BorderBrush="{DynamicResource BorderDefault}"
+                                BorderThickness="1"
+                                BoxShadow="{DynamicResource ShadowCard}">
+                            <StackPanel Spacing="14">
+                                <Border Width="56" Height="56" CornerRadius="12" Background="{DynamicResource AccentLowBrush}">
+                                    <ic:SymbolIcon Symbol="Box" FontSize="28" Foreground="{DynamicResource AccentBrush}"/>
+                                </Border>
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="生存世界" FontWeight="SemiBold" FontSize="15" Foreground="{DynamicResource TextPrimary}"/>
+                                    <TextBlock Text="1.20.4" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                                </StackPanel>
+                                <Button Classes="quick-launch"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Center"
+                                        Padding="16,10"
+                                        CornerRadius="10">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <ic:SymbolIcon Symbol="Play" FontSize="16"/>
+                                        <TextBlock Text="{m:L Button_Launch}" FontSize="13"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Border>
+                        
+                        <Border Background="{DynamicResource BgCard}"
+                                CornerRadius="16"
+                                Padding="20"
+                                Width="200"
+                                BorderBrush="{DynamicResource BorderDefault}"
+                                BorderThickness="1"
+                                BoxShadow="{DynamicResource ShadowCard}">
+                            <StackPanel Spacing="14">
+                                <Border Width="56" Height="56" CornerRadius="12" Background="{DynamicResource InfoLightBrush}">
+                                    <ic:SymbolIcon Symbol="Beaker" FontSize="28" Foreground="{DynamicResource InfoBrush}"/>
+                                </Border>
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="模组测试" FontWeight="SemiBold" FontSize="15" Foreground="{DynamicResource TextPrimary}"/>
+                                    <TextBlock Text="1.19.2 Fabric" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                                </StackPanel>
+                                <Button Classes="quick-launch"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Center"
+                                        Padding="16,10"
+                                        CornerRadius="10">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <ic:SymbolIcon Symbol="Play" FontSize="16"/>
+                                        <TextBlock Text="{m:L Button_Launch}" FontSize="13"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </StackPanel>
+
+            <!-- 快捷操作 -->
+            <StackPanel Spacing="16">
+                <TextBlock Text="{m:L Home_QuickActions}" 
+                           FontSize="18" 
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextPrimary}"/>
+                
+                <Grid ColumnDefinitions="*,*,*">
+                    <Button Grid.Column="0"
+                            Classes="quick-action"
+                            Command="{Binding NewInstanceCommand}"
+                            Margin="0,0,12,0">
+                        <StackPanel Spacing="14">
+                            <Border Width="48" Height="48" CornerRadius="12" Background="{DynamicResource AccentLowBrush}">
+                                <ic:SymbolIcon Symbol="Add" FontSize="24" Foreground="{DynamicResource AccentBrush}"/>
+                            </Border>
+                            <TextBlock Text="{m:L Home_NewInstance}" FontWeight="SemiBold" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
+                        </StackPanel>
+                    </Button>
+                    
+                    <Button Grid.Column="1"
+                            Classes="quick-action"
+                            Command="{Binding DownloadModsCommand}"
+                            Margin="12,0">
+                        <StackPanel Spacing="14">
+                            <Border Width="48" Height="48" CornerRadius="12" Background="{DynamicResource InfoLightBrush}">
+                                <ic:SymbolIcon Symbol="ArrowDownload" FontSize="24" Foreground="{DynamicResource InfoBrush}"/>
+                            </Border>
+                            <TextBlock Text="{m:L Home_DownloadMods}" FontWeight="SemiBold" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
+                        </StackPanel>
+                    </Button>
+                    
+                    <Button Grid.Column="2"
+                            Classes="quick-action"
+                            Command="{Binding OpenSettingsCommand}"
+                            Margin="12,0,0,0">
+                        <StackPanel Spacing="14">
+                            <Border Width="48" Height="48" CornerRadius="12" Background="{DynamicResource WarningLightBrush}">
+                                <ic:SymbolIcon Symbol="Settings" FontSize="24" Foreground="{DynamicResource WarningBrush}"/>
+                            </Border>
+                            <TextBlock Text="{m:L Nav_Settings}" FontWeight="SemiBold" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
 </UserControl>

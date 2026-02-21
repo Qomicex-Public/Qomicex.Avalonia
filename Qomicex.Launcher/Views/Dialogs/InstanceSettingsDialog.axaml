@@ -3,11 +3,11 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
              xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
              mc:Ignorable="d" d:DesignWidth="550" d:DesignHeight="500"
              x:DataType="vm:InstanceSettingsDialogViewModel"
              x:Class="Qomicex.Launcher.Views.Dialogs.InstanceSettingsDialog">
-    <!-- 只有设置内容，标题和按钮由 DefaultDialogControl 提供 -->
     <ScrollViewer>
         <StackPanel Spacing="20">
             <!-- 基本信息 -->
@@ -15,12 +15,12 @@
                     CornerRadius="8" 
                     Padding="16">
                 <StackPanel Spacing="12">
-                    <TextBlock Text="基本信息" 
+                    <TextBlock Text="{m:L InstanceSettings_BasicInfo}" 
                                FontWeight="SemiBold" 
                                FontSize="14"/>
                     
                     <StackPanel Spacing="6">
-                        <TextBlock Text="实例名称" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                        <TextBlock Text="{m:L InstanceSettings_InstanceName}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
                         <TextBox Text="{Binding InstanceName}"
                                  Background="{DynamicResource BgTertiary}"/>
                     </StackPanel>
@@ -32,12 +32,12 @@
                     CornerRadius="8" 
                     Padding="16">
                 <StackPanel Spacing="12">
-                    <TextBlock Text="Java 设置" 
+                    <TextBlock Text="{m:L InstanceSettings_JavaSettings}" 
                                FontWeight="SemiBold" 
                                FontSize="14"/>
                     
                     <StackPanel Spacing="6">
-                        <TextBlock Text="最大内存 (MB)" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                        <TextBlock Text="{m:L InstanceSettings_MaxMemory}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
                         <TextBox Text="{Binding MaxMemory}"
                                  Background="{DynamicResource BgTertiary}"
                                  HorizontalAlignment="Left"
@@ -45,11 +45,11 @@
                     </StackPanel>
 
                     <StackPanel Spacing="6">
-                        <TextBlock Text="Java 路径（可选）" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                        <TextBlock Text="{m:L InstanceSettings_JavaPath}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
                         <Grid ColumnDefinitions="*,Auto">
                             <TextBox Grid.Column="0" 
                                      Text="{Binding JavaPath}"
-                                     Watermark="使用自动检测的 Java"
+                                     Watermark="{m:L InstanceSettings_UseAutoJava}"
                                      Background="{DynamicResource BgTertiary}"/>
                             <Button Grid.Column="1" 
                                     Theme="{StaticResource ButtonOutline}"
@@ -61,9 +61,9 @@
                     </StackPanel>
 
                     <StackPanel Spacing="6">
-                        <TextBlock Text="JVM 参数（可选）" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                        <TextBlock Text="{m:L InstanceSettings_JVMArgs}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
                         <TextBox Text="{Binding JvmArguments}"
-                                 Watermark="例如：-XX:+UseG1GC"
+                                 Watermark="{m:L InstanceSettings_JVMArgsHint}"
                                  Background="{DynamicResource BgTertiary}"/>
                     </StackPanel>
                 </StackPanel>
@@ -74,11 +74,11 @@
                     CornerRadius="8" 
                     Padding="16">
                 <StackPanel Spacing="12">
-                    <TextBlock Text="窗口设置" 
+                    <TextBlock Text="{m:L InstanceSettings_WindowSettings}" 
                                FontWeight="SemiBold" 
                                FontSize="14"/>
                     
-                    <CheckBox Content="全屏模式"
+                    <CheckBox Content="{m:L InstanceSettings_FullScreen}"
                               IsChecked="{Binding FullScreen}"/>
 
                     <Grid ColumnDefinitions="*,*" 
@@ -86,13 +86,13 @@
                           IsEnabled="{Binding FullScreen, Converter={x:Static BoolConverters.Not}}"
                           Opacity="{Binding FullScreen, Converter={x:Static BoolConverters.Not}}">
                         <StackPanel Grid.Column="0" Spacing="6" Margin="0,0,8,0">
-                            <TextBlock Text="窗口宽度" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                            <TextBlock Text="{m:L InstanceSettings_WindowWidth}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
                             <TextBox Text="{Binding WindowWidth}"
                                      Background="{DynamicResource BgTertiary}"/>
                         </StackPanel>
                         
                         <StackPanel Grid.Column="1" Spacing="6" Margin="8,0,0,0">
-                            <TextBlock Text="窗口高度" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                            <TextBlock Text="{m:L InstanceSettings_WindowHeight}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
                             <TextBox Text="{Binding WindowHeight}"
                                      Background="{DynamicResource BgTertiary}"/>
                         </StackPanel>
@@ -105,11 +105,11 @@
                     CornerRadius="8" 
                     Padding="16">
                 <StackPanel Spacing="12">
-                    <TextBlock Text="优化设置" 
+                    <TextBlock Text="{m:L InstanceSettings_Optimization}" 
                                FontWeight="SemiBold" 
                                FontSize="14"/>
                     
-                    <CheckBox Content="启用启动优化"
+                    <CheckBox Content="{m:L InstanceSettings_EnableOptimization}"
                               IsChecked="{Binding EnableOptimization}"/>
                 </StackPanel>
             </Border>
