@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Newtonsoft.Json.Linq;
 using Qomicex.Core.Modules.Helpers;
+using Qomicex.Core.Modules.Helpers.LogAnalysis.Models;
 using Qomicex.Launcher.Helpers;
 using Qomicex.Launcher.Models;
 using Qomicex.Launcher.Models.Config;
@@ -28,7 +29,7 @@ namespace Qomicex.Launcher.ViewModels
         private readonly IFileSelectionService _fileSelectionService;
         private readonly GeneralHelper _helper;
         private Dictionary<string, InstanceMetadata> _instanceMetadataCache = new();
-        private Core.Modules.Launcher.Launcher? _currentLauncher;
+        private LaunchHelper? _currentLauncher;
 
         // 配置键常量
         private const string LAUNCHER_CONFIG_KEY = "LauncherConfig";
@@ -485,7 +486,7 @@ namespace Qomicex.Launcher.ViewModels
                     };
 
                     // 创建 Launcher 实例并设置事件
-                    _currentLauncher = new Core.Modules.Launcher.Launcher();
+                    _currentLauncher = new LaunchHelper();
                     
                     // 订阅事件以监控游戏状态
                     _currentLauncher.OnOutput += (output) =>
@@ -502,31 +503,45 @@ namespace Qomicex.Launcher.ViewModels
                     {
                         Avalonia.Threading.Dispatcher.UIThread.InvokeAsync(() =>
                         {
-                            IsGameRunning = false;
-                            RunningInstanceName = string.Empty;
-                            
-                            if (exitCode == 0)
+                            // 确保状态总是被重置，即使在异常情况下
+                            try
                             {
-                                StatusMessage = $"{instance.Name} 已正常退出";
+                                IsGameRunning = false;
+                                RunningInstanceName = string.Empty;
+
+                                if (exitCode == 0)
+                                {
+                                    StatusMessage = $"{instance.Name} 已正常退出";
+                                }
+                                else
+                                {
+                                    StatusMessage = $"{instance.Name} 异常退出 (代码: {exitCode})";
+                                }
                             }
-                            else
+                            catch (Exception ex)
                             {
-                                StatusMessage = $"{instance.Name} 异常退出 (代码: {exitCode})";
+                                Debug.WriteLine($"OnExited 处理程序出错: {ex}");
+                                // 确保即使出错也重置状态
+                                IsGameRunning = false;
+                                RunningInstanceName = string.Empty;
                             }
                         });
                     };
                     
-                    _currentLauncher.OnCrashDetected += (crashInfo) =>
+                    _currentLauncher.OnCrashAnalyzed += async (analysisResult) =>
                     {
-                        Avalonia.Threading.Dispatcher.UIThread.InvokeAsync(() =>
+                        await Avalonia.Threading.Dispatcher.UIThread.InvokeAsync(async () =>
                         {
-                            StatusMessage = $"{instance.Name} 检测到崩溃";
-                            // TODO: 显示崩溃分析对话框
+                            StatusMessage = $"{instance.Name} 崩溃分析完成";
+
+                            // 显示崩溃分析对话框
+                            var dialogVm = new CrashAnalysisDialogViewModel(analysisResult);
+                            await ShowCrashAnalysisDialogAsync(dialogVm);
                         });
                     };
 
                     // 启动游戏
-                    bool success = _currentLauncher.Launch(param);
+                    bool success = _currentLauncher.Launch(param, "Qomicex");
                     
                     if (success)
                     {
@@ -1131,7 +1146,7 @@ namespace Qomicex.Launcher.ViewModels
                 var config = LoadLauncherConfig();
                 config.GameDirectories.Remove(directory);
                 SaveLauncherConfig(config);
-                
+
                 GameDirectories.Remove(directory);
 
                 // 如果移除的是当前选中的目录，切换到第一个
@@ -1141,6 +1156,32 @@ namespace Qomicex.Launcher.ViewModels
                 }
 
                 StatusMessage = $"已移除目录: {directory.Name}";
+            }
+        }
+
+        /// <summary>
+        /// 显示崩溃分析对话框
+        /// </summary>
+        private async Task ShowCrashAnalysisDialogAsync(CrashAnalysisDialogViewModel viewModel)
+        {
+            try
+            {
+                await OverlayDialog.ShowModal<Views.Dialogs.CrashAnalysisDialog, CrashAnalysisDialogViewModel>(
+                    vm: viewModel,
+                    options: new OverlayDialogOptions
+                    {
+                        Title = "游戏崩溃分析",
+                        Buttons = DialogButton.OK,
+                        HorizontalAnchor = HorizontalPosition.Center,
+                        VerticalAnchor = VerticalPosition.Center,
+                        CanLightDismiss = false,  // 禁用点击背景关闭
+                        CanDragMove = true
+                    });
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"显示崩溃分析对话框失败: {ex}");
+                StatusMessage = "无法显示崩溃分析对话框";
             }
         }
     }
