@@ -47,7 +47,13 @@ namespace Qomicex.Launcher.Models
         private string _refreshToken = string.Empty;
 
         [ObservableProperty]
+        private string _token = string.Empty;
+
+        [ObservableProperty]
         private DateTime? _tokenExpiresAt;
+
+        [ObservableProperty]
+        private string _loginMethod = "Legacy";
 
         [ObservableProperty]
         private string? _authServerUrl;
@@ -88,6 +94,7 @@ namespace Qomicex.Launcher.Models
                 Uuid = uuid,
                 AccountType = AccountType.Offline,
                 Status = AccountStatus.Unverified,
+                LoginMethod = "Legacy",
                 CreatedAt = DateTime.Now,
                 Characters = { new CharacterProfile { Name = username, Uuid = uuid } }
             };

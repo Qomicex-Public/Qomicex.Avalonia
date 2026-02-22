@@ -29,6 +29,7 @@ namespace Qomicex.Launcher.ViewModels
         private readonly IToastService? _toast;
         private readonly RunningInstanceManager _runningInstanceManager;
         private readonly GeneralHelper _helper;
+        private readonly AccountService _accountService;
         private Dictionary<string, InstanceMetadata> _instanceMetadataCache = new();
         private LaunchHelper? _currentLauncher;
 
@@ -83,12 +84,14 @@ namespace Qomicex.Launcher.ViewModels
             IConfigurationService configurationService,
             IFileSelectionService fileSelectionService,
             IToastService toast,
-            RunningInstanceManager runningInstanceManager)
+            RunningInstanceManager runningInstanceManager,
+            AccountService accountService)
         {
             _configurationService = configurationService;
             _fileSelectionService = fileSelectionService;
             _toast = toast;
             _runningInstanceManager = runningInstanceManager;
+            _accountService = accountService;
             _helper = new GeneralHelper();
 
             // 订阅运行实例事件
@@ -170,6 +173,7 @@ namespace Qomicex.Launcher.ViewModels
         /// </summary>
         private LauncherConfig LoadLauncherConfig()
         {
+            var defaultAccount = _accountService.SelectedAccount;
             return _configurationService.Load<LauncherConfig>(LAUNCHER_CONFIG_KEY) ?? new LauncherConfig();
         }
 
@@ -559,7 +563,8 @@ namespace Qomicex.Launcher.ViewModels
                         Width = gameSettings.Width,
                         Height = gameSettings.Height,
                         FullScreen = gameSettings.FullScreen,
-                        Account = gameSettings.Account
+                        Account = gameSettings.Account,
+                        DevideVersion = gameSettings.EnableVersionIsolation
                     };
 
                     _currentLauncher = new LaunchHelper();
@@ -766,33 +771,40 @@ namespace Qomicex.Launcher.ViewModels
             // 根据 Minecraft 版本选择合适的 Java
             JavaHelper.JavaInfoExtended? selected;
 
-            if (mcMajorVersion >= 18)
-            {
-                // 1.18+ 需要 Java 17+
-                selected = javaList
-                    .Where(j => j.VersionID >= 17)
+            selected = javaList
+                    .Where(j => j.VersionID == mcMajorVersion)
                     .OrderByDescending(j => j.VersionID)
-                    .FirstOrDefault();
-            }
-            else if (mcMajorVersion >= 17)
+                    .FirstOrDefault()??null;
+            if (selected == null)
             {
-                // 1.17 需要 Java 16+
-                selected = javaList
-                    .Where(j => j.VersionID >= 16)
-                    .OrderByDescending(j => j.VersionID)
-                    .FirstOrDefault();
-            }
-            else
-            {
-                // 旧版本使用 Java 8
-                selected = javaList
-                    .Where(j => j.VersionID >= 8 && j.VersionID <= 11)
-                    .OrderByDescending(j => j.VersionID)
-                    .FirstOrDefault();
-            }
+                if (mcMajorVersion >= 18)
+                {
+                    // 1.18+ 需要 Java 17+
+                    selected = javaList
+                        .Where(j => j.VersionID >= 17)
+                        .OrderByDescending(j => j.VersionID)
+                        .FirstOrDefault();
+                }
+                else if (mcMajorVersion >= 17)
+                {
+                    // 1.17 需要 Java 16+
+                    selected = javaList
+                        .Where(j => j.VersionID >= 16)
+                        .OrderByDescending(j => j.VersionID)
+                        .FirstOrDefault();
+                }
+                else
+                {
+                    // 旧版本使用 Java 8
+                    selected = javaList
+                        .Where(j => j.VersionID >= 8 && j.VersionID <= 11)
+                        .OrderByDescending(j => j.VersionID)
+                        .FirstOrDefault();
+                }
 
-            // 如果没有找到合适的，返回第一个
-            selected ??= javaList[0];
+                // 如果没有找到合适的，返回第一个
+                selected ??= javaList[0];
+            }
 
             return new DataDetails.Java
             {
@@ -833,7 +845,36 @@ namespace Qomicex.Launcher.ViewModels
             var config = LoadLauncherConfig();
             var gameDefaults = config.GameDefaults ?? new GameDefaults();
 
-            // 使用全局设置
+            // 创建账号对象
+            var account = new DataDetails.Account();
+
+            // 从账号管理获取默认账号
+            var defaultAccount = _accountService.SelectedAccount;
+
+            if (defaultAccount != null)
+            {
+                account.Name = defaultAccount.Username;
+                account.Uuid = defaultAccount.Uuid;
+                account.Token = defaultAccount.Token;
+                account.AccessToken = defaultAccount.AccessToken;
+                account.RefreshToken = defaultAccount.RefreshToken;
+
+                // 根据 AccountType 设置 LoginMethod
+                account.LoginMethod = defaultAccount.AccountType switch
+                {
+                    AccountType.Offline => "Legacy",
+                    AccountType.Microsoft => "Microsoft",
+                    AccountType.External => "Yggdrasil",
+                    _ => "Legacy"
+                };
+            }
+            else
+            {
+                // 没有选中的账号时使用默认值
+                account.Name = "Player";
+                account.LoginMethod = "Legacy";
+            }
+
             var settings = new GameSettings
             {
                 Width = gameDefaults.WindowWidth.ToString(),
@@ -842,11 +883,7 @@ namespace Qomicex.Launcher.ViewModels
                 FullScreen = gameDefaults.FullScreen,
                 AdditionalArgs = string.Empty,
                 EnableVersionIsolation = gameDefaults.VersionIsolation,
-                Account = new DataDetails.Account
-                {
-                    Name = "Player",
-                    LoginMethod = "Legacy"
-                }
+                Account = account
             };
 
             return settings;

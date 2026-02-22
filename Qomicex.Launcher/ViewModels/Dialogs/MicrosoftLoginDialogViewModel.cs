@@ -1,5 +1,7 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using Avalonia;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Newtonsoft.Json.Linq;
 using Qomicex.Core;
 using Qomicex.Core.Modules.Helpers.Account;
 using Qomicex.Launcher.Interfaces;
@@ -11,8 +13,8 @@ using System.Diagnostics;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using Newtonsoft.Json.Linq;
 using Ursa.Controls;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace Qomicex.Launcher.ViewModels.Dialogs
 {
@@ -84,6 +86,7 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
                 StatusMessage = LanguageManager.Instance["Dialog_EnterCodePrompt"];
 
                 OpenUrlCommand.Execute(VerificationUrl);
+                _ = CopyUserCodeAsync();
 
                 _cancellationTokenSource = new CancellationTokenSource();
                 _ = CountdownAsync(_cancellationTokenSource.Token);
@@ -365,8 +368,10 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
                 Uuid = account.Uuid,
                 AccountType = AccountType.Microsoft,
                 Status = AccountStatus.Verified,
-                AccessToken = account.Token,
+                AccessToken = account.AccessToken,
                 RefreshToken = account.RefreshToken,
+                Token = account.Token,
+                LoginMethod = account.LoginMethod ?? "Microsoft",
                 CreatedAt = DateTime.Now,
                 LastUsedAt = DateTime.Now
             };

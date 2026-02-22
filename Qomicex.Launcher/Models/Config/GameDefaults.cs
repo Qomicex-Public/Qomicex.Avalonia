@@ -1,3 +1,5 @@
+using static Qomicex.Core.DataModules;
+
 namespace Qomicex.Launcher.Models.Config
 {
     /// <summary>
@@ -34,5 +36,10 @@ namespace Qomicex.Launcher.Models.Config
         /// 是否启用版本隔离
         /// </summary>
         public bool VersionIsolation { get; set; } = true;
+
+        /// <summary>
+        /// 默认账号
+        /// </summary>
+        public DataDetails.Account Account { get; set; } = new DataDetails.Account();
     }
 }

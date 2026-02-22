@@ -20,6 +20,7 @@ namespace Qomicex.Launcher.Models.Config
         public int Status { get; set; }
         public string AccessToken { get; set; } = string.Empty;
         public string RefreshToken { get; set; } = string.Empty;
+        public string Token { get; set; } = string.Empty;
         public DateTime? TokenExpiresAt { get; set; }
         public string? AuthServerUrl { get; set; }
         public string? AuthServerName { get; set; }
@@ -28,6 +29,7 @@ namespace Qomicex.Launcher.Models.Config
         public DateTime CreatedAt { get; set; }
         public DateTime? LastUsedAt { get; set; }
         public string? Notes { get; set; }
+        public string? LoginMethod { get; set; }
 
         public static AccountData FromModel(AccountModel model)
         {
@@ -40,6 +42,7 @@ namespace Qomicex.Launcher.Models.Config
                 Status = (int)model.Status,
                 AccessToken = model.AccessToken,
                 RefreshToken = model.RefreshToken,
+                Token = model.Token,
                 TokenExpiresAt = model.TokenExpiresAt,
                 AuthServerUrl = model.AuthServerUrl,
                 AuthServerName = model.AuthServerName,
@@ -47,7 +50,8 @@ namespace Qomicex.Launcher.Models.Config
                 IsSelected = model.IsSelected,
                 CreatedAt = model.CreatedAt,
                 LastUsedAt = model.LastUsedAt,
-                Notes = model.Notes
+                Notes = model.Notes,
+                LoginMethod = model.LoginMethod
             };
         }
 
@@ -62,6 +66,7 @@ namespace Qomicex.Launcher.Models.Config
                 Status = (AccountStatus)Status,
                 AccessToken = AccessToken,
                 RefreshToken = RefreshToken,
+                Token = Token,
                 TokenExpiresAt = TokenExpiresAt,
                 AuthServerUrl = AuthServerUrl,
                 AuthServerName = AuthServerName,
@@ -69,7 +74,8 @@ namespace Qomicex.Launcher.Models.Config
                 IsSelected = IsSelected,
                 CreatedAt = CreatedAt,
                 LastUsedAt = LastUsedAt,
-                Notes = Notes
+                Notes = Notes,
+                LoginMethod = LoginMethod ?? "Legacy"
             };
         }
     }
