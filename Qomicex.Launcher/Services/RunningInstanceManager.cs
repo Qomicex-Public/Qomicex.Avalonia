@@ -178,6 +178,17 @@ public partial class RunningInstanceManager : ObservableObject
     }
 
     /// <summary>
+    /// 设置 LaunchHelper 实例
+    /// </summary>
+    public void SetLaunchHelper(string sessionId, Helpers.LaunchHelper launchHelper)
+    {
+        if (_runningInstances.TryGetValue(sessionId, out var info))
+        {
+            info.LaunchHelper = launchHelper;
+        }
+    }
+
+    /// <summary>
     /// 记录日志输出
     /// </summary>
     public void LogOutput(string sessionId, string output)
@@ -255,8 +266,15 @@ public partial class RunningInstanceManager : ObservableObject
                 {
                     await Task.Run(() =>
                     {
-                        info.Process.Kill();
-                        info.Process.WaitForExit(5000); // 等待最多5秒
+                        if (info.LaunchHelper != null)
+                        {
+                            info.LaunchHelper.KillGame();
+                        }
+                        else
+                        {
+                            info.Process.Kill();
+                        }
+                        info.Process.WaitForExit(5000);
                     });
                     return true;
                 }

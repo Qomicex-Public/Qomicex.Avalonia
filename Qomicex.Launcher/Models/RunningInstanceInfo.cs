@@ -85,6 +85,11 @@ public partial class RunningInstanceInfo : ObservableObject
     public Core.Modules.Launcher.Launcher.LauncherParam? LaunchParam { get; set; }
 
     /// <summary>
+    /// LaunchHelper 实例，用于控制游戏进程
+    /// </summary>
+    public Helpers.LaunchHelper? LaunchHelper { get; set; }
+
+    /// <summary>
     /// 最后日志输出
     /// </summary>
     [ObservableProperty]

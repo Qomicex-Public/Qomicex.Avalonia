@@ -1,7 +1,8 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Notifications;
 using Avalonia.Platform.Storage;
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Qomicex.Core.Modules.Helpers.LogAnalysis.Models;
@@ -177,12 +178,6 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
         };
 
         [RelayCommand]
-        private void Close()
-        {
-            DialogResult = Ursa.Controls.DialogResult.OK;
-        }
-
-        [RelayCommand]
         private void ToggleRawLog()
         {
             ShowRawLog = !ShowRawLog;
@@ -198,7 +193,6 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
                 IsExporting = true;
                 ExportStatus = "准备导出...";
 
-                // 获取顶级窗口以访问 StorageProvider
                 var topLevel = GetTopLevel();
                 if (topLevel == null)
                 {
@@ -233,12 +227,12 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
                 }
 
                 ExportStatus = "收集文件中...";
-                var zipPath = result.Path.LocalPath;
+                var zipPath = result.TryGetLocalPath() ?? result.Path.ToString();
                 await CreateReportZipAsync(zipPath);
 
                 ExportStatus = "导出完成!";
 
-                // 显示成功提示 - 使用 Avalonia 内置通知
+                // 显示成功提示
                 try
                 {
                     var window = GetTopLevel() as Window;
@@ -313,7 +307,7 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
         }
 
         /// <summary>
-        /// 创建报告 ZIP 文件
+        /// 创建报告 ZIP 文件 (已优化：后台执行防卡死，增加文件占用容错)
         /// </summary>
         private async Task CreateReportZipAsync(string zipPath)
         {
@@ -324,101 +318,102 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
             {
                 var gameDir = GameDirectory ?? "";
 
-                // 1. 复制启动器日志
-                ExportStatus = "收集启动器日志...";
-                var launcherLogDir = Path.Combine(gameDir, "logs");
-                if (Directory.Exists(launcherLogDir))
+                // 将耗时的 I/O 操作推入后台线程，防止卡死 UI
+                await Task.Run(async () =>
                 {
-                    var launcherLogs = Directory.GetFiles(launcherLogDir, "launcher-*.log");
-                    foreach (var log in launcherLogs.OrderByDescending(f => File.GetLastWriteTime(f)).Take(5))
+                    // 辅助方法：安全的复制文件
+                    void SafeCopy(string source, string dest)
                     {
-                        var destPath = Path.Combine(tempDir, "launcher-logs", Path.GetFileName(log));
-                        Directory.CreateDirectory(Path.GetDirectoryName(destPath)!);
-                        File.Copy(log, destPath, true);
-                    }
-                }
-
-                // 2. 复制游戏日志
-                ExportStatus = "收集游戏日志...";
-                var gameLogDir = Path.Combine(gameDir, "logs");
-                if (Directory.Exists(gameLogDir))
-                {
-                    // latest.log
-                    var latestLog = Path.Combine(gameLogDir, "latest.log");
-                    if (File.Exists(latestLog))
-                    {
-                        File.Copy(latestLog, Path.Combine(tempDir, "latest.log"), true);
-                    }
-
-                    // debug.log
-                    var debugLog = Path.Combine(gameLogDir, "debug.log");
-                    if (File.Exists(debugLog))
-                    {
-                        File.Copy(debugLog, Path.Combine(tempDir, "debug.log"), true);
-                    }
-                }
-
-                // 3. 复制崩溃报告
-                ExportStatus = "收集崩溃报告...";
-                var crashReportDir = Path.Combine(gameDir, "crash-reports");
-                if (Directory.Exists(crashReportDir))
-                {
-                    var crashReports = Directory.GetFiles(crashReportDir, "*.txt")
-                        .OrderByDescending(f => File.GetLastWriteTime(f))
-                        .Take(10);
-
-                    foreach (var report in crashReports)
-                    {
-                        var destPath = Path.Combine(tempDir, "crash-reports", Path.GetFileName(report));
-                        Directory.CreateDirectory(Path.GetDirectoryName(destPath)!);
-                        File.Copy(report, destPath, true);
-                    }
-                }
-
-                // 4. 复制版本 JSON
-                ExportStatus = "收集版本信息...";
-                if (!string.IsNullOrEmpty(VersionId))
-                {
-                    var versionDir = Path.Combine(gameDir, "versions", VersionId);
-                    if (Directory.Exists(versionDir))
-                    {
-                        var jsonFile = Path.Combine(versionDir, $"{VersionId}.json");
-                        if (File.Exists(jsonFile))
+                        try
                         {
-                            var destDir = Path.Combine(tempDir, "versions", VersionId);
-                            Directory.CreateDirectory(destDir);
-                            File.Copy(jsonFile, Path.Combine(destDir, $"{VersionId}.json"), true);
+                            if (File.Exists(source))
+                            {
+                                Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
+                                File.Copy(source, dest, true);
+                            }
+                        }
+                        catch { /* 忽略单个文件被占用或无权限的错误 */ }
+                    }
+
+                    // 辅助方法：安全更新 UI 状态
+                    void UpdateStatus(string status)
+                    {
+                        Dispatcher.UIThread.Post(() => ExportStatus = status);
+                    }
+
+                    // 1. 复制启动器日志
+                    UpdateStatus("收集启动器日志...");
+                    var launcherLogDir = Path.Combine(gameDir, "logs");
+                    if (Directory.Exists(launcherLogDir))
+                    {
+                        var launcherLogs = Directory.GetFiles(launcherLogDir, "launcher-*.log");
+                        foreach (var log in launcherLogs.OrderByDescending(f => File.GetLastWriteTime(f)).Take(5))
+                        {
+                            SafeCopy(log, Path.Combine(tempDir, "launcher-logs", Path.GetFileName(log)));
                         }
                     }
-                }
 
-                // 5. 保存启动参数
-                ExportStatus = "保存启动参数...";
-                if (!string.IsNullOrEmpty(LaunchArguments))
-                {
-                    await File.WriteAllTextAsync(Path.Combine(tempDir, "launch-args.txt"), LaunchArguments);
-                }
+                    // 2. 复制游戏日志
+                    UpdateStatus("收集游戏日志...");
+                    var gameLogDir = Path.Combine(gameDir, "logs");
+                    if (Directory.Exists(gameLogDir))
+                    {
+                        SafeCopy(Path.Combine(gameLogDir, "latest.log"), Path.Combine(tempDir, "latest.log"));
+                        SafeCopy(Path.Combine(gameLogDir, "debug.log"), Path.Combine(tempDir, "debug.log"));
+                    }
 
-                // 6. 创建元数据文件
-                var metadata = new StringBuilder();
-                metadata.AppendLine("崩溃报告元数据");
-                metadata.AppendLine("================");
-                metadata.AppendLine($"导出时间: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
-                metadata.AppendLine($"游戏目录: {gameDir}");
-                metadata.AppendLine($"版本 ID: {VersionId ?? "未知"}");
-                metadata.AppendLine($"系统: {Environment.OSVersion}");
-                metadata.AppendLine($"机器名: {Environment.MachineName}");
-                metadata.AppendLine($"用户名: {Environment.UserName}");
-                await File.WriteAllTextAsync(Path.Combine(tempDir, "metadata.txt"), metadata.ToString());
+                    // 3. 复制崩溃报告
+                    UpdateStatus("收集崩溃报告...");
+                    var crashReportDir = Path.Combine(gameDir, "crash-reports");
+                    if (Directory.Exists(crashReportDir))
+                    {
+                        var crashReports = Directory.GetFiles(crashReportDir, "*.txt")
+                            .OrderByDescending(f => File.GetLastWriteTime(f))
+                            .Take(10);
 
-                // 7. 创建 ZIP 文件
-                ExportStatus = "创建 ZIP 文件...";
-                if (File.Exists(zipPath))
-                {
-                    File.Delete(zipPath);
-                }
+                        foreach (var report in crashReports)
+                        {
+                            SafeCopy(report, Path.Combine(tempDir, "crash-reports", Path.GetFileName(report)));
+                        }
+                    }
 
-                ZipFile.CreateFromDirectory(tempDir, zipPath, CompressionLevel.Optimal, false);
+                    // 4. 复制版本 JSON
+                    UpdateStatus("收集版本信息...");
+                    if (!string.IsNullOrEmpty(VersionId))
+                    {
+                        var versionDir = Path.Combine(gameDir, "versions", VersionId);
+                        var jsonFile = Path.Combine(versionDir, $"{VersionId}.json");
+                        SafeCopy(jsonFile, Path.Combine(tempDir, "versions", VersionId, $"{VersionId}.json"));
+                    }
+
+                    // 5. 保存启动参数
+                    UpdateStatus("保存启动参数...");
+                    if (!string.IsNullOrEmpty(LaunchArguments))
+                    {
+                        try { await File.WriteAllTextAsync(Path.Combine(tempDir, "launch-args.txt"), LaunchArguments); } catch { }
+                    }
+
+                    // 6. 创建元数据文件
+                    var metadata = new StringBuilder();
+                    metadata.AppendLine("崩溃报告元数据");
+                    metadata.AppendLine("================");
+                    metadata.AppendLine($"导出时间: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
+                    metadata.AppendLine($"游戏目录: {gameDir}");
+                    metadata.AppendLine($"版本 ID: {VersionId ?? "未知"}");
+                    metadata.AppendLine($"系统: {Environment.OSVersion}");
+                    metadata.AppendLine($"机器名: {Environment.MachineName}");
+                    metadata.AppendLine($"用户名: {Environment.UserName}");
+                    try { await File.WriteAllTextAsync(Path.Combine(tempDir, "metadata.txt"), metadata.ToString()); } catch { }
+
+                    // 7. 创建 ZIP 文件
+                    UpdateStatus("创建 ZIP 文件...");
+                    if (File.Exists(zipPath))
+                    {
+                        try { File.Delete(zipPath); } catch { }
+                    }
+
+                    ZipFile.CreateFromDirectory(tempDir, zipPath, CompressionLevel.Optimal, false);
+                });
             }
             finally
             {
@@ -430,10 +425,7 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
                         Directory.Delete(tempDir, true);
                     }
                 }
-                catch
-                {
-                    // 忽略清理错误
-                }
+                catch { /* 忽略清理错误 */ }
             }
         }
     }

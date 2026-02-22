@@ -268,7 +268,6 @@ namespace Qomicex.Launcher.Helpers
             {
                 Log("[CRASH-OUT] " + line, LogLevels.INFO);
                 _consoleCrashDetected = true;
-                OnCrashDetected?.Invoke("检测到可能的崩溃日志输出");
             }
         }
 

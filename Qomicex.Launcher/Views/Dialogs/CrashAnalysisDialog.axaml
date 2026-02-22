@@ -1,4 +1,4 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -202,9 +202,6 @@
         <Button Content="查看原始日志"
                Command="{Binding ToggleRawLogCommand}" />
 
-        <Button Content="关闭"
-               Command="{Binding CloseCommand}"
-               IsDefault="True" />
       </StackPanel>
     </StackPanel>
   </ScrollViewer>

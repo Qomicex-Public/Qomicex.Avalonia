@@ -1,10 +1,10 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using Avalonia.Threading;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Qomicex.Launcher.Models;
 using Qomicex.Launcher.Services;
 using System;
 using System.Collections.ObjectModel;
-using System.Linq;
 using System.Threading.Tasks;
 
 namespace Qomicex.Launcher.ViewModels.Dialogs;
@@ -12,7 +12,7 @@ namespace Qomicex.Launcher.ViewModels.Dialogs;
 /// <summary>
 /// 运行中实例管理对话框ViewModel
 /// </summary>
-public partial class RunningInstancesDialogViewModel : DialogBaseViewModel
+public partial class RunningInstancesDialogViewModel : DialogBaseViewModel, IDisposable
 {
     private readonly RunningInstanceManager _runningInstanceManager;
 
@@ -50,13 +50,22 @@ public partial class RunningInstancesDialogViewModel : DialogBaseViewModel
     }
 
     /// <summary>
+    /// 释放资源，注销事件以防止内存泄漏
+    /// </summary>
+    public void Dispose()
+    {
+        _runningInstanceManager.InstanceStateChanged -= OnInstanceStateChanged;
+        _runningInstanceManager.InstanceStarted -= OnInstanceStarted;
+        _runningInstanceManager.InstanceStopped -= OnInstanceStopped;
+    }
+
+    /// <summary>
     /// 停止指定会话
     /// </summary>
     [RelayCommand]
     private async Task StopSessionAsync(RunningInstanceInfo? session)
     {
         if (session == null || !session.CanStop) return;
-
         await _runningInstanceManager.StopInstanceAsync(session.SessionId);
     }
 
@@ -67,7 +76,6 @@ public partial class RunningInstancesDialogViewModel : DialogBaseViewModel
     private async Task StopAllSessionsAsync(string? instanceId)
     {
         if (string.IsNullOrEmpty(instanceId)) return;
-
         await _runningInstanceManager.StopAllSessionsAsync(instanceId);
     }
 
@@ -88,35 +96,28 @@ public partial class RunningInstancesDialogViewModel : DialogBaseViewModel
     {
         _runningInstanceManager.CleanupCompletedInstances(TimeSpan.FromSeconds(0));
     }
+
     [RelayCommand]
-    private void Confirm() 
+    private void Confirm()
     {
         DialogResult = Ursa.Controls.DialogResult.Cancel;
         Close();
     }
 
-    /// <summary>
-    /// 实例状态变化处理
-    /// </summary>
+
     private void OnInstanceStateChanged(object? sender, RunningInstanceInfo info)
     {
-        UpdateStats();
+        Dispatcher.UIThread.InvokeAsync(UpdateStats);
     }
 
-    /// <summary>
-    /// 实例启动处理
-    /// </summary>
     private void OnInstanceStarted(object? sender, RunningInstanceInfo info)
     {
-        UpdateStats();
+        Dispatcher.UIThread.InvokeAsync(UpdateStats);
     }
 
-    /// <summary>
-    /// 实例停止处理
-    /// </summary>
     private void OnInstanceStopped(object? sender, RunningInstanceInfo info)
     {
-        UpdateStats();
+        Dispatcher.UIThread.InvokeAsync(UpdateStats);
     }
 
     /// <summary>

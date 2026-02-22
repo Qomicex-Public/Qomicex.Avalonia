@@ -1,5 +1,4 @@
-﻿using Avalonia.Controls.Notifications;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Newtonsoft.Json.Linq;
 using Qomicex.Core.Modules.Helpers;
@@ -10,7 +9,6 @@ using Qomicex.Launcher.Models;
 using Qomicex.Launcher.Models.Config;
 using Qomicex.Launcher.Services;
 using Qomicex.Launcher.ViewModels.Dialogs;
-using Qomicex.Launcher.Views;
 using Qomicex.Launcher.Views.Dialogs;
 using System;
 using System.Collections.Generic;
@@ -523,134 +521,109 @@ namespace Qomicex.Launcher.ViewModels
         {
             if (instance == null) return;
 
-            // 检查实例状态
+            // 状态检查
             if (instance.State != "Available")
             {
                 StatusMessage = $"实例状态异常: {instance.StateDescription}";
                 return;
             }
 
-            // 检查是否已经在运行
-            if (_runningInstanceManager.IsInstanceRunning(instance.GetUniqueId()))
-            {
-                StatusMessage = $"{instance.Name} 已经在运行中";
-                return;
-            }
-
             string instanceId = instance.GetUniqueId();
-            StatusMessage = $"正在启动 {instance.Name}...";
+            StatusMessage = $"正在准备启动 {instance.Name}...";
 
             try
             {
                 string gameDir = SelectedDirectory?.Path
                     ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), ".minecraft");
 
-                // 在运行管理器中注册实例
+                // 在管理器中注册本次运行（获取 SessionId 以支持同实例多开）
                 var runningInfo = _runningInstanceManager.RegisterInstance(
                     instanceId,
                     instance.Name,
                     gameDir,
                     instance.VersionDir);
 
+                string sessionId = runningInfo.SessionId ?? instanceId;
+
                 await Task.Run(() =>
                 {
-                    // 获取 Java 配置
                     var javaConfig = GetJavaConfiguration(instance, gameDir);
-                    if (javaConfig == null)
-                    {
-                        throw new Exception("未找到可用的 Java 环境，请在 Java 管理中添加 Java");
-                    }
-
-                    // 获取游戏设置
                     var gameSettings = GetGameSettings(instance);
 
-                    // 创建 Core Launcher 参数
                     var param = new Core.Modules.Launcher.Launcher.LauncherParam
                     {
-                        Version = instance.VersionId,
                         GameDir = gameDir,
-                        LauncherName = "Qomicex",
-                        Java = javaConfig,
-                        Account = gameSettings.Account,
-                        FullScreen = gameSettings.FullScreen,
+                        Version = instance.VersionId,
+                        Java = javaConfig ?? new DataDetails.Java(),
+                        MaxMemory = gameSettings.MaxMemory,
                         Width = gameSettings.Width,
                         Height = gameSettings.Height,
-                        MaxMemory = gameSettings.MaxMemory,
-                        AdditionalParam = gameSettings.AdditionalArgs,
-                        DevideVersion = gameSettings.EnableVersionIsolation
+                        FullScreen = gameSettings.FullScreen,
+                        Account = gameSettings.Account
                     };
 
-                    // 创建 Launcher 实例
                     _currentLauncher = new LaunchHelper();
 
-                    // 订阅事件以监控游戏状态
-                    _currentLauncher.OnOutput += (output) =>
-                    {
-                        Debug.WriteLine($"[MC-OUT-{instanceId}] {output}");
-                        _runningInstanceManager.LogOutput(instanceId, output);
-                    };
-
-                    _currentLauncher.OnError += (error) =>
-                    {
-                        Debug.WriteLine($"[MC-ERR-{instanceId}] {error}");
-                    };
-
-                    _currentLauncher.OnExited += (exitCode) =>
-                    {
-                        _runningInstanceManager.MarkInstanceExited(instanceId, exitCode);
-                    };
+                    _currentLauncher.OnOutput += (output) => _runningInstanceManager.LogOutput(sessionId, output);
+                    _currentLauncher.OnExited += (exitCode) => _runningInstanceManager.MarkInstanceExited(sessionId, exitCode);
 
                     _currentLauncher.OnCrashDetected += (crashInfo) =>
                     {
-                        _runningInstanceManager.ReportCrash(instanceId, crashInfo);
-                        Avalonia.Threading.Dispatcher.UIThread.InvokeAsync(() =>
+                        _runningInstanceManager.ReportCrash(sessionId, crashInfo);
+
+                        Avalonia.Threading.Dispatcher.UIThread.InvokeAsync(async () =>
                         {
                             StatusMessage = $"{instance.Name} 检测到崩溃";
+
+                            var analysisResult = LogAnalysisResult.Failure(
+                                Path.Combine(gameDir, "crash-reports"),
+                                crashInfo);
+
+                            var crashVm = new CrashAnalysisDialogViewModel(analysisResult)
+                            {
+                                GameDirectory = gameDir,
+                                VersionId = instance.VersionId,
+                                LaunchArguments = "参数导出暂未实现"
+                            };
+
+                            await ShowCrashAnalysisDialogAsync(crashVm);
                         });
                     };
 
-                    // 启动游戏
                     bool success = _currentLauncher.Launch(param, "Qomicex");
 
                     if (success)
                     {
-                        // 设置进程信息
-                        _runningInstanceManager.SetInstanceProcess(instanceId, _currentLauncher.GetType()
+                        // 获取进程对象用于管理界面强制结束
+                        var process = _currentLauncher.GetType()
                             .GetField("_process", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
-                            ?.GetValue(_currentLauncher) as System.Diagnostics.Process);
+                            ?.GetValue(_currentLauncher) as System.Diagnostics.Process;
 
-                        _runningInstanceManager.UpdateInstanceState(instanceId, InstanceRunningState.Running, "运行中");
+                        _runningInstanceManager.SetInstanceProcess(sessionId, process);
+                        _runningInstanceManager.SetLaunchHelper(sessionId, _currentLauncher);
+                        _runningInstanceManager.UpdateInstanceState(sessionId, InstanceRunningState.Running, "运行中");
 
-                        // 记录启动
                         Avalonia.Threading.Dispatcher.UIThread.InvokeAsync(() =>
                         {
                             RecordInstanceLaunch(instance);
                             StatusMessage = $"{instance.Name} 启动成功";
                         });
                     }
-                    else
-                    {
-                        _runningInstanceManager.UpdateInstanceState(instanceId, InstanceRunningState.Crashed, "启动失败");
-                        throw new Exception("游戏启动失败");
-                    }
                 });
             }
             catch (Exception ex)
             {
-                _runningInstanceManager.UpdateInstanceState(instanceId, InstanceRunningState.Crashed, $"启动失败: {ex.Message}");
                 StatusMessage = $"启动失败: {ex.Message}";
-                _toast?.Error($"启动 {instance.Name} 失败: {ex.Message}");
+                _toast?.Error($"启动失败: {ex.Message}");
             }
         }
-
         /// <summary>
         /// 检查是否可以启动实例
         /// </summary>
         private bool CanLaunchInstance(InstanceModel? instance)
         {
-            return instance != null && instance.State == "Available" && !instance.IsRunning;
+            return instance != null && instance.State == "Available";
         }
-
         /// <summary>
         /// 停止指定的运行中实例
         /// </summary>

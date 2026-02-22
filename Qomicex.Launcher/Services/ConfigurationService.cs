@@ -28,7 +28,7 @@ namespace Qomicex.Launcher.Services
 
         public ConfigurationService()
         {
-            _configDirectory = Path.Combine(".", "QML", "Config");
+            _configDirectory = Path.Combine(AppContext.BaseDirectory, "QML", "Config");
             Directory.CreateDirectory(_configDirectory);
         }
 

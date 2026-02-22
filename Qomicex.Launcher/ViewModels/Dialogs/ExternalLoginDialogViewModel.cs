@@ -235,7 +235,7 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
         {
             if (SelectedCharacter == null) return;
 
-            var serverUrl = UseCustomServer ? CustomServerUrl.Trim() : 
+            var serverUrl = UseCustomServer ? CustomServerUrl.Trim() :
                 _appConfig.ExternalAuthServers.FirstOrDefault(s => s.Name == SelectedServer)?.Url ?? string.Empty;
             var serverName = UseCustomServer ? "自定义服务器" : SelectedServer ?? "";
 
@@ -260,7 +260,7 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
                 var skinTexture = await yggdrasil.GetSkinTextureAsync(uuid);
                 var skinUrl = ParseSkinUrlFromTexture(skinTexture);
                 var avatar = await LoadAvatarFromSkinUrlAsync(skinUrl);
-                
+
                 characters.Add(new CharacterProfile
                 {
                     Name = a.Name ?? email,
@@ -284,7 +284,7 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
                 var skinTexture = await tongyi.GetSkinTextureAsync(uuid);
                 var skinUrl = ParseSkinUrlFromTexture(skinTexture);
                 var avatar = await LoadAvatarFromSkinUrlAsync(skinUrl);
-                
+
                 characters.Add(new CharacterProfile
                 {
                     Name = a.Name ?? email,
@@ -299,13 +299,13 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
         private string? ParseSkinUrlFromTexture(string? textureValue)
         {
             if (string.IsNullOrEmpty(textureValue)) return null;
-            
+
             try
             {
                 byte[] textureBytes = Convert.FromBase64String(textureValue);
                 string textureJson = Encoding.UTF8.GetString(textureBytes);
                 var json = Newtonsoft.Json.Linq.JObject.Parse(textureJson);
-                
+
                 if (json["textures"]?["SKIN"]?["url"]?.ToString() is string skinUrl)
                 {
                     return skinUrl;
@@ -321,7 +321,7 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
         private async Task<Avalonia.Media.Imaging.Bitmap?> LoadAvatarFromSkinUrlAsync(string? skinUrl)
         {
             if (string.IsNullOrEmpty(skinUrl)) return null;
-            
+
             try
             {
                 using var http = new HttpClient();
