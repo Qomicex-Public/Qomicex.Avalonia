@@ -590,6 +590,25 @@ namespace Qomicex.Launcher.ViewModels
                         });
                     };
 
+                    _currentLauncher.OnCrashAnalyzed += (analysisResult) =>
+                    {
+                        _runningInstanceManager.ReportCrash(sessionId, analysisResult.ErrorMessage);
+
+                        Avalonia.Threading.Dispatcher.UIThread.InvokeAsync(async () =>
+                        {
+                            StatusMessage = $"{instance.Name} 检测到崩溃";
+
+                            var crashVm = new CrashAnalysisDialogViewModel(analysisResult)
+                            {
+                                GameDirectory = gameDir,
+                                VersionId = instance.VersionId,
+                                LaunchArguments = "参数导出暂未实现"
+                            };
+
+                            await ShowCrashAnalysisDialogAsync(crashVm);
+                        });
+                    };
+
                     bool success = _currentLauncher.Launch(param, "Qomicex");
 
                     if (success)
@@ -1097,19 +1116,20 @@ namespace Qomicex.Launcher.ViewModels
 
             var dialogVm = new ManageDirectoriesDialogViewModel(directoriesCopy, _fileSelectionService);
 
-            var result = await OverlayDialog.ShowModal<ManageDirectoriesDialog, ManageDirectoriesDialogViewModel>(
+            var result = await OverlayDialog.ShowCustomModal<ManageDirectoriesDialog, ManageDirectoriesDialogViewModel, object>(
                 vm: dialogVm,
                 options: new OverlayDialogOptions
                 {
-                    Title = "管理游戏目录",
-                    Buttons = DialogButton.OKCancel,
+                    Title = "",
+                    Buttons = DialogButton.None,
                     HorizontalAnchor = HorizontalPosition.Center,
                     VerticalAnchor = VerticalPosition.Center,
                     CanLightDismiss = false,
-                    CanDragMove = true
+                    CanDragMove = true,        // 禁用拖拽  
+                    CanResize = false,          // 禁用调整大小  
+                    IsCloseButtonVisible = true // 隐藏关闭按钮  
                 });
-
-            if (result == DialogResult.OK)
+            if ((DialogResult?)result == DialogResult.OK)
             {
                 // 同步修改回配置，确保 Order 被正确保存
                 var updatedDirectories = dialogVm.Directories.ToList();
@@ -1295,6 +1315,7 @@ namespace Qomicex.Launcher.ViewModels
                         Buttons = DialogButton.OK,
                         HorizontalAnchor = HorizontalPosition.Center,
                         VerticalAnchor = VerticalPosition.Center,
+                        FullScreen = false,
                         CanLightDismiss = false,  // 禁用点击背景关闭
                         CanDragMove = true
                     });

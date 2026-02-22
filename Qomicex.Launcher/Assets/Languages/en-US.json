@@ -89,7 +89,7 @@
   "About_ReportIssue": "Report Issue",
   "About_Report": "Report",
   "About_DevelopmentTeam": "Development Team",
-  "About_Copyright": "© 2025 Qomicex. All rights reserved.",
+  "About_Copyright": "© 2026 Qomicex. All rights reserved.",
 
   "Instances_Count": "{0} instances total",
   "Instances_CountUnit": "instances",
@@ -139,6 +139,14 @@
   "Directory_NameHint": "e.g., Main Directory",
   "Directory_SelectHint": "Select Minecraft directory",
   "Directory_DragHint": "Drag to reorder",
+  "Directory_MoveUp": "Move Up",
+  "Directory_MoveDown": "Move Down",
+  "Directory_OpenFolder": "Open Folder",
+  "Directory_Edit": "Edit",
+  "Directory_SetDefault": "Set as Default",
+  "Directory_Remove": "Remove",
+  "Cancel": "Cancel",
+  "Confirm": "Confirm",
 
   "Settings_Languages": "Languages",
   "Settings_Appearance": "Appearance",

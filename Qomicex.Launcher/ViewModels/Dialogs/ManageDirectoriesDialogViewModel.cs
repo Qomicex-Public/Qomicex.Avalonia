@@ -1,4 +1,4 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Qomicex.Launcher.Models.Config;
 using Qomicex.Launcher.Services;
@@ -9,13 +9,14 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Ursa.Controls;
 
 namespace Qomicex.Launcher.ViewModels.Dialogs
 {
     /// <summary>
     /// 目录管理对话框 ViewModel
     /// </summary>
-    public partial class ManageDirectoriesDialogViewModel : ObservableObject
+    public partial class ManageDirectoriesDialogViewModel : DialogBaseViewModel
     {
         private readonly IFileSelectionService _fileSelectionService;
 
@@ -50,7 +51,6 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
         private void RemoveDirectory(GameDirectory? directory)
         {
             if (directory == null) return;
-            if (directory.IsDefault) return; // 默认目录不能删除
 
             Directories.Remove(directory);
             IsEmpty = !Directories.Any();
@@ -258,5 +258,20 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
             UpdateOrder();
             HasChanges = true;
         }
+
+        [RelayCommand]
+        private void Confirm()
+        {
+            DialogResult = Ursa.Controls.DialogResult.OK;
+            Close();
+        }
+
+        [RelayCommand]
+        private void Cancel()
+        {
+            DialogResult = Ursa.Controls.DialogResult.Cancel;
+            Close();
+        }
+
     }
 }

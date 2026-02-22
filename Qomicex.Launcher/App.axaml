@@ -3,6 +3,7 @@
 				 x:Class="Qomicex.Launcher.App"
 				 xmlns:local="using:Qomicex.Launcher"
 				 xmlns:semi="https://irihi.tech/semi"
+				 xmlns:u="https://irihi.tech/ursa"
 				 xmlns:u-semi="https://irihi.tech/ursa/themes/semi"
 				 xmlns:converters="using:Qomicex.Launcher.Converters"
 				 RequestedThemeVariant="Dark">
@@ -11,12 +12,15 @@
 	<Application.DataTemplates>
 		<local:ViewLocator/>
 	</Application.DataTemplates>
-
+	
 	<Application.Styles>
 		<semi:SemiTheme Locale="zh-CN" />
 		<u-semi:SemiTheme Locale="zh-CN"/>
 		<StyleInclude Source="avares://Qomicex.Launcher/Styles/NavListBoxStyles.axaml"/>
-	</Application.Styles>
+<!--		<Style Selector="Button">
+			<Setter Property="BorderBrush" Value="{DynamicResource BorderHover}"/>
+		</Style>
+-->	</Application.Styles>
 
 	<Application.Resources>
 		<ResourceDictionary>
@@ -37,7 +41,6 @@
                     <SolidColorBrush x:Key="ButtonDefaultPrimaryForeground" Color="{DynamicResource TextPrimaryColor}"/>
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
-			<Color x:Key="BrandColor">#2ECC71</Color>
 		</ResourceDictionary>
 	</Application.Resources>
 </Application>

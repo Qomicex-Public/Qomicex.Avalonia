@@ -1,21 +1,21 @@
 ﻿<u:UrsaWindow
-xmlns="https://github.com/avaloniaui"
-xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-xmlns:vm="using:Qomicex.Launcher.ViewModels"
-xmlns:views="using:Qomicex.Launcher.Views"
-xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
-xmlns:u="https://irihi.tech/ursa"
-xmlns:ic="using:FluentIcons.Avalonia"
-x:Class="Qomicex.Launcher.Views.MainWindow"
-x:DataType="vm:MainWindowViewModel"
-ExtendClientAreaToDecorationsHint="True"
-WindowStartupLocation="CenterScreen"
-Icon="/Assets/avalonia-logo.ico"
-IsFullScreenButtonVisible="{OnPlatform {x:True}, macOS={x:False}}"
-IsManagedResizerVisible="{OnPlatform {x:False}, Linux={x:True}}"
-Width="1100" Height="700"
-MinWidth="1080" MinHeight="650"
-Title="{m:L App_Title}">
+	xmlns="https://github.com/avaloniaui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:vm="using:Qomicex.Launcher.ViewModels"
+	xmlns:views="using:Qomicex.Launcher.Views"
+	xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+	xmlns:u="https://irihi.tech/ursa"
+	xmlns:ic="using:FluentIcons.Avalonia"
+	x:Class="Qomicex.Launcher.Views.MainWindow"
+	x:DataType="vm:MainWindowViewModel"
+	ExtendClientAreaToDecorationsHint="True"
+	WindowStartupLocation="CenterScreen"
+	Icon="/Assets/avalonia-logo.ico"
+	IsFullScreenButtonVisible="{OnPlatform {x:True}, macOS={x:False}}"
+	IsManagedResizerVisible="{OnPlatform {x:False}, Linux={x:True}}"
+	Width="1100" Height="700"
+	MinWidth="1080" MinHeight="650"
+	Title="{m:L App_Title}">
 
 	<Design.DataContext>
 		<vm:MainWindowViewModel/>
@@ -99,7 +99,7 @@ Title="{m:L App_Title}">
 		<Style Selector=":is(Window).collapsed Grid#UserGrid">
 			<Setter Property="HorizontalAlignment" Value="Center"/>
 		</Style>
-		
+
 		<Style Selector="ListBox.ClassesNav ListBoxItem">
 			<Setter Property="Margin" Value="4,2"/>
 			<Setter Property="CornerRadius" Value="10"/>
@@ -116,6 +116,7 @@ Title="{m:L App_Title}">
 			<Setter Property="Background" Value="{DynamicResource AccentLowBrush}"/>
 		</Style>
 	</Window.Styles>
+
 
 	<Grid ColumnDefinitions="Auto, *">
 		<Border Name="SideBar"
@@ -171,9 +172,9 @@ Title="{m:L App_Title}">
 					</ListBox.ItemTemplate>
 				</ListBox>
 
-				<Border Grid.Row="2" Name="UserCard" Margin="12,0" 
-						Background="{DynamicResource BgCard}" 
-						CornerRadius="12" 
+				<Border Grid.Row="2" Name="UserCard" Margin="12,0"
+						Background="{DynamicResource BgCard}"
+						CornerRadius="12"
 						Padding="12"
 						BorderBrush="{DynamicResource BorderDefault}"
 						BorderThickness="1">
