@@ -316,6 +316,13 @@ namespace Qomicex.Core.Modules.Helpers
             return types;
         }
 
+        public static string FormatDirPath(string path)
+        {
+            if (path.Contains(' '))
+                return $"\"{path}\"";
+            else
+                return path;
+        }
         public static List<string> ExtractFolderFromZip(string zipPath, string targetFolderInZip, string outputDirectory)
         {
             List<string> extractedFiles = new List<string>();

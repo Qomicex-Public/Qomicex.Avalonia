@@ -13,7 +13,7 @@ namespace Qomicex.Core
                 public string Name = string.Empty;
                 public string Uuid = string.Empty;
                 public string Token = string.Empty;
-                public string AccessToken = "0";
+                public string AccessToken = "faked-token-for-offline";
                 public string RefreshToken = string.Empty;
                 public string LoginMethod = "Legacy";
             }
