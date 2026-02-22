@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using static Qomicex.Core.DataModules;
 using static Qomicex.Core.DataModules.DataDetails;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Qomicex.Core.Modules.Launcher
 {
@@ -277,23 +278,23 @@ namespace Qomicex.Core.Modules.Launcher
                 // 替换参数
                 string paramString = string.Join(" ", paramList);
                 paramString = paramString.Replace("${max_memory}", param.MaxMemory)
-                    .Replace("${natives_directory}", $"\"{Path.Combine(param.GameDir, "versions", param.Version, $"{param.Version}-natives")}\"")
+                    .Replace("${natives_directory}", GeneralHelper.FormatDirPath(Path.Combine(param.GameDir, "versions", param.Version, $"{param.Version}-natives").TrimEnd(SystemInfoHelper.Separator).ToString()))
                     .Replace("${launcher_name}", $"\"{launcherName}\"")
                     .Replace("${classpath_separator}", SystemInfoHelper.Separator)
-                    .Replace("${game_assets}", $"\"{Path.Combine(param.GameDir, "assets")}\"")
+                    .Replace("${game_assets}", GeneralHelper.FormatDirPath(Path.Combine(param.GameDir, "assets").TrimEnd(SystemInfoHelper.Separator).ToString()))
                     .Replace("${uuid}", uuid)
                     .Replace("${user_properties}", "{}")
                     .Replace("${version_type}", $"\"{launcherName}\"")
                     .Replace("${user_type}", param.Account.LoginMethod)
                     .Replace("${auth_access_token}", param.Account.AccessToken)
                     .Replace("${assets_index_name}", assetsIndex)
-                    .Replace("${assets_root}", $"\"{Path.Combine(param.GameDir, "assets")}\"")
+                    .Replace("${assets_root}", GeneralHelper.FormatDirPath(Path.Combine(param.GameDir, "assets")))
                     .Replace("${classpath}", $"\"{classPathLibrariesString}\"")
-                    .Replace("${game_directory}", $"\"{gameVersionDir}\"")
+                    .Replace("${game_directory}", GeneralHelper.FormatDirPath(gameVersionDir.TrimEnd(SystemInfoHelper.Separator).ToString()))
                     .Replace("${version_name}", $"\"{param.Version}\"")
                     .Replace("${auth_uuid}", uuid)
                     .Replace("${auth_player_name}", param.Account.Name)
-                    .Replace("${library_directory}", $"\"{Path.Combine(param.GameDir, "libraries")}\"")
+                    .Replace("${library_directory}", GeneralHelper.FormatDirPath(Path.Combine(param.GameDir, "libraries").TrimEnd(SystemInfoHelper.Separator).ToString()))
                     .Replace("${launcher_version}", "23")
                     .Replace("${authlib_injector_param}", "");
                 return paramString;
@@ -459,6 +460,40 @@ namespace Qomicex.Core.Modules.Launcher
                 string jsonContent = File.ReadAllText(jsonPath);
                 var libs = Helpers.Resources.LocalResourceHelper.GetLibraries(jsonContent);
                 List<Helpers.Resources.LocalResourceHelper.LibInfo> validNatives = libs.Where(lib => lib.IsNativesLib).ToList();
+
+                var json = JObject.Parse(jsonContent);
+                if (json.ContainsKey("inheritsFrom"))
+                {
+                    string inheritsFrom = string.Empty;
+                    if (json.TryGetValue("inheritsFrom", out JToken? inheritsFromToken))
+                    {
+                        inheritsFrom = inheritsFromToken.ToString();
+                    }
+
+                    string inheritJsonContent = string.Empty;
+                    string inheritsFromVer = string.Empty;
+                    if (inheritsFrom != string.Empty)
+                    {
+                        Modules.Helpers.GeneralHelper helper = new Modules.Helpers.GeneralHelper();
+                        // 如果有继承的版本，则获取继承版本的Json内容
+                        var versions = helper.SearchVersionsFast(minecraftPath);
+                        foreach (var ver in versions)
+                        {
+                            if (ver == inheritsFrom)
+                            {
+                                string inheritJsonPath = Path.Combine(minecraftPath, "versions", ver, $"{ver}.json");
+                                if (helper.CheckVersionAvailablity(minecraftPath, ver).Code == (int)State.StateCode.Available)
+                                {
+                                    inheritJsonContent = File.ReadAllText(inheritJsonPath);
+                                    inheritsFromVer = ver;
+                                }
+                            }
+                        }
+                    }
+
+                    libs = Helpers.Resources.LocalResourceHelper.GetLibraries(inheritJsonContent);
+                    validNatives.AddRange(libs.Where(lib => lib.IsNativesLib).ToList());
+                }
 
                 if (validNatives.Count == 0)
                 {
