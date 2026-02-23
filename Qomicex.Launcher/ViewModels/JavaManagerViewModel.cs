@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Qomicex.Core.Modules.Helpers;
 using Qomicex.Launcher.Helpers;
@@ -259,22 +259,6 @@ namespace Qomicex.Launcher.ViewModels
         }
 
         /// <summary>
-        /// 设置为默认 Java 版本
-        /// </summary>
-        [RelayCommand]
-        private void SetAsDefault(DataDetails.Java? version)
-        {
-            if (version == null) return;
-
-            foreach (var jv in JavaVersions)
-            {
-                jv.Name = jv == version ? jv.Name : jv.Name;
-            }
-
-            StatusMessage = $"已将 {version.Name} 设置为默认版本";
-        }
-
-        /// <summary>
         /// 打开 Java 安装目录
         /// </summary>
         [RelayCommand]
@@ -285,7 +269,6 @@ namespace Qomicex.Launcher.ViewModels
             try
             {
                 string targetPath = version.Path.Trim();
-
                 string? folderPath = Path.GetDirectoryName(targetPath);
 
                 if (!string.IsNullOrEmpty(folderPath) && Directory.Exists(folderPath))
@@ -342,7 +325,6 @@ namespace Qomicex.Launcher.ViewModels
                     }
                 }
 
-                //DetectSystemJavaVersionsAsync会覆盖之前的配置，所以这里需要重新保存合并后的结果
                 ConfigHelper.DeleteProtobufConfig("JavaList");
                 ConfigHelper.SaveConfigProtobuf(JavaVersions.ToList(), "JavaList");
 
@@ -369,7 +351,6 @@ namespace Qomicex.Launcher.ViewModels
 
             try
             {
-                // 打开浏览器到 Java 下载页面
                 Process.Start(new ProcessStartInfo
                 {
                     FileName = "https://adoptium.net/",

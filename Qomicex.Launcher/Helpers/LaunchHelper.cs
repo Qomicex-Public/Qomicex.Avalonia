@@ -32,6 +32,7 @@ namespace Qomicex.Launcher.Helpers
         private string? _gameDir;
         private bool _crashAnalysisInProgress;
         private bool _consoleCrashDetected;
+        private bool _isManualStop;
         private StringBuilder _consoleOutputBuffer = new StringBuilder();
 
         private Core.Modules.Launcher.Launcher _coreLauncher;
@@ -99,6 +100,7 @@ namespace Qomicex.Launcher.Helpers
                 if (_process != null && !_process.HasExited)
                 {
                     Log("手动结束游戏进程", LogLevels.INFO);
+                    _isManualStop = true;
                     _process.Kill();
                 }
             }
@@ -181,6 +183,13 @@ namespace Qomicex.Launcher.Helpers
             {
                 Log($"游戏进程退出，代码: {_process.ExitCode}", LogLevels.INFO);
                 OnExited?.Invoke(_process.ExitCode);
+
+                // 手动停止时跳过崩溃检测
+                if (_isManualStop)
+                {
+                    Log("[INFO] 手动停止，跳过崩溃检测", LogLevels.INFO);
+                    return;
+                }
 
                 // 读取崩溃日志
                 string? crashLog = CheckCrashReport(gameDir);

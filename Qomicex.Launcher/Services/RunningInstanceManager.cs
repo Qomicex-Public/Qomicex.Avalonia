@@ -276,6 +276,9 @@ public partial class RunningInstanceManager : ObservableObject
                         }
                         info.Process.WaitForExit(5000);
                     });
+
+                    UpdateInstanceState(sessionId, Models.InstanceRunningState.Stopped, "已停止");
+                    CleanupCompletedInstances(TimeSpan.Zero);
                     return true;
                 }
                 catch (Exception ex)
@@ -283,6 +286,12 @@ public partial class RunningInstanceManager : ObservableObject
                     Debug.WriteLine($"停止实例 {sessionId} 失败: {ex.Message}");
                     return false;
                 }
+            }
+            else
+            {
+                UpdateInstanceState(sessionId, Models.InstanceRunningState.Stopped, "已停止");
+                CleanupCompletedInstances(TimeSpan.Zero);
+                return true;
             }
         }
 

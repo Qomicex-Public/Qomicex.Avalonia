@@ -1,86 +1,159 @@
-<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:ic="using:FluentIcons.Avalonia"
-             xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
-             xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
-             mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="380"
-             x:DataType="vm:CreateInstanceDialogViewModel"
-             x:Class="Qomicex.Launcher.Views.Dialogs.CreateInstanceDialog">
-    <StackPanel Spacing="16">
-        <!-- 实例名称 -->
-        <StackPanel Spacing="6">
-            <TextBlock Text="{m:L Dialog_InstanceName}" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
-            <TextBox Text="{Binding InstanceName}"
-                     Watermark="{m:L Dialog_ExampleName}"
-                     Background="{DynamicResource BgSecondary}"/>
-        </StackPanel>
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:ic="using:FluentIcons.Avalonia"
+			 xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+			 xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
+			 xmlns:u="https://irihi.tech/ursa"
+			 mc:Ignorable="d"
+			 MinWidth="500"
+			 x:DataType="vm:CreateInstanceDialogViewModel"
+			 x:Class="Qomicex.Launcher.Views.Dialogs.CreateInstanceDialog"
+			 >
 
-        <!-- Minecraft 版本 -->
-        <StackPanel Spacing="6">
-            <TextBlock Text="{m:L Dialog_MinecraftVersion}" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
-            <ComboBox ItemsSource="{Binding AvailableVersions}"
-                      SelectedItem="{Binding MinecraftVersion}"
-                      HorizontalAlignment="Stretch"
-                      Background="{DynamicResource BgSecondary}">
-                <ComboBox.ItemTemplate>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding}" />
-                    </DataTemplate>
-                </ComboBox.ItemTemplate>
-            </ComboBox>
-        </StackPanel>
+	<UserControl.Resources>
+		<ControlTheme x:Key="InstanceCardTheme" TargetType="RadioButton">
+			<Setter Property="Background" Value="{DynamicResource BgCard}"/>
+			<Setter Property="BorderBrush" Value="{DynamicResource BorderDefault}"/>
+			<Setter Property="BorderThickness" Value="1.5"/>
+			<Setter Property="CornerRadius" Value="12"/>
+			<Setter Property="Padding" Value="16"/>
+			<Setter Property="Margin" Value="0,0,0,12"/>
+			<Setter Property="HorizontalAlignment" Value="Stretch"/>
+			<Setter Property="Cursor" Value="Hand"/>
+			<Setter Property="Template">
+				<ControlTemplate>
+					<Border x:Name="PART_Border"
+							Background="{TemplateBinding Background}"
+							BorderBrush="{TemplateBinding BorderBrush}"
+							BorderThickness="{TemplateBinding BorderThickness}"
+							CornerRadius="{TemplateBinding CornerRadius}"
+							Padding="{TemplateBinding Padding}">
+						<ContentPresenter Content="{TemplateBinding Content}"/>
+					</Border>
+				</ControlTemplate>
+			</Setter>
+			<Style Selector="^:pointerover /template/ Border#PART_Border">
+				<Setter Property="Background" Value="{DynamicResource BgCardHover}"/>
+			</Style>
+			<Style Selector="^:checked /template/ Border#PART_Border">
+				<Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+				<Setter Property="Background" Value="{DynamicResource AccentLowBrush}"/>
+			</Style>
+		</ControlTheme>
+	</UserControl.Resources>
 
-        <!-- 加载器类型 -->
-        <StackPanel Spacing="6">
-            <TextBlock Text="{m:L Dialog_LoaderType}" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
-            <ComboBox ItemsSource="{Binding LoaderTypes}"
-                      SelectedItem="{Binding LoaderType}"
-                      HorizontalAlignment="Stretch"
-                      Background="{DynamicResource BgSecondary}"/>
-        </StackPanel>
+	<UserControl.Styles>
+		<Style Selector="RadioButton Border.IconBox">
+			<Setter Property="Background" Value="{DynamicResource BgCard}"/>
+		</Style>
+		<Style Selector="RadioButton ic|SymbolIcon.Icon">
+			<Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+		</Style>
+		<Style Selector="RadioButton:checked Border.IconBox">
+			<Setter Property="Background" Value="{DynamicResource AccentLowBrush}"/>
+		</Style>
+		<Style Selector="RadioButton:checked ic|SymbolIcon.Icon">
+			<Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+		</Style>
+	</UserControl.Styles>
 
-        <!-- 加载器版本（仅在非 Vanilla 时显示） -->
-        <StackPanel Spacing="6" 
-                    IsVisible="{Binding LoaderType, Converter={x:Static StringConverters.IsNotNullOrEmpty}, ConverterParameter=Vanilla}">
-            <TextBlock Text="{m:L Dialog_LoaderVersion}" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
-            <TextBox Text="{Binding LoaderVersion}"
-                     Watermark="{m:L Dialog_ExampleVersion}"
-                     Background="{DynamicResource BgSecondary}"/>
-        </StackPanel>
+	<HeaderedContentControl Theme="{DynamicResource GroupBox}">
+		<HeaderedContentControl.Header>
+			<Grid ColumnDefinitions="Auto, *, Auto" Margin="0,0,0,20">
+				<Border Width="42" Height="42" CornerRadius="10" Background="{DynamicResource AccentLowBrush}" Margin="0,0,16,0">
+					<ic:SymbolIcon Symbol="Add" Foreground="{DynamicResource AccentBrush}" FontSize="20"/>
+				</Border>
+				<StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+					<TextBlock Text="新建实例" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+					<TextBlock Text="步骤 1 / 4" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+				</StackPanel>
+			</Grid>
+		</HeaderedContentControl.Header>
 
-        <!-- 游戏目录 -->
-        <StackPanel Spacing="6">
-            <TextBlock Text="{m:L Dialog_GameDirectory}" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
-            <Grid ColumnDefinitions="*,Auto">
-                <TextBox Grid.Column="0" 
-                         Text="{Binding GameDirectory}"
-                         Watermark="{m:L Dialog_SelectDirectory}"
-                         Background="{DynamicResource BgSecondary}"
-                         IsReadOnly="True"/>
-                <Button Grid.Column="1" 
-                        Theme="{StaticResource ButtonOutline}"
-                        Margin="8,0,0,0"
-                        Padding="12,0"
-                        Command="{Binding BrowseDirectoryCommand}">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <ic:SymbolIcon Symbol="FolderOpen" FontSize="16"/>
-                        <TextBlock Text="{m:L Dialog_Browse}"/>
-                    </StackPanel>
-                </Button>
-            </Grid>
-        </StackPanel>
+		<Grid RowDefinitions="Auto, *, Auto">
+			<StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="16" Margin="0,0,0,24">
+				<Border Width="32" Height="32" CornerRadius="16" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="2">
+					<TextBlock Text="1" Padding="2" Foreground="{DynamicResource AccentBrush}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+				</Border>
+				<Rectangle Width="32" Height="1" Fill="{DynamicResource BorderDefault}" VerticalAlignment="Center"/>
+				<Border Width="32" Height="32" CornerRadius="16" Background="{DynamicResource BgSecondary}">
+					<TextBlock Text="2" Padding="2" Foreground="{DynamicResource TextSecondary}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+				</Border>
+				<Rectangle Width="32" Height="1" Fill="{DynamicResource BorderDefault}" VerticalAlignment="Center"/>
+				<Border Width="32" Height="32" CornerRadius="16" Background="{DynamicResource BgSecondary}">
+					<TextBlock Text="3" Padding="2" Foreground="{DynamicResource TextSecondary}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+				</Border>
+				<Rectangle Width="32" Height="1" Fill="{DynamicResource BorderDefault}" VerticalAlignment="Center"/>
+				<Border Width="32" Height="32" CornerRadius="16" Background="{DynamicResource BgSecondary}">
+					<TextBlock Text="4" Padding="2" Foreground="{DynamicResource TextSecondary}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+				</Border>
+			</StackPanel>
 
-        <!-- 错误提示 -->
-        <Border IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                Background="{DynamicResource ErrorLightBrush}"
-                CornerRadius="6"
-                Padding="12,8">
-            <StackPanel Orientation="Horizontal" Spacing="8">
-                <ic:SymbolIcon Symbol="ErrorCircle" FontSize="16" Foreground="{DynamicResource ErrorBrush}"/>
-                <TextBlock Text="{Binding ErrorMessage}" Foreground="{DynamicResource ErrorBrush}"/>
-            </StackPanel>
-        </Border>
-    </StackPanel>
+			<StackPanel Grid.Row="1" Spacing="8">
+				<StackPanel Spacing="4" Margin="0,0,0,12">
+					<TextBlock Text="选择实例类型" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+					<TextBlock Text="选择你想要创建的游戏实例类型" Foreground="{DynamicResource TextSecondary}" FontSize="13"/>
+				</StackPanel>
+
+				<RadioButton Theme="{StaticResource InstanceCardTheme}" GroupName="InstanceType" IsChecked="True">
+					<Grid ColumnDefinitions="Auto, *, Auto">
+						<Border Classes="IconBox" Width="48" Height="48" CornerRadius="12" Margin="0,0,16,0">
+							<ic:SymbolIcon Classes="Icon" Symbol="Cube" FontSize="24"/>
+						</Border>
+						<StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+							<TextBlock Text="安装新的 Minecraft" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource TextPrimary}"/>
+							<TextBlock Text="开始新的一切" Foreground="{DynamicResource TextSecondary}" FontSize="12"/>
+						</StackPanel>
+						<ic:SymbolIcon Grid.Column="2" Symbol="CheckmarkCircle" Foreground="{DynamicResource AccentBrush}" FontSize="24"
+									   IsVisible="{Binding $parent[RadioButton].IsChecked}"/>
+					</Grid>
+				</RadioButton>
+
+				<RadioButton Theme="{StaticResource InstanceCardTheme}" GroupName="InstanceType">
+					<Grid ColumnDefinitions="Auto, *, Auto">
+						<Border Classes="IconBox" Width="48" Height="48" CornerRadius="12" Margin="0,0,16,0">
+							<ic:SymbolIcon Classes="Icon" Symbol="Box" FontSize="24"/>
+						</Border>
+						<StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+							<TextBlock Text="下载整合包" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource TextPrimary}"/>
+							<TextBlock Text="从社区资源中获取和安装整合包" Foreground="{DynamicResource TextSecondary}" FontSize="12"/>
+						</StackPanel>
+						<ic:SymbolIcon Grid.Column="2" Symbol="CheckmarkCircle" Foreground="{DynamicResource AccentBrush}" FontSize="24"
+									   IsVisible="{Binding $parent[RadioButton].IsChecked}"/>
+					</Grid>
+				</RadioButton>
+
+				<RadioButton Theme="{StaticResource InstanceCardTheme}" GroupName="InstanceType">
+					<Grid ColumnDefinitions="Auto, *, Auto">
+						<Border Classes="IconBox" Width="48" Height="48" CornerRadius="12" Margin="0,0,16,0">
+							<ic:SymbolIcon Classes="Icon" Symbol="Sparkle" FontSize="24"/>
+						</Border>
+						<StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+							<TextBlock Text="导入整合包" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource TextPrimary}"/>
+							<TextBlock Text="安装本地的整合包，开箱即玩" Foreground="{DynamicResource TextSecondary}" FontSize="12"/>
+						</StackPanel>
+						<ic:SymbolIcon Grid.Column="2" Symbol="CheckmarkCircle" Foreground="{DynamicResource AccentBrush}" FontSize="24"
+									   IsVisible="{Binding $parent[RadioButton].IsChecked}"/>
+					</Grid>
+				</RadioButton>
+			</StackPanel>
+
+			<Grid Grid.Row="2" Margin="0,32,0,0">
+				<Button HorizontalAlignment="Left"  CornerRadius="8" Padding="16,8" BorderBrush="{DynamicResource BorderHover}" BorderThickness="1">
+					<StackPanel Orientation="Horizontal" Spacing="8">
+						<ic:SymbolIcon Symbol="ChevronLeft" FontSize="12"/>
+						<TextBlock Text="取消" VerticalAlignment="Center"/>
+					</StackPanel>
+				</Button>
+				<Button HorizontalAlignment="Right" Theme="{DynamicResource SolidButton}" Classes="Primary" Foreground="White" CornerRadius="8" Padding="16,8">
+					<StackPanel Orientation="Horizontal" Spacing="8">
+						<TextBlock Text="下一步" VerticalAlignment="Center" FontWeight="Bold"/>
+						<ic:SymbolIcon Symbol="ChevronRight" FontSize="12"/>
+					</StackPanel>
+				</Button>
+			</Grid>
+		</Grid>
+	</HeaderedContentControl>
 </UserControl>

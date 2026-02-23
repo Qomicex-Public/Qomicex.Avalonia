@@ -17,10 +17,10 @@
 		<semi:SemiTheme Locale="zh-CN" />
 		<u-semi:SemiTheme Locale="zh-CN"/>
 		<StyleInclude Source="avares://Qomicex.Launcher/Styles/NavListBoxStyles.axaml"/>
-<!--		<Style Selector="Button">
-			<Setter Property="BorderBrush" Value="{DynamicResource BorderHover}"/>
+		<Style Selector="HeaderedContentControl">
+			<Setter Property="Background" Value="{DynamicResource BgSecondary}"/>
 		</Style>
--->	</Application.Styles>
+	</Application.Styles>
 
 	<Application.Resources>
 		<ResourceDictionary>

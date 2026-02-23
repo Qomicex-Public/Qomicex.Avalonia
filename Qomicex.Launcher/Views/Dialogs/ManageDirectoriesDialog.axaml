@@ -1,222 +1,225 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:ic="using:FluentIcons.Avalonia"
-             xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
-             xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
-             xmlns:config="using:Qomicex.Launcher.Models.Config"
-             mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="400"
-             x:DataType="vm:ManageDirectoriesDialogViewModel"
-             x:Class="Qomicex.Launcher.Views.Dialogs.ManageDirectoriesDialog"
-             MaxWidth="600">
-    <HeaderedContentControl Theme="{DynamicResource GroupBox}" Header="管理游戏目录">
-		
-    <Grid RowDefinitions="*,Auto,Auto" Width="480">
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:ic="using:FluentIcons.Avalonia"
+			 xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+			 xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
+			 xmlns:config="using:Qomicex.Launcher.Models.Config"
+			 mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="400"
+			 x:DataType="vm:ManageDirectoriesDialogViewModel"
+			 x:Class="Qomicex.Launcher.Views.Dialogs.ManageDirectoriesDialog"
+			 MaxWidth="600">
+	<HeaderedContentControl Theme="{DynamicResource GroupBox}">
+		<HeaderedContentControl.Header>
+			<TextBlock Text="管理游戏目录" FontSize="18" FontWeight="Bold"/>
+		</HeaderedContentControl.Header>
 
-        <!-- 空状态 -->
-        <Border Grid.Row="0"
-                IsVisible="{Binding IsEmpty}"
-                Background="{DynamicResource BgSecondary}"
-                CornerRadius="8"
-                Padding="40">
-            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                <ic:SymbolIcon Symbol="Folder" FontSize="48" Foreground="{DynamicResource TextMuted}"/>
-                <TextBlock Text="{m:L Directory_Empty}"
-                           FontSize="16"
-                           HorizontalAlignment="Center"
-                           Margin="0,16,0,4"/>
-                <TextBlock Text="{m:L Directory_AddHint}"
-                           FontSize="13"
-                           Foreground="{DynamicResource TextSecondary}"
-                           HorizontalAlignment="Center"/>
-            </StackPanel>
-        </Border>
+		<Grid RowDefinitions="*,Auto,Auto" Width="480">
 
-        <!-- 目录列表 -->
-        <ScrollViewer Grid.Row="0"
-                      IsVisible="{Binding !IsEmpty}">
-            <ListBox ItemsSource="{Binding Directories}"
-                     SelectedItem="{Binding SelectedDirectory}"
-                     Background="Transparent"
-                     BorderThickness="0"
-                     Padding="0"
-                     Name="DirectoriesListBox">
-                <ListBox.ItemContainerTheme>
-                    <ControlTheme TargetType="ListBoxItem">
-                        <Setter Property="Padding" Value="0"/>
-                        <Setter Property="Background" Value="Transparent"/>
-                        <Setter Property="Template">
-                            <ControlTemplate>
-                                <ContentPresenter Content="{TemplateBinding Content}"
-                                                  ContentTemplate="{TemplateBinding ContentTemplate}"
-                                                  Padding="{TemplateBinding Padding}"/>
-                            </ControlTemplate>
-                        </Setter>
-                    </ControlTheme>
-                </ListBox.ItemContainerTheme>
-                <ListBox.ItemTemplate>
-                    <DataTemplate x:DataType="config:GameDirectory">
-                        <!-- 每一行：左=toggle+信息，右=操作按钮 -->
-                        <Border Background="{DynamicResource BgSecondary}"
-                                CornerRadius="8"
-                                Padding="12,10"
-                                Margin="0,0,0,6"
-                                PointerPressed="OnItemPointerPressed"
-                                PointerMoved="OnItemPointerMoved"
-                                PointerReleased="OnItemPointerReleased">
-                            <Grid ColumnDefinitions="Auto,*,Auto">
+			<!-- 空状态 -->
+			<Border Grid.Row="0"
+					IsVisible="{Binding IsEmpty}"
+					Background="{DynamicResource BgSecondary}"
+					CornerRadius="8"
+					Padding="40">
+				<StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+					<ic:SymbolIcon Symbol="Folder" FontSize="48" Foreground="{DynamicResource TextMuted}"/>
+					<TextBlock Text="{m:L Directory_Empty}"
+							   FontSize="16"
+							   HorizontalAlignment="Center"
+							   Margin="0,16,0,4"/>
+					<TextBlock Text="{m:L Directory_AddHint}"
+							   FontSize="13"
+							   Foreground="{DynamicResource TextSecondary}"
+							   HorizontalAlignment="Center"/>
+				</StackPanel>
+			</Border>
 
-                                <!-- 左：ToggleSwitch -->
-                                <ToggleSwitch Grid.Column="0"
-                                              IsChecked="{Binding IsEnabled, Mode=TwoWay}"
-                                              VerticalAlignment="Center"
-                                              Margin="0,0,12,0"
-                                              IsEnabled="{Binding !IsDefault}"
-                                              Click="OnToggleSwitchClick"/>
+			<!-- 目录列表 -->
+			<ScrollViewer Grid.Row="0"
+						  IsVisible="{Binding !IsEmpty}">
+				<ListBox ItemsSource="{Binding Directories}"
+						 SelectedItem="{Binding SelectedDirectory}"
+						 Background="Transparent"
+						 BorderThickness="0"
+						 Padding="0"
+						 Name="DirectoriesListBox">
+					<ListBox.ItemContainerTheme>
+						<ControlTheme TargetType="ListBoxItem">
+							<Setter Property="Padding" Value="0"/>
+							<Setter Property="Background" Value="Transparent"/>
+							<Setter Property="Template">
+								<ControlTemplate>
+									<ContentPresenter Content="{TemplateBinding Content}"
+													  ContentTemplate="{TemplateBinding ContentTemplate}"
+													  Padding="{TemplateBinding Padding}"/>
+								</ControlTemplate>
+							</Setter>
+						</ControlTheme>
+					</ListBox.ItemContainerTheme>
+					<ListBox.ItemTemplate>
+						<DataTemplate x:DataType="config:GameDirectory">
+							<!-- 每一行：左=toggle+信息，右=操作按钮 -->
+							<Border Background="{DynamicResource BgSecondary}"
+									CornerRadius="8"
+									Padding="12,10"
+									Margin="0,0,0,6"
+									PointerPressed="OnItemPointerPressed"
+									PointerMoved="OnItemPointerMoved"
+									PointerReleased="OnItemPointerReleased">
+								<Grid ColumnDefinitions="Auto,*,Auto">
 
-                                <!-- 中：名称 + 徽章 + 路径 -->
-                                <StackPanel Grid.Column="1"
-                                            VerticalAlignment="Center"
-                                            Spacing="2">
-                                    <!-- 第一行：名称 + 默认/禁用徽章 -->
-                                    <StackPanel Orientation="Horizontal" Spacing="6">
-                                        <TextBlock Text="{Binding Name}"
-                                                   FontWeight="SemiBold"
-                                                   FontSize="14"
-                                                   VerticalAlignment="Center"
-                                                   TextTrimming="CharacterEllipsis"
-                                                   MaxWidth="160"/>
-                                        <Border Background="{DynamicResource AccentLowBrush}"
-                                                CornerRadius="4"
-                                                Padding="5,2"
-                                                VerticalAlignment="Center"
-                                                IsVisible="{Binding IsDefault}">
-                                            <TextBlock Text="{m:L Directory_Default}"
-                                                       FontSize="10"
-                                                       Foreground="{DynamicResource AccentBrush}"/>
-                                        </Border>
-                                        <Border Background="{DynamicResource ErrorLightBrush}"
-                                                CornerRadius="4"
-                                                Padding="5,2"
-                                                VerticalAlignment="Center"
-                                                IsVisible="{Binding !IsEnabled}">
-                                            <TextBlock Text="{m:L Directory_Disabled}"
-                                                       FontSize="10"
-                                                       Foreground="{DynamicResource ErrorBrush}"/>
-                                        </Border>
-                                    </StackPanel>
-                                    <!-- 第二行：路径 -->
-                                    <TextBlock Text="{Binding Path}"
-                                               FontSize="12"
-                                               Foreground="{DynamicResource TextSecondary}"
-                                               TextTrimming="CharacterEllipsis"
-                                               MaxWidth="240"
-                                               ToolTip.Tip="{Binding Path}"/>
-                                </StackPanel>
+									<!-- 左：ToggleSwitch -->
+									<ToggleSwitch Grid.Column="0"
+												  IsChecked="{Binding IsEnabled, Mode=TwoWay}"
+												  VerticalAlignment="Center"
+												  Margin="0,0,12,0"
+												  IsEnabled="{Binding !IsDefault}"
+												  Click="OnToggleSwitchClick"/>
 
-                                <!-- 右：操作按钮组 -->
-                                <StackPanel Grid.Column="2"
-                                            Orientation="Horizontal"
-                                            Spacing="2"
-                                            VerticalAlignment="Center">
+									<!-- 中：名称 + 徽章 + 路径 -->
+									<StackPanel Grid.Column="1"
+												VerticalAlignment="Center"
+												Spacing="2">
+										<!-- 第一行：名称 + 默认/禁用徽章 -->
+										<StackPanel Orientation="Horizontal" Spacing="6">
+											<TextBlock Text="{Binding Name}"
+													   FontWeight="SemiBold"
+													   FontSize="14"
+													   VerticalAlignment="Center"
+													   TextTrimming="CharacterEllipsis"
+													   MaxWidth="160"/>
+											<Border Background="{DynamicResource AccentLowBrush}"
+													CornerRadius="4"
+													Padding="5,2"
+													VerticalAlignment="Center"
+													IsVisible="{Binding IsDefault}">
+												<TextBlock Text="{m:L Directory_Default}"
+														   FontSize="10"
+														   Foreground="{DynamicResource AccentBrush}"/>
+											</Border>
+											<Border Background="{DynamicResource ErrorLightBrush}"
+													CornerRadius="4"
+													Padding="5,2"
+													VerticalAlignment="Center"
+													IsVisible="{Binding !IsEnabled}">
+												<TextBlock Text="{m:L Directory_Disabled}"
+														   FontSize="10"
+														   Foreground="{DynamicResource ErrorBrush}"/>
+											</Border>
+										</StackPanel>
+										<!-- 第二行：路径 -->
+										<TextBlock Text="{Binding Path}"
+												   FontSize="12"
+												   Foreground="{DynamicResource TextSecondary}"
+												   TextTrimming="CharacterEllipsis"
+												   MaxWidth="240"
+												   ToolTip.Tip="{Binding Path}"/>
+									</StackPanel>
 
-                                    <Button Theme="{StaticResource ButtonOutline}"
-                                            Padding="5"
-                                            ToolTip.Tip="{m:L Directory_MoveUp}"
-                                            Command="{Binding $parent[ListBox].((vm:ManageDirectoriesDialogViewModel)DataContext).MoveUpCommand}"
-                                            CommandParameter="{Binding}">
-                                        <ic:SymbolIcon Symbol="ChevronUp" FontSize="14"/>
-                                    </Button>
+									<!-- 右：操作按钮组 -->
+									<StackPanel Grid.Column="2"
+												Orientation="Horizontal"
+												Spacing="2"
+												VerticalAlignment="Center">
 
-                                    <Button Theme="{StaticResource ButtonOutline}"
-                                            Padding="5"
-                                            ToolTip.Tip="{m:L Directory_MoveDown}"
-                                            Command="{Binding $parent[ListBox].((vm:ManageDirectoriesDialogViewModel)DataContext).MoveDownCommand}"
-                                            CommandParameter="{Binding}">
-                                        <ic:SymbolIcon Symbol="ChevronDown" FontSize="14"/>
-                                    </Button>
+										<Button Theme="{StaticResource ButtonOutline}"
+												Padding="5"
+												ToolTip.Tip="{m:L Directory_MoveUp}"
+												Command="{Binding $parent[ListBox].((vm:ManageDirectoriesDialogViewModel)DataContext).MoveUpCommand}"
+												CommandParameter="{Binding}">
+											<ic:SymbolIcon Symbol="ChevronUp" FontSize="14"/>
+										</Button>
 
-                                    <Button Theme="{StaticResource ButtonOutline}"
-                                            Padding="5"
-                                            ToolTip.Tip="{m:L Directory_OpenFolder}"
-                                            Command="{Binding $parent[ListBox].((vm:ManageDirectoriesDialogViewModel)DataContext).OpenFolderCommand}"
-                                            CommandParameter="{Binding}">
-                                        <ic:SymbolIcon Symbol="FolderOpen" FontSize="14"/>
-                                    </Button>
+										<Button Theme="{StaticResource ButtonOutline}"
+												Padding="5"
+												ToolTip.Tip="{m:L Directory_MoveDown}"
+												Command="{Binding $parent[ListBox].((vm:ManageDirectoriesDialogViewModel)DataContext).MoveDownCommand}"
+												CommandParameter="{Binding}">
+											<ic:SymbolIcon Symbol="ChevronDown" FontSize="14"/>
+										</Button>
 
-                                    <Button Theme="{StaticResource ButtonOutline}"
-                                            Padding="5"
-                                            ToolTip.Tip="{m:L Directory_Edit}"
-                                            Command="{Binding $parent[ListBox].((vm:ManageDirectoriesDialogViewModel)DataContext).EditDirectoryCommand}"
-                                            CommandParameter="{Binding}">
-                                        <ic:SymbolIcon Symbol="Edit" FontSize="14"/>
-                                    </Button>
+										<Button Theme="{StaticResource ButtonOutline}"
+												Padding="5"
+												ToolTip.Tip="{m:L Directory_OpenFolder}"
+												Command="{Binding $parent[ListBox].((vm:ManageDirectoriesDialogViewModel)DataContext).OpenFolderCommand}"
+												CommandParameter="{Binding}">
+											<ic:SymbolIcon Symbol="FolderOpen" FontSize="14"/>
+										</Button>
 
-                                    <Button Theme="{StaticResource ButtonOutline}"
-                                            Padding="5"
-                                            ToolTip.Tip="{m:L Directory_SetDefault}"
-                                            Command="{Binding $parent[ListBox].((vm:ManageDirectoriesDialogViewModel)DataContext).SetAsDefaultCommand}"
-                                            CommandParameter="{Binding}"
-                                            IsEnabled="{Binding !IsDefault}">
-                                        <ic:SymbolIcon Symbol="Star" FontSize="14"/>
-                                    </Button>
+										<Button Theme="{StaticResource ButtonOutline}"
+												Padding="5"
+												ToolTip.Tip="{m:L Directory_Edit}"
+												Command="{Binding $parent[ListBox].((vm:ManageDirectoriesDialogViewModel)DataContext).EditDirectoryCommand}"
+												CommandParameter="{Binding}">
+											<ic:SymbolIcon Symbol="Edit" FontSize="14"/>
+										</Button>
 
-                                    <Button Theme="{StaticResource ButtonOutline}"
-                                            Padding="5"
-                                            ToolTip.Tip="{m:L Directory_Remove}"
-                                            Command="{Binding $parent[ListBox].((vm:ManageDirectoriesDialogViewModel)DataContext).RemoveDirectoryCommand}"
-                                            CommandParameter="{Binding}"
-                                            IsVisible="{Binding !IsDefault}">
-                                        <ic:SymbolIcon Symbol="Delete" FontSize="14" Foreground="{DynamicResource ErrorBrush}"/>
-                                    </Button>
-                                </StackPanel>
+										<Button Theme="{StaticResource ButtonOutline}"
+												Padding="5"
+												ToolTip.Tip="{m:L Directory_SetDefault}"
+												Command="{Binding $parent[ListBox].((vm:ManageDirectoriesDialogViewModel)DataContext).SetAsDefaultCommand}"
+												CommandParameter="{Binding}"
+												IsEnabled="{Binding !IsDefault}">
+											<ic:SymbolIcon Symbol="Star" FontSize="14"/>
+										</Button>
 
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
-        </ScrollViewer>
+										<Button Theme="{StaticResource ButtonOutline}"
+												Padding="5"
+												ToolTip.Tip="{m:L Directory_Remove}"
+												Command="{Binding $parent[ListBox].((vm:ManageDirectoriesDialogViewModel)DataContext).RemoveDirectoryCommand}"
+												CommandParameter="{Binding}"
+												IsVisible="{Binding !IsDefault}">
+											<ic:SymbolIcon Symbol="Delete" FontSize="14" Foreground="{DynamicResource ErrorBrush}"/>
+										</Button>
+									</StackPanel>
 
-        <!-- 添加新目录按钮（虚线边框风格） -->
-        <Grid Grid.Row="1" Margin="0,8,0,0">
-            <Rectangle Stroke="{DynamicResource TextMuted}"
-                       StrokeThickness="1"
-                       StrokeDashArray="4,4"
-                       RadiusX="8"
-                       RadiusY="8"
-                       Fill="Transparent"
-                       IsHitTestVisible="False"/>
-            <Button HorizontalAlignment="Stretch"
-                    Padding="0,12"
-                    Command="{Binding AddNewDirectoryCommand}"
-                    Background="Transparent"
-                    BorderThickness="0"
-                    CornerRadius="8">
-                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
-                    <ic:SymbolIcon Symbol="Add" FontSize="16" Foreground="{DynamicResource TextSecondary}"/>
-                    <TextBlock Text="{m:L Directory_AddNew}"
-                               Foreground="{DynamicResource TextSecondary}"/>
-                </StackPanel>
-            </Button>
-        </Grid>
+								</Grid>
+							</Border>
+						</DataTemplate>
+					</ListBox.ItemTemplate>
+				</ListBox>
+			</ScrollViewer>
 
-        <!-- 底部：取消 / 确定 -->
-        <StackPanel Grid.Row="2"
-                    Orientation="Horizontal"
-                    HorizontalAlignment="Right"
-                    Spacing="8"
-                    Margin="0,16,0,0">
-            <Button Content="{m:L Cancel}"
-                    Command="{Binding CancelCommand}"/>
-            <Button Content="{m:L Confirm}"
-                    Theme="{DynamicResource SolidButton}"
-                    Classes="Primary"
-                    Command="{Binding ConfirmCommand}"/>
-        </StackPanel>
+			<!-- 添加新目录按钮（虚线边框风格） -->
+			<Grid Grid.Row="1" Margin="0,8,0,0">
+				<Rectangle Stroke="{DynamicResource TextMuted}"
+						   StrokeThickness="1"
+						   StrokeDashArray="4,4"
+						   RadiusX="8"
+						   RadiusY="8"
+						   Fill="Transparent"
+						   IsHitTestVisible="False"/>
+				<Button HorizontalAlignment="Stretch"
+						Padding="0,12"
+						Command="{Binding AddNewDirectoryCommand}"
+						Background="Transparent"
+						BorderThickness="0"
+						CornerRadius="8">
+					<StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+						<ic:SymbolIcon Symbol="Add" FontSize="16" Foreground="{DynamicResource TextSecondary}"/>
+						<TextBlock Text="{m:L Directory_AddNew}"
+								   Foreground="{DynamicResource TextSecondary}"/>
+					</StackPanel>
+				</Button>
+			</Grid>
 
-    </Grid>
-            </HeaderedContentControl>
+			<!-- 底部：取消 / 确定 -->
+			<StackPanel Grid.Row="2"
+						Orientation="Horizontal"
+						HorizontalAlignment="Right"
+						Spacing="8"
+						Margin="0,16,0,0">
+				<Button Content="{m:L Cancel}"
+						Command="{Binding CancelCommand}"/>
+				<Button Content="{m:L Confirm}"
+						Theme="{DynamicResource SolidButton}"
+						Classes="Primary"
+						Command="{Binding ConfirmCommand}"/>
+			</StackPanel>
+
+		</Grid>
+	</HeaderedContentControl>
 
 </UserControl>

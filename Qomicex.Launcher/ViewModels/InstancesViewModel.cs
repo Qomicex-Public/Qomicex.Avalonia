@@ -660,12 +660,27 @@ namespace Qomicex.Launcher.ViewModels
                 if (!instance.IsRunning) return;
 
                 var instanceId = instance.GetUniqueId();
+                var sessions = _runningInstanceManager.GetRunningSessions(instanceId);
+                if (sessions.Length == 0)
+                {
+                    StatusMessage = $"实例 {instance.Name} 未在运行";
+                    return;
+                }
+
                 StatusMessage = $"正在停止 {instance.Name}...";
 
-                bool stopped = await _runningInstanceManager.StopInstanceAsync(instanceId);
-                if (stopped)
+                int stoppedCount = 0;
+                foreach (var session in sessions)
                 {
-                    StatusMessage = $"已停止 {instance.Name}";
+                    if (await _runningInstanceManager.StopInstanceAsync(session.SessionId))
+                    {
+                        stoppedCount++;
+                    }
+                }
+
+                if (stoppedCount > 0)
+                {
+                    StatusMessage = $"已停止 {instance.Name} ({stoppedCount}个会话)";
                 }
                 else
                 {
@@ -679,7 +694,7 @@ namespace Qomicex.Launcher.ViewModels
 
                 StatusMessage = $"正在停止 {runningInfo.InstanceName}...";
 
-                bool stopped = await _runningInstanceManager.StopInstanceAsync(runningInfo.InstanceId);
+                bool stopped = await _runningInstanceManager.StopInstanceAsync(runningInfo.SessionId);
                 if (stopped)
                 {
                     StatusMessage = $"已停止 {runningInfo.InstanceName}";
@@ -774,7 +789,7 @@ namespace Qomicex.Launcher.ViewModels
             selected = javaList
                     .Where(j => j.VersionID == mcMajorVersion)
                     .OrderByDescending(j => j.VersionID)
-                    .FirstOrDefault()??null;
+                    .FirstOrDefault() ?? null;
             if (selected == null)
             {
                 if (mcMajorVersion >= 18)
@@ -1103,35 +1118,35 @@ namespace Qomicex.Launcher.ViewModels
                     ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), ".minecraft")
             };
 
-            var result = await OverlayDialog.ShowModal<CreateInstanceDialog, CreateInstanceDialogViewModel>(
+            var result = await OverlayDialog.ShowCustomModal<CreateInstanceDialog, CreateInstanceDialogViewModel,object>(
                 vm: dialogVm,
                 options: new OverlayDialogOptions
                 {
                     Title = "创建新实例",
-                    Buttons = DialogButton.OKCancel,
+                    Buttons = DialogButton.None,
                     HorizontalAnchor = HorizontalPosition.Center,
                     VerticalAnchor = VerticalPosition.Center,
                     CanLightDismiss = false,
                     CanDragMove = true
                 });
 
-            if (result == DialogResult.OK)
-            {
-                try
-                {
-                    StatusMessage = $"正在创建实例 {dialogVm.InstanceName}...";
+            //if (result == DialogResult.OK)
+            //{
+            //    try
+            //    {
+            //        StatusMessage = $"正在创建实例 {dialogVm.InstanceName}...";
 
-                    // TODO: 实现实例创建逻辑
-                    // 这里应该调用 Core 模块的实例创建功能
+            //        // TODO: 实现实例创建逻辑
+            //        // 这里应该调用 Core 模块的实例创建功能
 
-                    await LoadInstancesAsync();
-                    StatusMessage = $"实例 {dialogVm.InstanceName} 创建成功";
-                }
-                catch (Exception ex)
-                {
-                    StatusMessage = $"创建实例失败: {ex.Message}";
-                }
-            }
+            //        await LoadInstancesAsync();
+            //        StatusMessage = $"实例 {dialogVm.InstanceName} 创建成功";
+            //    }
+            //    catch (Exception ex)
+            //    {
+            //        StatusMessage = $"创建实例失败: {ex.Message}";
+            //    }
+            //}
         }
 
         /// <summary>
@@ -1324,7 +1339,7 @@ namespace Qomicex.Launcher.ViewModels
         {
             var dialogVm = new RunningInstancesDialogViewModel(_runningInstanceManager);
 
-            await OverlayDialog.ShowModal<RunningInstancesDialog, RunningInstancesDialogViewModel>(
+            await OverlayDialog.ShowCustomModal<RunningInstancesDialog, RunningInstancesDialogViewModel, object>(
                 vm: dialogVm,
                 options: new OverlayDialogOptions
                 {
@@ -1333,6 +1348,7 @@ namespace Qomicex.Launcher.ViewModels
                     HorizontalAnchor = HorizontalPosition.Center,
                     VerticalAnchor = VerticalPosition.Center,
                     CanLightDismiss = true,
+                    IsCloseButtonVisible = false,
                     CanDragMove = true
                 });
         }

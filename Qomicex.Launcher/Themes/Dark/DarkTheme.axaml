@@ -134,6 +134,9 @@
 	<SolidColorBrush x:Key="ButtonSolidPrimaryBackground" Color="{StaticResource AccentColor}"/>
 	<SolidColorBrush x:Key="ButtonSolidPrimaryPointeroverBackground" Color="{StaticResource AccentHoverColor}"/>
 	<SolidColorBrush x:Key="ButtonSolidPrimaryPressedBackground" Color="{StaticResource AccentActiveColor}"/>
+	<SolidColorBrush x:Key="ButtonSolidPrimaryBorderBrush" Color="{StaticResource AccentColor}"/>  
+	<SolidColorBrush x:Key="ButtonSolidPrimaryPointeroverBorderBrush" Color="{StaticResource AccentHoverColor}"/>  
+	<SolidColorBrush x:Key="ButtonSolidPrimaryPressedBorderBrush" Color="{StaticResource AccentActiveColor}"/>
 
 	<!-- 兼容旧版命名 -->
 	<SolidColorBrush x:Key="SideBarBackground" Color="{StaticResource BackgroundSidebarColor}"/>
