@@ -1,7 +1,8 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
              xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
              mc:Ignorable="d"
              d:DesignWidth="700"
@@ -26,12 +27,12 @@
                      VerticalAlignment="Center" />
         </Border>
 
-        <TextBlock Text="游戏发生崩溃"
+        <TextBlock Text="{m:L Dialog_GameCrashed}"
                    FontSize="20"
                    FontWeight="Bold"
                    HorizontalAlignment="Center" />
 
-        <TextBlock Text="我们已经分析了崩溃原因，请查看下方详细信息"
+        <TextBlock Text="{m:L Dialog_CrashAnalysisDesc}"
                    FontSize="13"
                    Foreground="{DynamicResource TextSecondary}"
                    TextWrapping="Wrap"
@@ -49,7 +50,7 @@
           <StackPanel Grid.Row="0"
                       Grid.Column="0"
                       Spacing="4">
-            <TextBlock Text="Minecraft 版本"
+            <TextBlock Text="{m:L Dialog_MinecraftVersion}"
                        FontSize="12"
                        Foreground="{DynamicResource TextTertiary}" />
 
@@ -61,7 +62,7 @@
           <StackPanel Grid.Row="0"
                       Grid.Column="1"
                       Spacing="4">
-            <TextBlock Text="Mod 加载器"
+            <TextBlock Text="{m:L Dialog_ModLoader}"
                        FontSize="12"
                        Foreground="{DynamicResource TextTertiary}" />
 
@@ -132,7 +133,7 @@
 
                           <StackPanel IsVisible="{Binding Solutions.Count}"
                                     Spacing="4">
-                            <TextBlock Text="解决方案:"
+                            <TextBlock Text="{m:L Dialog_Solution}"
                                        FontSize="12"
                                        FontWeight="SemiBold"
                                        Margin="0,4,0,0" />
@@ -169,7 +170,7 @@
              CornerRadius="8"
              Padding="16">
         <StackPanel Spacing="8">
-          <TextBlock Text="原始日志摘录"
+          <TextBlock Text="{m:L Dialog_OriginalLog}"
                      FontSize="14"
                      FontWeight="SemiBold" />
 

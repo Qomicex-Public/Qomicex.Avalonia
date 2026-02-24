@@ -1,0 +1,130 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:ic="using:FluentIcons.Avalonia"
+			 xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+			 xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
+			 xmlns:views="using:Qomicex.Launcher.Views.Dialogs"
+			 xmlns:c="using:Qomicex.Launcher.Controls"
+			 mc:Ignorable="d"
+			 x:DataType="vm:CreateInstanceDialogViewModel"
+			 x:Class="Qomicex.Launcher.Views.Dialogs.CreateInstanceStep2">
+	<Grid Margin="28">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="*"/>
+		</Grid.RowDefinitions>
+
+		<TextBlock Grid.Row="0"
+			   Text="{m:L Dialog_SelectGameVersion}"
+			   FontSize="18" 
+			   FontWeight="Bold"
+			   Foreground="{DynamicResource TextPrimary}"
+			   Margin="0,0,0,8"/>
+
+	<TextBlock Grid.Row="1"
+			   Text="{m:L Dialog_SelectGameVersionDesc}"
+			   FontSize="13"
+			   Foreground="{DynamicResource TextSecondary}"
+			   Margin="0,0,0,24"/>
+
+	<Grid Grid.Row="2" ColumnDefinitions="*, Auto">
+		<TextBox Grid.Column="0"
+				 Watermark="{m:L Dialog_SearchVersion}"
+				 Background="{DynamicResource BgSecondary}"
+				 BorderBrush="{DynamicResource BorderDefault}"
+				 Foreground="{DynamicResource TextPrimary}"
+				 FontSize="14"
+				 Padding="16,11"
+				 CornerRadius="8"
+				 Text="{Binding SearchText}"/>
+
+		<Border Grid.Column="1"
+				Margin="16,0,0,0"
+				Background="{DynamicResource BgSecondary}"
+				CornerRadius="8"
+				Padding="2"
+				BorderBrush="{DynamicResource BorderDefault}"
+				BorderThickness="1">
+
+				<StackPanel Orientation="Horizontal" Spacing="4">
+					<StackPanel.Styles>
+						<Style Selector="RadioButton.Small">
+							<Setter Property="Theme" Value="{DynamicResource ButtonRadioButton}"/>
+							<Setter Property="CornerRadius" Value="10"/>
+							<Setter Property="FontWeight" Value="Light"/>
+							<Setter Property="Padding" Value="12,6"/>
+							<Setter Property="HorizontalContentAlignment" Value="Center"/>
+							<Setter Property="VerticalContentAlignment" Value="Center"/>
+						</Style>
+						<Style Selector="RadioButton.Small:checked">
+							<Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+						</Style>
+					</StackPanel.Styles>
+					<RadioButton GroupName="VersionType" Classes="Small" Content="{m:L Dialog_VersionRelease}" 
+								 IsChecked="{Binding SelectedFilter, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=正式版}"
+								 Click="OnFilterChanged"/>
+					<RadioButton GroupName="VersionType" Classes="Small" Content="{m:L Dialog_VersionSnapshot}"
+								 IsChecked="{Binding SelectedFilter, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=快照}"
+								 Click="OnFilterChanged"/>
+					<RadioButton GroupName="VersionType" Classes="Small" Content="{m:L Dialog_VersionAll}"
+								 IsChecked="{Binding SelectedFilter, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=全部}"
+								 Click="OnFilterChanged"/>
+				</StackPanel>
+			</Border>
+		</Grid>
+
+		<Grid Grid.Row="3" Margin="0,24,0,0">
+			<!-- 初始加载中提示 -->
+			<Border IsVisible="{Binding IsLoading}"
+					Background="{DynamicResource BgCard}"
+					CornerRadius="12" 
+					Padding="24" 
+					HorizontalAlignment="Center" 
+					VerticalAlignment="Center">
+				<StackPanel Spacing="16" HorizontalAlignment="Center">
+					<ProgressBar Theme="{DynamicResource ProgressRing}" IsIndeterminate="True" Width="48" Height="48"/>
+					<TextBlock Text="{m:L Dialog_LoadingVersions}" Foreground="{DynamicResource TextSecondary}" FontSize="14"/>
+				</StackPanel>
+			</Border>
+
+			<!-- 筛选加载中提示 -->
+			<Border IsVisible="{Binding IsFilterLoading}"
+					Background="{DynamicResource BgCard}"
+					CornerRadius="8" 
+					Padding="12" 
+					HorizontalAlignment="Center" 
+					VerticalAlignment="Top"
+					Margin="0,8,0,0">
+				<StackPanel Orientation="Horizontal" Spacing="8">
+					<ProgressBar Theme="{DynamicResource ProgressRing}" IsIndeterminate="True" Width="16" Height="16"/>
+					<TextBlock Text="{m:L Dialog_Filtering}" Foreground="{DynamicResource TextSecondary}" FontSize="12"/>
+				</StackPanel>
+			</Border>
+
+			<!-- 版本列表 -->
+			<ScrollViewer IsVisible="{Binding !IsLoading}"
+						  HorizontalScrollBarVisibility="Disabled"
+						  VerticalScrollBarVisibility="Auto">
+				<ItemsControl ItemsSource="{Binding VersionItems}">
+					<ItemsControl.ItemsPanel>
+						<ItemsPanelTemplate>
+							<VirtualizingStackPanel/>
+						</ItemsPanelTemplate>
+					</ItemsControl.ItemsPanel>
+					<ItemsControl.ItemTemplate>
+						<DataTemplate x:DataType="vm:VersionItem">
+							<c:VersionCard Version="{Binding Id}" 
+										   Type="{Binding Type}" 
+										   Date="{Binding Date}"
+										   AprilFools="{Binding IsAprilFools}"/>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+			</ScrollViewer>
+		</Grid>
+	</Grid>
+</UserControl>

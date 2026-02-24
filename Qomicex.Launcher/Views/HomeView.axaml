@@ -249,7 +249,7 @@
                                     <ic:SymbolIcon Symbol="Box" FontSize="28" Foreground="{DynamicResource AccentBrush}"/>
                                 </Border>
                                 <StackPanel Spacing="6">
-                                    <TextBlock Text="生存世界" FontWeight="SemiBold" FontSize="15" Foreground="{DynamicResource TextPrimary}"/>
+                                    <TextBlock Text="{m:L Home_SurvivalWorld}" FontWeight="SemiBold" FontSize="15" Foreground="{DynamicResource TextPrimary}"/>
                                     <TextBlock Text="1.20.4" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
                                 </StackPanel>
                                 <Button Classes="quick-launch"
@@ -277,7 +277,7 @@
                                     <ic:SymbolIcon Symbol="Beaker" FontSize="28" Foreground="{DynamicResource InfoBrush}"/>
                                 </Border>
                                 <StackPanel Spacing="6">
-                                    <TextBlock Text="模组测试" FontWeight="SemiBold" FontSize="15" Foreground="{DynamicResource TextPrimary}"/>
+                                    <TextBlock Text="{m:L Home_ModTesting}" FontWeight="SemiBold" FontSize="15" Foreground="{DynamicResource TextPrimary}"/>
                                     <TextBlock Text="1.19.2 Fabric" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
                                 </StackPanel>
                                 <Button Classes="quick-launch"

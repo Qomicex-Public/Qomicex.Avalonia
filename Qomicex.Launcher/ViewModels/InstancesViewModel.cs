@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Newtonsoft.Json.Linq;
 using Qomicex.Core.Modules.Helpers;
@@ -10,6 +10,7 @@ using Qomicex.Launcher.Models.Config;
 using Qomicex.Launcher.Services;
 using Qomicex.Launcher.ViewModels.Dialogs;
 using Qomicex.Launcher.Views.Dialogs;
+using static Qomicex.Launcher.Services.LanguageManager;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -80,6 +81,11 @@ namespace Qomicex.Launcher.ViewModels
         /// </summary>
         public int RunningCount => _runningInstanceManager.RunningCount;
 
+        /// <summary>
+        /// 运行中实例数量的本地化文本
+        /// </summary>
+        public string RunningCountText => string.Format(LanguageManager.Instance["Instances_RunningCount"], RunningCount);
+
         public InstancesViewModel(
             IConfigurationService configurationService,
             IFileSelectionService fileSelectionService,
@@ -125,6 +131,7 @@ namespace Qomicex.Launcher.ViewModels
 
             OnPropertyChanged(nameof(HasRunningInstances));
             OnPropertyChanged(nameof(RunningCount));
+            OnPropertyChanged(nameof(RunningCountText));
         }
 
         /// <summary>
@@ -142,6 +149,7 @@ namespace Qomicex.Launcher.ViewModels
             StatusMessage = $"{info.InstanceName} 正在启动...";
             OnPropertyChanged(nameof(HasRunningInstances));
             OnPropertyChanged(nameof(RunningCount));
+            OnPropertyChanged(nameof(RunningCountText));
         }
 
         /// <summary>
@@ -166,6 +174,7 @@ namespace Qomicex.Launcher.ViewModels
             StatusMessage = $"{info.InstanceName} {info.StateDescription}";
             OnPropertyChanged(nameof(HasRunningInstances));
             OnPropertyChanged(nameof(RunningCount));
+            OnPropertyChanged(nameof(RunningCountText));
         }
 
         /// <summary>

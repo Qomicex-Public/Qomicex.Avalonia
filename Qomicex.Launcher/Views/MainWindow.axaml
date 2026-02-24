@@ -10,7 +10,7 @@
 	x:DataType="vm:MainWindowViewModel"
 	ExtendClientAreaToDecorationsHint="True"
 	WindowStartupLocation="CenterScreen"
-	Icon="/Assets/avalonia-logo.ico"
+	Icon="/Assets/icon.ico"
 	IsFullScreenButtonVisible="{OnPlatform {x:True}, macOS={x:False}}"
 	IsManagedResizerVisible="{OnPlatform {x:False}, Linux={x:True}}"
 	Width="1100" Height="700"
@@ -135,8 +135,8 @@
 					</Button>
 
 					<StackPanel Name="LogoPanel" Spacing="12">
-						<Border Width="32" Height="32" CornerRadius="10" Background="{DynamicResource AccentBrush}">
-							<ic:SymbolIcon Symbol="Cube" FontSize="16" Foreground="{DynamicResource TextInverse}"/>
+						<Border Width="32" Height="32" CornerRadius="10" Background="Transparent">
+							<Image Source="/Assets/icon.ico" Stretch="Uniform"/>
 						</Border>
 
 						<StackPanel Name="LogoText" VerticalAlignment="Center">

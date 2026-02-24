@@ -1,7 +1,7 @@
 <Styles xmlns="https://github.com/avaloniaui"
 		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 	<Design.PreviewWith>
-		<TextBlock Text="懒得写"/>
+		<TextBlock Text="Nav Item Preview"/>
 	</Design.PreviewWith>
 
 	<Style Selector="ListBox.Nav > ListBoxItem">

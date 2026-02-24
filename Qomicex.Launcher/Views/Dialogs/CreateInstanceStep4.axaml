@@ -1,0 +1,60 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:ic="using:FluentIcons.Avalonia"
+			 xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+			 xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
+			 mc:Ignorable="d"
+			 x:DataType="vm:CreateInstanceDialogViewModel"
+			 x:Class="Qomicex.Launcher.Views.Dialogs.CreateInstanceStep4">
+
+	<StackPanel Spacing="16">
+		<StackPanel Spacing="4" Margin="0,0,0,8">
+			<TextBlock Text="{m:L Dialog_Summary}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+			<TextBlock Text="{m:L Dialog_SummaryHint}" Foreground="{DynamicResource TextSecondary}" FontSize="12"/>
+		</StackPanel>
+
+		<Border Background="{DynamicResource BgCard}" CornerRadius="12" Padding="16">
+			<StackPanel Spacing="16">
+				<Grid ColumnDefinitions="Auto,*">
+					<Border Width="56" Height="56" CornerRadius="12" Background="{DynamicResource AccentLowBrush}" Margin="0,0,16,0">
+						<ic:SymbolIcon Symbol="Cube" FontSize="28" Foreground="{DynamicResource AccentBrush}"/>
+					</Border>
+					<StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+						<TextBlock Text="{Binding InstanceName}" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+						<TextBlock Foreground="{DynamicResource TextSecondary}" FontSize="12">
+							<Run Text="{Binding MinecraftVersion}"/>
+							<Run Text=" + "/>
+							<Run Text="{Binding LoaderType}"/>
+							<Run Text=" "/>
+							<Run Text="{Binding LoaderVersion}"/>
+						</TextBlock>
+					</StackPanel>
+				</Grid>
+
+				<Border Height="1" Background="{DynamicResource BorderDefault}"/>
+
+				<Grid ColumnDefinitions="*,*">
+					<StackPanel>
+						<TextBlock Text="{m:L Dialog_MinecraftVersion}" FontSize="10" Foreground="{DynamicResource TextMuted}"/>
+						<TextBlock Text="{Binding MinecraftVersion}" Foreground="{DynamicResource TextPrimary}"/>
+					</StackPanel>
+					<StackPanel Grid.Column="1">
+						<TextBlock Text="{m:L Dialog_LoaderType}" FontSize="10" Foreground="{DynamicResource TextMuted}"/>
+						<TextBlock Foreground="{DynamicResource TextPrimary}">
+							<Run Text="{Binding LoaderType}"/>
+							<Run Text=" "/>
+							<Run Text="{Binding LoaderVersion}"/>
+						</TextBlock>
+					</StackPanel>
+				</Grid>
+
+				<StackPanel>
+					<TextBlock Text="{m:L Dialog_GameDirectory}" FontSize="10" Foreground="{DynamicResource TextMuted}"/>
+					<TextBlock Text="{Binding GameDirectory}" Foreground="{DynamicResource TextSecondary}" FontSize="12" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding GameDirectory}"/>
+				</StackPanel>
+			</StackPanel>
+		</Border>
+	</StackPanel>
+</UserControl>

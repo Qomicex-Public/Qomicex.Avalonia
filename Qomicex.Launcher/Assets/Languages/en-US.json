@@ -38,6 +38,8 @@
   "Home_StartPlaying": "Start your Minecraft journey!",
   "Home_Hours": "hours",
   "Home_ViewAll": "View All",
+  "Home_SurvivalWorld": "Survival World",
+  "Home_ModTesting": "Mod Testing",
 
   "Account_Title": "Account Management",
   "Account_CurrentAccount": "Current Account",
@@ -101,6 +103,7 @@
   "Instances_Loading": "Loading...",
   "Instances_Refresh": "Refresh",
   "Instances_RunningPrefix": "Running:",
+  "Instances_RunningCount": "{0} instances running",
 
   "Instance_LastPlayed": "Last played: Today",
   "Instance_OpenFolder": "Open Folder",
@@ -116,6 +119,49 @@
   "Dialog_ExampleName": "e.g., Survival World",
   "Dialog_ExampleVersion": "e.g., 40.2.0",
   "Dialog_SelectDirectory": "Select game directory",
+  "Dialog_Step": "Step",
+  "Dialog_NewInstance": "New Instance",
+  "Dialog_PreviousStep": "Previous",
+  "Dialog_NextStep": "Next",
+  "Dialog_Finish": "Finish",
+
+  "Dialog_SelectGameVersion": "Select Game Version",
+  "Dialog_SelectGameVersionDesc": "Select the Minecraft version you want to play",
+  "Dialog_LoadingVersions": "Loading version list...",
+  "Dialog_Filtering": "Filtering...",
+  "Dialog_AprilFools": "April Fools",
+  "Dialog_SearchVersion": "Search versions...",
+  "Dialog_VersionRelease": "Release",
+  "Dialog_VersionSnapshot": "Snapshot",
+  "Dialog_VersionAll": "All",
+
+  "Dialog_SelectInstanceType": "Select Instance Type",
+  "Dialog_SelectInstanceTypeDesc": "Select the type of game instance you want to create",
+  "Dialog_InstallNewMinecraft": "Install New Minecraft",
+  "Dialog_StartFresh": "Start everything new",
+  "Dialog_DownloadModpack": "Download Modpack",
+  "Dialog_DownloadModpackDesc": "Get and install modpacks from community resources",
+  "Dialog_ImportModpack": "Import Modpack",
+  "Dialog_ImportModpackDesc": "Install local modpacks, ready to play",
+
+  "Dialog_ManageDirectories": "Manage Game Directories",
+
+  "Dialog_GameCrashed": "Game Crashed",
+  "Dialog_CrashAnalysisDesc": "We've analyzed the crash reason, check the details below",
+  "Dialog_MinecraftVersion": "Minecraft Version",
+  "Dialog_ModLoader": "Mod Loader",
+  "Dialog_Solution": "Solution:",
+  "Dialog_OriginalLog": "Original Log Excerpt",
+
+  "Dialog_SelectCharacter": "Select Character",
+  "Dialog_SelectCharacterDesc": "This account has multiple characters, please select one",
+
+  "Settings_MicrosoftLogin": "Microsoft Login",
+  "Settings_ConfigureClientId": "Configure Microsoft ClientId to use official login",
+  "Settings_Save": "Save",
+  "Settings_Configured": "Configured",
+  "Settings_NotConfigured": "Not Configured",
+  "Settings_GetClientId": "How to get ClientId? Visit Azure Portal → App Registration → New Registration",
 
   "Running_Title": "Running Instances",
   "Running_InstancesRunning": "instances currently running",
@@ -284,5 +330,25 @@
   "Dialog_UsernameInvalid": "Username can only contain letters, numbers and underscores",
   "Dialog_UsernameExists": "Username already exists",
   "Dialog_AccountCreated": "Offline account {0} created successfully",
-  "Dialog_LoginSuccessHint": "Dialog will close automatically..."
+  "Dialog_LoginSuccessHint": "Dialog will close automatically...",
+
+  "Dialog_Summary": "Summary",
+  "Dialog_SummaryHint": "Confirm your selection",
+  "Dialog_Configure": "Configure",
+  "Dialog_ConfigureHint": "Set instance name and game directory",
+  "Dialog_InstallNewMinecraft": "Install New Minecraft",
+  "Dialog_StartFresh": "Start everything new",
+  "Dialog_DownloadModpack": "Download Modpack",
+  "Dialog_DownloadModpackDesc": "Get and install modpacks from community resources",
+  "Dialog_ImportModpack": "Import Modpack",
+  "Dialog_ImportModpackDesc": "Install local modpacks, ready to play",
+  "Dialog_SelectCharacter": "Select Character",
+  "Dialog_SelectCharacterDesc": "This account has multiple characters, please select one",
+
+  "Theme_Preview": "Theme System Preview",
+  "Theme_PreviewHint": "Switch ThemeVariant in App.axaml to see different theme effects",
+  "Theme_PrimaryText": "Primary Text",
+  "Theme_SecondaryText": "Secondary Text",
+  "Theme_MutedText": "Muted Text",
+  "Theme_DisabledText": "Disabled Text"
 }

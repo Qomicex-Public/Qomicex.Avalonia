@@ -1,14 +1,12 @@
 using Avalonia.Data.Converters;
 using Avalonia.Media.Imaging;
+using Avalonia.Platform;
 using System;
 using System.Globalization;
 using System.IO;
 
 namespace Qomicex.Launcher.Converters
 {
-    /// <summary>
-    /// 图标路径转换器，将字符串路径转换为 Bitmap
-    /// </summary>
     public class IconPathConverter : IValueConverter
     {
         public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
@@ -17,14 +15,22 @@ namespace Qomicex.Launcher.Converters
             {
                 try
                 {
-                    if (File.Exists(iconPath))
+                    if (iconPath.StartsWith("avares://"))
+                    {
+                        return new Bitmap(AssetLoader.Open(new Uri(iconPath)));
+                    }
+                    else if (iconPath.StartsWith("/"))
+                    {
+                        return new Bitmap(AssetLoader.Open(new Uri("avares://Qomicex.Launcher" + iconPath)));
+                    }
+                    else if (File.Exists(iconPath))
                     {
                         return new Bitmap(iconPath);
                     }
                 }
-                catch
+                catch (Exception ex)
                 {
-                    // 加载失败返回 null
+                    Console.WriteLine($"IconPathConverter error: {ex.Message}");
                 }
             }
 

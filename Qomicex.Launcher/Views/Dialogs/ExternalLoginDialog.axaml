@@ -78,10 +78,10 @@
         <StackPanel Spacing="16" IsVisible="{Binding ShowCharacterSelection}">
             <StackPanel Orientation="Horizontal" Spacing="8">
                 <ic:SymbolIcon Symbol="Person" FontSize="20" Foreground="{DynamicResource AccentBrush}"/>
-                <TextBlock Text="选择角色" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+                <TextBlock Text="{m:L Dialog_SelectCharacter}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
             </StackPanel>
 
-            <TextBlock Text="该账户下有多个角色，请选择一个"
+            <TextBlock Text="{m:L Dialog_SelectCharacterDesc}"
                        FontSize="13"
                        Foreground="{DynamicResource TextMuted}"
                        TextWrapping="Wrap"/>

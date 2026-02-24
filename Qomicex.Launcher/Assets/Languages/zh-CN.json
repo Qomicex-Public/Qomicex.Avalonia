@@ -38,6 +38,8 @@
   "Home_StartPlaying": "开始你的 Minecraft 之旅吧！",
   "Home_Hours": "小时",
   "Home_ViewAll": "查看全部",
+  "Home_SurvivalWorld": "生存世界",
+  "Home_ModTesting": "模组测试",
 
   "Account_Title": "账户管理",
   "Account_CurrentAccount": "当前账户",
@@ -101,6 +103,7 @@
   "Instances_Loading": "加载中...",
   "Instances_Refresh": "刷新列表",
   "Instances_RunningPrefix": "正在运行:",
+  "Instances_RunningCount": "{0} 个实例正在运行",
 
   "Instance_LastPlayed": "最近：今天",
   "Instance_OpenFolder": "打开文件夹",
@@ -116,6 +119,49 @@
   "Dialog_ExampleName": "例如：生存世界",
   "Dialog_ExampleVersion": "例如：1.20.1",
   "Dialog_SelectDirectory": "选择游戏目录",
+  "Dialog_Step": "步骤",
+  "Dialog_NewInstance": "新建实例",
+  "Dialog_PreviousStep": "上一步",
+  "Dialog_NextStep": "下一步",
+  "Dialog_Finish": "完成",
+
+  "Dialog_SelectGameVersion": "选择游戏版本",
+  "Dialog_SelectGameVersionDesc": "选择你想要游玩的Minecraft版本",
+  "Dialog_LoadingVersions": "正在加载版本列表...",
+  "Dialog_Filtering": "筛选中...",
+  "Dialog_AprilFools": "愚人节",
+  "Dialog_SearchVersion": "搜索版本...",
+  "Dialog_VersionRelease": "正式版",
+  "Dialog_VersionSnapshot": "快照",
+  "Dialog_VersionAll": "全部",
+
+  "Dialog_SelectInstanceType": "选择实例类型",
+  "Dialog_SelectInstanceTypeDesc": "选择你想要创建的游戏实例类型",
+  "Dialog_InstallNewMinecraft": "安装新的 Minecraft",
+  "Dialog_StartFresh": "开始新的一切",
+  "Dialog_DownloadModpack": "下载整合包",
+  "Dialog_DownloadModpackDesc": "从社区资源中获取和安装整合包",
+  "Dialog_ImportModpack": "导入整合包",
+  "Dialog_ImportModpackDesc": "安装本地的整合包，开箱即玩",
+
+  "Dialog_ManageDirectories": "管理游戏目录",
+
+  "Dialog_GameCrashed": "游戏发生崩溃",
+  "Dialog_CrashAnalysisDesc": "我们已经分析了崩溃原因，请查看下方详细信息",
+  "Dialog_MinecraftVersion": "Minecraft 版本",
+  "Dialog_ModLoader": "Mod 加载器",
+  "Dialog_Solution": "解决方案:",
+  "Dialog_OriginalLog": "原始日志摘录",
+
+  "Dialog_SelectCharacter": "选择角色",
+  "Dialog_SelectCharacterDesc": "该账户下有多个角色，请选择一个",
+
+  "Settings_MicrosoftLogin": "Microsoft 登录",
+  "Settings_ConfigureClientId": "配置 Microsoft ClientId 后可使用正版登录功能",
+  "Settings_Save": "保存",
+  "Settings_Configured": "已配置",
+  "Settings_NotConfigured": "未配置",
+  "Settings_GetClientId": "如何获取 ClientId? 访问 Azure Portal → 应用注册 → 新注册",
 
   "Running_Title": "运行中实例管理",
   "Running_InstancesRunning": "个实例正在运行",
@@ -284,5 +330,25 @@
   "Dialog_UsernameInvalid": "用户名只能包含字母、数字和下划线",
   "Dialog_UsernameExists": "该用户名已存在",
   "Dialog_AccountCreated": "离线账户 {0} 创建成功",
-  "Dialog_LoginSuccessHint": "对话框将自动关闭..."
+  "Dialog_LoginSuccessHint": "对话框将自动关闭...",
+
+  "Dialog_Summary": "摘要",
+  "Dialog_SummaryHint": "确认你的选择",
+  "Dialog_Configure": "配置",
+  "Dialog_ConfigureHint": "设置实例名称和游戏目录",
+  "Dialog_InstallNewMinecraft": "安装新的 Minecraft",
+  "Dialog_StartFresh": "开始新的一切",
+  "Dialog_DownloadModpack": "下载整合包",
+  "Dialog_DownloadModpackDesc": "从社区资源中获取和安装整合包",
+  "Dialog_ImportModpack": "导入整合包",
+  "Dialog_ImportModpackDesc": "安装本地的整合包，开箱即玩",
+  "Dialog_SelectCharacter": "选择角色",
+  "Dialog_SelectCharacterDesc": "该账户下有多个角色，请选择一个",
+
+  "Theme_Preview": "主题系统预览",
+  "Theme_PreviewHint": "请在 App.axaml 中切换 ThemeVariant 来查看不同主题效果",
+  "Theme_PrimaryText": "主文本",
+  "Theme_SecondaryText": "次要文本",
+  "Theme_MutedText": "淡化文本",
+  "Theme_DisabledText": "禁用文本"
 }

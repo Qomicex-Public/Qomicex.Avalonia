@@ -74,7 +74,7 @@
 			<Grid ColumnDefinitions="*,Auto">
 				<StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
 					<ic:SymbolIcon Symbol="Games" FontSize="18" Foreground="{DynamicResource AccentBrush}"/>
-					<TextBlock Text="{Binding RunningCount, StringFormat='{}{0} 个实例正在运行'}" 
+					<TextBlock Text="{Binding RunningCountText}" 
 							   FontWeight="SemiBold" 
 							   Foreground="{DynamicResource AccentBrush}"
 							   VerticalAlignment="Center"/>
@@ -163,6 +163,7 @@
 						<DataTemplate x:DataType="models:InstanceModel">
 							<c:InstanceCard Title="{Binding Name}"
 											Tags="{Binding Tags}"
+											IconPath="/Assets/icon.ico"
 											PlayTimeSeconds="{Binding PlayTimeSeconds}"
 											RunningState="{Binding RunningState}"
 											RunningStateDescription="{Binding RunningStateDescription}"
