@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
 		<TargetFramework>net10.0</TargetFramework>
@@ -14,23 +14,23 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Avalonia" Version="11.3.11" />
-		<PackageReference Include="Avalonia.Desktop" Version="11.3.11" />
-		<PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.11" />
-		<PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.11" />
+		<PackageReference Include="Avalonia" Version="11.3.12" />
+		<PackageReference Include="Avalonia.Desktop" Version="11.3.12" />
+		<PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.12" />
+		<PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.12" />
 		<!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
-		<PackageReference Include="Avalonia.Diagnostics" Version="11.3.11">
+		<PackageReference Include="Avalonia.Diagnostics" Version="11.3.12">
 			<IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
 			<PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
 		</PackageReference>
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
-		<PackageReference Include="FluentIcons.Avalonia" Version="2.0.317" />
+		<PackageReference Include="FluentIcons.Avalonia" Version="2.0.319" />
 		<PackageReference Include="Irihi.Ursa" Version="1.15.0" />
 		<PackageReference Include="Irihi.Ursa.Themes.Semi" Version="1.15.0" />
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.3" />
-		<PackageReference Include="Semi.Avalonia" Version="11.3.7.2" />
-		<PackageReference Include="Google.Protobuf" Version="3.29.3" />
-		<PackageReference Include="Grpc.Tools" Version="2.69.0">
+		<PackageReference Include="Semi.Avalonia" Version="11.3.7.3" />
+		<PackageReference Include="Google.Protobuf" Version="3.33.5" />
+		<PackageReference Include="Grpc.Tools" Version="2.78.0">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
@@ -42,6 +42,7 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\Qomicex.Core\Qomicex.Core.csproj" />
+		<ProjectReference Include="..\Qomicex.PluginSDK\Qomicex.PluginSDK.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -51,5 +52,9 @@
 		<Compile Update="Views\GameSettingsView.axaml.cs">
 			<DependentUpon>GameSettingsView.axaml</DependentUpon>
 		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="Models\Plugin\" />
 	</ItemGroup>
 </Project>

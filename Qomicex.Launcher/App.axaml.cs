@@ -3,6 +3,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Data.Core;
 using Avalonia.Data.Core.Plugins;
 using Avalonia.Markup.Xaml;
+using Avalonia.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using Qomicex.Launcher.Interfaces;
 using Qomicex.Launcher.Services;
@@ -11,6 +12,7 @@ using Qomicex.Launcher.ViewModels.Dialogs;
 using Qomicex.Launcher.Views;
 using System;
 using System.Diagnostics;
+using System.IO.Pipelines;
 using System.Linq;
 
 namespace Qomicex.Launcher
@@ -22,7 +24,7 @@ namespace Qomicex.Launcher
             AvaloniaXamlLoader.Load(this);
         }
         public IServiceProvider Services { get; private set; } = null!;
-        public override void OnFrameworkInitializationCompleted()
+        public async override void OnFrameworkInitializationCompleted()
         {
             if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
             {
@@ -48,6 +50,9 @@ namespace Qomicex.Launcher
                 // 注册多实例运行状态管理器
                 services.AddSingleton<RunningInstanceManager>();
 
+                // 注册插件服务
+                services.AddSingleton<PluginService>();
+
                 //一定不要忘记AddSingleton啊啊啊啊啊啊，否则会导致每次请求都会创建一个新的实例，无法共享状态并且还特么内存泄露，窗口无法显示
                 services.AddSingleton<MainWindowViewModel>();
                 services.AddSingleton<HomeViewModel>();
@@ -60,8 +65,13 @@ namespace Qomicex.Launcher
                 services.AddSingleton<AppearanceSettingsViewModel>();
                 services.AddSingleton<JavaManagerViewModel>();
                 services.AddSingleton<RunningInstancesDialogViewModel>();
+                services.AddSingleton<Qomicex.PluginSDK.Interfaces.IToastService>(
+                        sp => (PluginSDK.Interfaces.IToastService)sp.GetRequiredService<Qomicex.Launcher.Interfaces.IToastService>());
                 services.AddSingleton(sp => sp);
+
                 Services = services.BuildServiceProvider();
+
+
                 if (Services == null)
                 {
                     throw new InvalidOperationException("Services 未初始化");
@@ -84,6 +94,20 @@ namespace Qomicex.Launcher
                 }
                 desktop.MainWindow = mainWindow;
                 mainWindow.Show();
+
+                // UI 渲染最后一帧的时候异步加载
+                Dispatcher.UIThread.Post(async () =>
+                {
+                    //加载插件
+                    var pluginService = Services.GetRequiredService<PluginService>();
+                    var loadResult = await pluginService.LoadAllPluginsAsync(Services);
+                    if (loadResult.IsFailure)
+                    {
+                        Debug.WriteLine($"插件加载失败: {loadResult.Error.Message}");
+                    }
+
+                }, DispatcherPriority.Background);
+
             }
 
             base.OnFrameworkInitializationCompleted();
