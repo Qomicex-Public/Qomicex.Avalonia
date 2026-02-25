@@ -21,21 +21,25 @@ dotnet format                       # apply fixes
 Tests in `Qomicex.Core/Tests/` are regular C# files (not a test project).
 
 ```bash
-# Create temporary Program.cs in Qomicex.Core/:
+# Run a single test method (edit Program.cs in Qomicex.Core/ temporarily):
 # await Qomicex.Core.Tests.DebugLogAnalysisTest.AnalyzeWithDetails();
 dotnet run --project Qomicex.Core/Qomicex.Core.csproj
+
+# Or use dotnet test if you convert to a test project later
 ```
 
 ## Project Structure
 
 ```
-Qomicex.Core/       # Core library (file-scoped namespaces)
-├── Common/         # Result types
-├── Modules/        # Business logic
-Qomicex.Launcher/   # Avalonia UI (block namespaces)
-├── ViewModels/     # MVVM ViewModels
-├── Views/          # AXAML views
-├── Services/       # DI services
+Qomicex.Core/              # Core library (file-scoped namespaces)
+├── Common/                # Result types, shared models
+├── Modules/               # Business logic (Installers, Helpers, Resources)
+Qomicex.Launcher/          # Avalonia UI (block namespaces)
+├── ViewModels/            # MVVM ViewModels
+├── Views/                 # AXAML views
+├── Services/              # DI services
+├── Assets/Languages/      # i18n JSON files
+Qomicex.PluginSDK/         # Plugin interfaces
 ```
 
 ## Code Style
@@ -46,7 +50,7 @@ Qomicex.Launcher/   # Avalonia UI (block namespaces)
 - **Implicit Usings**: Core (enabled), Launcher (disabled)
 - **Namespaces**: Core uses file-scoped (`namespace X;`), Launcher uses block (`namespace X { }`)
 
-### Naming
+### Naming Conventions
 
 | Element | Convention | Example |
 |---------|------------|---------|
@@ -55,21 +59,36 @@ Qomicex.Launcher/   # Avalonia UI (block namespaces)
 | Private fields | `_camelCase` | `_isPaneOpen`, `_pageCache` |
 | Properties | PascalCase | `IsPaneOpen`, `CurrentPage` |
 | Async methods | Suffix `Async` | `AnalyzeAsync` |
+| XAML files | PascalCase | `MainWindow.axaml`, `HomeView.axaml` |
+| ViewModels | Suffix `ViewModel` | `HomeViewModel`, `SettingsViewModel` |
+| Views | Suffix `View` | `HomeView`, `SettingsView` |
 
 ### Imports Order
 
 1. System 2. Third-party 3. Project
 
-### Types
+### Types & Patterns
 
 ```csharp
+// Collections - use collection expressions
 Dictionary<string, PageViewModelBase> _pageCache = new();
+List<string> items = [];
+ObservableCollection<NavItem> NavItems { get; } = [];
+
+// String splitting
 var lines = content.Split(['\r', '\n'], StringSplitOptions.None);
-public ObservableCollection<NavItem> NavItems { get; } = [];
+
+// Records for immutable data
 public readonly record struct LogAnalysisError { public required string Code { get; init; } }
+
+// Pattern matching
+if (value is not null && !string.IsNullOrWhiteSpace(value.Tag))
+    Navigate(value.Tag);
 ```
 
-### Result Type (Railway-Oriented Programming)
+### Error Handling - Railway-Oriented Programming
+
+Use `Result<T, TError>` for explicit error handling:
 
 ```csharp
 // Returning
@@ -92,8 +111,8 @@ public async Task<Result<LogAnalysisResult, LogAnalysisError>> AnalyzeAsync(stri
 
 // Consuming
 result.Match(
-    onSuccess: r => { Console.WriteLine(r.MinecraftVersion); },
-    onFailure: e => { Console.WriteLine($"[{e.Code}] {e.Message}"); }
+    onSuccess: r => Console.WriteLine(r.MinecraftVersion),
+    onFailure: e => Console.WriteLine($"[{e.Code}] {e.Message}")
 );
 ```
 
@@ -125,7 +144,28 @@ services.AddSingleton<MainWindowViewModel>();
 Services = services.BuildServiceProvider();
 ```
 
-## Avalonia XAML
+## UI Development Rules
+
+### I18n and Theme Support (REQUIRED)
+
+**All new pages, views, and components MUST support internationalization and theming:**
+
+1. **Text Content**: Always use localization keys, never hardcoded strings
+   - XAML: `{me:L Key_Name}` or `{Binding [Key_Name], Source={x:Static services:LanguageManager.Instance}}`
+   - C#: `LanguageManager.Instance["Key_Name"]`
+
+2. **Colors**: Use dynamic resources for theme support
+   - XAML: `{DynamicResource BgPrimary}`, `{DynamicResource TextPrimary}`
+   - Avoid hardcoded colors like `#FFFFFF` or `White`
+
+3. **Adding New Pages/Views**:
+   - Add localization keys to both `zh-CN.json` and `en-US.json`
+   - Use `{DynamicResource}` for all colors/brushes
+   - Test with both light and dark themes
+
+4. **Localization Keys Pattern**: `Category_ElementName` (e.g., `Nav_Home`, `Home_WelcomeMessage`)
+
+### Avalonia XAML
 
 ```xml
 <UserControl x:Class="Qomicex.Launcher.Views.HomeView"
@@ -153,39 +193,29 @@ Services = services.BuildServiceProvider();
 | Semi.Avalonia / Irihi.Ursa 1.15.0 | Themes |
 | Newtonsoft.Json 13.0.5 | JSON |
 | Microsoft.Extensions.DependencyInjection 10.0.3 | DI |
-| Google.Protobuf + Grpc.Tools | Protobuf |
 
 ## Localization
 
 ### Language Files
-
 - Location: `Qomicex.Launcher/Assets/Languages/`
-- Format: JSON files (`zh-CN.json`, `en-US.json`)
-- Keys follow pattern: `Category_KeyName` (e.g., `Nav_Home`, `Home_Welcome`)
+- Format: JSON (`zh-CN.json`, `en-US.json`)
+- Keys: `Category_KeyName`
 
 ### Usage
 
 ```csharp
-// C# code
+// C#
 var title = LanguageManager.Instance["App_Title"];
 var greeting = string.Format(LanguageManager.Instance["Dialog_LoginSuccess"], username);
 
-// XAML - use the L markup extension
-TextBlock Text="{Binding [Nav_Home], Source={x:Static services:LanguageManager.Instance}}"
-// Or use the L markup extension (requires xmlns:me="clr-namespace:Qomicex.Launcher.MarkupExtensions")
-TextBlock Text="{me:L Nav_Home}"
+// XAML
+<TextBlock Text="{me:L Nav_Home}" />
 ```
 
 ### Switching Language
-
 ```csharp
 LanguageManager.Instance.CurrentCulture = "en-US";
 ```
-
-### Adding New Keys
-
-1. Add key to both `zh-CN.json` and `en-US.json`
-2. Use `{me:L Key}` in XAML or `LanguageManager.Instance["Key"]` in C#
 
 ## Documentation
 

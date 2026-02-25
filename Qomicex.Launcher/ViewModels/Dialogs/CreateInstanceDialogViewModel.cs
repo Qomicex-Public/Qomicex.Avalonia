@@ -1,6 +1,7 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Qomicex.Core.Modules.Helpers.Resources;
+using Qomicex.Launcher.Models;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -73,10 +74,8 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
 
         partial void OnSelectedVersionChanged(VersionItem? value)
         {
-            if (value != null)
-            {
-                MinecraftVersion = value.Id;
-            }
+            MinecraftVersion = value?.Id ?? string.Empty;
+            OnPropertyChanged(nameof(CanGoNext));
         }
 
         partial void OnSearchTextChanged(string value)
@@ -225,7 +224,8 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
                 .Select(v => new VersionItem
                 {
                     Id = v.Id ?? "",
-                    Type = v.Type == "release" ? "正式版" : "快照",
+                    Type = v.Type,
+                    DisplayType = v.Type == "release" ? "正式版" : "快照",
                     Date = v.ReleaseTime.ToString("yyyy-MM-dd"),
                     IsAprilFools = v.Type == "snapshot" && v.ReleaseTime.Month == 4 && v.ReleaseTime.Day == 1
                 })
@@ -321,17 +321,23 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
             CanConfirm = true;
         }
 
-        public bool CanGoNext => CurrentStep < 3;
+        public bool CanGoNext
+        {
+            get
+            {
+                if (CurrentStep >= 3) return false;
+                
+                if (CurrentStep == 1)
+                {
+                    return SelectedVersion != null && !string.IsNullOrEmpty(MinecraftVersion);
+                }
+                
+                return true;
+            }
+        }
         public bool CanGoPrevious => CurrentStep > 0;
         public bool IsLastStep => CurrentStep == 3;
         public string NextButtonText => IsLastStep ? "完成" : "下一步";
     }
 
-    public class VersionItem
-    {
-        public string Id { get; set; } = "";
-        public string Type { get; set; } = "";
-        public string Date { get; set; } = "";
-        public bool IsAprilFools { get; set; } = false;
-    }
 }

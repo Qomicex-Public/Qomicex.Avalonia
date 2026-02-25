@@ -1,12 +1,16 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Media.Imaging;
 using Avalonia.Markup.Xaml;
+using System;
 
 namespace Qomicex.Launcher.Controls
 {
     public partial class VersionCard : UserControl
     {
+        public event EventHandler<string>? CardClicked;
+
         public static readonly StyledProperty<string> VersionProperty =
             AvaloniaProperty.Register<VersionCard, string>(nameof(Version), string.Empty);
 
@@ -18,6 +22,9 @@ namespace Qomicex.Launcher.Controls
 
         public static readonly StyledProperty<bool> AprilFoolsProperty =
             AvaloniaProperty.Register<VersionCard, bool>(nameof(AprilFools), false);
+
+        public static readonly StyledProperty<bool> IsSelectedProperty =
+            AvaloniaProperty.Register<VersionCard, bool>(nameof(IsSelected), false);
 
         public static readonly StyledProperty<string?> IconPathProperty =
             AvaloniaProperty.Register<VersionCard, string?>(nameof(IconPath));
@@ -52,6 +59,12 @@ namespace Qomicex.Launcher.Controls
             set => SetValue(AprilFoolsProperty, value);
         }
 
+        public bool IsSelected
+        {
+            get => GetValue(IsSelectedProperty);
+            set => SetValue(IsSelectedProperty, value);
+        }
+
         public VersionCard()
         {
             InitializeComponent();
@@ -60,6 +73,12 @@ namespace Qomicex.Launcher.Controls
         private void InitializeComponent()
         {
             AvaloniaXamlLoader.Load(this);
+        }
+
+
+        private void OnCardPointerPressed(object? sender, PointerPressedEventArgs e)
+        {
+            CardClicked?.Invoke(this, Version);
         }
     }
 }
