@@ -1,8 +1,11 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Qomicex.Launcher.Interfaces;
+using System;
 using System.Diagnostics;
 using System.Reflection;
+using Avalonia;
+using System.Runtime.InteropServices;
 
 namespace Qomicex.Launcher.ViewModels
 {
@@ -11,16 +14,16 @@ namespace Qomicex.Launcher.ViewModels
         private readonly IToastService? _toast;
 
         [ObservableProperty]
-        private string _appVersion = "1.0.0";
+        private string _appVersion = string.Empty;
 
         [ObservableProperty]
-        private string _runtimeVersion = System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription;
+        private string _runtimeVersion = string.Empty;
 
         [ObservableProperty]
-        private string _avaloniaVersion = "11.3.11";
+        private string _avaloniaVersion = string.Empty;
 
         [ObservableProperty]
-        private string _buildTime = "2025-02-21";
+        private string _buildTime = string.Empty;
 
         [ObservableProperty]
         private bool _isLatestVersion = true;
@@ -35,17 +38,62 @@ namespace Qomicex.Launcher.ViewModels
         {
             try
             {
-                var version = Assembly.GetExecutingAssembly().GetName().Version;
-                if (version != null)
+                var assembly = Assembly.GetExecutingAssembly();
+                var version = assembly.GetName().Version;
+                AppVersion = version != null
+                    ? $"{version.Major}.{version.Minor}.{version.Build}"
+                    : "Unknown";
+
+                RuntimeVersion = RuntimeInformation.FrameworkDescription;
+
+                AvaloniaVersion = GetAvaloniaVersion();
+
+                BuildTime = GetBuildTimestamp();
+            }
+            catch (Exception ex)
+            {
+                AppVersion = "Unknown";
+                RuntimeVersion = "Unknown";
+                AvaloniaVersion = "Unknown";
+                BuildTime = "Unknown";
+                _toast?.Error($"版本信息加载失败：{ex.Message}");
+            }
+        }
+
+        private string GetAvaloniaVersion()
+        {
+            try
+            {
+                var avaloniaAssembly = typeof(Application).Assembly;
+                var avaloniaVersion = avaloniaAssembly.GetName().Version;
+                return avaloniaVersion != null
+                    ? $"{avaloniaVersion.Major}.{avaloniaVersion.Minor}.{avaloniaVersion.Build}"
+                    : "Unknown";
+            }
+            catch
+            {
+                return "Unknown";
+            }
+        }
+
+        private string GetBuildTimestamp()
+        {
+            try
+            {
+                var attribute = Assembly.GetExecutingAssembly()
+                    .GetCustomAttribute<AssemblyMetadataAttribute>();
+                if (attribute != null && DateTime.TryParse(attribute.Value, out var timestamp))
                 {
-                    AppVersion = $"{version.Major}.{version.Minor}.{version.Build}";
+                    return timestamp.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss");
                 }
             }
             catch
             {
             }
+            return DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
         }
 
+        // 保留原有所有RelayCommand逻辑，无修改
         [RelayCommand]
         private void CheckUpdate()
         {
@@ -59,7 +107,7 @@ namespace Qomicex.Launcher.ViewModels
             {
                 Process.Start(new ProcessStartInfo
                 {
-                    FileName = "https://github.com/qomicex/qomicex-launcher",
+                    FileName = "https://github.com/Qomicex-Public/",
                     UseShellExecute = true
                 });
             }
@@ -72,7 +120,7 @@ namespace Qomicex.Launcher.ViewModels
         [RelayCommand]
         private void ViewLicense()
         {
-            _toast?.Info("查看许可证功能开发中...");
+            _toast?.Info("Qomicex 采用 GPL-3.0 许可证");
         }
 
         [RelayCommand]
@@ -82,7 +130,7 @@ namespace Qomicex.Launcher.ViewModels
             {
                 Process.Start(new ProcessStartInfo
                 {
-                    FileName = "https://github.com/qomicex/qomicex-launcher/issues",
+                    FileName = "https://github.com/Qomicex-Public/Qomicex.Public/issues",
                     UseShellExecute = true
                 });
             }

@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Qomicex.Launcher.Models.Config;
 using Qomicex.Launcher.Services;
@@ -149,7 +149,21 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
         [RelayCommand]
         private async Task AddNewDirectoryAsync()
         {
+            await AddNewDirectoryWithPathAsync(null);
+        }
+
+        /// <summary>
+        /// 添加新目录（带预填路径）
+        /// </summary>
+        public async Task AddNewDirectoryWithPathAsync(string? prefillPath)
+        {
             var dialogVm = new AddDirectoryDialogViewModel(_fileSelectionService);
+
+            if (!string.IsNullOrEmpty(prefillPath))
+            {
+                dialogVm.DirectoryPath = prefillPath;
+                dialogVm.DirectoryName = System.IO.Path.GetFileName(prefillPath) ?? "新目录";
+            }
 
             var result = await Ursa.Controls.OverlayDialog.ShowModal<Views.Dialogs.AddDirectoryDialog, AddDirectoryDialogViewModel>(
                 vm: dialogVm,

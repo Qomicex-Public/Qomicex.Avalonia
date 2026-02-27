@@ -1,4 +1,4 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Qomicex.Launcher.Interfaces;
 using Qomicex.Launcher.Services;
@@ -13,8 +13,8 @@ namespace Qomicex.Launcher.ViewModels
 
         [ObservableProperty] private string _selectedDownloadSource = "Mojang";
         [ObservableProperty] private int _maxThreads = 64;
-        [ObservableProperty] private string _microsoftClientId = string.Empty;
-        [ObservableProperty] private bool _hasClientId;
+        [ObservableProperty] private string _microsoftClientId = "91d14170-6eaa-4fec-8d9a-8c7fb36fabf0";
+        [ObservableProperty] private bool _hasClientId = true;
 
         public ObservableCollection<string> DownloadSources { get; } = new();
 
@@ -24,7 +24,7 @@ namespace Qomicex.Launcher.ViewModels
             _accountService = accountService;
 
             InitializeDownloadSources();
-            LoadSettings();
+            //LoadSettings();
         }
 
         private void InitializeDownloadSources()
@@ -33,11 +33,11 @@ namespace Qomicex.Launcher.ViewModels
             DownloadSources.Add("BMCLAPI");
         }
 
-        private void LoadSettings()
-        {
-            MicrosoftClientId = _accountService.MicrosoftClientId;
-            HasClientId = !string.IsNullOrWhiteSpace(MicrosoftClientId);
-        }
+        //private void LoadSettings()
+        //{
+        //    MicrosoftClientId = _accountService.MicrosoftClientId;
+        //    HasClientId = !string.IsNullOrWhiteSpace(MicrosoftClientId);
+        //}
 
         [RelayCommand]
         private void ResetToDefault()
@@ -46,17 +46,17 @@ namespace Qomicex.Launcher.ViewModels
             MaxThreads = 64;
         }
 
-        partial void OnMicrosoftClientIdChanged(string value)
-        {
-            HasClientId = !string.IsNullOrWhiteSpace(value);
-        }
+        //partial void OnMicrosoftClientIdChanged(string value)
+        //{
+        //    HasClientId = !string.IsNullOrWhiteSpace(value);
+        //}
 
-        [RelayCommand]
-        private void SaveClientId()
-        {
-            _accountService.MicrosoftClientId = MicrosoftClientId.Trim();
-            _accountService.SaveLauncherConfig();
-            _toastService.Success("Microsoft ClientId 已保存");
-        }
+        //[RelayCommand]
+        //private void SaveClientId()
+        //{
+        //    _accountService.MicrosoftClientId = MicrosoftClientId.Trim();
+        //    _accountService.SaveLauncherConfig();
+        //    _toastService.Success("Microsoft ClientId 已保存");
+        //}
     }
 }

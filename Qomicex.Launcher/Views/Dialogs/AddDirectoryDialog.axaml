@@ -1,4 +1,4 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -23,23 +23,30 @@
         <!-- 目录路径 -->
         <StackPanel Spacing="6">
             <TextBlock Text="{m:L Directory_Path}" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
-            <Grid ColumnDefinitions="*,Auto">
-                <TextBox Grid.Column="0" 
-                         Text="{Binding DirectoryPath}"
-                         Watermark="{m:L Directory_SelectHint}"
-                         Background="{DynamicResource BgSecondary}"
-                         IsReadOnly="True"/>
-                <Button Grid.Column="1" 
-                        Theme="{StaticResource ButtonOutline}"
-                        Margin="8,0,0,0"
-                        Padding="12,0"
-                        Command="{Binding BrowseDirectoryCommand}">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <ic:SymbolIcon Symbol="FolderOpen" FontSize="16"/>
-                        <TextBlock Text="{m:L Dialog_Browse}"/>
-                    </StackPanel>
-                </Button>
-            </Grid>
+            <Border x:Name="DropZone"
+                    Background="{DynamicResource BgSecondary}"
+                    CornerRadius="6"
+                    Padding="4"
+                    DragDrop.AllowDrop="True">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBox Grid.Column="0" 
+                             Text="{Binding DirectoryPath}"
+                             Watermark="{m:L Directory_SelectHint}"
+                             Background="Transparent"
+                             IsReadOnly="True"
+                             BorderThickness="0"/>
+                    <Button Grid.Column="1" 
+                            Theme="{StaticResource ButtonOutline}"
+                            Margin="8,0,0,0"
+                            Padding="12,0"
+                            Command="{Binding BrowseDirectoryCommand}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <ic:SymbolIcon Symbol="FolderOpen" FontSize="16"/>
+                            <TextBlock Text="{m:L Dialog_Browse}"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
         </StackPanel>
 
         <!-- 错误提示 -->

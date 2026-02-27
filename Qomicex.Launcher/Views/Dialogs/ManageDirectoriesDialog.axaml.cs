@@ -1,9 +1,13 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Platform.Storage;
 using Qomicex.Launcher.Models.Config;
 using Qomicex.Launcher.ViewModels.Dialogs;
+using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace Qomicex.Launcher.Views.Dialogs
 {
@@ -17,6 +21,45 @@ namespace Qomicex.Launcher.Views.Dialogs
         public ManageDirectoriesDialog()
         {
             InitializeComponent();
+            AddHandler(DragDrop.DragOverEvent, OnAddDirectoryDragOver);
+            AddHandler(DragDrop.DropEvent, OnAddDirectoryDrop);
+        }
+
+        private void OnAddDirectoryDragOver(object? sender, DragEventArgs e)
+        {
+            if (e.DataTransfer.Contains(DataFormat.File))
+            {
+                var files = e.DataTransfer.TryGetFiles();
+                if (files?.Length > 0)
+                {
+                    var path = files[0].Path.LocalPath;
+                    if (Directory.Exists(path))
+                    {
+                        e.DragEffects = DragDropEffects.Copy;
+                        e.Handled = true;
+                        return;
+                    }
+                }
+            }
+            e.DragEffects = DragDropEffects.None;
+            e.Handled = true;
+        }
+
+        private async void OnAddDirectoryDrop(object? sender, DragEventArgs e)
+        {
+            if (e.DataTransfer.Contains(DataFormat.File))
+            {
+                var files = e.DataTransfer.TryGetFiles();
+                if (files?.Length > 0)
+                {
+                    var path = files[0].Path.LocalPath;
+                    if (Directory.Exists(path) && DataContext is ManageDirectoriesDialogViewModel vm)
+                    {
+                        await vm.AddNewDirectoryWithPathAsync(path);
+                        e.Handled = true;
+                    }
+                }
+            }
         }
 
         private void OnToggleSwitchClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)

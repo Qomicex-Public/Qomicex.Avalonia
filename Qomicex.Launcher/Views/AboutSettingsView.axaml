@@ -1,10 +1,11 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
              xmlns:vm="using:Qomicex.Launcher.ViewModels"
              xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:u="https://irihi.tech/ursa"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
              x:DataType="vm:AboutSettingsViewModel"
              x:Class="Qomicex.Launcher.Views.AboutSettingsView">
@@ -25,9 +26,7 @@
                         BorderBrush="{DynamicResource BorderDefault}"
                         BorderThickness="1">
                     <StackPanel Spacing="16" HorizontalAlignment="Center">
-                        <Border Width="80" Height="80" CornerRadius="20" Background="{DynamicResource AccentBrush}">
-                            <ic:SymbolIcon Symbol="Cube" FontSize="40" Foreground="{DynamicResource TextInverse}"/>
-                        </Border>
+                        <Image Width="80" Height="80" Source="/Assets/icon.ico"/>
                         
                         <StackPanel Spacing="4" HorizontalAlignment="Center">
                             <TextBlock Text="Qomicex Launcher" 

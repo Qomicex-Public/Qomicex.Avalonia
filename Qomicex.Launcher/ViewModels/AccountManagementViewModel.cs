@@ -1,4 +1,4 @@
-﻿using Avalonia.Media.Imaging;
+using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Qomicex.Launcher.Interfaces;
@@ -134,16 +134,12 @@ namespace Qomicex.Launcher.ViewModels
             }
         }
 
+        private const string MicrosoftClientId = "91d14170-6eaa-4fec-8d9a-8c7fb36fabf0";
+
         [RelayCommand]
         private async Task MicrosoftLoginAsync()
         {
-            if (string.IsNullOrWhiteSpace(_accountService.MicrosoftClientId))
-            {
-                _toastService.Warning(LanguageManager.Instance["Dialog_NoClientId"]);
-                return;
-            }
-
-            var viewModel = new Dialogs.MicrosoftLoginDialogViewModel(_accountService, _toastService, _accountService.MicrosoftClientId);
+            var viewModel = new Dialogs.MicrosoftLoginDialogViewModel(_accountService, _toastService, MicrosoftClientId);
 
             _ = viewModel.StartLoginAsync();
 
