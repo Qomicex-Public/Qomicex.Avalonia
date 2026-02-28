@@ -443,10 +443,26 @@ namespace Qomicex.Launcher.ViewModels
                 Tags = new List<InstanceTag>()
             };
 
+            // 尝试从 version.json 获取真正的 Minecraft 版本
+            string? realMcVersion = null;
+            try
+            {
+                var jsonContent = File.ReadAllText(jsonPath);
+                var data = JObject.Parse(jsonContent);
+                if (data.TryGetValue("clientVersion", out var clientVersion))
+                {
+                    realMcVersion = clientVersion?.ToString();
+                }
+            }
+            catch
+            {
+            }
+
             // 添加游戏版本标签
+            var versionText = realMcVersion ?? instance.GetVanillaVersion();
             instance.Tags.Add(new InstanceTag
             {
-                Text = instance.GetVanillaVersion(),
+                Text = versionText,
                 Type = InstanceTagType.Version
             });
 

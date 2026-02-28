@@ -1,4 +1,4 @@
-﻿{
+{
   "App_Title": "Qomicex Minecraft Launcher",
   "App_Name": "QML",
   "App_Subtitle": "Pro Launcher",
@@ -58,6 +58,9 @@
   "Account_SetDefault": "设为默认",
   "Account_Delete": "删除",
   "Account_Logout": "登出",
+  "Account_Refresh": "刷新",
+  "Account_RefreshSuccess": "刷新成功",
+  "Account_RefreshFailed": "刷新失败",
   "Account_LoginTitle": "登录 Microsoft 账户",
   "Account_OpeningBrowser": "正在打开浏览器进行登录...",
   "Account_Cancel": "取消登录",
@@ -87,7 +90,7 @@
   "About_OpenSource": "开源项目",
   "About_GitHub": "GitHub",
   "About_Open": "打开",
-  "About_License": "MIT License",
+  "About_License": "GPL-3.0 License",
   "About_View": "查看",
   "About_ReportIssue": "问题反馈",
   "About_Report": "报告",
@@ -312,6 +315,7 @@
   "Dialog_NoClientId": "未配置 Microsoft ClientId",
 
   "Dialog_SelectAuthServer": "选择验证服务器",
+  "Dialog_UseCustomServer": "使用自定义服务器",
   "Dialog_ServerUrl": "服务器地址",
   "Dialog_ServerId": "服务器 ID",
   "Dialog_Email": "邮箱 / 用户名",
@@ -349,14 +353,6 @@
   "Dialog_LoaderQuilt": "Quilt",
   "Dialog_LoaderLiteLoader": "LiteLoader",
   "Dialog_LoaderOptifine": "Optifine",
-  "Dialog_InstallNewMinecraft": "安装新的 Minecraft",
-  "Dialog_StartFresh": "开始新的一切",
-  "Dialog_DownloadModpack": "下载整合包",
-  "Dialog_DownloadModpackDesc": "从社区资源中获取和安装整合包",
-  "Dialog_ImportModpack": "导入整合包",
-  "Dialog_ImportModpackDesc": "安装本地的整合包，开箱即玩",
-  "Dialog_SelectCharacter": "选择角色",
-  "Dialog_SelectCharacterDesc": "该账户下有多个角色，请选择一个",
 
   "Theme_Preview": "主题系统预览",
   "Theme_PreviewHint": "请在 App.axaml 中切换 ThemeVariant 来查看不同主题效果",

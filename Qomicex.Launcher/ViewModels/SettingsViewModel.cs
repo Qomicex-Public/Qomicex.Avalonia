@@ -1,10 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 using FluentIcons.Common;
 using Microsoft.Extensions.DependencyInjection;
 using Qomicex.Launcher.Models;
-using Avalonia.Controls;                    // 新增
-using CommunityToolkit.Mvvm.ComponentModel; // 新增（ObservableObject）
+using Avalonia.Controls;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;

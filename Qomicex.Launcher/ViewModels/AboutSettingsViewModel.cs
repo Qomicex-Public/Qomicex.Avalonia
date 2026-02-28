@@ -120,7 +120,19 @@ namespace Qomicex.Launcher.ViewModels
         [RelayCommand]
         private void ViewLicense()
         {
-            _toast?.Info("Qomicex 采用 GPL-3.0 许可证");
+            try
+            {
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = "https://www.gnu.org/licenses/gpl-3.0.en.html",
+                    UseShellExecute = true
+                });
+            }
+            catch
+            {
+                _toast?.Error("无法打开链接");
+            }
+
         }
 
         [RelayCommand]

@@ -1,4 +1,4 @@
-﻿{
+{
   "App_Title": "Qomicex Minecraft Launcher",
   "App_Name": "QML",
   "App_Subtitle": "Pro Launcher",
@@ -58,6 +58,9 @@
   "Account_SetDefault": "Set as Default",
   "Account_Delete": "Delete",
   "Account_Logout": "Logout",
+  "Account_Refresh": "Refresh",
+  "Account_RefreshSuccess": "Refresh successful",
+  "Account_RefreshFailed": "Refresh failed",
   "Account_LoginTitle": "Sign in with Microsoft",
   "Account_OpeningBrowser": "Opening browser for login...",
   "Account_Cancel": "Cancel",
@@ -87,7 +90,7 @@
   "About_OpenSource": "Open Source",
   "About_GitHub": "GitHub",
   "About_Open": "Open",
-  "About_License": "MIT License",
+  "About_License": "GPL-3.0 License",
   "About_View": "View",
   "About_ReportIssue": "Report Issue",
   "About_Report": "Report",
@@ -312,6 +315,7 @@
   "Dialog_NoClientId": "Microsoft ClientId not configured",
 
   "Dialog_SelectAuthServer": "Select Auth Server",
+  "Dialog_UseCustomServer": "Use Custom Server",
   "Dialog_ServerUrl": "Server URL",
   "Dialog_ServerId": "Server ID",
   "Dialog_Email": "Email / Username",
@@ -349,14 +353,6 @@
   "Dialog_LoaderQuilt": "Quilt",
   "Dialog_LoaderLiteLoader": "LiteLoader",
   "Dialog_LoaderOptifine": "Optifine",
-  "Dialog_InstallNewMinecraft": "Install New Minecraft",
-  "Dialog_StartFresh": "Start everything new",
-  "Dialog_DownloadModpack": "Download Modpack",
-  "Dialog_DownloadModpackDesc": "Get and install modpacks from community resources",
-  "Dialog_ImportModpack": "Import Modpack",
-  "Dialog_ImportModpackDesc": "Install local modpacks, ready to play",
-  "Dialog_SelectCharacter": "Select Character",
-  "Dialog_SelectCharacterDesc": "This account has multiple characters, please select one",
 
   "Theme_Preview": "Theme System Preview",
   "Theme_PreviewHint": "Switch ThemeVariant in App.axaml to see different theme effects",

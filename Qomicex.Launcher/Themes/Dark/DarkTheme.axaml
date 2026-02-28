@@ -137,6 +137,16 @@
 	<SolidColorBrush x:Key="ButtonSolidPrimaryBorderBrush" Color="{StaticResource AccentColor}"/>  
 	<SolidColorBrush x:Key="ButtonSolidPrimaryPointeroverBorderBrush" Color="{StaticResource AccentHoverColor}"/>  
 	<SolidColorBrush x:Key="ButtonSolidPrimaryPressedBorderBrush" Color="{StaticResource AccentActiveColor}"/>
+	<!--TextBox-->
+	<SolidColorBrush x:Key="TextBoxFocusBorderBrush" Color="{StaticResource BorderFocusColor}"/>
+	<!--Combox-->
+	<SolidColorBrush x:Key="ComboBoxSelectorFocusBorderBrush" Color="{StaticResource BorderFocusColor}"/>
+	<SolidColorBrush x:Key="ComboBoxSelectorPressedBorderBrush" Color="{StaticResource BorderFocusColor}"/>
+		<!--CheckBox-->
+	<SolidColorBrush x:Key="CheckBoxPointeroverBorderBrush" Color="{StaticResource BorderHoverColor}"/>
+	<SolidColorBrush x:Key="CheckBoxPressedBorderBrush" Color="{StaticResource BorderFocusColor}"/>
+	<SolidColorBrush x:Key="CheckBoxCheckedDefaultBackground" Color="{StaticResource AccentColor}"/>
+
 
 	<!-- 兼容旧版命名 -->
 	<SolidColorBrush x:Key="SideBarBackground" Color="{StaticResource BackgroundSidebarColor}"/>
