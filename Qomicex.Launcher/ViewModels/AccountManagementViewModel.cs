@@ -1,4 +1,4 @@
-using Avalonia.Media.Imaging;
+﻿using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Qomicex.Launcher.Interfaces;
@@ -216,6 +216,17 @@ namespace Qomicex.Launcher.ViewModels
                     _toastService.Success($"已将 {account.Name} 设为默认账户");
                 }
             }
+        }
+
+        [RelayCommand]
+        private void Refresh() 
+        {
+            //TODO:完善
+        }
+        [RelayCommand]
+        private void RefreshAccount() 
+        {
+            //TODO:完善
         }
 
         [RelayCommand]
