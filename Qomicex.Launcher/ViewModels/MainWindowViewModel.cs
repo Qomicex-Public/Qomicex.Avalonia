@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FluentIcons.Common;
 using Microsoft.Extensions.DependencyInjection;
@@ -31,6 +31,14 @@ namespace Qomicex.Launcher.ViewModels
 
             // 初始化选中首页
             SelectedNavItem = NavItems.FirstOrDefault(x => x.Tag == "Home");
+
+            // 订阅导航服务
+            NavigationService.Instance.NavigationRequested += OnNavigationRequested;
+        }
+
+        private void OnNavigationRequested(string tag)
+        {
+            Navigate(tag);
         }
 
         public class NavItem : ObservableObject

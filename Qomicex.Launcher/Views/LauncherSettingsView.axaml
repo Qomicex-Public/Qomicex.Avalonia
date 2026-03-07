@@ -1,43 +1,69 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:ic="using:FluentIcons.Avalonia"
-             xmlns:vm="using:Qomicex.Launcher.ViewModels"
-             xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
-             x:DataType="vm:LauncherSettingsViewModel"
-             x:Class="Qomicex.Launcher.Views.LauncherSettingsView">
-	<StackPanel Spacing="25" Margin="0,0,10,0">
-		
-		<!-- 页面标题 -->
-		<TextBlock Text="{m:L Settings_LauncherSettings}" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+﻿<UserControl
+    x:Class="Qomicex.Launcher.Views.LauncherSettingsView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ic="using:FluentIcons.Avalonia"
+    xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:Qomicex.Launcher.ViewModels"
+    d:DesignHeight="600"
+    d:DesignWidth="800"
+    x:DataType="vm:LauncherSettingsViewModel"
+    mc:Ignorable="d">
+    <StackPanel Margin="0,0,10,0" Spacing="25">
 
-		<!-- 下载设置 -->
-		<Border Background="{DynamicResource BgCard}" Padding="20" CornerRadius="12">
-			<StackPanel Spacing="20">
-				<TextBlock Text="{m:L Settings_Download}" FontWeight="Bold" FontSize="16" Foreground="{DynamicResource TextPrimary}"/>
+        <!--  页面标题  -->
+        <TextBlock
+            FontSize="20"
+            FontWeight="Bold"
+            Foreground="{DynamicResource TextPrimary}"
+            Text="{m:L Settings_LauncherSettings}" />
 
-				<DockPanel>
-					<TextBlock Text="{m:L Settings_DownloadSource}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}" Margin="0,0,12,0"/>
-					<ComboBox ItemsSource="{Binding DownloadSources}"
-							  SelectedItem="{Binding SelectedDownloadSource}"
-							  HorizontalAlignment="Left"
-							  Width="200"/>
-				</DockPanel>
+        <!--  下载设置  -->
+        <Border
+            Padding="20"
+            Background="{DynamicResource BgCard}"
+            CornerRadius="12">
+            <StackPanel Spacing="20">
+                <TextBlock
+                    FontSize="16"
+                    FontWeight="Bold"
+                    Foreground="{DynamicResource TextPrimary}"
+                    Text="{m:L Settings_Download}" />
 
-				<DockPanel>
-					<TextBlock Text="{m:L Settings_MaxThreads}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}" Margin="0,0,12,0"/>
-					<NumericUpDown Value="{Binding MaxThreads}" 
-								   Minimum="1" 
-								   Maximum="256"
-								   HorizontalAlignment="Left"
-								   Width="200"/>
-				</DockPanel>
-			</StackPanel>
-		</Border>
+                <DockPanel>
+                    <TextBlock
+                        Margin="0,0,12,0"
+                        VerticalAlignment="Center"
+                        Foreground="{DynamicResource TextSecondary}"
+                        Text="{m:L Settings_DownloadSource}" />
+                    <ComboBox
+                        Width="200"
+                        HorizontalAlignment="Left"
+                        ItemsSource="{Binding DownloadSources}"
+                        SelectedItem="{Binding SelectedDownloadSource}" />
+                </DockPanel>
 
-<!--		--><!-- Microsoft 登录设置 --><!--
+                <DockPanel>
+                    <TextBlock
+                        Margin="0,0,12,0"
+                        VerticalAlignment="Center"
+                        Foreground="{DynamicResource TextSecondary}"
+                        Text="{m:L Settings_MaxThreads}" />
+                    <NumericUpDown
+                        Width="200"
+                        HorizontalAlignment="Left"
+                        Maximum="256"
+                        Minimum="1"
+                        Value="{Binding MaxThreads}" />
+                </DockPanel>
+            </StackPanel>
+        </Border>
+
+        <!--    -->
+        <!--  Microsoft 登录设置  -->
+        <!--
 		<Border Background="{DynamicResource BgCard}" Padding="20" CornerRadius="12">
 			<StackPanel Spacing="16">
 				<StackPanel Orientation="Horizontal" Spacing="10">
@@ -45,19 +71,19 @@
 					<TextBlock Text="{m:L Settings_MicrosoftLogin}" FontWeight="Bold" FontSize="16" Foreground="{DynamicResource TextPrimary}"/>
 				</StackPanel>
 
-				<TextBlock Text="{m:L Settings_ConfigureClientId}" 
-						   FontSize="13" 
+				<TextBlock Text="{m:L Settings_ConfigureClientId}"
+						   FontSize="13"
 						   Foreground="{DynamicResource TextMuted}"
 						   TextWrapping="Wrap"/>
 
 				<StackPanel Spacing="8">
 					<TextBlock Text="Client ID" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
 					<Grid ColumnDefinitions="*,Auto">
-						<TextBox Grid.Column="0" 
+						<TextBox Grid.Column="0"
 								 Text="{Binding MicrosoftClientId}"
 								 Watermark="输入你的 Azure AD 应用客户端 ID"
 								 Background="{DynamicResource BgSecondary}"/>
-						<Button Grid.Column="1" 
+						<Button Grid.Column="1"
 								Command="{Binding SaveClientIdCommand}"
 								Theme="{StaticResource ButtonPrimary}"
 								Margin="12,0,0,0"
@@ -67,31 +93,34 @@
 					</Grid>
 				</StackPanel>
 
-				--><!-- 状态指示 --><!--
+				-->
+        <!--  状态指示  -->
+        <!--
 				<StackPanel Orientation="Horizontal" Spacing="8">
-					<ic:SymbolIcon Symbol="CheckmarkCircle" FontSize="14" Foreground="{DynamicResource SuccessBrush}" 
+					<ic:SymbolIcon Symbol="CheckmarkCircle" FontSize="14" Foreground="{DynamicResource SuccessBrush}"
 								   IsVisible="{Binding HasClientId}"/>
-					<ic:SymbolIcon Symbol="Warning" FontSize="14" Foreground="{DynamicResource WarningBrush}" 
+					<ic:SymbolIcon Symbol="Warning" FontSize="14" Foreground="{DynamicResource WarningBrush}"
 								   IsVisible="{Binding !HasClientId}"/>
-					<TextBlock Text="{m:L Settings_Configured}" FontSize="12" Foreground="{DynamicResource SuccessBrush}" 
+					<TextBlock Text="{m:L Settings_Configured}" FontSize="12" Foreground="{DynamicResource SuccessBrush}"
 							   IsVisible="{Binding HasClientId}"/>
-					<TextBlock Text="{m:L Settings_NotConfigured}" FontSize="12" Foreground="{DynamicResource WarningBrush}" 
+					<TextBlock Text="{m:L Settings_NotConfigured}" FontSize="12" Foreground="{DynamicResource WarningBrush}"
 							   IsVisible="{Binding !HasClientId}"/>
 				</StackPanel>
 
 				<TextBlock Text="{m:L Settings_GetClientId}"
-						   FontSize="11" 
+						   FontSize="11"
 						   Foreground="{DynamicResource AccentBrush}"
 						   TextDecorations="Underline"
 						   Cursor="Hand"/>
 			</StackPanel>
 		</Border>
+        -->
+        <!--  重置按钮  -->
+        <Button
+            HorizontalAlignment="Right"
+            Command="{Binding ResetToDefaultCommand}"
+            Content="{m:L Button_ResetDefault}"
+            Theme="{StaticResource ButtonOutline}" />
 
--->		<!-- 重置按钮 -->
-		<Button Content="{m:L Button_ResetDefault}" 
-				HorizontalAlignment="Right"
-				Command="{Binding ResetToDefaultCommand}"
-				Theme="{StaticResource ButtonOutline}"/>
-
-	</StackPanel>
+    </StackPanel>
 </UserControl>

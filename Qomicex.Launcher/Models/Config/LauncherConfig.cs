@@ -48,6 +48,11 @@ namespace Qomicex.Launcher.Models.Config
         public int SelectedDirectoryIndex { get; set; } = 0;
 
         /// <summary>
+        /// 首页固定的实例ID（格式：GameDir::InstanceId）
+        /// </summary>
+        public string? PinnedInstanceId { get; set; }
+
+        /// <summary>
         /// 实例列表
         /// </summary>
         public List<InstanceModel> Instances { get; set; } = new();

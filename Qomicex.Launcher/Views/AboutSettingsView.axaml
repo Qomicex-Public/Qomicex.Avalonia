@@ -1,196 +1,250 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
-             xmlns:vm="using:Qomicex.Launcher.ViewModels"
-             xmlns:ic="using:FluentIcons.Avalonia"
-             xmlns:u="https://irihi.tech/ursa"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
-             x:DataType="vm:AboutSettingsViewModel"
-             x:Class="Qomicex.Launcher.Views.AboutSettingsView">
+﻿<UserControl
+    x:Class="Qomicex.Launcher.Views.AboutSettingsView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ic="using:FluentIcons.Avalonia"
+    xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:u="https://irihi.tech/ursa"
+    xmlns:vm="using:Qomicex.Launcher.ViewModels"
+    d:DesignHeight="600"
+    d:DesignWidth="800"
+    x:DataType="vm:AboutSettingsViewModel"
+    mc:Ignorable="d">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-        <StackPanel Spacing="24" Margin="24">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24" Spacing="24">
 
-            <!-- 应用信息 -->
+            <!--  应用信息  -->
             <StackPanel Spacing="12">
-                <TextBlock Text="{m:L About_AppInfo}" 
-                           FontSize="16" 
-                           FontWeight="SemiBold"
-                           Foreground="{DynamicResource TextPrimary}"/>
-                
-                <Border Background="{DynamicResource BgCard}"
-                        CornerRadius="16"
-                        Padding="32"
-                        BorderBrush="{DynamicResource BorderDefault}"
-                        BorderThickness="1">
-                    <StackPanel Spacing="16" HorizontalAlignment="Center">
-                        <Image Width="80" Height="80" Source="/Assets/icon.ico"/>
-                        
-                        <StackPanel Spacing="4" HorizontalAlignment="Center">
-                            <TextBlock Text="Qomicex Launcher" 
-                                       FontSize="24" 
-                                       FontWeight="Bold"
-                                       Foreground="{DynamicResource TextPrimary}"
-                                       HorizontalAlignment="Center"/>
-                            <TextBlock Text="{Binding AppVersion, StringFormat='v{0}'}" 
-                                       FontSize="14"
-                                       Foreground="{DynamicResource TextSecondary}"
-                                       HorizontalAlignment="Center"/>
+                <TextBlock
+                    FontSize="16"
+                    FontWeight="SemiBold"
+                    Foreground="{DynamicResource TextPrimary}"
+                    Text="{m:L About_AppInfo}" />
+
+                <Border
+                    Padding="32"
+                    Background="{DynamicResource BgCard}"
+                    BorderBrush="{DynamicResource BorderDefault}"
+                    BorderThickness="1"
+                    CornerRadius="16">
+                    <StackPanel HorizontalAlignment="Center" Spacing="16">
+                        <Image
+                            Width="80"
+                            Height="80"
+                            Source="/Assets/icon.ico" />
+
+                        <StackPanel HorizontalAlignment="Center" Spacing="4">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                FontSize="24"
+                                FontWeight="Bold"
+                                Foreground="{DynamicResource TextPrimary}"
+                                Text="Qomicex Launcher" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                FontSize="14"
+                                Foreground="{DynamicResource TextSecondary}"
+                                Text="{Binding AppVersion, StringFormat='v{0}'}" />
                         </StackPanel>
-                        
-                        <TextBlock Text="{m:L About_Description}" 
-                                   FontSize="12"
-                                   Foreground="{DynamicResource TextMuted}"
-                                   HorizontalAlignment="Center"
-                                   TextWrapping="Wrap"
-                                   TextAlignment="Center"/>
+
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            FontSize="12"
+                            Foreground="{DynamicResource TextMuted}"
+                            Text="{m:L About_Description}"
+                            TextAlignment="Center"
+                            TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
             </StackPanel>
 
-            <!-- 版本信息 -->
+            <!--  版本信息  -->
             <StackPanel Spacing="12">
-                <TextBlock Text="{m:L About_VersionInfo}" 
-                           FontSize="16" 
-                           FontWeight="SemiBold"
-                           Foreground="{DynamicResource TextPrimary}"/>
-                
-                <Border Background="{DynamicResource BgCard}"
-                        CornerRadius="12"
-                        Padding="20"
-                        BorderBrush="{DynamicResource BorderDefault}"
-                        BorderThickness="1">
+                <TextBlock
+                    FontSize="16"
+                    FontWeight="SemiBold"
+                    Foreground="{DynamicResource TextPrimary}"
+                    Text="{m:L About_VersionInfo}" />
+
+                <Border
+                    Padding="20"
+                    Background="{DynamicResource BgCard}"
+                    BorderBrush="{DynamicResource BorderDefault}"
+                    BorderThickness="1"
+                    CornerRadius="12">
                     <Grid ColumnDefinitions="Auto,*,Auto">
                         <StackPanel Grid.Column="0" Spacing="12">
                             <StackPanel Orientation="Horizontal" Spacing="12">
-                                <TextBlock Text="{m:L About_AppVersion}" 
-                                           FontSize="13"
-                                           Foreground="{DynamicResource TextSecondary}"
-                                           Width="100"/>
-                                <TextBlock Text="{Binding AppVersion, StringFormat='v{0}'}" 
-                                           FontSize="13"
-                                           FontWeight="SemiBold"
-                                           Foreground="{DynamicResource TextPrimary}"/>
+                                <TextBlock
+                                    Width="100"
+                                    FontSize="13"
+                                    Foreground="{DynamicResource TextSecondary}"
+                                    Text="{m:L About_AppVersion}" />
+                                <TextBlock
+                                    FontSize="13"
+                                    FontWeight="SemiBold"
+                                    Foreground="{DynamicResource TextPrimary}"
+                                    Text="{Binding AppVersion, StringFormat='v{0}'}" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="12">
-                                <TextBlock Text="{m:L About_RuntimeVersion}" 
-                                           FontSize="13"
-                                           Foreground="{DynamicResource TextSecondary}"
-                                           Width="100"/>
-                                <TextBlock Text="{Binding RuntimeVersion}" 
-                                           FontSize="13"
-                                           Foreground="{DynamicResource TextPrimary}"/>
+                                <TextBlock
+                                    Width="100"
+                                    FontSize="13"
+                                    Foreground="{DynamicResource TextSecondary}"
+                                    Text="{m:L About_RuntimeVersion}" />
+                                <TextBlock
+                                    FontSize="13"
+                                    Foreground="{DynamicResource TextPrimary}"
+                                    Text="{Binding RuntimeVersion}" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="12">
-                                <TextBlock Text="{m:L About_AvaloniaVersion}" 
-                                           FontSize="13"
-                                           Foreground="{DynamicResource TextSecondary}"
-                                           Width="100"/>
-                                <TextBlock Text="{Binding AvaloniaVersion}" 
-                                           FontSize="13"
-                                           Foreground="{DynamicResource TextPrimary}"/>
+                                <TextBlock
+                                    Width="100"
+                                    FontSize="13"
+                                    Foreground="{DynamicResource TextSecondary}"
+                                    Text="{m:L About_AvaloniaVersion}" />
+                                <TextBlock
+                                    FontSize="13"
+                                    Foreground="{DynamicResource TextPrimary}"
+                                    Text="{Binding AvaloniaVersion}" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="12">
-                                <TextBlock Text="{m:L About_BuildTime}" 
-                                           FontSize="13"
-                                           Foreground="{DynamicResource TextSecondary}"
-                                           Width="100"/>
-                                <TextBlock Text="{Binding BuildTime}" 
-                                           FontSize="13"
-                                           Foreground="{DynamicResource TextPrimary}"/>
+                                <TextBlock
+                                    Width="100"
+                                    FontSize="13"
+                                    Foreground="{DynamicResource TextSecondary}"
+                                    Text="{m:L About_BuildTime}" />
+                                <TextBlock
+                                    FontSize="13"
+                                    Foreground="{DynamicResource TextPrimary}"
+                                    Text="{Binding BuildTime}" />
                             </StackPanel>
                         </StackPanel>
-                        
-                        <Button Grid.Column="2"
-                                Command="{Binding CheckUpdateCommand}"
-                                Classes="Accent"
-                                Padding="16,10"
-                                CornerRadius="8"
-                                VerticalAlignment="Center">
+
+                        <Button
+                            Grid.Column="2"
+                            Padding="16,10"
+                            VerticalAlignment="Center"
+                            Classes="Accent"
+                            Command="{Binding CheckUpdateCommand}"
+                            CornerRadius="8">
                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                <ic:SymbolIcon Symbol="ArrowSync" FontSize="14"/>
-                                <TextBlock Text="{m:L About_CheckUpdate}" FontSize="12"/>
+                                <ic:SymbolIcon FontSize="14" Symbol="ArrowSync" />
+                                <TextBlock FontSize="12" Text="{m:L About_CheckUpdate}" />
                             </StackPanel>
                         </Button>
                     </Grid>
                 </Border>
             </StackPanel>
 
-            <!-- 开源项目 -->
+            <!--  开源项目  -->
             <StackPanel Spacing="12">
-                <TextBlock Text="{m:L About_OpenSource}" 
-                           FontSize="16" 
-                           FontWeight="SemiBold"
-                           Foreground="{DynamicResource TextPrimary}"/>
-                
-                <Border Background="{DynamicResource BgCard}"
-                        CornerRadius="12"
-                        Padding="20"
-                        BorderBrush="{DynamicResource BorderDefault}"
-                        BorderThickness="1">
+                <TextBlock
+                    FontSize="16"
+                    FontWeight="SemiBold"
+                    Foreground="{DynamicResource TextPrimary}"
+                    Text="{m:L About_OpenSource}" />
+
+                <Border
+                    Padding="20"
+                    Background="{DynamicResource BgCard}"
+                    BorderBrush="{DynamicResource BorderDefault}"
+                    BorderThickness="1"
+                    CornerRadius="12">
                     <StackPanel Spacing="12">
                         <Grid ColumnDefinitions="Auto,*,Auto">
-                            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12">
-                                <ic:SymbolIcon Symbol="Link" FontSize="16" Foreground="{DynamicResource AccentBrush}"/>
-                                <TextBlock Text="{m:L About_GitHub}" 
-                                           FontSize="13"
-                                           Foreground="{DynamicResource TextPrimary}"
-                                           VerticalAlignment="Center"/>
+                            <StackPanel
+                                Grid.Column="0"
+                                Orientation="Horizontal"
+                                Spacing="12">
+                                <ic:SymbolIcon
+                                    FontSize="16"
+                                    Foreground="{DynamicResource AccentBrush}"
+                                    Symbol="Link" />
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Foreground="{DynamicResource TextPrimary}"
+                                    Text="{m:L About_GitHub}" />
                             </StackPanel>
-                            <Button Grid.Column="2"
-                                    Command="{Binding OpenGitHubCommand}"
-                                    Theme="{StaticResource ButtonOutline}"
-                                    Padding="12,6"
-                                    CornerRadius="6">
+                            <Button
+                                Grid.Column="2"
+                                Padding="12,6"
+                                Command="{Binding OpenGitHubCommand}"
+                                CornerRadius="6"
+                                Theme="{StaticResource ButtonOutline}">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <TextBlock Text="{m:L About_Open}" FontSize="11"/>
-                                    <ic:SymbolIcon Symbol="Open" FontSize="12"/>
+                                    <TextBlock FontSize="11" Text="{m:L About_Open}" />
+                                    <ic:SymbolIcon FontSize="12" Symbol="Open" />
                                 </StackPanel>
                             </Button>
                         </Grid>
-                        
-                        <Border Height="1" Background="{DynamicResource BorderDefault}" Margin="0,4"/>
-                        
+
+                        <Border
+                            Height="1"
+                            Margin="0,4"
+                            Background="{DynamicResource BorderDefault}" />
+
                         <Grid ColumnDefinitions="Auto,*,Auto">
-                            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12">
-                                <ic:SymbolIcon Symbol="Document" FontSize="16" Foreground="{DynamicResource InfoBrush}"/>
-                                <TextBlock Text="{m:L About_License}" 
-                                           FontSize="13"
-                                           Foreground="{DynamicResource TextPrimary}"
-                                           VerticalAlignment="Center"/>
+                            <StackPanel
+                                Grid.Column="0"
+                                Orientation="Horizontal"
+                                Spacing="12">
+                                <ic:SymbolIcon
+                                    FontSize="16"
+                                    Foreground="{DynamicResource InfoBrush}"
+                                    Symbol="Document" />
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Foreground="{DynamicResource TextPrimary}"
+                                    Text="{m:L About_License}" />
                             </StackPanel>
-                            <Button Grid.Column="2"
-                                    Command="{Binding ViewLicenseCommand}"
-                                    Theme="{StaticResource ButtonOutline}"
-                                    Padding="12,6"
-                                    CornerRadius="6">
+                            <Button
+                                Grid.Column="2"
+                                Padding="12,6"
+                                Command="{Binding ViewLicenseCommand}"
+                                CornerRadius="6"
+                                Theme="{StaticResource ButtonOutline}">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <TextBlock Text="{m:L About_View}" FontSize="11"/>
-                                    <ic:SymbolIcon Symbol="Open" FontSize="12"/>
+                                    <TextBlock FontSize="11" Text="{m:L About_View}" />
+                                    <ic:SymbolIcon FontSize="12" Symbol="Open" />
                                 </StackPanel>
                             </Button>
                         </Grid>
-                        
-                        <Border Height="1" Background="{DynamicResource BorderDefault}" Margin="0,4"/>
-                        
+
+                        <Border
+                            Height="1"
+                            Margin="0,4"
+                            Background="{DynamicResource BorderDefault}" />
+
                         <Grid ColumnDefinitions="Auto,*,Auto">
-                            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12">
-                                <ic:SymbolIcon Symbol="Bug" FontSize="16" Foreground="{DynamicResource WarningBrush}"/>
-                                <TextBlock Text="{m:L About_ReportIssue}" 
-                                           FontSize="13"
-                                           Foreground="{DynamicResource TextPrimary}"
-                                           VerticalAlignment="Center"/>
+                            <StackPanel
+                                Grid.Column="0"
+                                Orientation="Horizontal"
+                                Spacing="12">
+                                <ic:SymbolIcon
+                                    FontSize="16"
+                                    Foreground="{DynamicResource WarningBrush}"
+                                    Symbol="Bug" />
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Foreground="{DynamicResource TextPrimary}"
+                                    Text="{m:L About_ReportIssue}" />
                             </StackPanel>
-                            <Button Grid.Column="2"
-                                    Command="{Binding ReportIssueCommand}"
-                                    Theme="{StaticResource ButtonOutline}"
-                                    Padding="12,6"
-                                    CornerRadius="6">
+                            <Button
+                                Grid.Column="2"
+                                Padding="12,6"
+                                Command="{Binding ReportIssueCommand}"
+                                CornerRadius="6"
+                                Theme="{StaticResource ButtonOutline}">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <TextBlock Text="{m:L About_Report}" FontSize="11"/>
-                                    <ic:SymbolIcon Symbol="Open" FontSize="12"/>
+                                    <TextBlock FontSize="11" Text="{m:L About_Report}" />
+                                    <ic:SymbolIcon FontSize="12" Symbol="Open" />
                                 </StackPanel>
                             </Button>
                         </Grid>
@@ -198,21 +252,24 @@
                 </Border>
             </StackPanel>
 
-            <!-- 开发团队 -->
-            <Border Background="{DynamicResource BgCard}"
-                    CornerRadius="12"
-                    Padding="20"
-                    BorderBrush="{DynamicResource BorderDefault}"
-                    BorderThickness="1">
-                <StackPanel Spacing="8" HorizontalAlignment="Center">
-                    <TextBlock Text="Made with ❤️ by Qomicex Team" 
-                               FontSize="12"
-                               Foreground="{DynamicResource TextSecondary}"
-                               HorizontalAlignment="Center"/>
-                    <TextBlock Text="{m:L About_Copyright}" 
-                               FontSize="10"
-                               Foreground="{DynamicResource TextMuted}"
-                               HorizontalAlignment="Center"/>
+            <!--  开发团队  -->
+            <Border
+                Padding="20"
+                Background="{DynamicResource BgCard}"
+                BorderBrush="{DynamicResource BorderDefault}"
+                BorderThickness="1"
+                CornerRadius="12">
+                <StackPanel HorizontalAlignment="Center" Spacing="8">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        FontSize="12"
+                        Foreground="{DynamicResource TextSecondary}"
+                        Text="Made with ❤️ by Qomicex Team" />
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        FontSize="10"
+                        Foreground="{DynamicResource TextMuted}"
+                        Text="{m:L About_Copyright}" />
                 </StackPanel>
             </Border>
         </StackPanel>

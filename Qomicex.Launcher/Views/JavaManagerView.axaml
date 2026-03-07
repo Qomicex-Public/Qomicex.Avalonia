@@ -1,364 +1,456 @@
-<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:ic="using:FluentIcons.Avalonia"
-             xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
-             xmlns:vm="using:Qomicex.Launcher.ViewModels"
-             xmlns:u="https://irihi.tech/ursa"
-             xmlns:core="using:Qomicex.Core"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
-             x:Class="Qomicex.Launcher.Views.JavaManagerView"
-             x:DataType="vm:JavaManagerViewModel">
+﻿<UserControl
+    x:Class="Qomicex.Launcher.Views.JavaManagerView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:core="using:Qomicex.Core"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ic="using:FluentIcons.Avalonia"
+    xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:u="https://irihi.tech/ursa"
+    xmlns:vm="using:Qomicex.Launcher.ViewModels"
+    d:DesignHeight="600"
+    d:DesignWidth="800"
+    x:DataType="vm:JavaManagerViewModel"
+    mc:Ignorable="d">
 
-	<UserControl.Styles>
-		<Style Selector="Border.header-card">
-			<Setter Property="Background" Value="{DynamicResource BgCard}" />
-			<Setter Property="CornerRadius" Value="12" />
-			<Setter Property="Padding" Value="24,20" />
-			<Setter Property="Margin" Value="0,0,0,20" />
-			<Setter Property="BoxShadow" Value="{DynamicResource ShadowMd}" />
-		</Style>
+    <UserControl.Styles>
+        <Style Selector="Border.header-card">
+            <Setter Property="Background" Value="{DynamicResource BgCard}" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="24,20" />
+            <Setter Property="Margin" Value="0,0,0,20" />
+            <Setter Property="BoxShadow" Value="{DynamicResource ShadowMd}" />
+        </Style>
 
-		<Style Selector="Border.java-card">
-			<Setter Property="Background" Value="{DynamicResource BgCard}" />
-			<Setter Property="CornerRadius" Value="12" />
-			<Setter Property="Padding" Value="16" />
-			<Setter Property="Margin" Value="0,0,0,12" />
-			<Setter Property="BorderBrush" Value="{DynamicResource BorderDefault}" />
-			<Setter Property="BorderThickness" Value="1" />
-			<Setter Property="Transitions">
-				<Transitions>
-					<TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2" />
-					<BrushTransition Property="Background" Duration="0:0:0.2" />
-				</Transitions>
-			</Setter>
-		</Style>
+        <Style Selector="Border.java-card">
+            <Setter Property="Background" Value="{DynamicResource BgCard}" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderDefault}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2" />
+                    <BrushTransition Property="Background" Duration="0:0:0.2" />
+                </Transitions>
+            </Setter>
+        </Style>
 
-		<Style Selector="Border.java-card:pointerover">
-			<Setter Property="Background" Value="{DynamicResource BgCardHover}" />
-			<Setter Property="BoxShadow" Value="{DynamicResource ShadowLg}" />
-		</Style>
+        <Style Selector="Border.java-card:pointerover">
+            <Setter Property="Background" Value="{DynamicResource BgCardHover}" />
+            <Setter Property="BoxShadow" Value="{DynamicResource ShadowLg}" />
+        </Style>
 
-		<Style Selector="Border.java-card.selected">
-			<Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
-			<Setter Property="BorderThickness" Value="2" />
-			<Setter Property="Background" Value="{DynamicResource AccentLowBrush}" />
-		</Style>
+        <Style Selector="Border.java-card.selected">
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="Background" Value="{DynamicResource AccentLowBrush}" />
+        </Style>
 
-		<Style Selector="TextBlock.stat-number">
-			<Setter Property="FontSize" Value="24" />
-			<Setter Property="FontWeight" Value="Bold" />
-			<Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
-		</Style>
+        <Style Selector="TextBlock.stat-number">
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+        </Style>
 
-		<Style Selector="TextBlock.stat-label">
-			<Setter Property="FontSize" Value="12" />
-			<Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
-			<Setter Property="Margin" Value="0,2,0,0" />
-		</Style>
+        <Style Selector="TextBlock.stat-label">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
+            <Setter Property="Margin" Value="0,2,0,0" />
+        </Style>
 
-		<Style Selector="Button.action-button">
-			<Setter Property="Height" Value="36" />
-			<Setter Property="Padding" Value="12,0" />
-			<Setter Property="CornerRadius" Value="8" />
-			<Setter Property="Margin" Value="0,4,8,4" />
-		</Style>
+        <Style Selector="Button.action-button">
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Margin" Value="0,4,8,4" />
+        </Style>
 
-		<Style Selector="SplitButton.action-button">
-			<Setter Property="Height" Value="36" />
-			<Setter Property="Padding" Value="12,0" />
-			<Setter Property="CornerRadius" Value="8" />
-			<Setter Property="Margin" Value="0,4,8,4" />
-		</Style>
+        <Style Selector="SplitButton.action-button">
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Margin" Value="0,4,8,4" />
+        </Style>
 
-		<Style Selector="Button.icon-button">
-			<Setter Property="Width" Value="32" />
-			<Setter Property="Height" Value="32" />
-			<Setter Property="Padding" Value="0" />
-			<Setter Property="CornerRadius" Value="6" />
-			<Setter Property="Background" Value="Transparent" />
-		</Style>
+        <Style Selector="Button.icon-button">
+            <Setter Property="Width" Value="32" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
 
-		<Style Selector="Border.badge">
-			<Setter Property="CornerRadius" Value="12" />
-			<Setter Property="Padding" Value="10,4" />
-			<Setter Property="Margin" Value="0,0,8,0" />
-		</Style>
-		<Style Selector="Border.badge.default">
-			<Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}" />
-		</Style>
-		<Style Selector="Border.badge.auto">
-			<Setter Property="Background" Value="{DynamicResource SuccessBrush}" />
-		</Style>
-		<Style Selector="Border.badge.manual">
-			<Setter Property="Background" Value="{DynamicResource WarningBrush}" />
-		</Style>
-		<Style Selector="Border.badge.unavailable">
-			<Setter Property="Background" Value="{DynamicResource ErrorBrush}" />
-		</Style>
-	</UserControl.Styles>
+        <Style Selector="Border.badge">
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="10,4" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+        </Style>
+        <Style Selector="Border.badge.default">
+            <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+        </Style>
+        <Style Selector="Border.badge.auto">
+            <Setter Property="Background" Value="{DynamicResource SuccessBrush}" />
+        </Style>
+        <Style Selector="Border.badge.manual">
+            <Setter Property="Background" Value="{DynamicResource WarningBrush}" />
+        </Style>
+        <Style Selector="Border.badge.unavailable">
+            <Setter Property="Background" Value="{DynamicResource ErrorBrush}" />
+        </Style>
+    </UserControl.Styles>
 
-	<Grid RowDefinitions="Auto,*,Auto" Margin="16,16">
-		<Border Grid.Row="0" Classes="header-card">
-			<WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+    <Grid Margin="16,16" RowDefinitions="Auto,*,Auto">
+        <Border Grid.Row="0" Classes="header-card">
+            <WrapPanel VerticalAlignment="Center" Orientation="Horizontal">
 
-				<StackPanel Orientation="Horizontal" Spacing="16" Margin="0,0,24,16" VerticalAlignment="Center">
-					<Border Width="48" Height="48"
-							Background="Transparent"
-							CornerRadius="12">
-						<ic:SymbolIcon Symbol="CodeBlock"
-									   FontSize="24"/>
-					</Border>
+                <StackPanel
+                    Margin="0,0,24,16"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="16">
+                    <Border
+                        Width="48"
+                        Height="48"
+                        Background="Transparent"
+                        CornerRadius="12">
+                        <ic:SymbolIcon FontSize="24" Symbol="CodeBlock" />
+                    </Border>
 
-				<StackPanel VerticalAlignment="Center">
-						<TextBlock Text="{m:L Java_ManagerTitle}"
-								   FontSize="20"
-								   FontWeight="Bold" />
-						<TextBlock Text="{m:L Java_ManagerDesc}"
-								   FontSize="12"
-								   Foreground="{DynamicResource TextSecondary}"
-								   Margin="0,2,0,0" />
-					</StackPanel>
-				</StackPanel>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock
+                            FontSize="20"
+                            FontWeight="Bold"
+                            Text="{m:L Java_ManagerTitle}" />
+                        <TextBlock
+                            Margin="0,2,0,0"
+                            FontSize="12"
+                            Foreground="{DynamicResource TextSecondary}"
+                            Text="{m:L Java_ManagerDesc}" />
+                    </StackPanel>
+                </StackPanel>
 
-				<StackPanel Orientation="Horizontal" Spacing="24" Margin="0,0,24,16" VerticalAlignment="Center">
-			<StackPanel>
-						<TextBlock Text="{Binding TotalVersionsCount}"
-								   Classes="stat-number"
-								   HorizontalAlignment="Center" />
-						<TextBlock Text="{m:L Java_TotalVersions}"
-								   Classes="stat-label"
-								   HorizontalAlignment="Center" />
-					</StackPanel>
+                <StackPanel
+                    Margin="0,0,24,16"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="24">
+                    <StackPanel>
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Classes="stat-number"
+                            Text="{Binding TotalVersionsCount}" />
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Classes="stat-label"
+                            Text="{m:L Java_TotalVersions}" />
+                    </StackPanel>
 
-					<Border Width="1" Height="30"
-							Background="{DynamicResource BorderDefault}" />
+                    <Border
+                        Width="1"
+                        Height="30"
+                        Background="{DynamicResource BorderDefault}" />
 
-					<StackPanel>
-						<TextBlock Text="{Binding AvailableVersionsCount}"
-								   Classes="stat-number"
-								   HorizontalAlignment="Center" />
-						<TextBlock Text="{m:L Java_Available}"
-								   Classes="stat-label"
-								   HorizontalAlignment="Center" />
-					</StackPanel>
-				</StackPanel>
+                    <StackPanel>
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Classes="stat-number"
+                            Text="{Binding AvailableVersionsCount}" />
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Classes="stat-label"
+                            Text="{m:L Java_Available}" />
+                    </StackPanel>
+                </StackPanel>
 
-				<WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
-			<SplitButton Classes="action-button"
-								 Command="{Binding QuickScanJavaCommand}"
-								 IsEnabled="{Binding !IsScanning}">
-						<StackPanel Orientation="Horizontal" Spacing="8">
-							<ic:SymbolIcon Symbol="Search" FontSize="16" />
-							<TextBlock Text="{m:L Java_Scan}" VerticalAlignment="Center" />
-						</StackPanel>
+                <WrapPanel VerticalAlignment="Center" Orientation="Horizontal">
+                    <SplitButton
+                        Classes="action-button"
+                        Command="{Binding QuickScanJavaCommand}"
+                        IsEnabled="{Binding !IsScanning}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <ic:SymbolIcon FontSize="16" Symbol="Search" />
+                            <TextBlock VerticalAlignment="Center" Text="{m:L Java_Scan}" />
+                        </StackPanel>
 
-						<SplitButton.Flyout>
-							<MenuFlyout Placement="BottomEdgeAlignedLeft">
-								<MenuItem Header="{m:L Java_QuickScan}"
-										  Command="{Binding QuickScanJavaCommand}">
-									<MenuItem.Icon>
-										<ic:SymbolIcon Symbol="Search" />
-									</MenuItem.Icon>
-								</MenuItem>
-								<MenuItem Header="{m:L Java_DeepScan}"
-										  Command="{Binding DeepScanJavaCommand}">
-									<MenuItem.Icon>
-										<ic:SymbolIcon Symbol="ZoomIn" />
-									</MenuItem.Icon>
+                        <SplitButton.Flyout>
+                            <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                                <MenuItem Command="{Binding QuickScanJavaCommand}" Header="{m:L Java_QuickScan}">
+                                    <MenuItem.Icon>
+                                        <ic:SymbolIcon Symbol="Search" />
+                                    </MenuItem.Icon>
+                                </MenuItem>
+                                <MenuItem Command="{Binding DeepScanJavaCommand}" Header="{m:L Java_DeepScan}">
+                                    <MenuItem.Icon>
+                                        <ic:SymbolIcon Symbol="ZoomIn" />
+                                    </MenuItem.Icon>
 
-								</MenuItem>
-							</MenuFlyout>
-						</SplitButton.Flyout>
-					</SplitButton>
+                                </MenuItem>
+                            </MenuFlyout>
+                        </SplitButton.Flyout>
+                    </SplitButton>
 
-					<Button Classes="action-button"
-							Command="{Binding AddManualJavaCommand}"
-							Theme="{StaticResource AccentButtonTheme}">
-						<StackPanel Orientation="Horizontal" Spacing="8">
-							<ic:SymbolIcon Symbol="Add" FontSize="16" />
-							<TextBlock Text="{m:L Java_Add}" VerticalAlignment="Center" />
-						</StackPanel>
-					</Button>
+                    <Button
+                        Classes="action-button"
+                        Command="{Binding AddManualJavaCommand}"
+                        Theme="{StaticResource AccentButtonTheme}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <ic:SymbolIcon FontSize="16" Symbol="Add" />
+                            <TextBlock VerticalAlignment="Center" Text="{m:L Java_Add}" />
+                        </StackPanel>
+                    </Button>
 
-					<Button Classes="action-button"
-							Command="{Binding DownloadRecommendedJavaCommand}">
-						<StackPanel Orientation="Horizontal" Spacing="8">
-							<ic:SymbolIcon Symbol="ArrowDownload" FontSize="16" />
-							<TextBlock Text="{m:L Java_Download}" VerticalAlignment="Center" />
-						</StackPanel>
-					</Button>
+                    <Button Classes="action-button" Command="{Binding DownloadRecommendedJavaCommand}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <ic:SymbolIcon FontSize="16" Symbol="ArrowDownload" />
+                            <TextBlock VerticalAlignment="Center" Text="{m:L Java_Download}" />
+                        </StackPanel>
+                    </Button>
 
-					<Button Classes="icon-button"
-							Command="{Binding RefreshCommand}"
-							Margin="4,0,0,0"
-							ToolTip.Tip="{m:L Java_RefreshList}">
-						<ic:SymbolIcon Symbol="ArrowSync" FontSize="16" />
-					</Button>
-				</WrapPanel>
-			</WrapPanel>
-		</Border>
+                    <Button
+                        Margin="4,0,0,0"
+                        Classes="icon-button"
+                        Command="{Binding RefreshCommand}"
+                        ToolTip.Tip="{m:L Java_RefreshList}">
+                        <ic:SymbolIcon FontSize="16" Symbol="ArrowSync" />
+                    </Button>
+                </WrapPanel>
+            </WrapPanel>
+        </Border>
 
-		<ScrollViewer Grid.Row="1"
-					  VerticalScrollBarVisibility="Auto"
-					  HorizontalScrollBarVisibility="Disabled">
+        <ScrollViewer
+            Grid.Row="1"
+            HorizontalScrollBarVisibility="Disabled"
+            VerticalScrollBarVisibility="Auto">
 
-			<StackPanel Spacing="0">
+            <StackPanel Spacing="0">
 
-			<Border IsVisible="{Binding IsLoading}"
-						Background="{DynamicResource BgCard}"
-						CornerRadius="12" Padding="24" HorizontalAlignment="Center" Margin="0,24">
-					<StackPanel Spacing="16" HorizontalAlignment="Center">
-						<ProgressBar Theme="{DynamicResource ProgressRing}" IsIndeterminate="True" />
-						<TextBlock Text="{m:L Common_Loading}" Foreground="{DynamicResource TextSecondary}" />
-					</StackPanel>
-				</Border>
+                <Border
+                    Margin="0,24"
+                    Padding="24"
+                    HorizontalAlignment="Center"
+                    Background="{DynamicResource BgCard}"
+                    CornerRadius="12"
+                    IsVisible="{Binding IsLoading}">
+                    <StackPanel HorizontalAlignment="Center" Spacing="16">
+                        <ProgressBar IsIndeterminate="True" Theme="{DynamicResource ProgressRing}" />
+                        <TextBlock Foreground="{DynamicResource TextSecondary}" Text="{m:L Common_Loading}" />
+                    </StackPanel>
+                </Border>
 
-				<Border IsVisible="{Binding IsScanning}"
-						Background="Transparent"
-						CornerRadius="12" Padding="16" Margin="0,0,0,16">
-					<StackPanel Orientation="Horizontal" Spacing="16">
-						<ProgressBar Theme="{DynamicResource ProgressRing}" Width="20" Height="20" IsIndeterminate="True" />
-						<TextBlock Text="{m:L Java_Scanning}" VerticalAlignment="Center" FontWeight="SemiBold" />
-					</StackPanel>
-				</Border>
-				<ItemsControl ItemsSource="{Binding JavaVersions}"
-							  IsVisible="{Binding !IsLoading}">
-					<ItemsControl.ItemTemplate>
-						<DataTemplate x:DataType="core:DataModules+DataDetails+Java">
-							<Border Classes="java-card">
-								<Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto">
+                <Border
+                    Margin="0,0,0,16"
+                    Padding="16"
+                    Background="Transparent"
+                    CornerRadius="12"
+                    IsVisible="{Binding IsScanning}">
+                    <StackPanel Orientation="Horizontal" Spacing="16">
+                        <ProgressBar
+                            Width="20"
+                            Height="20"
+                            IsIndeterminate="True"
+                            Theme="{DynamicResource ProgressRing}" />
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            FontWeight="SemiBold"
+                            Text="{m:L Java_Scanning}" />
+                    </StackPanel>
+                </Border>
+                <ItemsControl IsVisible="{Binding !IsLoading}" ItemsSource="{Binding JavaVersions}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="core:DataModules+DataDetails+Java">
+                            <Border Classes="java-card">
+                                <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto">
 
-									<Border Grid.Column="0" Grid.RowSpan="2"
-											Width="48" Height="48"
-											Background="Transparent"
-											CornerRadius="10"
-											Margin="0,0,16,0"
-											VerticalAlignment="Top">
-										<ic:FluentIcon Icon="DrinkCoffee" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-									</Border>
+                                    <Border
+                                        Grid.RowSpan="2"
+                                        Grid.Column="0"
+                                        Width="48"
+                                        Height="48"
+                                        Margin="0,0,16,0"
+                                        VerticalAlignment="Top"
+                                        Background="Transparent"
+                                        CornerRadius="10">
+                                        <ic:FluentIcon
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            FontSize="24"
+                                            Icon="DrinkCoffee" />
+                                    </Border>
 
-									<StackPanel Grid.Column="1" Grid.Row="0" Spacing="4">
-										<WrapPanel Orientation="Horizontal">
-											<TextBlock Text="{Binding Name}"
-													   FontSize="16"
-													   FontWeight="SemiBold"
-													   VerticalAlignment="Center"
-													   Margin="0,0,12,0" />
+                                    <StackPanel
+                                        Grid.Row="0"
+                                        Grid.Column="1"
+                                        Spacing="4">
+                                        <WrapPanel Orientation="Horizontal">
+                                            <TextBlock
+                                                Margin="0,0,12,0"
+                                                VerticalAlignment="Center"
+                                                FontSize="16"
+                                                FontWeight="SemiBold"
+                                                Text="{Binding Name}" />
 
-											<Border Classes="badge auto" VerticalAlignment="Center">
-												<TextBlock Text="{Binding Type}"
-														   FontSize="10"
-														   FontWeight="SemiBold"
-														   Foreground="{DynamicResource TextInverse}" />
-											</Border>
-										</WrapPanel>
+                                            <Border VerticalAlignment="Center" Classes="badge auto">
+                                                <TextBlock
+                                                    FontSize="10"
+                                                    FontWeight="SemiBold"
+                                                    Foreground="{DynamicResource TextInverse}"
+                                                    Text="{Binding Type}" />
+                                            </Border>
+                                        </WrapPanel>
 
-										<StackPanel Orientation="Horizontal" Spacing="12">
-											<StackPanel Orientation="Horizontal" Spacing="6">
-												<ic:SymbolIcon Symbol="Tag" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
-												<TextBlock Text="{Binding Version}" FontSize="12" Foreground="{DynamicResource TextSecondary}" />
-											</StackPanel>
-											<StackPanel Orientation="Horizontal" Spacing="6">
-												<ic:SymbolIcon Symbol="Desktop" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
-												<TextBlock Text="{Binding Arch}" FontSize="12" Foreground="{DynamicResource TextSecondary}" />
-											</StackPanel>
-										</StackPanel>
-									</StackPanel>
+                                        <StackPanel Orientation="Horizontal" Spacing="12">
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <ic:SymbolIcon
+                                                    FontSize="12"
+                                                    Foreground="{DynamicResource TextSecondary}"
+                                                    Symbol="Tag" />
+                                                <TextBlock
+                                                    FontSize="12"
+                                                    Foreground="{DynamicResource TextSecondary}"
+                                                    Text="{Binding Version}" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <ic:SymbolIcon
+                                                    FontSize="12"
+                                                    Foreground="{DynamicResource TextSecondary}"
+                                                    Symbol="Desktop" />
+                                                <TextBlock
+                                                    FontSize="12"
+                                                    Foreground="{DynamicResource TextSecondary}"
+                                                    Text="{Binding Arch}" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </StackPanel>
 
-									<StackPanel Grid.Column="2" Grid.Row="0"
-												Orientation="Horizontal"
-												VerticalAlignment="Top"
-												Spacing="2">
+                                    <StackPanel
+                                        Grid.Row="0"
+                                        Grid.Column="2"
+                                        VerticalAlignment="Top"
+                                        Orientation="Horizontal"
+                                        Spacing="2">
 
-										<Button Classes="icon-button"
-												Command="{Binding $parent[ItemsControl].((vm:JavaManagerViewModel)DataContext).OpenJavaDirectoryCommand}"
-												CommandParameter="{Binding}"
-												ToolTip.Tip="{m:L Java_OpenDirectory}">
-											<ic:SymbolIcon Symbol="FolderOpen" FontSize="16" />
-										</Button>
+                                        <Button
+                                            Classes="icon-button"
+                                            Command="{Binding $parent[ItemsControl].((vm:JavaManagerViewModel)DataContext).OpenJavaDirectoryCommand}"
+                                            CommandParameter="{Binding}"
+                                            ToolTip.Tip="{m:L Java_OpenDirectory}">
+                                            <ic:SymbolIcon FontSize="16" Symbol="FolderOpen" />
+                                        </Button>
 
-										<Border Width="1" Height="20" Background="{DynamicResource BorderDefault}" Margin="4,0" />
+                                        <Border
+                                            Width="1"
+                                            Height="20"
+                                            Margin="4,0"
+                                            Background="{DynamicResource BorderDefault}" />
 
-											<Button Classes="icon-button"
-													Command="{Binding $parent[ItemsControl].((vm:JavaManagerViewModel)DataContext).DeleteJavaVersionCommand}"
-													CommandParameter="{Binding}"
-													ToolTip.Tip="{m:L Common_Delete}">
-												<ic:SymbolIcon Symbol="Delete" FontSize="16" Foreground="{DynamicResource ErrorBrush}" />
-											</Button>
+                                        <Button
+                                            Classes="icon-button"
+                                            Command="{Binding $parent[ItemsControl].((vm:JavaManagerViewModel)DataContext).DeleteJavaVersionCommand}"
+                                            CommandParameter="{Binding}"
+                                            ToolTip.Tip="{m:L Common_Delete}">
+                                            <ic:SymbolIcon
+                                                FontSize="16"
+                                                Foreground="{DynamicResource ErrorBrush}"
+                                                Symbol="Delete" />
+                                        </Button>
 
-									</StackPanel>
+                                    </StackPanel>
 
-									<Grid Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="1" Margin="0,8,0,0">
-										<Grid.ColumnDefinitions>
-											<ColumnDefinition Width="Auto" />
-											<ColumnDefinition Width="*" />
-										</Grid.ColumnDefinitions>
+                                    <Grid
+                                        Grid.Row="1"
+                                        Grid.Column="1"
+                                        Grid.ColumnSpan="2"
+                                        Margin="0,8,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
 
-										<ic:SymbolIcon Symbol="Folder"
-													   FontSize="14"
-													   Foreground="{DynamicResource TextSecondary}"
-													   Margin="0,1,8,0"
-													   VerticalAlignment="Top"/>
+                                        <ic:SymbolIcon
+                                            Margin="0,1,8,0"
+                                            VerticalAlignment="Top"
+                                            FontSize="14"
+                                            Foreground="{DynamicResource TextSecondary}"
+                                            Symbol="Folder" />
 
-										<TextBlock Grid.Column="1"
-												   Text="{Binding Path}"
-												   FontSize="12"
-												   Foreground="{DynamicResource TextSecondary}"
-												   TextTrimming="CharacterEllipsis"
-												   ToolTip.Tip="{Binding Path}"
-												   VerticalAlignment="Center" />
-									</Grid>
-								</Grid>
-							</Border>
-						</DataTemplate>
-					</ItemsControl.ItemTemplate>
-				</ItemsControl>
+                                        <TextBlock
+                                            Grid.Column="1"
+                                            VerticalAlignment="Center"
+                                            FontSize="12"
+                                            Foreground="{DynamicResource TextSecondary}"
+                                            Text="{Binding Path}"
+                                            TextTrimming="CharacterEllipsis"
+                                            ToolTip.Tip="{Binding Path}" />
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
 
-			<Border IsVisible="{Binding JavaVersions.Count, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=0}"
-						Background="{DynamicResource BgCard}"
-						CornerRadius="12"
-						Padding="24"
-						Margin="0,24">
-					<StackPanel Spacing="16" HorizontalAlignment="Center">
-						<ic:SymbolIcon Symbol="BoxSearch" FontSize="48" Foreground="{DynamicResource TextPrimary}"/>
-						<TextBlock Text="{m:L Java_NotFound}" FontWeight="SemiBold"/>
-						<Button Command="{Binding QuickScanJavaCommand}" Content="{m:L Java_ScanNow}" />
-					</StackPanel>
-				</Border>
-			</StackPanel>
-		</ScrollViewer>
+                <Border
+                    Margin="0,24"
+                    Padding="24"
+                    Background="{DynamicResource BgCard}"
+                    CornerRadius="12"
+                    IsVisible="{Binding JavaVersions.Count, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=0}">
+                    <StackPanel HorizontalAlignment="Center" Spacing="16">
+                        <ic:SymbolIcon
+                            FontSize="48"
+                            Foreground="{DynamicResource TextPrimary}"
+                            Symbol="BoxSearch" />
+                        <TextBlock FontWeight="SemiBold" Text="{m:L Java_NotFound}" />
+                        <Button Command="{Binding QuickScanJavaCommand}" Content="{m:L Java_ScanNow}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
 
-		<Border Grid.Row="2"
-				Background="{DynamicResource BgCard}"
-				CornerRadius="12"
-				Padding="16,10"
-				Margin="0,12,0,0"
-				BoxShadow="{DynamicResource ShadowMd}">
-			<WrapPanel Orientation="Horizontal">
-				<StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Margin="0,0,16,0">
-					<ic:SymbolIcon Symbol="Info" FontSize="14" Foreground="{DynamicResource AccentBrush}" />
-					<TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="{DynamicResource TextSecondary}" />
-				</StackPanel>
+        <Border
+            Grid.Row="2"
+            Margin="0,12,0,0"
+            Padding="16,10"
+            Background="{DynamicResource BgCard}"
+            BoxShadow="{DynamicResource ShadowMd}"
+            CornerRadius="12">
+            <WrapPanel Orientation="Horizontal">
+                <StackPanel
+                    Margin="0,0,16,0"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="8">
+                    <ic:SymbolIcon
+                        FontSize="14"
+                        Foreground="{DynamicResource AccentBrush}"
+                        Symbol="Info" />
+                    <TextBlock
+                        FontSize="12"
+                        Foreground="{DynamicResource TextSecondary}"
+                        Text="{Binding StatusMessage}" />
+                </StackPanel>
 
-			<TextBlock FontSize="11"
-						   Foreground="{DynamicResource TextSecondary}"
-						   VerticalAlignment="Center"
-						   TextWrapping="Wrap"
-						   IsVisible="{Binding AvailableVersionsCount, Converter={x:Static ObjectConverters.NotEqual}, ConverterParameter=0}">
-					<Run Text="{m:L Java_Configured}" />
-					<Run Text="{Binding AvailableVersionsCount}" FontWeight="SemiBold" />
-					<Run Text="{m:L Java_AvailableEnvironments}" />
-				</TextBlock>
+                <TextBlock
+                    VerticalAlignment="Center"
+                    FontSize="11"
+                    Foreground="{DynamicResource TextSecondary}"
+                    IsVisible="{Binding AvailableVersionsCount, Converter={x:Static ObjectConverters.NotEqual}, ConverterParameter=0}"
+                    TextWrapping="Wrap">
+                    <Run Text="{m:L Java_Configured}" />
+                    <Run FontWeight="SemiBold" Text="{Binding AvailableVersionsCount}" />
+                    <Run Text="{m:L Java_AvailableEnvironments}" />
+                </TextBlock>
 
-				<TextBlock FontSize="11"
-						   Foreground="{DynamicResource TextSecondary}"
-						   VerticalAlignment="Center"
-						   IsVisible="{Binding AvailableVersionsCount, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=0}">
-					<Run Text="{m:L Java_RecommendVersion}" />
-				</TextBlock>
-			</WrapPanel>
-		</Border>
-	</Grid>
+                <TextBlock
+                    VerticalAlignment="Center"
+                    FontSize="11"
+                    Foreground="{DynamicResource TextSecondary}"
+                    IsVisible="{Binding AvailableVersionsCount, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=0}">
+                    <Run Text="{m:L Java_RecommendVersion}" />
+                </TextBlock>
+            </WrapPanel>
+        </Border>
+    </Grid>
 </UserControl>

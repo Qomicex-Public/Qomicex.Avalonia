@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using System;
+using System.Collections.Generic;
 
 namespace Qomicex.Launcher.Models
 {
@@ -32,6 +33,12 @@ namespace Qomicex.Launcher.Models
         private double _totalPlayTimeSeconds = 0;
 
         /// <summary>
+        /// 每日游玩时长记录（Key: yyyy-MM-dd 格式日期，Value: 秒数）
+        /// </summary>
+        [ObservableProperty]
+        private Dictionary<string, double> _dailyPlayTime = new();
+
+        /// <summary>
         /// 最后游玩时间
         /// </summary>
         [ObservableProperty]
@@ -61,6 +68,12 @@ namespace Qomicex.Launcher.Models
         private int _launchCount = 0;
 
         /// <summary>
+        /// 是否固定到首页显示
+        /// </summary>
+        [ObservableProperty]
+        private bool _isPinned = false;
+
+        /// <summary>
         /// 获取格式化后的游戏时长显示
         /// </summary>
         public string FormattedPlayTime
@@ -87,6 +100,37 @@ namespace Qomicex.Launcher.Models
         {
             TotalPlayTimeSeconds += seconds;
             OnPropertyChanged(nameof(FormattedPlayTime));
+        }
+
+        /// <summary>
+        /// 增加今日游玩时长
+        /// </summary>
+        public void AddTodayPlayTime(double seconds)
+        {
+            var today = DateTime.Today.ToString("yyyy-MM-dd");
+            
+            if (DailyPlayTime == null)
+                DailyPlayTime = new Dictionary<string, double>();
+            
+            if (DailyPlayTime.ContainsKey(today))
+                DailyPlayTime[today] += seconds;
+            else
+                DailyPlayTime[today] = seconds;
+            
+            TotalPlayTimeSeconds += seconds;
+            OnPropertyChanged(nameof(FormattedPlayTime));
+            OnPropertyChanged(nameof(DailyPlayTime));
+        }
+
+        /// <summary>
+        /// 获取今日游玩时长（秒）
+        /// </summary>
+        public double GetTodayPlayTimeSeconds()
+        {
+            var today = DateTime.Today.ToString("yyyy-MM-dd");
+            if (DailyPlayTime == null || !DailyPlayTime.ContainsKey(today))
+                return 0;
+            return DailyPlayTime[today];
         }
 
         /// <summary>

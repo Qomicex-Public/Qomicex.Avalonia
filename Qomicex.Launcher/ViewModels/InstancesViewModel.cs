@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Newtonsoft.Json.Linq;
 using Qomicex.Core.Modules.Helpers;
@@ -113,6 +113,18 @@ namespace Qomicex.Launcher.ViewModels
 
             // 加载实例列表
             _ = LoadInstancesAsync();
+
+            // 订阅启动实例消息（从首页导航过来时启动）
+            EventBus.Instance.SubscribeToLaunchInstance(OnLaunchInstanceMessage);
+        }
+
+        private async void OnLaunchInstanceMessage(LaunchInstanceMessage message)
+        {
+            var instance = Instances.FirstOrDefault(i => i.GetUniqueId() == message.InstanceId);
+            if (instance != null && instance.CanLaunch)
+            {
+                await LaunchInstanceAsync(instance);
+            }
         }
 
         /// <summary>
@@ -168,6 +180,9 @@ namespace Qomicex.Launcher.ViewModels
                 {
                     var duration = info.RunningDuration.TotalSeconds;
                     UpdatePlayTime(instance, duration);
+                    
+                    // 发布实例停止消息，通知主页刷新
+                    EventBus.Instance.PublishInstanceStopped(instance.GetUniqueId(), duration);
                 }
             }
 
@@ -238,7 +253,7 @@ namespace Qomicex.Launcher.ViewModels
         public void UpdatePlayTime(InstanceModel instance, double seconds)
         {
             var metadata = GetOrCreateMetadata(instance.GameDir, instance.VersionId);
-            metadata.AddPlayTime(seconds);
+            metadata.AddTodayPlayTime(seconds);
             SaveInstanceMetadata();
         }
 
@@ -1024,6 +1039,65 @@ namespace Qomicex.Launcher.ViewModels
             {
                 StatusMessage = "已取消删除";
             }
+        }
+
+        /// <summary>
+        /// 固定/取消固定实例到首页
+        /// </summary>
+        [RelayCommand]
+        private async Task PinToHomeAsync(InstanceModel? instance)
+        {
+            if (instance == null) return;
+
+            var config = LoadLauncherConfig();
+            var instanceId = instance.GetUniqueId();
+            var isCurrentlyPinned = config.PinnedInstanceId == instanceId;
+
+            if (isCurrentlyPinned)
+            {
+                // 取消固定
+                config.PinnedInstanceId = null;
+                if (instance.Metadata != null)
+                {
+                    instance.Metadata.IsPinned = false;
+                }
+                SaveLauncherConfig(config);
+                SaveInstanceMetadata();
+                StatusMessage = $"已取消固定 {instance.Name}";
+                _toast?.Info($"已取消固定 {instance.Name}");
+                
+                // 发布固定实例变更事件
+                EventBus.Instance.PublishPinnedInstanceChanged(null);
+            }
+            else
+            {
+                // 固定新实例 - 先清除其他实例的固定状态
+                foreach (var existingInstance in Instances)
+                {
+                    var existingId = existingInstance.GetUniqueId();
+                    if (existingId != instanceId && existingInstance.Metadata?.IsPinned == true)
+                    {
+                        existingInstance.Metadata.IsPinned = false;
+                    }
+                }
+
+                // 设置新固定实例
+                config.PinnedInstanceId = instanceId;
+                if (instance.Metadata != null)
+                {
+                    instance.Metadata.IsPinned = true;
+                }
+                SaveLauncherConfig(config);
+                SaveInstanceMetadata();
+                StatusMessage = $"已将 {instance.Name} 固定到首页";
+                _toast?.Success($"已将 {instance.Name} 固定到首页");
+                
+                // 发布固定实例变更事件
+                EventBus.Instance.PublishPinnedInstanceChanged(instanceId);
+            }
+
+            // 刷新列表以更新UI
+            await LoadInstancesAsync();
         }
 
         /// <summary>

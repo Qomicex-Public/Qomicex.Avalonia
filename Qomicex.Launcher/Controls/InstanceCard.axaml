@@ -109,7 +109,19 @@
 			Margin="0,0,0,12">
 		<Grid ColumnDefinitions="Auto, *, Auto, Auto, Auto, Auto">
 			<Border Grid.Column="0" CornerRadius="8" ClipToBounds="True" Width="48" Height="48">
-				<Image Source="{Binding IconPath, ElementName=Root, Converter={StaticResource IconPathConverter}}" />
+				<Panel>
+					<Image Source="{Binding IconPath, ElementName=Root, Converter={StaticResource IconPathConverter}}" />
+					<Border 
+						Background="{DynamicResource SuccessBrush}"
+						CornerRadius="6"
+						Width="16" Height="16"
+						HorizontalAlignment="Right"
+						VerticalAlignment="Bottom"
+						Margin="0,0,2,2"
+						IsVisible="{Binding IsPinned, ElementName=Root}">
+						<ic:SymbolIcon Symbol="Checkmark" FontSize="10" Foreground="White"/>
+					</Border>
+				</Panel>
 			</Border>
 
 			<StackPanel Grid.Column="1" Margin="16,0" VerticalAlignment="Center" HorizontalAlignment="Left">
@@ -232,6 +244,26 @@
 
 				<Button.Flyout>
 				<MenuFlyout Placement="BottomEdgeAlignedRight">
+					<MenuItem Header="{m:L Instance_PinToHome}" 
+							  Command="{Binding PinToHomeCommand, ElementName=Root}"
+							  CommandParameter="{Binding PinToHomeCommandParameter, ElementName=Root}"
+							  IsVisible="{Binding IsPinned, ElementName=Root, Converter={StaticResource InverseBooleanConverter}}">
+						<MenuItem.Icon>
+							<ic:SymbolIcon Symbol="Pin" FontSize="16"/>
+						</MenuItem.Icon>
+					</MenuItem>
+
+					<MenuItem Header="{m:L Instance_UnpinFromHome}" 
+							  Command="{Binding PinToHomeCommand, ElementName=Root}"
+							  CommandParameter="{Binding PinToHomeCommandParameter, ElementName=Root}"
+							  IsVisible="{Binding IsPinned, ElementName=Root}">
+						<MenuItem.Icon>
+							<ic:SymbolIcon Symbol="PinOff" FontSize="16"/>
+						</MenuItem.Icon>
+					</MenuItem>
+
+					<Separator />
+
 					<MenuItem Header="{m:L Instance_OpenFolder}" 
 							  Command="{Binding OpenFolderCommand, ElementName=Root}"
 							  CommandParameter="{Binding OpenFolderCommandParameter, ElementName=Root}">

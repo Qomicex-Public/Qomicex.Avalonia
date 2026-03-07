@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Data.Core;
 using Avalonia.Data.Core.Plugins;
@@ -55,7 +55,11 @@ namespace Qomicex.Launcher
 
                 //一定不要忘记AddSingleton啊啊啊啊啊啊，否则会导致每次请求都会创建一个新的实例，无法共享状态并且还特么内存泄露，窗口无法显示
                 services.AddSingleton<MainWindowViewModel>();
-                services.AddSingleton<HomeViewModel>();
+                services.AddSingleton<HomeViewModel>(sp => new HomeViewModel(
+                    sp.GetRequiredService<IToastService>(),
+                    sp.GetRequiredService<IConfigurationService>(),
+                    sp.GetRequiredService<RunningInstanceManager>(),
+                    sp.GetRequiredService<AccountService>()));
                 services.AddSingleton<InstancesViewModel>();
                 services.AddSingleton<SettingsViewModel>();
                 services.AddSingleton<LauncherSettingsViewModel>();

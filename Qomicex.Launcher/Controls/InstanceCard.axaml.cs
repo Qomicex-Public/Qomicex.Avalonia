@@ -125,6 +125,30 @@ public partial class InstanceCard : UserControl
         set => SetValue(DeleteInstanceCommandParameterProperty, value);
     }
 
+    public static readonly StyledProperty<ICommand> PinToHomeCommandProperty =
+        AvaloniaProperty.Register<InstanceCard, ICommand>(nameof(PinToHomeCommand));
+    public ICommand PinToHomeCommand
+    {
+        get => GetValue(PinToHomeCommandProperty);
+        set => SetValue(PinToHomeCommandProperty, value);
+    }
+
+    public static readonly StyledProperty<object?> PinToHomeCommandParameterProperty =
+        AvaloniaProperty.Register<InstanceCard, object?>(nameof(PinToHomeCommandParameter));
+    public object? PinToHomeCommandParameter
+    {
+        get => GetValue(PinToHomeCommandParameterProperty);
+        set => SetValue(PinToHomeCommandParameterProperty, value);
+    }
+
+    public static readonly StyledProperty<bool> IsPinnedProperty =
+        AvaloniaProperty.Register<InstanceCard, bool>(nameof(IsPinned));
+    public bool IsPinned
+    {
+        get => GetValue(IsPinnedProperty);
+        set => SetValue(IsPinnedProperty, value);
+    }
+
     // 运行状态相关属性
     public static readonly StyledProperty<Models.InstanceRunningState> RunningStateProperty =
         AvaloniaProperty.Register<InstanceCard, Models.InstanceRunningState>(nameof(RunningState));
