@@ -151,5 +151,28 @@ namespace Qomicex.Launcher.ViewModels
                 _toast?.Error("无法打开链接");
             }
         }
+
+        [RelayCommand]
+        private void OpenContributorLink(string? url)
+        {
+            if (string.IsNullOrWhiteSpace(url))
+            {
+                _toast?.Error("无法打开链接");
+                return;
+            }
+
+            try
+            {
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = url,
+                    UseShellExecute = true
+                });
+            }
+            catch
+            {
+                _toast?.Error("无法打开链接");
+            }
+        }
     }
 }

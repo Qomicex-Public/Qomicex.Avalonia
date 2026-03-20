@@ -104,6 +104,7 @@ namespace Qomicex.Launcher.ViewModels
             _runningInstanceManager.InstanceStateChanged += OnInstanceStateChanged;
             _runningInstanceManager.InstanceStarted += OnInstanceStarted;
             _runningInstanceManager.InstanceStopped += OnInstanceStopped;
+            _runningInstanceManager.InstanceDurationUpdated += OnInstanceDurationUpdated;
 
             // 加载实例元数据
             LoadInstanceMetadata();
@@ -190,6 +191,15 @@ namespace Qomicex.Launcher.ViewModels
             OnPropertyChanged(nameof(HasRunningInstances));
             OnPropertyChanged(nameof(RunningCount));
             OnPropertyChanged(nameof(RunningCountText));
+        }
+
+        private void OnInstanceDurationUpdated(object? sender, RunningInstanceInfo info)
+        {
+            var instance = Instances.FirstOrDefault(i => i.GetUniqueId() == info.InstanceId);
+            if (instance != null)
+            {
+                instance.RunningDurationText = info.RunningDurationText;
+            }
         }
 
         /// <summary>

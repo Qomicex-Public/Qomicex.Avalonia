@@ -140,6 +140,123 @@
                 </Border>
             </StackPanel>
 
+            <!--  贡献者  -->
+            <StackPanel Spacing="12">
+                <TextBlock
+                    FontSize="16"
+                    FontWeight="SemiBold"
+                    Foreground="{DynamicResource TextPrimary}"
+                    Text="{m:L About_Contributors}" />
+
+                <Border
+                    Padding="20"
+                    Background="{DynamicResource BgCard}"
+                    BorderBrush="{DynamicResource BorderDefault}"
+                    BorderThickness="1"
+                    CornerRadius="12">
+                    <StackPanel Spacing="16">
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Border
+                                Width="44"
+                                Height="44"
+                                Background="{DynamicResource BgSecondary}"
+                                BorderBrush="{DynamicResource BorderDefault}"
+                                BorderThickness="1"
+                                ClipToBounds="True"
+                                CornerRadius="22">
+                                <Image
+                                    Width="44"
+                                    Height="44"
+                                    Source="/Assets/Contributors/lenmei233.jpg"
+                                    Stretch="UniformToFill" />
+                            </Border>
+
+                            <StackPanel
+                                Grid.Column="1"
+                                Margin="12,0,0,0"
+                                VerticalAlignment="Center"
+                                Spacing="4">
+                                <TextBlock
+                                    FontSize="13"
+                                    FontWeight="SemiBold"
+                                    Foreground="{DynamicResource TextPrimary}"
+                                    Text="{m:L About_Contributor_Lenmei233_Name}" />
+                                <TextBlock
+                                    FontSize="12"
+                                    Foreground="{DynamicResource TextSecondary}"
+                                    Text="{m:L About_Contributor_Lenmei233_Desc}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <Button
+                                Grid.Column="2"
+                                Padding="12,6"
+                                Command="{Binding OpenContributorLinkCommand}"
+                                CommandParameter="https://github.com/lenmei233"
+                                CornerRadius="6"
+                                Theme="{StaticResource ButtonOutline}">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <TextBlock FontSize="11" Text="{m:L About_Contributor_Lenmei233_Button}" />
+                                    <ic:SymbolIcon FontSize="12" Symbol="Open" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+
+                        <Border
+                            Height="1"
+                            Margin="0,4"
+                            Background="{DynamicResource BorderDefault}" />
+
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Border
+                                Width="44"
+                                Height="44"
+                                Background="{DynamicResource BgSecondary}"
+                                BorderBrush="{DynamicResource BorderDefault}"
+                                BorderThickness="1"
+                                ClipToBounds="True"
+                                CornerRadius="22">
+                                <Image
+                                    Width="44"
+                                    Height="44"
+                                    Source="/Assets/Contributors/TheMyceliumOfAntan.png"
+                                    Stretch="UniformToFill" />
+                            </Border>
+
+                            <StackPanel
+                                Grid.Column="1"
+                                Margin="12,0,0,0"
+                                VerticalAlignment="Center"
+                                Spacing="4">
+                                <TextBlock
+                                    FontSize="13"
+                                    FontWeight="SemiBold"
+                                    Foreground="{DynamicResource TextPrimary}"
+                                    Text="{m:L About_Contributor_TheMyceliumOfAntan_Name}" />
+                                <TextBlock
+                                    FontSize="12"
+                                    Foreground="{DynamicResource TextSecondary}"
+                                    Text="{m:L About_Contributor_TheMyceliumOfAntan_Desc}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <Button
+                                Grid.Column="2"
+                                Padding="12,6"
+                                Command="{Binding OpenContributorLinkCommand}"
+                                CommandParameter="https://github.com/TheMyceliumOfAntan"
+                                CornerRadius="6"
+                                Theme="{StaticResource ButtonOutline}">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <TextBlock FontSize="11" Text="{m:L About_Contributor_TheMyceliumOfAntan_Button}" />
+                                    <ic:SymbolIcon FontSize="12" Symbol="Open" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
             <!--  开源项目  -->
             <StackPanel Spacing="12">
                 <TextBlock

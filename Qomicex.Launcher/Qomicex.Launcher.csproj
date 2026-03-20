@@ -60,6 +60,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Folder Include="Assets\Contributors\" />
 	  <Folder Include="Models\Plugin\" />
 	</ItemGroup>
 </Project>

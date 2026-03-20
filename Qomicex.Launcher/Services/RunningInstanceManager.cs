@@ -52,6 +52,7 @@ public partial class RunningInstanceManager : ObservableObject
     /// 实例停止事件
     /// </summary>
     public event EventHandler<Models.RunningInstanceInfo>? InstanceStopped;
+    public event EventHandler<Models.RunningInstanceInfo>? InstanceDurationUpdated;
 
     /// <summary>
     /// 构造函数
@@ -398,6 +399,7 @@ public partial class RunningInstanceManager : ObservableObject
             foreach (var instance in Instances.Where(x => !x.IsCompleted).ToList())
             {
                 instance.RefreshDuration();
+                InstanceDurationUpdated?.Invoke(this, instance);
             }
         });
     }

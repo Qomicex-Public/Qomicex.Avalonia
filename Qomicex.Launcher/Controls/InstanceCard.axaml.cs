@@ -1,8 +1,9 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Qomicex.Launcher.Models;
+using System.ComponentModel;
 using System.Collections.Generic;
 using System.Windows.Input;
 
@@ -193,18 +194,18 @@ public partial class InstanceCard : UserControl
     /// <summary>
     /// 根据运行状态返回对应的图标
     /// </summary>
-    public string RunningStateIcon
+    public FluentIcons.Common.Icon RunningStateIcon
     {
         get
         {
             return RunningState switch
             {
-                Models.InstanceRunningState.Starting => "🚀",
-                Models.InstanceRunningState.Running => "▶️",
-                Models.InstanceRunningState.Stopping => "⏹️",
-                Models.InstanceRunningState.Stopped => "",
-                Models.InstanceRunningState.Crashed => "💥",
-                _ => ""
+                Models.InstanceRunningState.Starting => FluentIcons.Common.Icon.Rocket,
+                Models.InstanceRunningState.Running => FluentIcons.Common.Icon.Play,
+                Models.InstanceRunningState.Stopping => FluentIcons.Common.Icon.Stop,
+                Models.InstanceRunningState.Stopped => FluentIcons.Common.Icon.Stop,
+                Models.InstanceRunningState.Crashed => FluentIcons.Common.Icon.ErrorCircle,
+                _ => FluentIcons.Common.Icon.Question
             };
         }
     }

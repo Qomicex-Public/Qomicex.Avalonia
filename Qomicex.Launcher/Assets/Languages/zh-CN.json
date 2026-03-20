@@ -377,5 +377,12 @@
   "Theme_PrimaryText": "主文本",
   "Theme_SecondaryText": "次要文本",
   "Theme_MutedText": "淡化文本",
-  "Theme_DisabledText": "禁用文本"
+  "Theme_DisabledText": "禁用文本",
+  "About_Contributors": "贡献者",
+  "About_Contributor_Lenmei233_Name": "lenmei233",
+  "About_Contributor_Lenmei233_Desc": "待填写",
+  "About_Contributor_Lenmei233_Button": "待填写",
+  "About_Contributor_TheMyceliumOfAntan_Name": "The mycelium of Antan",
+  "About_Contributor_TheMyceliumOfAntan_Desc": "待填写",
+  "About_Contributor_TheMyceliumOfAntan_Button": "待填写"
 }

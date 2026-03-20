@@ -1,297 +1,397 @@
-<UserControl xmlns="https://github.com/avaloniaui"
-			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-			 xmlns:services="using:Qomicex.Launcher.Services"
-			 xmlns:c="using:Qomicex.Launcher.Controls"
-			 xmlns:converters="using:Qomicex.Launcher.Converters"
-			 xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
-			 xmlns:ic="using:FluentIcons.Avalonia"
-			 xmlns:models="using:Qomicex.Launcher.Models"
-			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="100"
-			 x:Name="Root"
-			 x:Class="Qomicex.Launcher.Controls.InstanceCard"
-			 x:DataType="c:InstanceCard">
-	<UserControl.Resources>
-		<converters:InstancePlayTimeConverter x:Key="InstancePlayTimeConverter"/>
-		<converters:StringIsNotEmptyConverter x:Key="StringIsNotEmptyConverter"/>
-		<converters:IconPathConverter x:Key="IconPathConverter" />
-		<converters:IsVersionTagConverter x:Key="IsVersionTagConverter"/>
-		<converters:IsLoaderTagConverter x:Key="IsLoaderTagConverter"/>
-		<converters:IsExtraTagConverter x:Key="IsExtraTagConverter"/>
-		<converters:IsRunningConverter x:Key="IsRunningConverter"/>
-		<converters:InverseBooleanConverter x:Key="InverseBooleanConverter"/>
-	</UserControl.Resources>
+﻿<UserControl
+    x:Class="Qomicex.Launcher.Controls.InstanceCard"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:Qomicex.Launcher.Controls"
+    xmlns:converters="using:Qomicex.Launcher.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ic="using:FluentIcons.Avalonia"
+    xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:Qomicex.Launcher.Models"
+    xmlns:services="using:Qomicex.Launcher.Services"
+    x:Name="Root"
+    d:DesignHeight="100"
+    d:DesignWidth="800"
+    x:DataType="c:InstanceCard"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <converters:InstancePlayTimeConverter x:Key="InstancePlayTimeConverter" />
+        <converters:StringIsNotEmptyConverter x:Key="StringIsNotEmptyConverter" />
+        <converters:IconPathConverter x:Key="IconPathConverter" />
+        <converters:IsVersionTagConverter x:Key="IsVersionTagConverter" />
+        <converters:IsLoaderTagConverter x:Key="IsLoaderTagConverter" />
+        <converters:IsExtraTagConverter x:Key="IsExtraTagConverter" />
+        <converters:IsRunningConverter x:Key="IsRunningConverter" />
+        <converters:InverseBooleanConverter x:Key="InverseBooleanConverter" />
+    </UserControl.Resources>
 
-	<UserControl.Styles>
-		<Style Selector="Border#MainContainer">
-			<Setter Property="Transitions">
-				<Transitions>
-					<BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.2"/>
-					<BrushTransition Property="BorderBrush" Duration="0:0:0.15"/>
-				</Transitions>
-			</Setter>
-		</Style>
-		<Style Selector="Border#MainContainer:pointerover">
-			<Setter Property="BoxShadow" Value="{DynamicResource ShadowCard}"/>
-			<Setter Property="BorderBrush" Value="{DynamicResource BorderHover}"/>
-		</Style>
+    <UserControl.Styles>
+        <Style Selector="Border#MainContainer">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.2" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border#MainContainer:pointerover">
+            <Setter Property="BoxShadow" Value="{DynamicResource ShadowCard}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderHover}" />
+        </Style>
 
-		<Style Selector="Border#MainContainer:pointerover Button#SettingsButton">
-			<Setter Property="Opacity" Value="1"/>
-		</Style>
+        <Style Selector="Border#MainContainer:pointerover Button#SettingsButton">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
 
-		<Style Selector="Button#SettingsButton">
-			<Setter Property="Opacity" Value="0"/>
-			<Setter Property="Transitions">
-				<Transitions>
-					<DoubleTransition Property="Opacity" Duration="0:0:0.2"/>
-					<BrushTransition Property="Background" Duration="0:0:0.15"/>
-				</Transitions>
-			</Setter>
-		</Style>
-		<Style Selector="Button#SettingsButton:pointerover">
-			<Setter Property="Background" Value="{DynamicResource BgCardHover}"/>
-		</Style>
-		<Style Selector="Button#LaunchBtn">
-			<Setter Property="Transitions">
-				<Transitions>
-					<BrushTransition Property="Background" Duration="0:0:0.2"/>
-					<DoubleTransition Property="Opacity" Duration="0:0:0.2"/>
-				</Transitions>
-			</Setter>
-		</Style>
+        <Style Selector="Button#SettingsButton">
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.2" />
+                    <BrushTransition Property="Background" Duration="0:0:0.15" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button#SettingsButton:pointerover">
+            <Setter Property="Background" Value="{DynamicResource BgCardHover}" />
+        </Style>
+        <Style Selector="Button#LaunchBtn">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.2" />
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.2" />
+                </Transitions>
+            </Setter>
+        </Style>
 
-		<Style Selector="Button#LaunchBtn:pointerover /template/ ContentPresenter">
-			<Setter Property="Background" Value="{DynamicResource AccentHoverBrush}"/>
-			<Setter Property="TextBlock.Foreground" Value="{DynamicResource TextInverse}"/>
-		</Style>
+        <Style Selector="Button#LaunchBtn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AccentHoverBrush}" />
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource TextInverse}" />
+        </Style>
 
-		<Style Selector="Button#LaunchBtn:pressed">
-			<Setter Property="RenderTransform" Value="scale(0.95)"/>
-		</Style>
+        <Style Selector="Button#LaunchBtn:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.95)" />
+        </Style>
 
-		<!-- 停止按钮样式 -->
-		<Style Selector="Button#StopBtn">
-			<Setter Property="Transitions">
-				<Transitions>
-					<BrushTransition Property="Background" Duration="0:0:0.2"/>
-					<DoubleTransition Property="Opacity" Duration="0:0:0.2"/>
-				</Transitions>
-			</Setter>
-		</Style>
+        <!--  停止按钮样式  -->
+        <Style Selector="Button#StopBtn">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.2" />
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.2" />
+                </Transitions>
+            </Setter>
+        </Style>
 
-		<Style Selector="Button#StopBtn:pointerover /template/ ContentPresenter">
-			<Setter Property="Background" Value="{DynamicResource ErrorHoverBrush}"/>
-			<Setter Property="TextBlock.Foreground" Value="{DynamicResource TextInverse}"/>
-		</Style>
+        <Style Selector="Button#StopBtn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ErrorHoverBrush}" />
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource TextInverse}" />
+        </Style>
 
-		<Style Selector="Button#StopBtn:pressed">
-			<Setter Property="RenderTransform" Value="scale(0.95)"/>
-		</Style>
-		<Style Selector="MenuFlyoutPresenter">
-			<Setter Property="CornerRadius" Value="10"/>
-			<Setter Property="Padding" Value="4"/>
-		</Style>
+        <Style Selector="Button#StopBtn:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.95)" />
+        </Style>
+        <Style Selector="MenuFlyoutPresenter">
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="4" />
+        </Style>
 
-		<Style Selector="MenuItem">
-			<Setter Property="CornerRadius" Value="6"/>
-			<Setter Property="Margin" Value="0,1"/>
-		</Style>
-	</UserControl.Styles>
+        <Style Selector="MenuItem">
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Margin" Value="0,1" />
+        </Style>
+    </UserControl.Styles>
 
-	<Border Name="MainContainer"
-			Background="{DynamicResource BgCard}"
-			CornerRadius="12"
-			BorderBrush="{DynamicResource BorderDefault}"
-			BorderThickness="1"
-			Padding="16"
-			Margin="0,0,0,12">
-		<Grid ColumnDefinitions="Auto, *, Auto, Auto, Auto, Auto">
-			<Border Grid.Column="0" CornerRadius="8" ClipToBounds="True" Width="48" Height="48">
-				<Panel>
-					<Image Source="{Binding IconPath, ElementName=Root, Converter={StaticResource IconPathConverter}}" />
-					<Border 
-						Background="{DynamicResource SuccessBrush}"
-						CornerRadius="6"
-						Width="16" Height="16"
-						HorizontalAlignment="Right"
-						VerticalAlignment="Bottom"
-						Margin="0,0,2,2"
-						IsVisible="{Binding IsPinned, ElementName=Root}">
-						<ic:SymbolIcon Symbol="Checkmark" FontSize="10" Foreground="White"/>
-					</Border>
-				</Panel>
-			</Border>
+    <Border
+        Name="MainContainer"
+        Margin="0,0,0,12"
+        Padding="16"
+        Background="{DynamicResource BgCard}"
+        BorderBrush="{DynamicResource BorderDefault}"
+        BorderThickness="1"
+        CornerRadius="12">
+        <Grid ColumnDefinitions="Auto, *, Auto, Auto, Auto, Auto">
+            <Border
+                Grid.Column="0"
+                Width="48"
+                Height="48"
+                ClipToBounds="True"
+                CornerRadius="8">
+                <Panel>
+                    <Image Source="{Binding IconPath, ElementName=Root, Converter={StaticResource IconPathConverter}}" />
+                    <Border
+                        Width="16"
+                        Height="16"
+                        Margin="0,0,2,2"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Bottom"
+                        Background="{DynamicResource InfoBrush}"
+                        CornerRadius="6"
+                        IsVisible="{Binding IsPinned, ElementName=Root}">
+                        <ic:SymbolIcon
+                            FontSize="10"
+                            Foreground="White"
+                            Symbol="Pin" />
+                    </Border>
+                </Panel>
+            </Border>
 
-			<StackPanel Grid.Column="1" Margin="16,0" VerticalAlignment="Center" HorizontalAlignment="Left">
-				<TextBlock Text="{Binding Title, ElementName=Root}" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource TextPrimary}" TextTrimming="CharacterEllipsis" MaxWidth="300" ToolTip.Tip="{Binding Title, ElementName=Root}"/>
-				<ItemsControl ItemsSource="{Binding Tags, ElementName=Root}" Margin="0,4,0,0">
-					<ItemsControl.ItemsPanel>
-						<ItemsPanelTemplate>
-							<WrapPanel Orientation="Horizontal"/>
-						</ItemsPanelTemplate>
-					</ItemsControl.ItemsPanel>
-					<ItemsControl.ItemTemplate>
-						<DataTemplate x:DataType="models:InstanceTag">
-							<Panel>
-								<!-- Version Tag -->
-								<Border CornerRadius="4" Padding="6,2" Margin="0,0,8,4" 
-										Background="{DynamicResource AccentLowBrush}"
-										IsVisible="{Binding Type, Converter={StaticResource IsVersionTagConverter}}">
-									<TextBlock Text="{Binding Text}" FontSize="11" Foreground="{DynamicResource AccentBrush}" TextTrimming="CharacterEllipsis" MaxWidth="120" ToolTip.Tip="{Binding Text}"/>
-								</Border>
-								<!-- Loader Tag -->
-								<Border CornerRadius="4" Padding="6,2" Margin="0,0,8,4" 
-										Background="{DynamicResource InfoLightBrush}"
-										IsVisible="{Binding Type, Converter={StaticResource IsLoaderTagConverter}}">
-									<TextBlock Text="{Binding Text}" FontSize="11" Foreground="{DynamicResource InfoBrush}" TextTrimming="CharacterEllipsis" MaxWidth="120" ToolTip.Tip="{Binding Text}"/>
-								</Border>
-								<!-- Extra Tag -->
-								<Border CornerRadius="4" Padding="6,2" Margin="0,0,8,4" 
-										Background="{DynamicResource WarningLightBrush}"
-										IsVisible="{Binding Type, Converter={StaticResource IsExtraTagConverter}}">
-									<TextBlock Text="{Binding Text}" FontSize="11" Foreground="{DynamicResource WarningBrush}" TextTrimming="CharacterEllipsis" MaxWidth="120" ToolTip.Tip="{Binding Text}"/>
-								</Border>
-							</Panel>
-						</DataTemplate>
-					</ItemsControl.ItemTemplate>
-				</ItemsControl>
-			</StackPanel>
+            <StackPanel
+                Grid.Column="1"
+                Margin="16,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center">
+                <TextBlock
+                    MaxWidth="300"
+                    FontSize="15"
+                    FontWeight="Bold"
+                    Foreground="{DynamicResource TextPrimary}"
+                    Text="{Binding Title, ElementName=Root}"
+                    TextTrimming="CharacterEllipsis"
+                    ToolTip.Tip="{Binding Title, ElementName=Root}" />
+                <ItemsControl Margin="0,4,0,0" ItemsSource="{Binding Tags, ElementName=Root}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="models:InstanceTag">
+                            <Panel>
+                                <!--  Version Tag  -->
+                                <Border
+                                    Margin="0,0,8,4"
+                                    Padding="6,2"
+                                    Background="{DynamicResource AccentLowBrush}"
+                                    CornerRadius="4"
+                                    IsVisible="{Binding Type, Converter={StaticResource IsVersionTagConverter}}">
+                                    <TextBlock
+                                        MaxWidth="120"
+                                        FontSize="11"
+                                        Foreground="{DynamicResource AccentBrush}"
+                                        Text="{Binding Text}"
+                                        TextTrimming="CharacterEllipsis"
+                                        ToolTip.Tip="{Binding Text}" />
+                                </Border>
+                                <!--  Loader Tag  -->
+                                <Border
+                                    Margin="0,0,8,4"
+                                    Padding="6,2"
+                                    Background="{DynamicResource InfoLightBrush}"
+                                    CornerRadius="4"
+                                    IsVisible="{Binding Type, Converter={StaticResource IsLoaderTagConverter}}">
+                                    <TextBlock
+                                        MaxWidth="120"
+                                        FontSize="11"
+                                        Foreground="{DynamicResource InfoBrush}"
+                                        Text="{Binding Text}"
+                                        TextTrimming="CharacterEllipsis"
+                                        ToolTip.Tip="{Binding Text}" />
+                                </Border>
+                                <!--  Extra Tag  -->
+                                <Border
+                                    Margin="0,0,8,4"
+                                    Padding="6,2"
+                                    Background="{DynamicResource WarningLightBrush}"
+                                    CornerRadius="4"
+                                    IsVisible="{Binding Type, Converter={StaticResource IsExtraTagConverter}}">
+                                    <TextBlock
+                                        MaxWidth="120"
+                                        FontSize="11"
+                                        Foreground="{DynamicResource WarningBrush}"
+                                        Text="{Binding Text}"
+                                        TextTrimming="CharacterEllipsis"
+                                        ToolTip.Tip="{Binding Text}" />
+                                </Border>
+                            </Panel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
 
-			<StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="0,0,20,0" Orientation="Horizontal" Spacing="15">
-				<!-- 运行状态显示 -->
-				<StackPanel Orientation="Horizontal" Spacing="5"
-							IsVisible="{Binding RunningState, ElementName=Root, Converter={StaticResource IsRunningConverter}}">
-					<TextBlock Text="{Binding RunningStateIcon, ElementName=Root}" FontSize="12"/>
-					<TextBlock Text="{Binding RunningStateDescription, ElementName=Root}" 
-							   FontSize="12" Foreground="{DynamicResource AccentBrush}"/>
-					<TextBlock Text="(" FontSize="12" Foreground="{DynamicResource TextMuted}"/>
-					<TextBlock Text="{Binding RunningDurationText, ElementName=Root}" 
-							   FontSize="12" Foreground="{DynamicResource TextMuted}"/>
-					<TextBlock Text=")" FontSize="12" Foreground="{DynamicResource TextMuted}"/>
-				</StackPanel>
-				
-				<!-- 游戏时长（未运行时显示） -->
-				<StackPanel Orientation="Horizontal" Spacing="5"
-							IsVisible="{Binding RunningState, ElementName=Root, Converter={StaticResource IsRunningConverter}, ConverterParameter=Inverse}">
-					<ic:SymbolIcon Symbol="History" FontSize="14" Foreground="{DynamicResource TextMuted}"/>
-					<TextBlock Foreground="{DynamicResource TextMuted}"
-							   FontSize="12">
-						<TextBlock.Text>
-							<MultiBinding Converter="{StaticResource InstancePlayTimeConverter}">
-								<Binding Path="PlayTimeSeconds"
-										 RelativeSource="{RelativeSource AncestorType=c:InstanceCard}"/>
+            <StackPanel
+                Grid.Column="2"
+                Margin="0,0,20,0"
+                VerticalAlignment="Center"
+                Orientation="Horizontal"
+                Spacing="15">
+                <!--  运行状态显示  -->
+                <StackPanel
+                    IsVisible="{Binding RunningState, ElementName=Root, Converter={StaticResource IsRunningConverter}}"
+                    Orientation="Horizontal"
+                    Spacing="5">
+                    <ic:FluentIcon FontSize="12" Icon="{Binding RunningStateIcon, ElementName=Root}" />
+                    <TextBlock
+                        FontSize="12"
+                        Foreground="{DynamicResource AccentBrush}"
+                        Text="{Binding RunningStateDescription, ElementName=Root}" />
+                    <TextBlock
+                        FontSize="12"
+                        Foreground="{DynamicResource TextMuted}"
+                        Text="(" />
+                    <TextBlock
+                        FontSize="12"
+                        Foreground="{DynamicResource TextMuted}"
+                        Text="{Binding RunningDurationText, ElementName=Root}" />
+                    <TextBlock
+                        FontSize="12"
+                        Foreground="{DynamicResource TextMuted}"
+                        Text=")" />
+                </StackPanel>
 
-								<Binding Path="[Unit_NeverPlayed]"
-										 Source="{x:Static services:LanguageManager.Instance}"/>
-							</MultiBinding>
-						</TextBlock.Text>					
-					</TextBlock>
-				</StackPanel>
-			</StackPanel>
+                <!--  游戏时长（未运行时显示）  -->
+                <StackPanel
+                    IsVisible="{Binding RunningState, ElementName=Root, Converter={StaticResource IsRunningConverter}, ConverterParameter=Inverse}"
+                    Orientation="Horizontal"
+                    Spacing="5">
+                    <ic:SymbolIcon
+                        FontSize="14"
+                        Foreground="{DynamicResource TextMuted}"
+                        Symbol="History" />
+                    <TextBlock FontSize="12" Foreground="{DynamicResource TextMuted}">
+                        <TextBlock.Text>
+                            <MultiBinding Converter="{StaticResource InstancePlayTimeConverter}">
+                                <Binding Path="PlayTimeSeconds" RelativeSource="{RelativeSource AncestorType=c:InstanceCard}" />
 
-			<Button Name="SettingsButton" Grid.Column="3"
-					Command="{Binding SettingsCommand, ElementName=Root}"
-					CommandParameter="{Binding SettingsCommandParameter, ElementName=Root}"
-					Background="{DynamicResource BgSecondary}"
-					BorderBrush="{DynamicResource BorderHover}"
-					Width="36" Height="36" Padding="0" Margin="0,0,10,0"
-					CornerRadius="8">
-				<ic:SymbolIcon Symbol="Settings" FontSize="18" Foreground="{DynamicResource TextPrimary}"/>
-			</Button>
+                                <Binding Path="[Unit_NeverPlayed]" Source="{x:Static services:LanguageManager.Instance}" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </StackPanel>
+            </StackPanel>
 
-			<!-- 启动按钮（未运行时显示） -->
-			<Button Name="LaunchBtn" Grid.Column="4" 
-					Background="{DynamicResource AccentBrush}" 
-					Foreground="{DynamicResource TextInverse}"
-					Command="{Binding LaunchCommand, ElementName=Root}"
-					CommandParameter="{Binding LaunchCommandParameter, ElementName=Root}"
-					FontWeight="Bold" Padding="18,8" CornerRadius="8"
-					IsVisible="{Binding RunningState, ElementName=Root, Converter={StaticResource IsRunningConverter}, ConverterParameter=Inverse}">
+            <Button
+                Name="SettingsButton"
+                Grid.Column="3"
+                Width="36"
+                Height="36"
+                Margin="0,0,10,0"
+                Padding="0"
+                Background="{DynamicResource BgSecondary}"
+                BorderBrush="{DynamicResource BorderHover}"
+                Command="{Binding SettingsCommand, ElementName=Root}"
+                CommandParameter="{Binding SettingsCommandParameter, ElementName=Root}"
+                CornerRadius="8">
+                <ic:SymbolIcon
+                    FontSize="18"
+                    Foreground="{DynamicResource TextPrimary}"
+                    Symbol="Settings" />
+            </Button>
 
-				<StackPanel Orientation="Horizontal" Spacing="8">
-					<ic:SymbolIcon Symbol="Play" FontSize="16"/>
-					<TextBlock Text="{m:L Button_Launch}"/>
-				</StackPanel>
-			</Button>
+            <!--  启动按钮（未运行时显示）  -->
+            <Button
+                Name="LaunchBtn"
+                Grid.Column="4"
+                Padding="18,8"
+                Background="{DynamicResource AccentBrush}"
+                Command="{Binding LaunchCommand, ElementName=Root}"
+                CommandParameter="{Binding LaunchCommandParameter, ElementName=Root}"
+                CornerRadius="8"
+                FontWeight="Bold"
+                Foreground="{DynamicResource TextInverse}"
+                IsVisible="{Binding RunningState, ElementName=Root, Converter={StaticResource IsRunningConverter}, ConverterParameter=Inverse}">
 
-			<!-- 停止按钮（运行时显示） -->
-			<Button Name="StopBtn" Grid.Column="4" 
-					Background="{DynamicResource ErrorBrush}" 
-					Foreground="{DynamicResource TextInverse}"
-					Command="{Binding StopCommand, ElementName=Root}"
-					CommandParameter="{Binding StopCommandParameter, ElementName=Root}"
-					FontWeight="Bold" Padding="18,8" CornerRadius="8"
-					IsVisible="{Binding RunningState, ElementName=Root, Converter={StaticResource IsRunningConverter}}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <ic:SymbolIcon FontSize="16" Symbol="Play" />
+                    <TextBlock Text="{m:L Button_Launch}" />
+                </StackPanel>
+            </Button>
 
-				<StackPanel Orientation="Horizontal" Spacing="8">
-					<ic:SymbolIcon Symbol="Stop" FontSize="16"/>
-					<TextBlock Text="{m:L Running_Stop}"/>
-				</StackPanel>
-			</Button>
+            <!--  停止按钮（运行时显示）  -->
+            <Button
+                Name="StopBtn"
+                Grid.Column="4"
+                Padding="18,8"
+                Background="{DynamicResource ErrorBrush}"
+                Command="{Binding StopCommand, ElementName=Root}"
+                CommandParameter="{Binding StopCommandParameter, ElementName=Root}"
+                CornerRadius="8"
+                FontWeight="Bold"
+                Foreground="{DynamicResource TextInverse}"
+                IsVisible="{Binding RunningState, ElementName=Root, Converter={StaticResource IsRunningConverter}}">
 
-			<Button Name="MoreBtn"
-					Grid.Column="5"
-					Background="Transparent"
-					BorderThickness="0"
-					CornerRadius="8"
-					Width="32" Height="32"
-					Padding="0" Margin="10, 0, 0, 0"
-					VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <ic:SymbolIcon FontSize="16" Symbol="Stop" />
+                    <TextBlock Text="{m:L Running_Stop}" />
+                </StackPanel>
+            </Button>
 
-				<ic:SymbolIcon Symbol="MoreHorizontal" FontSize="18" Foreground="{DynamicResource TextMuted}"/>
+            <Button
+                Name="MoreBtn"
+                Grid.Column="5"
+                Width="32"
+                Height="32"
+                Margin="10,0,0,0"
+                Padding="0"
+                VerticalAlignment="Center"
+                Background="Transparent"
+                BorderThickness="0"
+                CornerRadius="8">
 
-				<Button.Flyout>
-				<MenuFlyout Placement="BottomEdgeAlignedRight">
-					<MenuItem Header="{m:L Instance_PinToHome}" 
-							  Command="{Binding PinToHomeCommand, ElementName=Root}"
-							  CommandParameter="{Binding PinToHomeCommandParameter, ElementName=Root}"
-							  IsVisible="{Binding IsPinned, ElementName=Root, Converter={StaticResource InverseBooleanConverter}}">
-						<MenuItem.Icon>
-							<ic:SymbolIcon Symbol="Pin" FontSize="16"/>
-						</MenuItem.Icon>
-					</MenuItem>
+                <ic:SymbolIcon
+                    FontSize="18"
+                    Foreground="{DynamicResource TextMuted}"
+                    Symbol="MoreHorizontal" />
 
-					<MenuItem Header="{m:L Instance_UnpinFromHome}" 
-							  Command="{Binding PinToHomeCommand, ElementName=Root}"
-							  CommandParameter="{Binding PinToHomeCommandParameter, ElementName=Root}"
-							  IsVisible="{Binding IsPinned, ElementName=Root}">
-						<MenuItem.Icon>
-							<ic:SymbolIcon Symbol="PinOff" FontSize="16"/>
-						</MenuItem.Icon>
-					</MenuItem>
+                <Button.Flyout>
+                    <MenuFlyout Placement="BottomEdgeAlignedRight">
+                        <MenuItem
+                            Command="{Binding PinToHomeCommand, ElementName=Root}"
+                            CommandParameter="{Binding PinToHomeCommandParameter, ElementName=Root}"
+                            Header="{m:L Instance_PinToHome}"
+                            IsVisible="{Binding IsPinned, ElementName=Root, Converter={StaticResource InverseBooleanConverter}}">
+                            <MenuItem.Icon>
+                                <ic:SymbolIcon FontSize="16" Symbol="Pin" />
+                            </MenuItem.Icon>
+                        </MenuItem>
 
-					<Separator />
+                        <MenuItem
+                            Command="{Binding PinToHomeCommand, ElementName=Root}"
+                            CommandParameter="{Binding PinToHomeCommandParameter, ElementName=Root}"
+                            Header="{m:L Instance_UnpinFromHome}"
+                            IsVisible="{Binding IsPinned, ElementName=Root}">
+                            <MenuItem.Icon>
+                                <ic:SymbolIcon FontSize="16" Symbol="PinOff" />
+                            </MenuItem.Icon>
+                        </MenuItem>
 
-					<MenuItem Header="{m:L Instance_OpenFolder}" 
-							  Command="{Binding OpenFolderCommand, ElementName=Root}"
-							  CommandParameter="{Binding OpenFolderCommandParameter, ElementName=Root}">
-						<MenuItem.Icon>
-							<ic:SymbolIcon Symbol="FolderOpen" FontSize="16"/>
-						</MenuItem.Icon>
-					</MenuItem>
+                        <Separator />
 
-					<MenuItem Header="{m:L Instance_CopyInstance}" 
-							  Command="{Binding CopyInstanceCommand, ElementName=Root}"
-							  CommandParameter="{Binding CopyInstanceCommandParameter, ElementName=Root}">
-						<MenuItem.Icon>
-							<ic:SymbolIcon Symbol="Copy" FontSize="16"/>
-						</MenuItem.Icon>
-					</MenuItem>
+                        <MenuItem
+                            Command="{Binding OpenFolderCommand, ElementName=Root}"
+                            CommandParameter="{Binding OpenFolderCommandParameter, ElementName=Root}"
+                            Header="{m:L Instance_OpenFolder}">
+                            <MenuItem.Icon>
+                                <ic:SymbolIcon FontSize="16" Symbol="FolderOpen" />
+                            </MenuItem.Icon>
+                        </MenuItem>
 
-					<Separator />
-					<MenuItem Header="{m:L Instance_DeleteInstance}"
-							  Foreground="{DynamicResource ErrorBrush}"
-							  Command="{Binding DeleteInstanceCommand, ElementName=Root}"
-							  CommandParameter="{Binding DeleteInstanceCommandParameter, ElementName=Root}">
-						<MenuItem.Icon>
-							<ic:SymbolIcon Symbol="Delete" FontSize="16" Foreground="{DynamicResource ErrorBrush}"/>
-						</MenuItem.Icon>
-					</MenuItem>
-				</MenuFlyout>
-				</Button.Flyout>
-			</Button>
-		</Grid>
-	</Border>
+                        <!--                        <MenuItem
+                            Command="{Binding CopyInstanceCommand, ElementName=Root}"
+                            CommandParameter="{Binding CopyInstanceCommandParameter, ElementName=Root}"
+                            Header="{m:L Instance_CopyInstance}">
+                            <MenuItem.Icon>
+                                <ic:SymbolIcon FontSize="16" Symbol="Copy" />
+                            </MenuItem.Icon>
+                        </MenuItem>-->
+
+                        <Separator />
+                        <MenuItem
+                            Command="{Binding DeleteInstanceCommand, ElementName=Root}"
+                            CommandParameter="{Binding DeleteInstanceCommandParameter, ElementName=Root}"
+                            Foreground="{DynamicResource ErrorBrush}"
+                            Header="{m:L Instance_DeleteInstance}">
+                            <MenuItem.Icon>
+                                <ic:SymbolIcon
+                                    FontSize="16"
+                                    Foreground="{DynamicResource ErrorBrush}"
+                                    Symbol="Delete" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                    </MenuFlyout>
+                </Button.Flyout>
+            </Button>
+        </Grid>
+    </Border>
 </UserControl>

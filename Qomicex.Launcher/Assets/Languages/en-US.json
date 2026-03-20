@@ -377,5 +377,12 @@
   "Theme_PrimaryText": "Primary Text",
   "Theme_SecondaryText": "Secondary Text",
   "Theme_MutedText": "Muted Text",
-  "Theme_DisabledText": "Disabled Text"
+  "Theme_DisabledText": "Disabled Text",
+  "About_Contributors": "Contributors",
+  "About_Contributor_Lenmei233_Name": "lenmei233",
+  "About_Contributor_Lenmei233_Desc": "TODO",
+  "About_Contributor_Lenmei233_Button": "TODO",
+  "About_Contributor_TheMyceliumOfAntan_Name": "The mycelium of Antan",
+  "About_Contributor_TheMyceliumOfAntan_Desc": "TODO",
+  "About_Contributor_TheMyceliumOfAntan_Button": "TODO"
 }
