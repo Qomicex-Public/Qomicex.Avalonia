@@ -221,6 +221,7 @@
   "Settings_GameSettings": "Game Settings",
   "Settings_LauncherSettings": "Launcher Settings",
   "Settings_JavaManager": "Java Manager",
+  "Settings_PluginManagement": "Plugin Management",
   "Settings_JavaRuntime": "Java Runtime",
   "Settings_JavaPath": "Java Path",
   "Settings_ManageJava": "Manage Java Runtime",
@@ -247,6 +248,15 @@
   "Settings_AboutDesc": "Welcome to Qomicex Launcher!",
   "Settings_AutoSelect": "Auto Select",
   "Settings_ManualSelect": "Manual Select",
+
+  "PluginMgr_Title": "Plugin Management",
+  "PluginMgr_OpenFolder": "Open Folder",
+  "PluginMgr_Refresh": "Refresh",
+  "PluginMgr_NoPlugins": "No plugins found. Place plugin DLL files into the plugins directory.",
+  "PluginMgr_Version": "Version",
+  "PluginMgr_Enabled": "Enabled",
+  "PluginMgr_Disabled": "Disabled",
+  "PluginMgr_LoadedCount": "{0} plugin(s) loaded",
 
   "Watermark_AutoDetect": "Auto Detect",
   "Watermark_Width": "Width",

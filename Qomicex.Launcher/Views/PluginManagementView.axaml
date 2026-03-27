@@ -1,0 +1,124 @@
+<UserControl
+    x:Class="Qomicex.Launcher.Views.PluginManagementView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:Qomicex.Launcher.ViewModels"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    x:DataType="vm:PluginManagementViewModel"
+    mc:Ignorable="d">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+
+        <StackPanel Spacing="20">
+
+            <!-- 标题栏 -->
+            <DockPanel>
+                <TextBlock
+                    FontSize="20"
+                    FontWeight="Bold"
+                    Text="{m:L PluginMgr_Title}" />
+                <StackPanel
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal"
+                    Spacing="10">
+                    <Button
+                        Command="{Binding OpenFolderCommand}"
+                        Content="{m:L PluginMgr_OpenFolder}" />
+                    <Button
+                        Command="{Binding RefreshCommand}"
+                        Content="{m:L PluginMgr_Refresh}" />
+                </StackPanel>
+            </DockPanel>
+
+            <!-- 状态文本 -->
+            <TextBlock
+                Foreground="{DynamicResource TextSecondary}"
+                IsVisible="{Binding HasPlugins}"
+                Text="{Binding StatusText}" />
+
+            <!-- 插件列表 -->
+            <ItemsControl ItemsSource="{Binding Plugins}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border
+                            Padding="20"
+                            Margin="0,0,0,10"
+                            Background="{DynamicResource BgCard}"
+                            CornerRadius="12">
+                            <DockPanel>
+                                <StackPanel
+                                    DockPanel.Dock="Right"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center">
+                                    <ToggleSwitch
+                                        IsChecked="{Binding IsEnabled}"
+                                        OffContent="{m:L PluginMgr_Disabled}"
+                                        OnContent="{m:L PluginMgr_Enabled}"
+                                        Checked="OnPluginToggle"
+                                        Unchecked="OnPluginToggle" />
+                                </StackPanel>
+                                <StackPanel Spacing="6">
+                                    <DockPanel>
+                                        <TextBlock
+                                            FontSize="16"
+                                            FontWeight="Bold"
+                                            Text="{Binding Name}" />
+                                        <TextBlock
+                                            HorizontalAlignment="Right"
+                                            FontSize="12"
+                                            Foreground="{DynamicResource TextSecondary}"
+                                            Text="{Binding Version}" />
+                                    </DockPanel>
+                                    <TextBlock
+                                        FontSize="12"
+                                        Foreground="{DynamicResource TextSecondary}"
+                                        Text="{Binding Description}"
+                                        TextWrapping="Wrap" />
+                                    <SelectableTextBlock
+                                        FontSize="11"
+                                        Foreground="{DynamicResource TextSecondary}"
+                                        Text="{Binding Id}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- 空状态 -->
+            <Border
+                Padding="40"
+                HorizontalAlignment="Stretch"
+                Background="{DynamicResource BgCard}"
+                CornerRadius="12"
+                IsVisible="{Binding HasPlugins, Converter={x:Static BoolConverters.Not}}">
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    Foreground="{DynamicResource TextSecondary}"
+                    Text="{m:L PluginMgr_NoPlugins}"
+                    TextWrapping="Wrap" />
+            </Border>
+
+            <!-- 插件目录路径 -->
+            <Border
+                Padding="16"
+                Background="{DynamicResource BgCard}"
+                CornerRadius="12">
+                <StackPanel Spacing="8">
+                    <TextBlock
+                        FontSize="12"
+                        FontWeight="Bold"
+                        Text="{m:L PluginMgr_OpenFolder}" />
+                    <SelectableTextBlock
+                        FontSize="11"
+                        Foreground="{DynamicResource TextSecondary}"
+                        Text="{Binding PluginsDir}" />
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

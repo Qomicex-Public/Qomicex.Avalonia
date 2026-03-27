@@ -24,8 +24,6 @@ Tests in `Qomicex.Core/Tests/` are regular C# files (not a test project).
 # Run a single test method (edit Program.cs in Qomicex.Core/ temporarily):
 # await Qomicex.Core.Tests.DebugLogAnalysisTest.AnalyzeWithDetails();
 dotnet run --project Qomicex.Core/Qomicex.Core.csproj
-
-# Or use dotnet test if you convert to a test project later
 ```
 
 ## Project Structure
@@ -34,21 +32,32 @@ dotnet run --project Qomicex.Core/Qomicex.Core.csproj
 Qomicex.Core/              # Core library (file-scoped namespaces)
 ├── Common/                # Result types, shared models
 ├── Modules/               # Business logic (Installers, Helpers, Resources)
+├── Tests/                 # Manual test files (not xUnit/NUnit)
+├── Resources/             # Embedded resources (JARs, JSON, resx)
 Qomicex.Launcher/          # Avalonia UI (block namespaces)
 ├── ViewModels/            # MVVM ViewModels
 ├── Views/                 # AXAML views
 ├── Services/              # DI services
-├── Assets/Languages/      # i18n JSON files
-Qomicex.PluginSDK/         # Plugin interfaces
+├── Models/                # Data models
+├── Controls/Converters/Animations/Behaviors/Helpers/
+├── Interfaces/MarkupExtensions/Styles/Themes/
+├── Protos/Assets/Languages/  # i18n, Protobuf
+Qomicex.Downloader/        # Download engine (block namespaces)
+Qomicex.PluginSDK/         # Plugin interfaces & manager (block namespaces)
+Qomicex.ModRecommenderModelLib/  # ML recommendation model
+Qomicex.ScaffoldingConnector/    # Scaffolding/connector module
 ```
 
 ## Code Style
 
 ### C# Conventions
 
-- **Framework**: .NET 10.0, Nullable enabled
-- **Implicit Usings**: Core (enabled), Launcher (disabled)
-- **Namespaces**: Core uses file-scoped (`namespace X;`), Launcher uses block (`namespace X { }`)
+- **Framework**: .NET 10.0, Nullable enabled, ImplicitUsings varies per project
+- **Namespaces**: Core uses file-scoped (`namespace X;`), all other projects use block (`namespace X { }`)
+- **Imports order**: System → Third-party → Project
+- **Collections**: Use collection expressions (`[]`, `new()`)
+- **Records**: Use `readonly record struct` for immutable data
+- **Pattern matching**: Preferred over `is`/`as` casts (`value is not null`)
 
 ### Naming Conventions
 
@@ -59,39 +68,13 @@ Qomicex.PluginSDK/         # Plugin interfaces
 | Private fields | `_camelCase` | `_isPaneOpen`, `_pageCache` |
 | Properties | PascalCase | `IsPaneOpen`, `CurrentPage` |
 | Async methods | Suffix `Async` | `AnalyzeAsync` |
-| XAML files | PascalCase | `MainWindow.axaml`, `HomeView.axaml` |
-| ViewModels | Suffix `ViewModel` | `HomeViewModel`, `SettingsViewModel` |
-| Views | Suffix `View` | `HomeView`, `SettingsView` |
-
-### Imports Order
-
-1. System 2. Third-party 3. Project
-
-### Types & Patterns
-
-```csharp
-// Collections - use collection expressions
-Dictionary<string, PageViewModelBase> _pageCache = new();
-List<string> items = [];
-ObservableCollection<NavItem> NavItems { get; } = [];
-
-// String splitting
-var lines = content.Split(['\r', '\n'], StringSplitOptions.None);
-
-// Records for immutable data
-public readonly record struct LogAnalysisError { public required string Code { get; init; } }
-
-// Pattern matching
-if (value is not null && !string.IsNullOrWhiteSpace(value.Tag))
-    Navigate(value.Tag);
-```
+| ViewModels/Views | Suffix `ViewModel`/`View` | `HomeViewModel`, `HomeView` |
 
 ### Error Handling - Railway-Oriented Programming
 
-Use `Result<T, TError>` for explicit error handling:
+Use `Result<T, TError>` (`Qomicex.Core.Common`) for explicit error handling instead of exceptions for expected failures:
 
 ```csharp
-// Returning
 public async Task<Result<LogAnalysisResult, LogAnalysisError>> AnalyzeAsync(string filePath)
 {
     try
@@ -101,22 +84,15 @@ public async Task<Result<LogAnalysisResult, LogAnalysisError>> AnalyzeAsync(stri
     }
     catch (Exception ex)
     {
-        return Result<LogAnalysisResult, LogAnalysisError>.Failure(new LogAnalysisError
-        {
-            Code = "FILE_READ_ERROR",
-            Message = $"读取文件失败: {ex.Message}"
-        });
+        return Result<LogAnalysisResult, LogAnalysisError>.Failure(
+            new LogAnalysisError { Code = "FILE_READ_ERROR", Message = ex.Message });
     }
 }
 
-// Consuming
-result.Match(
-    onSuccess: r => Console.WriteLine(r.MinecraftVersion),
-    onFailure: e => Console.WriteLine($"[{e.Code}] {e.Message}")
-);
+result.Match(onSuccess: r => ..., onFailure: e => ...);
 ```
 
-### MVVM (Launcher)
+### MVVM (Launcher - CommunityToolkit.Mvvm)
 
 ```csharp
 public partial class MainWindowViewModel : ViewModelBase
@@ -135,35 +111,18 @@ public partial class MainWindowViewModel : ViewModelBase
 }
 ```
 
-### Dependency Injection (App.axaml.cs)
-
-```csharp
-var services = new ServiceCollection();
-services.AddSingleton<IToastService, UrsaToastService>();
-services.AddSingleton<MainWindowViewModel>();
-Services = services.BuildServiceProvider();
-```
-
 ## UI Development Rules
 
 ### I18n and Theme Support (REQUIRED)
 
 **All new pages, views, and components MUST support internationalization and theming:**
 
-1. **Text Content**: Always use localization keys, never hardcoded strings
-   - XAML: `{me:L Key_Name}` or `{Binding [Key_Name], Source={x:Static services:LanguageManager.Instance}}`
-   - C#: `LanguageManager.Instance["Key_Name"]`
-
-2. **Colors**: Use dynamic resources for theme support
-   - XAML: `{DynamicResource BgPrimary}`, `{DynamicResource TextPrimary}`
-   - Avoid hardcoded colors like `#FFFFFF` or `White`
-
-3. **Adding New Pages/Views**:
-   - Add localization keys to both `zh-CN.json` and `en-US.json`
-   - Use `{DynamicResource}` for all colors/brushes
-   - Test with both light and dark themes
-
-4. **Localization Keys Pattern**: `Category_ElementName` (e.g., `Nav_Home`, `Home_WelcomeMessage`)
+- **Text Content**: Always use localization keys, never hardcoded strings
+  - XAML: `{me:L Key_Name}` or `{Binding [Key_Name], Source={x:Static services:LanguageManager.Instance}}`
+  - C#: `LanguageManager.Instance["Key_Name"]`
+- **Colors**: Use `{DynamicResource BgPrimary}` etc. for theme support. Avoid hardcoded colors.
+- **Adding New Pages**: Add keys to both `zh-CN.json` and `en-US.json`
+- **Keys Pattern**: `Category_ElementName` (e.g., `Nav_Home`, `Home_WelcomeMessage`)
 
 ### Avalonia XAML
 
@@ -174,9 +133,8 @@ Services = services.BuildServiceProvider();
              xmlns:vm="clr-namespace:Qomicex.Launcher.ViewModels"
              xmlns:me="clr-namespace:Qomicex.Launcher.MarkupExtensions"
              x:DataType="vm:HomeViewModel">
-    <ListBox x:Name="ModList" />
-    <Border Background="{DynamicResource BgPrimary}" />
     <TextBlock Text="{me:L Nav_Home}" />
+    <Border Background="{DynamicResource BgPrimary}" />
 </UserControl>
 ```
 
@@ -187,36 +145,10 @@ Services = services.BuildServiceProvider();
 
 | Package | Purpose |
 |---------|---------|
-| Avalonia 11.3.11 | UI framework |
-| CommunityToolkit.Mvvm 8.4.0 | MVVM |
-| FluentIcons.Avalonia 2.0.317 | Icons |
-| Semi.Avalonia / Irihi.Ursa 1.15.0 | Themes |
-| Newtonsoft.Json 13.0.5 | JSON |
+| Avalonia 11.3.12 | UI framework |
+| CommunityToolkit.Mvvm 8.4.0 | MVVM (source generators) |
+| FluentIcons.Avalonia 2.0.319 | Icons |
+| Semi.Avalonia 11.3.7.3 / Irihi.Ursa 1.15.0 | Themes |
+| Newtonsoft.Json 13.0.5-beta1 | JSON (Core) |
 | Microsoft.Extensions.DependencyInjection 10.0.3 | DI |
-
-## Localization
-
-### Language Files
-- Location: `Qomicex.Launcher/Assets/Languages/`
-- Format: JSON (`zh-CN.json`, `en-US.json`)
-- Keys: `Category_KeyName`
-
-### Usage
-
-```csharp
-// C#
-var title = LanguageManager.Instance["App_Title"];
-var greeting = string.Format(LanguageManager.Instance["Dialog_LoginSuccess"], username);
-
-// XAML
-<TextBlock Text="{me:L Nav_Home}" />
-```
-
-### Switching Language
-```csharp
-LanguageManager.Instance.CurrentCulture = "en-US";
-```
-
-## Documentation
-
-- XML docs for public APIs (Chinese OK)
+| Google.Protobuf 3.33.5 | Protobuf serialization |

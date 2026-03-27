@@ -73,6 +73,7 @@ public sealed partial class PluginService
                     if (initResult.IsFailure)
                         return initResult;
 
+                    plugin.IsEnabled = true;
                     _plugins[plugin.Id] = plugin;
 
                     // 主题插件
@@ -111,6 +112,50 @@ public sealed partial class PluginService
     }
 
     public IPlugin? GetPlugin(string id) => _plugins.GetValueOrDefault(id);
+
+    public IEnumerable<IPlugin> GetAllPlugins() => _plugins.Values;
+
+    public async Task<Result<bool, PluginError>> SetPluginEnabledAsync(string id, bool enabled, IServiceProvider services)
+    {
+        if (!_plugins.TryGetValue(id, out var plugin))
+        {
+            return Result<bool, PluginError>.Failure(new PluginError
+            {
+                Code = "PLUGIN_NOT_FOUND",
+                Message = $"Plugin '{id}' not found"
+            });
+        }
+
+        try
+        {
+            if (!enabled && plugin.IsEnabled)
+            {
+                var shutdownResult = await plugin.ShutdownAsync();
+                if (shutdownResult.IsFailure)
+                    return shutdownResult;
+
+                plugin.IsEnabled = false;
+            }
+            else if (enabled && !plugin.IsEnabled)
+            {
+                var initResult = await plugin.InitializeAsync(services);
+                if (initResult.IsFailure)
+                    return initResult;
+
+                plugin.IsEnabled = true;
+            }
+
+            return Result<bool, PluginError>.Success(true);
+        }
+        catch (Exception ex)
+        {
+            return Result<bool, PluginError>.Failure(new PluginError
+            {
+                Code = "TOGGLE_FAILED",
+                Message = ex.Message
+            });
+        }
+    }
 
     public IEnumerable<T> GetExtensions<T>() where T : class
         => _plugins.Values.OfType<T>();

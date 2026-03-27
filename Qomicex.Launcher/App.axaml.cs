@@ -68,6 +68,7 @@ namespace Qomicex.Launcher
                 services.AddSingleton<AccountManagementViewModel>();
                 services.AddSingleton<AppearanceSettingsViewModel>();
                 services.AddSingleton<JavaManagerViewModel>();
+                services.AddSingleton<PluginManagementViewModel>();
                 services.AddSingleton<RunningInstancesDialogViewModel>();
                 services.AddSingleton<Qomicex.PluginSDK.Interfaces.IToastService>(
                         sp => (PluginSDK.Interfaces.IToastService)sp.GetRequiredService<Qomicex.Launcher.Interfaces.IToastService>());

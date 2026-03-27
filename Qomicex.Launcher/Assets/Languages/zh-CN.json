@@ -221,6 +221,7 @@
   "Settings_GameSettings": "游戏设置",
   "Settings_LauncherSettings": "启动器设置",
   "Settings_JavaManager": "Java 管理",
+  "Settings_PluginManagement": "插件管理",
   "Settings_JavaRuntime": "Java 运行时",
   "Settings_JavaPath": "Java 路径",
   "Settings_ManageJava": "管理 Java 运行时",
@@ -247,6 +248,15 @@
   "Settings_AboutDesc": "欢迎使用 Qomicex 启动器！",
   "Settings_AutoSelect": "自动选择",
   "Settings_ManualSelect": "手动选择",
+
+  "PluginMgr_Title": "插件管理",
+  "PluginMgr_OpenFolder": "打开文件夹",
+  "PluginMgr_Refresh": "刷新",
+  "PluginMgr_NoPlugins": "暂无插件，请将插件 DLL 文件放入插件目录",
+  "PluginMgr_Version": "版本",
+  "PluginMgr_Enabled": "已启用",
+  "PluginMgr_Disabled": "已禁用",
+  "PluginMgr_LoadedCount": "已加载 {0} 个插件",
 
   "Watermark_AutoDetect": "自动检测",
   "Watermark_Width": "宽度",

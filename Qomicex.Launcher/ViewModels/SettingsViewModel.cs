@@ -20,6 +20,7 @@ namespace Qomicex.Launcher.ViewModels
             new SettingCategory("Settings_GameSettings", Symbol.Games, "Game"),
             new SettingCategory("Settings_LauncherSettings", Symbol.LauncherSettings, "Launcher"),
             new SettingCategory("Settings_JavaManager", Symbol.DrinkCoffee, "JavaManager"),
+            new SettingCategory("Settings_PluginManagement", Symbol.PuzzlePiece, "PluginManagement"),
             new SettingCategory("Settings_About", Symbol.Info, "About")
         };
 
@@ -61,6 +62,7 @@ namespace Qomicex.Launcher.ViewModels
                 "Game" => CreateGameSettingsViewModelWithDI(),
                 "Launcher" => _serviceProvider.GetRequiredService<LauncherSettingsViewModel>(),
                 "JavaManager" => _serviceProvider.GetRequiredService<JavaManagerViewModel>(),
+                "PluginManagement" => _serviceProvider.GetRequiredService<PluginManagementViewModel>(),
                 "About" => _serviceProvider.GetRequiredService<AboutSettingsViewModel>(),
                 _ => _serviceProvider.GetRequiredService<AppearanceSettingsViewModel>()
             };
