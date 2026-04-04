@@ -8,7 +8,7 @@ using Ursa.Controls;
 
 namespace Qomicex.Launcher.Services
 {
-    public class UrsaToastService : Interfaces.IToastService , PluginSDK.Interfaces.IToastService
+    public class UrsaToastService : Interfaces.IToastService, PluginSDK.Interfaces.IToastService
     {
         private WindowToastManager? _manager;
 

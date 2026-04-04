@@ -101,7 +101,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
                 Debug.WriteLine("无法解析认证响应");
                 throw new TongyiException("无法解析认证响应");
             }
-                
+
             Debug.WriteLine("认证成功");
             return authResponse.AvailableProfiles?.Select(profile => new TongyiAccount
             {
@@ -160,9 +160,9 @@ namespace Qomicex.Core.Modules.Helpers.Account
 
             var refreshResponse = await response.Content.ReadFromJsonAsync<RefreshResponse>(_jsonOptions, cancellationToken);
             if (refreshResponse == null)
-            { 
+            {
                 Debug.WriteLine("无法解析令牌刷新响应");
-                throw new TongyiException("无法解析令牌刷新响应"); 
+                throw new TongyiException("无法解析令牌刷新响应");
             }
 
             Debug.WriteLine("令牌刷新成功");
@@ -275,9 +275,9 @@ namespace Qomicex.Core.Modules.Helpers.Account
                 if (prop.GetProperty("name").GetString() == "textures")
                 {
                     Debug.WriteLine("获取皮肤成功");
-                        return prop.GetProperty("value").GetString();
+                    return prop.GetProperty("value").GetString();
                 }
-                    
+
             }
             return null;
         }

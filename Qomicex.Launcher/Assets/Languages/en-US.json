@@ -173,6 +173,12 @@
   "Dialog_ModLoader": "Mod Loader",
   "Dialog_Solution": "Solution:",
   "Dialog_OriginalLog": "Original Log Excerpt",
+  "Dialog_CrashQrCodeDesc": "Crash log uploaded, scan QR code or visit link for full log",
+  "Dialog_CrashViewFullLog": "Click to view full crash log:",
+  "Dialog_CrashOrScan": "(or scan QR code above)",
+  "Dialog_ClickToOpenUrl": "Click to open URL",
+  "Dialog_ScanForFullLog": "Scan for full log",
+  "Dialog_ScanOrClick": "Scan QR code or click to open",
 
   "Dialog_SelectCharacter": "Select Character",
   "Dialog_SelectCharacterDesc": "This account has multiple characters, please select one",

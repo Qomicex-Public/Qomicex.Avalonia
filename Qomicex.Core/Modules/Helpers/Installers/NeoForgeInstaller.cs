@@ -61,70 +61,70 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             if (profileName != "neoforge" && !(gameVersion == "1.20.1" && profileName == "forge"))
             {
                 throw new Exception("安装器版本不正确，请检查安装器文件是否正确");
-            } 
-            
+            }
+
             // 修改 version.json
-            var versionData = JObject.Parse(jsonData!); 
-            versionData["id"] = versionId; 
-            versionData["inheritsFrom"] = this.gameVersion; 
-            jsonData = versionData.ToString(); 
-            
+            var versionData = JObject.Parse(jsonData!);
+            versionData["id"] = versionId;
+            versionData["inheritsFrom"] = this.gameVersion;
+            jsonData = versionData.ToString();
+
             // 合并版本 JSON
-            if (!string.IsNullOrEmpty(inheritsFromJson)) 
-            { 
-                jsonData = MergeVersionJson(inheritsFromJson, jsonData, versionId); 
-            } 
-            else 
-            { 
-                string jsonPath = Path.Combine(this.gameDir, "versions", this.gameVersion, $"{this.gameVersion}.json"); 
-                if (File.Exists(jsonPath)) 
-                { 
-                    string inheritsFromVerData = File.ReadAllText(jsonPath); 
-                    jsonData = MergeVersionJson(inheritsFromVerData, jsonData, versionId); 
-                } 
-            } 
-            
+            if (!string.IsNullOrEmpty(inheritsFromJson))
+            {
+                jsonData = MergeVersionJson(inheritsFromJson, jsonData, versionId);
+            }
+            else
+            {
+                string jsonPath = Path.Combine(this.gameDir, "versions", this.gameVersion, $"{this.gameVersion}.json");
+                if (File.Exists(jsonPath))
+                {
+                    string inheritsFromVerData = File.ReadAllText(jsonPath);
+                    jsonData = MergeVersionJson(inheritsFromVerData, jsonData, versionId);
+                }
+            }
+
             // 写出版本 JSON
             var versionDir = Path.Combine(this.gameDir, "versions", versionId);
-            if (!Directory.Exists(versionDir)) 
-            { 
-                Directory.CreateDirectory(versionDir); 
-                backDirs.Add(versionDir); 
-            } 
-            string targetJsonPath = Path.Combine(versionDir, $"{versionId}.json"); 
-            File.WriteAllText(targetJsonPath, jsonData); 
-            backFiles.Add(targetJsonPath); 
-            
+            if (!Directory.Exists(versionDir))
+            {
+                Directory.CreateDirectory(versionDir);
+                backDirs.Add(versionDir);
+            }
+            string targetJsonPath = Path.Combine(versionDir, $"{versionId}.json");
+            File.WriteAllText(targetJsonPath, jsonData);
+            backFiles.Add(targetJsonPath);
+
             // 写出 client.lzma
-            var lzmaDir = Path.Combine(this.gameDir, "libraries", "net", "neoforged", "neoforge", $"{this.gameVersion}-{versionId}"); 
-            if (!Directory.Exists(lzmaDir)) 
-            { 
-                Directory.CreateDirectory(lzmaDir); 
-                backDirs.Add(lzmaDir); 
-            } 
-            string clientLzmaPath = Path.Combine(lzmaDir, "client.lzma"); 
-            File.WriteAllBytes(clientLzmaPath, clientLzma); 
-            backFiles.Add(clientLzmaPath); 
-            
+            var lzmaDir = Path.Combine(this.gameDir, "libraries", "net", "neoforged", "neoforge", $"{this.gameVersion}-{versionId}");
+            if (!Directory.Exists(lzmaDir))
+            {
+                Directory.CreateDirectory(lzmaDir);
+                backDirs.Add(lzmaDir);
+            }
+            string clientLzmaPath = Path.Combine(lzmaDir, "client.lzma");
+            File.WriteAllBytes(clientLzmaPath, clientLzma);
+            backFiles.Add(clientLzmaPath);
+
             // 更新 BINPATCH
-            installProfileJson["data"]!["BINPATCH"]!["client"] = $"\"{clientLzmaPath}\""; 
-            
+            installProfileJson["data"]!["BINPATCH"]!["client"] = $"\"{clientLzmaPath}\"";
+
             // 下载缺失库
-            var libs = GetMissNeoForgeLibraries(neoForgeInstallerPath, versionId); 
-            foreach (var lib in libs) 
-            { 
-                await DownloadFileAsync(lib.Url, lib.Path); 
-            } 
-            
+            var libs = GetMissNeoForgeLibraries(neoForgeInstallerPath, versionId);
+            foreach (var lib in libs)
+            {
+                await DownloadFileAsync(lib.Url, lib.Path);
+            }
+
             // 执行 processors
-            var processors = installProfileJson["processors"] as JArray; 
-            if (processors != null && processors.Count > 0) 
-            { 
-                foreach (var processor in processors) 
-                { 
-                    await RunProcessor(installProfileJson, (JObject)processor, versionId, this.gameDir, javaPath); 
-                } 
-            } 
+            var processors = installProfileJson["processors"] as JArray;
+            if (processors != null && processors.Count > 0)
+            {
+                foreach (var processor in processors)
+                {
+                    await RunProcessor(installProfileJson, (JObject)processor, versionId, this.gameDir, javaPath);
+                }
+            }
 
 
         }

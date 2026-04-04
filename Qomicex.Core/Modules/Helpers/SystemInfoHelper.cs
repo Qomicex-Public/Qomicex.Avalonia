@@ -9,20 +9,23 @@ namespace Qomicex.Core.Modules.Helpers
 {
     public class SystemInfoHelper
     {
-    
+
         private static string osname;
         private static string osarch;
         private static string separator;
-        public static string OsName {
+        public static string OsName
+        {
             get
             {
-                if (osname != null) {
+                if (osname != null)
+                {
                     return osname;
                 }
                 else
                 {
                     SystemInfo info = GetSystemInfo();
-                    if (info.OSName != null) {
+                    if (info.OSName != null)
+                    {
                         osname = info.OSName;
                         return info.OSName;
                     }
@@ -31,46 +34,48 @@ namespace Qomicex.Core.Modules.Helpers
             }
         }
         public static string OsArch
-    {
-        get
         {
-            if (osarch != null) {
-                return osarch;
-            }
-            else
+            get
             {
-                osarch = RuntimeInformation.OSArchitecture.ToString().ToLower();
-                return RuntimeInformation.OSArchitecture.ToString().ToLower();
-                
+                if (osarch != null)
+                {
+                    return osarch;
+                }
+                else
+                {
+                    osarch = RuntimeInformation.OSArchitecture.ToString().ToLower();
+                    return RuntimeInformation.OSArchitecture.ToString().ToLower();
+
+                }
             }
         }
-    }
         public static string Separator
-    {
-        get
         {
-            if (separator != null) {
-                return separator;
-            }
-            else
+            get
             {
-                SystemInfo info = GetSystemInfo();
-                if (info.OSName != null)
+                if (separator != null)
                 {
-                    if (info.OSName.ToLower().Contains("windows"))
-                    {
-                        separator = ";";
-                    }
-                    else
-                    {
-                        separator = ":";
-                    }
                     return separator;
                 }
-                return null;
+                else
+                {
+                    SystemInfo info = GetSystemInfo();
+                    if (info.OSName != null)
+                    {
+                        if (info.OSName.ToLower().Contains("windows"))
+                        {
+                            separator = ";";
+                        }
+                        else
+                        {
+                            separator = ":";
+                        }
+                        return separator;
+                    }
+                    return null;
+                }
             }
         }
-    }
 
         public static SystemInfo GetSystemInfo()
         {

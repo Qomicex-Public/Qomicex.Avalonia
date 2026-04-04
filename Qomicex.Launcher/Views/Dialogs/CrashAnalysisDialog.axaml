@@ -2,208 +2,213 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
-             xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
-             mc:Ignorable="d"
+              xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+              xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
+              xmlns:conv="using:Avalonia.Data.Converters"
+              mc:Ignorable="d"
              d:DesignWidth="700"
              d:DesignHeight="600"
              x:DataType="vm:CrashAnalysisDialogViewModel"
              x:Class="Qomicex.Launcher.Views.Dialogs.CrashAnalysisDialog">
   <ScrollViewer VerticalScrollBarVisibility="Auto"
                HorizontalScrollBarVisibility="Disabled">
-    <StackPanel Margin="0,0,0,16"
-                Spacing="16">
-
-      <!-- 警告图标和标题 -->
-      <StackPanel HorizontalAlignment="Center"
-                  Spacing="12">
-        <Border Width="64"
-                Height="64"
-                CornerRadius="32"
-                Background="#33FF4444">
-          <TextBlock Text="⚠️"
-                     FontSize="32"
-                     HorizontalAlignment="Center"
-                     VerticalAlignment="Center" />
-        </Border>
-
-        <TextBlock Text="{m:L Dialog_GameCrashed}"
-                   FontSize="20"
-                   FontWeight="Bold"
-                   HorizontalAlignment="Center" />
-
-        <TextBlock Text="{m:L Dialog_CrashAnalysisDesc}"
-                   FontSize="13"
-                   Foreground="{DynamicResource TextSecondary}"
-                   TextWrapping="Wrap"
-                   MaxWidth="400"
-                   HorizontalAlignment="Center" />
+     <Grid RowDefinitions="Auto,*,Auto" ColumnDefinitions="*,Auto" 
+           Margin="0,0,0,16">
+      
+      <!-- 第0行: 标题栏 -->
+      <!-- 左侧: 警告图标和标题 -->
+      <StackPanel Grid.Row="0" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Top"
+                  Spacing="12" Margin="0,0,16,16">
+        <StackPanel HorizontalAlignment="Left" Spacing="12">
+          <Border Width="64" Height="64" CornerRadius="32" Background="#33FF4444">
+            <TextBlock Text="⚠️" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <StackPanel Spacing="4">
+            <TextBlock Text="{m:L Dialog_GameCrashed}" FontSize="20" FontWeight="Bold" />
+            <TextBlock Text="{m:L Dialog_CrashAnalysisDesc}" FontSize="13" 
+                       Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" MaxWidth="400" />
+          </StackPanel>
+        </StackPanel>
       </StackPanel>
-
-      <!-- 基本信息卡片 -->
-      <Border Background="{DynamicResource CardBackground}"
-             CornerRadius="8"
-             Padding="16">
-        <Grid ColumnDefinitions="*,*"
-              RowDefinitions="Auto,Auto">
-
-          <StackPanel Grid.Row="0"
-                      Grid.Column="0"
-                      Spacing="4">
-            <TextBlock Text="{m:L Dialog_MinecraftVersion}"
-                       FontSize="12"
-                       Foreground="{DynamicResource TextTertiary}" />
-
-            <TextBlock Text="{Binding MinecraftVersion}"
-                       FontSize="14"
-                       FontWeight="SemiBold" />
-          </StackPanel>
-
-          <StackPanel Grid.Row="0"
-                      Grid.Column="1"
-                      Spacing="4">
-            <TextBlock Text="{m:L Dialog_ModLoader}"
-                       FontSize="12"
-                       Foreground="{DynamicResource TextTertiary}" />
-
-            <TextBlock Text="{Binding ModLoader}"
-                       FontSize="14"
-                       FontWeight="SemiBold" />
-          </StackPanel>
-
-          <TextBlock Grid.Row="1"
-                     Grid.Column="0"
-                     Grid.ColumnSpan="2"
-                     Text="{Binding Summary}"
-                     TextWrapping="Wrap"
-                     Margin="0,12,0,0" />
-        </Grid>
-      </Border>
-
-      <!-- 问题列表 -->
-      <ItemsControl ItemsSource="{Binding IssueGroups}">
-        <ItemsControl.ItemTemplate>
-          <DataTemplate>
-            <Border Background="{DynamicResource CardBackground}"
-                   CornerRadius="8"
-                   Padding="16"
-                   Margin="0,8,0,0">
-              <StackPanel Spacing="12">
-                <StackPanel Orientation="Horizontal"
-                          Spacing="8">
-                  <TextBlock Text="{Binding Icon}"
-                             FontSize="20" />
-
-                  <TextBlock Text="{Binding Category}"
-                             FontSize="16"
-                             FontWeight="SemiBold"
-                             VerticalAlignment="Center" />
+      
+      <!-- 右侧: 二维码卡片 -->
+      <Border Grid.Row="0" Grid.Column="1"
+              IsVisible="{Binding QrCodeBitmap, Converter={x:Static conv:ObjectConverters.IsNotNull}}"
+              Background="{DynamicResource CardBackground}"
+              CornerRadius="8"
+              Padding="8"
+              Margin="0,0,0,16"
+              Width="140"
+              Height="140"
+              VerticalAlignment="Top"
+              HorizontalAlignment="Right">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="4">
+           <!-- 圆角二维码图片 -->
+          <Border CornerRadius="4" ClipToBounds="True">
+            <Button Command="{Binding OpenUrlCommand}" 
+                    Background="Transparent" 
+                    BorderThickness="0"
+                    Padding="0"
+                    Cursor="Hand">
+              <Image Source="{Binding QrCodeBitmap}"
+                     Width="120"
+                     Height="120" />
+              <ToolTip.Tip>
+                <StackPanel Spacing="4">
+                  <TextBlock Text="{m:L Dialog_ClickToOpenUrl}" />
+                  <TextBlock Text="{Binding Url}" TextWrapping="Wrap" MaxWidth="300"
+                             Foreground="{DynamicResource TextSecondary}" />
                 </StackPanel>
-
-                <ItemsControl ItemsSource="{Binding Issues}">
-                  <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                      <Border BorderBrush="{DynamicResource Border}"
-                             BorderThickness="1"
-                             CornerRadius="6"
-                             Padding="12"
-                             Margin="0,8,0,0">
-                        <StackPanel Spacing="8">
-                          <StackPanel Orientation="Horizontal"
-                                    Spacing="8">
-                            <Border Background="{Binding SeverityColor}"
-                                   CornerRadius="4"
-                                   Padding="4,2">
-                              <TextBlock Text="{Binding SeverityText}"
-                                         FontSize="11"
-                                         Foreground="White"
-                                         FontWeight="SemiBold" />
-                            </Border>
-
-                            <TextBlock Text="{Binding Name}"
-                                       FontSize="14"
-                                       FontWeight="Medium"
-                                       VerticalAlignment="Center" />
-                          </StackPanel>
-
-                          <TextBlock Text="{Binding Description}"
-                                     FontSize="12"
-                                     Foreground="{DynamicResource TextSecondary}"
-                                     TextWrapping="Wrap" />
-
-                          <StackPanel IsVisible="{Binding Solutions.Count}"
-                                    Spacing="4">
-                            <TextBlock Text="{m:L Dialog_Solution}"
-                                       FontSize="12"
-                                       FontWeight="SemiBold"
-                                       Margin="0,4,0,0" />
-
-                            <ItemsControl ItemsSource="{Binding Solutions}">
-                              <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                  <StackPanel Orientation="Horizontal"
-                                            Spacing="4">
-                                    <TextBlock Text="•"
-                                               FontSize="12" />
-                                    <TextBlock Text="{Binding Description}"
-                                               FontSize="12"
-                                               TextWrapping="Wrap" />
-                                  </StackPanel>
-                                </DataTemplate>
-                              </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                          </StackPanel>
-                        </StackPanel>
-                      </Border>
-                    </DataTemplate>
-                  </ItemsControl.ItemTemplate>
-                </ItemsControl>
-              </StackPanel>
-            </Border>
-          </DataTemplate>
-        </ItemsControl.ItemTemplate>
-      </ItemsControl>
-
-      <!-- 原始日志 -->
-      <Border IsVisible="{Binding ShowRawLog}"
-             Background="{DynamicResource CardBackground}"
-             CornerRadius="8"
-             Padding="16">
-        <StackPanel Spacing="8">
-          <TextBlock Text="{m:L Dialog_OriginalLog}"
-                     FontSize="14"
-                     FontWeight="SemiBold" />
-
-          <TextBox Text="{Binding RawLogExcerpt}"
-                   IsReadOnly="True"
-                   TextWrapping="Wrap"
-                   AcceptsReturn="True"
-                   ScrollViewer.VerticalScrollBarVisibility="Auto"
-                   MaxHeight="300" />
+              </ToolTip.Tip>
+            </Button>
+          </Border>
+          <TextBlock Margin="0,-15,0,0" Text="{Binding Url}" FontSize="8" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Center" />
+          <TextBlock Margin="0,-5,0,0" Text="{m:L Dialog_ScanForFullLog}" FontSize="10"
+                     Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Center" />
         </StackPanel>
       </Border>
-
-      <!-- 底部按钮 -->
-      <StackPanel Orientation="Horizontal"
-                HorizontalAlignment="Center"
-                Spacing="12">
-
-        <Button Content="导出报告"
-               Command="{Binding ExportReportCommand}"
-               IsVisible="{Binding !IsExporting}" />
-
-        <ProgressBar IsVisible="{Binding IsExporting}"
-                    IsIndeterminate="True"
-                    Width="100" />
-
-        <TextBlock Text="{Binding ExportStatus}"
-                  IsVisible="{Binding IsExporting}"
-                  VerticalAlignment="Center" />
-
-        <Button Content="查看原始日志"
-               Command="{Binding ToggleRawLogCommand}" />
-
+      
+      <!-- 第1行: 内容区域 -->
+      <Grid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+            ColumnDefinitions="*,Auto" Margin="0,0,0,16">
+        
+        <!-- 左侧: 崩溃分析主体 -->
+        <StackPanel Grid.Column="0" Margin="0,0,16,0" Spacing="16">
+          
+          <!-- 问题列表 - 每个问题组独立卡片 -->
+          <ItemsControl ItemsSource="{Binding IssueGroups}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Background="{DynamicResource CardBackground}"
+                        CornerRadius="8"
+                        Padding="16"
+                        Margin="0,0,0,12">
+                  <StackPanel Spacing="12">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <TextBlock Text="{Binding Icon}" FontSize="20" />
+                      <TextBlock Text="{Binding Category}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </StackPanel>
+                    
+                    <ItemsControl ItemsSource="{Binding Issues}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <Border BorderBrush="{DynamicResource Border}"
+                                  BorderThickness="1"
+                                  CornerRadius="6"
+                                  Padding="12"
+                                  Margin="0,8,0,0">
+                            <StackPanel Spacing="8">
+                              <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Border Background="{Binding SeverityColor}" CornerRadius="4" Padding="4,2">
+                                  <TextBlock Text="{Binding SeverityText}" FontSize="11" Foreground="White" FontWeight="SemiBold" />
+                                </Border>
+                                <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="Medium" VerticalAlignment="Center" />
+                              </StackPanel>
+                              
+                              <TextBlock Text="{Binding Description}" FontSize="12" 
+                                         Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" />
+                              
+                              <StackPanel IsVisible="{Binding Solutions.Count}" Spacing="4">
+                                <TextBlock Text="{m:L Dialog_Solution}" FontSize="12" FontWeight="SemiBold" Margin="0,4,0,0" />
+                                <ItemsControl ItemsSource="{Binding Solutions}">
+                                  <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                      <StackPanel Orientation="Horizontal" Spacing="4">
+                                        <TextBlock Text="•" FontSize="12" />
+                                        <TextBlock Text="{Binding Description}" FontSize="12" TextWrapping="Wrap" />
+                                      </StackPanel>
+                                    </DataTemplate>
+                                  </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                              </StackPanel>
+                            </StackPanel>
+                          </Border>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          
+          <!-- 原始日志卡片 -->
+          <Border IsVisible="{Binding ShowRawLog}"
+                  Background="{DynamicResource CardBackground}"
+                  CornerRadius="8"
+                  Padding="16">
+            <StackPanel Spacing="8">
+              <TextBlock Text="{m:L Dialog_OriginalLog}" FontSize="14" FontWeight="SemiBold" />
+              <TextBox Text="{Binding RawLogExcerpt}"
+                       IsReadOnly="True"
+                       TextWrapping="Wrap"
+                       AcceptsReturn="True"
+                       ScrollViewer.VerticalScrollBarVisibility="Auto"
+                       MaxHeight="300" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+        
+        <!-- 右侧: 游戏信息侧边栏 -->
+        <StackPanel Grid.Column="1" Width="250" Spacing="16">
+          <!-- 游戏信息卡片 -->
+          <Border Background="{DynamicResource CardBackground}"
+                  CornerRadius="8"
+                  Padding="16">
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto">
+              <StackPanel Grid.Row="0" Grid.Column="0" Spacing="4">
+                <TextBlock Text="{m:L Dialog_MinecraftVersion}" FontSize="12" Foreground="{DynamicResource TextTertiary}" />
+                <TextBlock Text="{Binding MinecraftVersion}" FontSize="14" FontWeight="SemiBold" />
+              </StackPanel>
+              
+              <StackPanel Grid.Row="0" Grid.Column="1" Spacing="4">
+                <TextBlock Text="{m:L Dialog_ModLoader}" FontSize="12" Foreground="{DynamicResource TextTertiary}" />
+                <TextBlock Text="{Binding ModLoader}" FontSize="14" FontWeight="SemiBold" />
+              </StackPanel>
+              
+              <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                         Text="{Binding Summary}"
+                         TextWrapping="Wrap"
+                         Margin="0,12,0,0" />
+            </Grid>
+          </Border>
+          
+          <!-- 二维码副本（防止上方二维码被遮挡） -->
+          <Border IsVisible="{Binding QrCodeBitmap, Converter={x:Static conv:ObjectConverters.IsNotNull}}"
+                  Background="{DynamicResource CardBackground}"
+                  CornerRadius="8"
+                  Padding="12">
+            <StackPanel Spacing="8" HorizontalAlignment="Center">
+              <TextBlock Text="{m:L Dialog_CrashViewFullLog}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" />
+               <!-- 较小二维码 -->
+              <Border CornerRadius="4" ClipToBounds="True" HorizontalAlignment="Center">
+                <Button Command="{Binding OpenUrlCommand}" 
+                        Background="Transparent" 
+                        BorderThickness="0"
+                        Padding="0"
+                        Cursor="Hand"
+                        HorizontalAlignment="Center">
+                  <Image Source="{Binding QrCodeBitmap}" Width="100" Height="100" />
+                </Button>
+              </Border>
+              <TextBlock Text="{Binding Url}" FontSize="10" Foreground="{DynamicResource AccentBrush}"
+                         TextWrapping="Wrap" HorizontalAlignment="Center" MaxWidth="230" />
+              <TextBlock Text="{m:L Dialog_ScanOrClick}" FontSize="9" 
+                         Foreground="{DynamicResource TextTertiary}" TextWrapping="Wrap" HorizontalAlignment="Center" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </Grid>
+      
+      <!-- 第2行: 底部按钮 -->
+      <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                  Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12">
+        <Button Content="导出报告" Command="{Binding ExportReportCommand}" IsVisible="{Binding !IsExporting}" />
+        <ProgressBar IsVisible="{Binding IsExporting}" IsIndeterminate="True" Width="100" />
+        <TextBlock Text="{Binding ExportStatus}" IsVisible="{Binding IsExporting}" VerticalAlignment="Center" />
+        <Button Content="查看原始日志" Command="{Binding ToggleRawLogCommand}" />
       </StackPanel>
-    </StackPanel>
+      
+    </Grid>
   </ScrollViewer>
 </UserControl>

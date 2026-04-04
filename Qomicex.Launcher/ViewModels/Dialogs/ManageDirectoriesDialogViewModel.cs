@@ -10,6 +10,7 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Ursa.Controls;
+using Qomicex.Launcher.Helpers;
 
 namespace Qomicex.Launcher.ViewModels.Dialogs
 {
@@ -102,14 +103,14 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
                 IsEditMode = true
             };
 
-            var result = await Ursa.Controls.OverlayDialog.ShowModal<Views.Dialogs.AddDirectoryDialog, AddDirectoryDialogViewModel>(
+            var result = await DialogEx.ShowModal<Views.Dialogs.AddDirectoryDialog, AddDirectoryDialogViewModel>(
                 vm: dialogVm,
-                options: new Ursa.Controls.OverlayDialogOptions
+                options: new OverlayDialogOptions
                 {
                     Title = "编辑目录",
-                    Buttons = Ursa.Controls.DialogButton.OKCancel,
-                    HorizontalAnchor = Ursa.Controls.HorizontalPosition.Center,
-                    VerticalAnchor = Ursa.Controls.VerticalPosition.Center
+                    Buttons = DialogButton.OKCancel,
+                    HorizontalAnchor = HorizontalPosition.Center,
+                    VerticalAnchor = VerticalPosition.Center
                 });
 
             if (result == Ursa.Controls.DialogResult.OK && dialogVm.CanConfirm)
@@ -165,14 +166,14 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
                 dialogVm.DirectoryName = System.IO.Path.GetFileName(prefillPath) ?? "新目录";
             }
 
-            var result = await Ursa.Controls.OverlayDialog.ShowModal<Views.Dialogs.AddDirectoryDialog, AddDirectoryDialogViewModel>(
+            var result = await DialogEx.ShowModal<Views.Dialogs.AddDirectoryDialog, AddDirectoryDialogViewModel>(
                 vm: dialogVm,
-                options: new Ursa.Controls.OverlayDialogOptions
+                options: new OverlayDialogOptions
                 {
                     Title = "添加游戏目录",
-                    Buttons = Ursa.Controls.DialogButton.OKCancel,
-                    HorizontalAnchor = Ursa.Controls.HorizontalPosition.Center,
-                    VerticalAnchor = Ursa.Controls.VerticalPosition.Center
+                    Buttons = DialogButton.OKCancel,
+                    HorizontalAnchor = HorizontalPosition.Center,
+                    VerticalAnchor = VerticalPosition.Center
                 });
 
             if (result == Ursa.Controls.DialogResult.OK && dialogVm.CanConfirm)

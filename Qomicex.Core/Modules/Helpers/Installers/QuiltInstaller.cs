@@ -121,7 +121,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                             urlDomain = lib["url"]?.ToString()!;
                         }
                         try { await DownloadFileAsync($"{urlDomain}{MavenToPath(lib["name"]?.ToString()!)}", $"{gameDir}/libraries/{MavenToPath(lib["name"]?.ToString()!)}"); }
-                        catch (Exception ex) 
+                        catch (Exception ex)
                         {
                             throw new Exception($"下载库文件失败: {lib["name"]}\n{ex.Message}");
                         }
@@ -132,7 +132,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
 
                 return meta.ToString(Formatting.Indented);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 throw new Exception($"构建JSON数据失败: {ex.Message}");
             }

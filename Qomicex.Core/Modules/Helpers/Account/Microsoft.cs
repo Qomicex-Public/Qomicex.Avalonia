@@ -22,8 +22,8 @@ namespace Qomicex.Core.Modules.Helpers.Account
         public async Task<OAuthResponse> OAuthLogin()
         {
             //获取 device code
-            Debug.WriteLine( "开始认证...");
-            Debug.WriteLine( "获取 Device Code...");
+            Debug.WriteLine("开始认证...");
+            Debug.WriteLine("获取 Device Code...");
             HttpClient http = new HttpClient();
 
             var formData = new Dictionary<string, string>

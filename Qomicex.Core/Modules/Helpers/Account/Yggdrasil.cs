@@ -40,7 +40,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
             if (!uri.ToString().EndsWith("/"))
             {
                 baseUrl = uri.ToString() + "/";
-                uri = new Uri(baseUrl); 
+                uri = new Uri(baseUrl);
             }
 
             _baseUrl = baseUrl;

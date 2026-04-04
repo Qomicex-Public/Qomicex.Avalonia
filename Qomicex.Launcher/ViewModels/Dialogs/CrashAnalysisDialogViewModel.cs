@@ -1,11 +1,13 @@
 ﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Notifications;
+using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Qomicex.Core.Modules.Helpers.LogAnalysis.Models;
+using System.Windows.Input;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -13,6 +15,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Diagnostics;
 
 namespace Qomicex.Launcher.ViewModels.Dialogs
 {
@@ -35,6 +38,19 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
 
         [ObservableProperty]
         private bool _hasCriticalIssues;
+
+        [ObservableProperty]
+        private byte[]? _qrCode;
+
+        [ObservableProperty]
+        private string _url = string.Empty;
+
+        private Bitmap? _qrCodeBitmap;
+        public Bitmap? QrCodeBitmap
+        {
+            get => _qrCodeBitmap;
+            set => SetProperty(ref _qrCodeBitmap, value);
+        }
 
         [ObservableProperty]
         private List<IssueGroupViewModel> _issueGroups = new();
@@ -67,6 +83,17 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
         public CrashAnalysisDialogViewModel(LogAnalysisResult result)
         {
             LoadFromResult(result);
+        }
+
+        public CrashAnalysisDialogViewModel(LogAnalysisResult result, string url, byte[] qrCode)
+        {
+            LoadFromResult(result);
+            Url = url;
+            QrCode = qrCode;
+            if (qrCode != null && qrCode.Length > 0)
+            {
+                QrCodeBitmap = ConvertQrCodeToBitmap(qrCode);
+            }
         }
 
         /// <summary>
@@ -426,6 +453,45 @@ namespace Qomicex.Launcher.ViewModels.Dialogs
                     }
                 }
                 catch { /* 忽略清理错误 */ }
+            }
+        }
+
+        /// <summary>
+        /// 打开URL链接
+        /// </summary>
+        [RelayCommand]
+        private async Task OpenUrlAsync()
+        {
+            if (!string.IsNullOrEmpty(Url))
+            {
+                try
+                {
+                    Process.Start(new ProcessStartInfo(Url) { UseShellExecute = true });
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine($"无法打开URL: {ex.Message}");
+                }
+            }
+        }
+
+        /// <summary>
+        /// 将 QR Code 字节数组转换为 Bitmap 图像
+        /// </summary>
+        private Bitmap? ConvertQrCodeToBitmap(byte[] qrCodeData)
+        {
+            if (qrCodeData == null || qrCodeData.Length == 0)
+                return null;
+
+            try
+            {
+                using var stream = new MemoryStream(qrCodeData);
+                return new Bitmap(stream);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"QR Code 图像转换失败: {ex.Message}");
+                return null;
             }
         }
     }

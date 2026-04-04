@@ -80,7 +80,7 @@ namespace Qomicex.Core.Modules.Helpers
                                         }
                                         else
                                             ver = nameParts[2];
-                                        types.Add(new LoaderInfo{ Type = "OptiFine",Version = ver});
+                                        types.Add(new LoaderInfo { Type = "OptiFine", Version = ver });
                                     }
                                 }
                             }
@@ -242,7 +242,7 @@ namespace Qomicex.Core.Modules.Helpers
                                 else
                                 {
                                     //types.Add("NeoForge");
-                                    types.Add(new LoaderInfo { Type = "NeoForge"});
+                                    types.Add(new LoaderInfo { Type = "NeoForge" });
                                     NeoForgeFound = true;
                                 }
                             }
@@ -261,7 +261,7 @@ namespace Qomicex.Core.Modules.Helpers
                                     else
                                     {
                                         //types.Add("NeoForge");
-                                        types.Add(new LoaderInfo { Type = "NeoForge"});
+                                        types.Add(new LoaderInfo { Type = "NeoForge" });
                                         NeoForgeFound = true;
                                     }
                                 }
@@ -275,31 +275,31 @@ namespace Qomicex.Core.Modules.Helpers
 
             if (mainClass == "net.minecraft.client.main.main")
             {
-                return new List<LoaderInfo> { new LoaderInfo {Type = "Vanilla" }};
+                return new List<LoaderInfo> { new LoaderInfo { Type = "Vanilla" } };
             }
             if (!QuiltFound && mainClass == "org.quiltmc.loader.impl.launch.knot.knotclient")
             {
                 QuiltFound = true;
                 //types.Add("Quilt");
-                types.Add(new LoaderInfo { Type = "Quilt"});
+                types.Add(new LoaderInfo { Type = "Quilt" });
             }
             if (!(NeoForgeFound || ForgeFound) && mainClass == "cpw.mods.bootstraplauncher.bootstraplauncher")
             {
                 NeoForgeFound = true;
                 //types.Add("NeoForge");
-                types.Add(new LoaderInfo {Type = "NeoForge" });
+                types.Add(new LoaderInfo { Type = "NeoForge" });
             }
             if (!FabricFound && mainClass == "net.fabricmc.loader.impl.launch.knot.knotclient")
             {
                 FabricFound = true;
                 //types.Add("Fabric");
-                types.Add(new LoaderInfo {Type = "Fabric" });
+                types.Add(new LoaderInfo { Type = "Fabric" });
             }
             if (!ForgeFound && mainClass == "net.minecraftforge.bootstrap.bootstraplauncher")
             {
                 ForgeFound = true;
                 //types.Add("Forge");
-                types.Add(new LoaderInfo {Type = "Forge" });
+                types.Add(new LoaderInfo { Type = "Forge" });
             }
 
             if (!(OptiFineFound || ForgeFound || NeoForgeFound || LiteLoaderFound || FabricFound || QuiltFound))
@@ -527,7 +527,7 @@ namespace Qomicex.Core.Modules.Helpers
                 foreach (var dir in dirs)
                 {
                     string dirName = Path.GetFileName(dir);
-                    
+
                     // 检查版本 JSON 文件是否存在
                     string jsonPath = Path.Combine(dir, $"{dirName}.json");
                     if (!File.Exists(jsonPath))
@@ -535,7 +535,7 @@ namespace Qomicex.Core.Modules.Helpers
                         Debug.WriteLine($"[SearchVersions] Skipping invalid version directory (no JSON): {dirName}");
                         continue;
                     }
-                    
+
                     DataDetails.Version temp = new DataDetails.Version(GameDir);
                     temp.Name = dirName;
                     versions.Add(temp);

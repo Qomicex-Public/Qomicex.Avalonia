@@ -86,7 +86,7 @@ namespace Qomicex.Launcher.ViewModels
 
             // 订阅固定实例变更事件
             EventBus.Instance.SubscribeToPinnedInstanceChanged(OnPinnedInstanceChanged);
-            
+
             // 订阅实例停止事件（刷新游玩时长）
             EventBus.Instance.SubscribeToInstanceStopped(OnInstanceStopped);
         }

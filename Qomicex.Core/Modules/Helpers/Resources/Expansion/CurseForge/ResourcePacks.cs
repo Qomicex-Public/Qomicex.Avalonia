@@ -7,7 +7,7 @@ using static Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseFo
 
 namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
 {
-    public class ResourcePacks :CurseForgeBase
+    public class ResourcePacks : CurseForgeBase
     {
         public ResourcePacks(string ApiKey) : base(ApiKey, GetSearchUrl(), GetModUrl()) { }
         private static string GetSearchUrl()
@@ -62,19 +62,19 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
         {
             return await base.GetInfoAsync(Id);
         }
-        
+
         public enum Category
         {
             //enum不支持数字开头的名称，所以将数字后的x放到前面
             PhotoRealistic = 400,
             Steampunk = 399,
-            Traditional = 403,   
-            x512AndHigher = 398, 
+            Traditional = 403,
+            x512AndHigher = 398,
             x128 = 396,
             x256 = 397,
-            Medieval = 402,      
+            Medieval = 402,
             x64 = 395,
-            Miscellaneous = 405, 
+            Miscellaneous = 405,
             x32 = 394,
             x16 = 393,
             Animated = 404,

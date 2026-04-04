@@ -181,7 +181,7 @@ namespace Qomicex.Launcher.ViewModels
                 {
                     var duration = info.RunningDuration.TotalSeconds;
                     UpdatePlayTime(instance, duration);
-                    
+
                     // 发布实例停止消息，通知主页刷新
                     EventBus.Instance.PublishInstanceStopped(instance.GetUniqueId(), duration);
                 }
@@ -630,11 +630,20 @@ namespace Qomicex.Launcher.ViewModels
                         {
                             StatusMessage = $"{instance.Name} 检测到崩溃";
 
+                            //上传崩溃日志
+                            var url = CrashUploadHeler.UploadLog(crashInfo);
+                            byte[] qrCode = Array.Empty<byte>();
+                            if (!string.IsNullOrEmpty(url))
+                            {
+                                qrCode = CrashUploadHeler.CreateURLQRCode(url);
+                            }
+
+                            //分析崩溃日志
                             var analysisResult = LogAnalysisResult.Failure(
                                 Path.Combine(gameDir, "crash-reports"),
                                 crashInfo);
 
-                            var crashVm = new CrashAnalysisDialogViewModel(analysisResult)
+                            var crashVm = new CrashAnalysisDialogViewModel(analysisResult, url, qrCode)
                             {
                                 GameDirectory = gameDir,
                                 VersionId = instance.VersionId,
@@ -653,7 +662,16 @@ namespace Qomicex.Launcher.ViewModels
                         {
                             StatusMessage = $"{instance.Name} 检测到崩溃";
 
-                            var crashVm = new CrashAnalysisDialogViewModel(analysisResult)
+                            //上传崩溃日志
+                            var url = CrashUploadHeler.UploadLog(analysisResult.ErrorMessage ?? "崩溃详情未知");
+                            byte[] qrCode = Array.Empty<byte>();
+                            Debug.WriteLine($"URL:{url}");
+                            if (!string.IsNullOrEmpty(url))
+                            {
+                                qrCode = CrashUploadHeler.CreateURLQRCode(url);
+                            }
+
+                            var crashVm = new CrashAnalysisDialogViewModel(analysisResult, url, qrCode)
                             {
                                 GameDirectory = gameDir,
                                 VersionId = instance.VersionId,
@@ -1012,7 +1030,7 @@ namespace Qomicex.Launcher.ViewModels
                 "确认删除",
                 isDestructive: true);
 
-            var result = await OverlayDialog.ShowModal<ConfirmDialog, ConfirmDialogViewModel>(
+            var result = await DialogEx.ShowModal<ConfirmDialog, ConfirmDialogViewModel>(
                 vm: confirmVm,
                 options: new OverlayDialogOptions
                 {
@@ -1075,7 +1093,7 @@ namespace Qomicex.Launcher.ViewModels
                 SaveInstanceMetadata();
                 StatusMessage = $"已取消固定 {instance.Name}";
                 _toast?.Info($"已取消固定 {instance.Name}");
-                
+
                 // 发布固定实例变更事件
                 EventBus.Instance.PublishPinnedInstanceChanged(null);
             }
@@ -1101,7 +1119,7 @@ namespace Qomicex.Launcher.ViewModels
                 SaveInstanceMetadata();
                 StatusMessage = $"已将 {instance.Name} 固定到首页";
                 _toast?.Success($"已将 {instance.Name} 固定到首页");
-                
+
                 // 发布固定实例变更事件
                 EventBus.Instance.PublishPinnedInstanceChanged(instanceId);
             }
@@ -1191,7 +1209,7 @@ namespace Qomicex.Launcher.ViewModels
 
             var dialogVm = new InstanceSettingsDialogViewModel(instance);
 
-            var result = await OverlayDialog.ShowModal<InstanceSettingsDialog, InstanceSettingsDialogViewModel>(
+            var result = await DialogEx.ShowModal<InstanceSettingsDialog, InstanceSettingsDialogViewModel>(
                 vm: dialogVm,
                 options: new OverlayDialogOptions
                 {
@@ -1227,7 +1245,7 @@ namespace Qomicex.Launcher.ViewModels
                     ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), ".minecraft")
             };
 
-            var result = await OverlayDialog.ShowCustomModal<CreateInstanceDialog, CreateInstanceDialogViewModel,object>(
+            var result = await DialogEx.ShowCustomModal<CreateInstanceDialog, CreateInstanceDialogViewModel, object>(
                 vm: dialogVm,
                 options: new OverlayDialogOptions
                 {
@@ -1277,7 +1295,7 @@ namespace Qomicex.Launcher.ViewModels
 
             var dialogVm = new ManageDirectoriesDialogViewModel(directoriesCopy, _fileSelectionService);
 
-            var result = await OverlayDialog.ShowCustomModal<ManageDirectoriesDialog, ManageDirectoriesDialogViewModel, object>(
+            var result = await DialogEx.ShowCustomModal<ManageDirectoriesDialog, ManageDirectoriesDialogViewModel, object>(
                 vm: dialogVm,
                 options: new OverlayDialogOptions
                 {
@@ -1332,7 +1350,7 @@ namespace Qomicex.Launcher.ViewModels
         {
             var dialogVm = new AddDirectoryDialogViewModel(_fileSelectionService);
 
-            var result = await OverlayDialog.ShowModal<AddDirectoryDialog, AddDirectoryDialogViewModel>(
+            var result = await DialogEx.ShowModal<AddDirectoryDialog, AddDirectoryDialogViewModel>(
                 vm: dialogVm,
                 options: new OverlayDialogOptions
                 {
@@ -1411,7 +1429,7 @@ namespace Qomicex.Launcher.ViewModels
                 "确认移除",
                 isDestructive: true);
 
-            var result = await OverlayDialog.ShowModal<ConfirmDialog, ConfirmDialogViewModel>(
+            var result = await DialogEx.ShowModal<ConfirmDialog, ConfirmDialogViewModel>(
                 vm: confirmVm,
                 options: new OverlayDialogOptions
                 {
@@ -1448,7 +1466,7 @@ namespace Qomicex.Launcher.ViewModels
         {
             var dialogVm = new RunningInstancesDialogViewModel(_runningInstanceManager);
 
-            await OverlayDialog.ShowCustomModal<RunningInstancesDialog, RunningInstancesDialogViewModel, object>(
+            await DialogEx.ShowCustomModal<RunningInstancesDialog, RunningInstancesDialogViewModel, object>(
                 vm: dialogVm,
                 options: new OverlayDialogOptions
                 {
@@ -1469,7 +1487,7 @@ namespace Qomicex.Launcher.ViewModels
         {
             try
             {
-                await OverlayDialog.ShowModal<Views.Dialogs.CrashAnalysisDialog, CrashAnalysisDialogViewModel>(
+                await DialogEx.ShowModal<Views.Dialogs.CrashAnalysisDialog, CrashAnalysisDialogViewModel>(
                     vm: viewModel,
                     options: new OverlayDialogOptions
                     {

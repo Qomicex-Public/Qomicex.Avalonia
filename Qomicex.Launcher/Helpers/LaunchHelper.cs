@@ -201,6 +201,14 @@ namespace Qomicex.Launcher.Helpers
                 else if (_consoleCrashDetected && _process.ExitCode != 0)
                 {
                     Log("[CRASH] 从控制台输出检测到崩溃，开始分析...", LogLevels.INFO);
+
+                    // 触发崩溃检测事件，传递控制台输出
+                    string consoleOutput = _consoleOutputBuffer.ToString();
+                    if (!string.IsNullOrEmpty(consoleOutput))
+                    {
+                        OnCrashDetected?.Invoke(consoleOutput);
+                    }
+
                     await AnalyzeConsoleCrashAsync();
                 }
                 // 即使没检测到崩溃输出，但退出代码非0，也应该分析日志
@@ -273,7 +281,16 @@ namespace Qomicex.Launcher.Helpers
             // 关键字判定，尽量减少误报
             if (line.StartsWith("Exception in thread") ||
                 line.Contains("A detailed walkthrough of the error") ||
-                (line.Contains("java.lang.") && line.Contains("at ")))
+                line.Contains("Caused by:") ||
+                line.Contains("at ") && (
+                    line.Contains("java.lang.") ||
+                    line.Contains("java.io.") ||
+                    line.Contains("java.util.") ||
+                    line.Contains("java.net.") ||
+                    line.Contains("com.") ||
+                    line.Contains("org.") ||
+                    line.Contains("net.") ||
+                    line.Contains("me.")))
             {
                 Log("[CRASH-OUT] " + line, LogLevels.INFO);
                 _consoleCrashDetected = true;

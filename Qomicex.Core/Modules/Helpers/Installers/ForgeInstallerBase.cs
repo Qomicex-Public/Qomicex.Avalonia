@@ -7,7 +7,7 @@ using System.Text;
 
 namespace Qomicex.Core.Modules.Helpers.Installers
 {
-    public class ForgeInstallerBase:InstallerBase
+    public class ForgeInstallerBase : InstallerBase
     {
         internal string BaseUrl = string.Empty;
         internal List<SourcesList> SourceMappings = new List<SourcesList>();
@@ -21,7 +21,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             var mapping = SourceMappings.FirstOrDefault(m => m.Original == originalUrl);
             return mapping.Default ?? originalUrl;
         }
-        
+
 
         internal async Task RunProcessor(JObject ipObj, JObject processor, string versionId, string gameDir, string javaPath)
         {

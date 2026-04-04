@@ -464,7 +464,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
             public List<string> Loaders { get; set; } = new List<string>(); // 加载器支持列表（如"forge", "fabric"）
 
             [JsonProperty("versions")]
-            public List<string> Versions{ get; set; } = new List<string>(); // 项目版本ID列表(8位base62)
+            public List<string> Versions { get; set; } = new List<string>(); // 项目版本ID列表(8位base62)
 
             [JsonProperty("icon_url")]
             public string IconUrl { get; set; } = string.Empty; // 图标URL

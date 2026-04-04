@@ -120,5 +120,5 @@ namespace Qomicex.Core
             public string Version = string.Empty;
         }
     }
-    
+
 }

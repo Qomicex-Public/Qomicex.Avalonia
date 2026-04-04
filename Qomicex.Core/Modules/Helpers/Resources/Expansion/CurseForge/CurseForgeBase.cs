@@ -12,7 +12,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
 {
     public class CurseForgeBase
     {
-        public CurseForgeBase(string ApiKey,string SearchUrl,string ModURL)
+        public CurseForgeBase(string ApiKey, string SearchUrl, string ModURL)
         {
             API_KEY = ApiKey;
             SEARCH_URL = SearchUrl;
@@ -59,7 +59,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
 
         internal string BASEURL { get; set; } = "https://api.curseforge.com";
 
-        internal async Task<string> GetData(string url,string key)
+        internal async Task<string> GetData(string url, string key)
         {
             var client = new HttpClient();
             client.DefaultRequestHeaders.Add("x-api-key", key);

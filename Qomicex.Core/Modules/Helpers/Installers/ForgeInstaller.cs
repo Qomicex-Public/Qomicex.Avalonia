@@ -8,26 +8,26 @@ using static Qomicex.Core.Modules.Helpers.Installers.InstallerBase;
 
 namespace Qomicex.Core.Modules.Helpers.Installers
 {
-    public class ForgeInstaller: ForgeInstallerBase,IInstaller
+    public class ForgeInstaller : ForgeInstallerBase, IInstaller
     {
 
-        public ForgeInstaller(int sourceId, string gameDir, string gameVersion) 
+        public ForgeInstaller(int sourceId, string gameDir, string gameVersion)
         {
             SourceId = sourceId;
             SourceMappings = new List<SourcesList>();
-            if (sourceId == (int)DownloadSource.Bmclapi) 
-            { 
-                BaseUrl = "https://bmclapi2.bangbang93.com/maven"; 
-                SourceMappings = new List<SourcesList> 
-                { 
-                    new SourcesList { Original = "https://maven.minecraftforge.net", Default = BaseUrl }, 
-                    new SourcesList { Original = "https://files.minecraftforge.net/maven", Default = BaseUrl }, 
-                    new SourcesList { Original = "https://libraries.minecraft.net", Default = BaseUrl } 
-                }; 
-            } 
-            else 
-            { 
-                BaseUrl = "https://maven.minecraftforge.net"; 
+            if (sourceId == (int)DownloadSource.Bmclapi)
+            {
+                BaseUrl = "https://bmclapi2.bangbang93.com/maven";
+                SourceMappings = new List<SourcesList>
+                {
+                    new SourcesList { Original = "https://maven.minecraftforge.net", Default = BaseUrl },
+                    new SourcesList { Original = "https://files.minecraftforge.net/maven", Default = BaseUrl },
+                    new SourcesList { Original = "https://libraries.minecraft.net", Default = BaseUrl }
+                };
+            }
+            else
+            {
+                BaseUrl = "https://maven.minecraftforge.net";
             }
             this.gameDir = gameDir;
             this.gameVersion = gameVersion;
@@ -64,16 +64,16 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                 installProfileData = Encoding.UTF8.GetString(GeneralHelper.ReadSpecifyFileFromZip(forgeInstallerPath, "install_profile.json"));
                 clientLzma = GeneralHelper.ReadSpecifyFileFromZip(forgeInstallerPath, "data/client.lzma");
 
-                if (string.IsNullOrEmpty(jsonData)) 
+                if (string.IsNullOrEmpty(jsonData))
                     throw new FileLoadException("提取的version.json内容为空");
                 if (string.IsNullOrEmpty(installProfileData))
                     throw new FileLoadException("提取的install_profile.json内容为空");
-                if (clientLzma.Length == 0) 
+                if (clientLzma.Length == 0)
                     throw new FileLoadException("提取的client.lzma文件大小为0");
             }
             catch (Exception e)
             {
-                throw new Exception("读取Forge安装器内容失败，请检查安装器文件是否正确",e);
+                throw new Exception("读取Forge安装器内容失败，请检查安装器文件是否正确", e);
             }
 
             var installProfileJson = JObject.Parse(installProfileData!);
@@ -114,7 +114,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                         Debug.WriteLine("依赖版本JSON不存在，直接写出版本文件");
                     }
                 }
-                
+
 
                 //写出版本Json
                 var versionDir = Path.Combine(this.gameDir, "versions", versionId);
@@ -381,7 +381,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             }
             catch (Exception e)
             {
-                throw new Exception ("获取安装器标识失败",e);
+                throw new Exception("获取安装器标识失败", e);
             }
         }
 

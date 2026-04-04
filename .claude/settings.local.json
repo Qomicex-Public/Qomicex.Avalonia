@@ -10,7 +10,8 @@
       "Bash(dotnet build:*)",
       "Bash(taskkill:*)",
       "Bash(tasklist:*)",
-      "Bash(wmic:*)"
+      "Bash(wmic:*)",
+      "Bash(cd:*)"
     ]
   }
 }

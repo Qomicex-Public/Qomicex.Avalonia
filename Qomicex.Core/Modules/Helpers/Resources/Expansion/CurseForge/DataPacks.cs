@@ -7,7 +7,7 @@ using static Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge.CurseFo
 
 namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
 {
-    public class DataPacks :CurseForgeBase
+    public class DataPacks : CurseForgeBase
     {
         public DataPacks(string ApiKey) : base(ApiKey, GetSearchUrl(), GetModUrl()) { }
         private static string GetSearchUrl()

@@ -481,7 +481,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
             {
                 //如果有继承版本，则获取继承版本的库
                 string inheritsFrom = await GetInheritsFrom(version, gameDir);
-                string inheritsJsonContent = await File.ReadAllTextAsync($"{Path.Combine(gameDir,"versions",inheritsFrom,$"{inheritsFrom}.json")}");
+                string inheritsJsonContent = await File.ReadAllTextAsync($"{Path.Combine(gameDir, "versions", inheritsFrom, $"{inheritsFrom}.json")}");
                 var inheritsLib = GetLibraries(inheritsJsonContent);
                 if (inheritsLib != null && inheritsLib.Count > 0)
                 {

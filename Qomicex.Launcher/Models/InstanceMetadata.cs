@@ -108,15 +108,15 @@ namespace Qomicex.Launcher.Models
         public void AddTodayPlayTime(double seconds)
         {
             var today = DateTime.Today.ToString("yyyy-MM-dd");
-            
+
             if (DailyPlayTime == null)
                 DailyPlayTime = new Dictionary<string, double>();
-            
+
             if (DailyPlayTime.ContainsKey(today))
                 DailyPlayTime[today] += seconds;
             else
                 DailyPlayTime[today] = seconds;
-            
+
             TotalPlayTimeSeconds += seconds;
             OnPropertyChanged(nameof(FormattedPlayTime));
             OnPropertyChanged(nameof(DailyPlayTime));

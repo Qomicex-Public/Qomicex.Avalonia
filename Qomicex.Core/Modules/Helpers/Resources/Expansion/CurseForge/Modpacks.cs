@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
 {
-    public class Modpacks :CurseForgeBase
+    public class Modpacks : CurseForgeBase
     {
         public Modpacks(string ApiKey) : base(ApiKey, GetSearchUrl(), GetModUrl()) { }
         private static string GetSearchUrl()

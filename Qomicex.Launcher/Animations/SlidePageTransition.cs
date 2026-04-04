@@ -31,7 +31,7 @@ namespace Qomicex.Launcher.Animations
 
             var isForward = forward || Direction == SlideDirection.RightToLeft;
             var slide = new PageSlide(Duration, isForward ? PageSlide.SlideAxis.Horizontal : PageSlide.SlideAxis.Horizontal);
-            
+
             return slide.Start(from, to, isForward, cancellationToken);
         }
     }

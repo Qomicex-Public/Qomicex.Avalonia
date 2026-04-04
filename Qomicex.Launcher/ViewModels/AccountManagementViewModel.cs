@@ -10,6 +10,7 @@ using System.Collections.Specialized;
 using System.Linq;
 using System.Threading.Tasks;
 using Ursa.Controls;
+using Qomicex.Launcher.Helpers;
 
 namespace Qomicex.Launcher.ViewModels
 {
@@ -143,7 +144,7 @@ namespace Qomicex.Launcher.ViewModels
 
             _ = viewModel.StartLoginAsync();
 
-            await OverlayDialog.ShowModal<Views.Dialogs.MicrosoftLoginDialog, Dialogs.MicrosoftLoginDialogViewModel>(
+            await DialogEx.ShowModal<Views.Dialogs.MicrosoftLoginDialog, Dialogs.MicrosoftLoginDialogViewModel>(
                 vm: viewModel,
                 options: new OverlayDialogOptions
                 {
@@ -164,7 +165,7 @@ namespace Qomicex.Launcher.ViewModels
         private async Task OfflineLoginAsync()
         {
             var viewModel = new Dialogs.OfflineLoginDialogViewModel(_accountService, _toastService);
-            var result = await OverlayDialog.ShowModal<Views.Dialogs.OfflineLoginDialog, Dialogs.OfflineLoginDialogViewModel>(
+            var result = await DialogEx.ShowModal<Views.Dialogs.OfflineLoginDialog, Dialogs.OfflineLoginDialogViewModel>(
                 vm: viewModel,
                 options: new OverlayDialogOptions
                 {
@@ -184,7 +185,7 @@ namespace Qomicex.Launcher.ViewModels
         private async Task ThirdPartyLoginAsync()
         {
             var viewModel = new Dialogs.ExternalLoginDialogViewModel(_accountService, _toastService, _appConfig, _avatarService);
-            var result = await OverlayDialog.ShowModal<Views.Dialogs.ExternalLoginDialog, Dialogs.ExternalLoginDialogViewModel>(
+            var result = await DialogEx.ShowModal<Views.Dialogs.ExternalLoginDialog, Dialogs.ExternalLoginDialogViewModel>(
                 vm: viewModel,
                 options: new OverlayDialogOptions
                 {
@@ -219,12 +220,12 @@ namespace Qomicex.Launcher.ViewModels
         }
 
         [RelayCommand]
-        private void Refresh() 
+        private void Refresh()
         {
             //TODO:完善
         }
         [RelayCommand]
-        private void RefreshAccount() 
+        private void RefreshAccount()
         {
             //TODO:完善
         }

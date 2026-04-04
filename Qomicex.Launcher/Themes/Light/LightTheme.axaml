@@ -1,5 +1,7 @@
 ﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
-					xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+					xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+					xmlns:converters="clr-namespace:Qomicex.Launcher.Converters"
+					xmlns:Ursa="clr-namespace:Ursa.Controls;assembly=Irihi.Ursa">
 
 	<Design.PreviewWith>
 		<UniformGrid Columns="4">
@@ -202,5 +204,8 @@
 	<SolidColorBrush x:Key="Neutral800Brush" Color="{StaticResource Neutral800}"/>
 	<SolidColorBrush x:Key="Neutral900Brush" Color="{StaticResource Neutral900}"/>
 	<SolidColorBrush x:Key="Neutral950Brush" Color="{StaticResource Neutral950}"/>
+
+	<!-- 百分比转换器 -->
+	<converters:PercentageConverter x:Key="PercentageConverter" />
 
 </ResourceDictionary>

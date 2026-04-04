@@ -1,7 +1,7 @@
 ﻿
 namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
 {
-    public class Worlds :CurseForgeBase
+    public class Worlds : CurseForgeBase
     {
         public Worlds(string ApiKey) : base(ApiKey, GetSearchUrl(), GetModUrl()) { }
         private static string GetSearchUrl()

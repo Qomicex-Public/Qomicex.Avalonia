@@ -37,10 +37,10 @@ namespace Qomicex.Core.Modules.Helpers.MultiPlatforms
                 return (long)GetTotalMemoryWindows() / (1024 * 1024); // 转换为 MB 
 
             if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
-                return (long)GetTotalMemoryLinux() / (1024 * 1024); 
+                return (long)GetTotalMemoryLinux() / (1024 * 1024);
 
             if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
-                return (long)GetTotalMemoryMac() / (1024 * 1024); 
+                return (long)GetTotalMemoryMac() / (1024 * 1024);
             return -1;
         }
 

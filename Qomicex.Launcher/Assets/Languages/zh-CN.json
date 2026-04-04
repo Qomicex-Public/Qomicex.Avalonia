@@ -173,6 +173,12 @@
   "Dialog_ModLoader": "Mod 加载器",
   "Dialog_Solution": "解决方案:",
   "Dialog_OriginalLog": "原始日志摘录",
+  "Dialog_CrashQrCodeDesc": "崩溃日志已上传，扫描二维码或访问链接查看完整日志",
+  "Dialog_CrashViewFullLog": "点击查看完整崩溃日志：",
+  "Dialog_CrashOrScan": "（或扫描上方二维码）",
+  "Dialog_ClickToOpenUrl": "点击打开链接",
+  "Dialog_ScanForFullLog": "扫描查看完整日志",
+  "Dialog_ScanOrClick": "扫描二维码或点击打开",
 
   "Dialog_SelectCharacter": "选择角色",
   "Dialog_SelectCharacterDesc": "该账户下有多个角色，请选择一个",

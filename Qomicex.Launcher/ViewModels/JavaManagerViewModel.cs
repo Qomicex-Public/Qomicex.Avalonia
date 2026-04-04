@@ -14,6 +14,9 @@ using System.Text;
 using System.Threading.Tasks;
 using Ursa.Controls;
 using static Qomicex.Core.DataModules;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 
 namespace Qomicex.Launcher.ViewModels
 {
@@ -233,11 +236,12 @@ namespace Qomicex.Launcher.ViewModels
         {
             if (version == null) return;
 
-            var result = await MessageBox.ShowOverlayAsync(
+            var result = await MessageBoxEx.ShowOverlayAsync(
                     "确定要删除吗？",
                     "确认删除",
                     icon: MessageBoxIcon.Warning,
                     button: MessageBoxButton.OKCancel);
+
             if (result == MessageBoxResult.OK)
             {
                 JavaVersions.Remove(version);
@@ -257,6 +261,8 @@ namespace Qomicex.Launcher.ViewModels
                 StatusMessage = "删除已取消";
             }
         }
+
+
 
         /// <summary>
         /// 打开 Java 安装目录
