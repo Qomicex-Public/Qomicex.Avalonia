@@ -14,6 +14,92 @@
 			 x:Class="Qomicex.Launcher.Views.Dialogs.CreateInstanceDialog"
 			 >
 
+	<UserControl.Resources>
+		<!-- 实例类型卡片主题 -->
+		<ControlTheme x:Key="InstanceCardTheme" TargetType="RadioButton">
+			<Setter Property="Background" Value="{DynamicResource BgCard}"/>
+			<Setter Property="BorderBrush" Value="{DynamicResource BorderDefault}"/>
+			<Setter Property="BorderThickness" Value="1.5"/>
+			<Setter Property="CornerRadius" Value="12"/>
+			<Setter Property="Padding" Value="16"/>
+			<Setter Property="Margin" Value="0,0,0,12"/>
+			<Setter Property="HorizontalAlignment" Value="Stretch"/>
+			<Setter Property="Cursor" Value="Hand"/>
+			<Setter Property="Template">
+				<ControlTemplate>
+					<Border x:Name="PART_Border"
+							Background="{TemplateBinding Background}"
+							BorderBrush="{TemplateBinding BorderBrush}"
+							BorderThickness="{TemplateBinding BorderThickness}"
+							CornerRadius="{TemplateBinding CornerRadius}"
+							Padding="{TemplateBinding Padding}">
+						<ContentPresenter Content="{TemplateBinding Content}"/>
+					</Border>
+				</ControlTemplate>
+			</Setter>
+			<Style Selector="^:pointerover /template/ Border#PART_Border">
+				<Setter Property="Background" Value="{DynamicResource BgCardHover}"/>
+			</Style>
+			<Style Selector="^:checked /template/ Border#PART_Border">
+				<Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+				<Setter Property="Background" Value="{DynamicResource AccentLowBrush}"/>
+			</Style>
+		</ControlTheme>
+
+		<!-- 加载器卡片样式 -->
+		<ControlTheme x:Key="LoaderCardTheme" TargetType="Border">
+			<Setter Property="Background" Value="{DynamicResource BgCard}"/>
+			<Setter Property="BorderBrush" Value="{DynamicResource BorderDefault}"/>
+			<Setter Property="BorderThickness" Value="1.5"/>
+			<Setter Property="CornerRadius" Value="12"/>
+			<Setter Property="Padding" Value="16"/>
+			<Setter Property="Margin" Value="0,0,0,12"/>
+		</ControlTheme>
+
+		<!-- 信息卡片样式 -->
+		<ControlTheme x:Key="InfoCardTheme" TargetType="Border">
+			<Setter Property="Background" Value="{DynamicResource BgCard}"/>
+			<Setter Property="CornerRadius" Value="8"/>
+			<Setter Property="Padding" Value="12"/>
+		</ControlTheme>
+
+		<!-- 搜索框样��� -->
+		<ControlTheme x:Key="SearchTextBoxTheme" TargetType="TextBox">
+			<Setter Property="Background" Value="{DynamicResource BgSecondary}"/>
+			<Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+			<Setter Property="BorderBrush" Value="{DynamicResource BorderDefault}"/>
+			<Setter Property="FontSize" Value="14"/>
+			<Setter Property="Padding" Value="16,11"/>
+			<Setter Property="CornerRadius" Value="8"/>
+		</ControlTheme>
+
+		<!-- 筛选按钮样式 -->
+		<ControlTheme x:Key="FilterRadioTheme" TargetType="RadioButton">
+			<Setter Property="Theme" Value="{DynamicResource ButtonRadioButton}"/>
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="FontWeight" Value="Light"/>
+			<Setter Property="Padding" Value="12,6"/>
+			<Setter Property="HorizontalContentAlignment" Value="Center"/>
+			<Setter Property="VerticalContentAlignment" Value="Center"/>
+		</ControlTheme>
+	</UserControl.Resources>
+
+	<UserControl.Styles>
+		<!-- 卡片图标样式 -->
+		<Style Selector="RadioButton Border.IconBox">
+			<Setter Property="Background" Value="{DynamicResource BgCard}"/>
+		</Style>
+		<Style Selector="RadioButton ic|SymbolIcon.Icon">
+			<Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+		</Style>
+		<Style Selector="RadioButton:checked Border.IconBox">
+			<Setter Property="Background" Value="{DynamicResource AccentLowBrush}"/>
+		</Style>
+		<Style Selector="RadioButton:checked ic|SymbolIcon.Icon">
+			<Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+		</Style>
+	</UserControl.Styles>
+
 	<HeaderedContentControl Theme="{DynamicResource GroupBox}">
 		<HeaderedContentControl.Header>
 			<Grid ColumnDefinitions="Auto, *, Auto" Margin="0,0,0,20">

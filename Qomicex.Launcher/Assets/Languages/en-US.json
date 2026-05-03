@@ -373,6 +373,9 @@
 
   "Dialog_Summary": "Summary",
   "Dialog_SummaryHint": "Confirm your selection",
+  "Dialog_SelectedLoaders": "Selected Loaders",
+  "Dialog_WillDownload": "Will download game files",
+  "Dialog_WillDownloadHint": "Click Complete to start downloading and create instance",
   "Dialog_Configure": "Configure",
   "Dialog_ConfigureHint": "Set instance name and select loader",
   "Dialog_SelectLoaderVersion": "Select loader version (other loaders will be unavailable after selection)",

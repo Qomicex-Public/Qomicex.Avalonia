@@ -8,66 +8,21 @@
 			 mc:Ignorable="d"
 			 x:DataType="vm:CreateInstanceDialogViewModel"
 			 x:Class="Qomicex.Launcher.Views.Dialogs.CreateInstanceStep1">
-	<UserControl.Resources>
-		<ControlTheme x:Key="InstanceCardTheme" TargetType="RadioButton">
-			<Setter Property="Background" Value="{DynamicResource BgCard}"/>
-			<Setter Property="BorderBrush" Value="{DynamicResource BorderDefault}"/>
-			<Setter Property="BorderThickness" Value="1.5"/>
-			<Setter Property="CornerRadius" Value="12"/>
-			<Setter Property="Padding" Value="16"/>
-			<Setter Property="Margin" Value="0,0,0,12"/>
-			<Setter Property="HorizontalAlignment" Value="Stretch"/>
-			<Setter Property="Cursor" Value="Hand"/>
-			<Setter Property="Template">
-				<ControlTemplate>
-					<Border x:Name="PART_Border"
-							Background="{TemplateBinding Background}"
-							BorderBrush="{TemplateBinding BorderBrush}"
-							BorderThickness="{TemplateBinding BorderThickness}"
-							CornerRadius="{TemplateBinding CornerRadius}"
-							Padding="{TemplateBinding Padding}">
-						<ContentPresenter Content="{TemplateBinding Content}"/>
-					</Border>
-				</ControlTemplate>
-			</Setter>
-			<Style Selector="^:pointerover /template/ Border#PART_Border">
-				<Setter Property="Background" Value="{DynamicResource BgCardHover}"/>
-			</Style>
-			<Style Selector="^:checked /template/ Border#PART_Border">
-				<Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
-				<Setter Property="Background" Value="{DynamicResource AccentLowBrush}"/>
-			</Style>
-		</ControlTheme>
-	</UserControl.Resources>
 
-	<UserControl.Styles>
-		<Style Selector="RadioButton Border.IconBox">
-			<Setter Property="Background" Value="{DynamicResource BgCard}"/>
-		</Style>
-		<Style Selector="RadioButton ic|SymbolIcon.Icon">
-			<Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
-		</Style>
-		<Style Selector="RadioButton:checked Border.IconBox">
-			<Setter Property="Background" Value="{DynamicResource AccentLowBrush}"/>
-		</Style>
-		<Style Selector="RadioButton:checked ic|SymbolIcon.Icon">
-			<Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
-		</Style>
-	</UserControl.Styles>
-
-	<StackPanel Spacing="8">
-		<StackPanel Spacing="4" Margin="0,0,0,12">
-			<TextBlock Text="{m:L Dialog_SelectInstanceType}" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
-			<TextBlock Text="{m:L Dialog_SelectInstanceTypeDesc}" Foreground="{DynamicResource TextSecondary}" FontSize="13"/>
+	<StackPanel Spacing="12">
+		<StackPanel Spacing="4" Margin="0,0,0,4">
+			<TextBlock Text="{m:L Dialog_SelectInstanceType}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+			<TextBlock Text="{m:L Dialog_SelectInstanceTypeDesc}" Foreground="{DynamicResource TextSecondary}" FontSize="12"/>
 		</StackPanel>
 
-		<RadioButton Theme="{StaticResource InstanceCardTheme}" GroupName="InstanceType" IsChecked="True" Tag="new" PointerPressed="OnTypeCardPressed">
+		<!-- 使用主对话框定义的全局样式 -->
+		<RadioButton Theme="{DynamicResource InstanceCardTheme}" GroupName="InstanceType" IsChecked="True" Tag="new" PointerPressed="OnTypeCardPressed">
 			<Grid ColumnDefinitions="Auto, *, Auto">
 				<Border Classes="IconBox" Width="48" Height="48" CornerRadius="12" Margin="0,0,16,0">
 					<ic:SymbolIcon Classes="Icon" Symbol="Cube" FontSize="24"/>
 				</Border>
-				<StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
-					<TextBlock Text="{m:L Dialog_InstallNewMinecraft}" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource TextPrimary}"/>
+				<StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+					<TextBlock Text="{m:L Dialog_InstallNewMinecraft}" FontWeight="SemiBold" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
 					<TextBlock Text="{m:L Dialog_StartFresh}" Foreground="{DynamicResource TextSecondary}" FontSize="12"/>
 				</StackPanel>
 				<ic:SymbolIcon Grid.Column="2" Symbol="CheckmarkCircle" Foreground="{DynamicResource AccentBrush}" FontSize="24"
@@ -75,13 +30,13 @@
 			</Grid>
 		</RadioButton>
 
-		<RadioButton Theme="{StaticResource InstanceCardTheme}" GroupName="InstanceType" Tag="download" PointerPressed="OnTypeCardPressed">
+		<RadioButton Theme="{DynamicResource InstanceCardTheme}" GroupName="InstanceType" Tag="download" PointerPressed="OnTypeCardPressed">
 			<Grid ColumnDefinitions="Auto, *, Auto">
 				<Border Classes="IconBox" Width="48" Height="48" CornerRadius="12" Margin="0,0,16,0">
-					<ic:SymbolIcon Classes="Icon" Symbol="Box" FontSize="24"/>
+					<ic:SymbolIcon Classes="Icon" Symbol="ArrowDownload" FontSize="24"/>
 				</Border>
-				<StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
-					<TextBlock Text="{m:L Dialog_DownloadModpack}" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource TextPrimary}"/>
+				<StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+					<TextBlock Text="{m:L Dialog_DownloadModpack}" FontWeight="SemiBold" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
 					<TextBlock Text="{m:L Dialog_DownloadModpackDesc}" Foreground="{DynamicResource TextSecondary}" FontSize="12"/>
 				</StackPanel>
 				<ic:SymbolIcon Grid.Column="2" Symbol="CheckmarkCircle" Foreground="{DynamicResource AccentBrush}" FontSize="24"
@@ -89,13 +44,13 @@
 			</Grid>
 		</RadioButton>
 
-		<RadioButton Theme="{StaticResource InstanceCardTheme}" GroupName="InstanceType" Tag="import" PointerPressed="OnTypeCardPressed">
+		<RadioButton Theme="{DynamicResource InstanceCardTheme}" GroupName="InstanceType" Tag="import" PointerPressed="OnTypeCardPressed">
 			<Grid ColumnDefinitions="Auto, *, Auto">
 				<Border Classes="IconBox" Width="48" Height="48" CornerRadius="12" Margin="0,0,16,0">
-					<ic:SymbolIcon Classes="Icon" Symbol="Sparkle" FontSize="24"/>
+					<ic:SymbolIcon Classes="Icon" Symbol="FolderArrowUp" FontSize="24"/>
 				</Border>
-				<StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
-					<TextBlock Text="{m:L Dialog_ImportModpack}" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource TextPrimary}"/>
+				<StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+					<TextBlock Text="{m:L Dialog_ImportModpack}" FontWeight="SemiBold" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
 					<TextBlock Text="{m:L Dialog_ImportModpackDesc}" Foreground="{DynamicResource TextSecondary}" FontSize="12"/>
 				</StackPanel>
 				<ic:SymbolIcon Grid.Column="2" Symbol="CheckmarkCircle" Foreground="{DynamicResource AccentBrush}" FontSize="24"

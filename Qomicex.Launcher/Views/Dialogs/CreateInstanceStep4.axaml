@@ -9,52 +9,108 @@
 			 x:DataType="vm:CreateInstanceDialogViewModel"
 			 x:Class="Qomicex.Launcher.Views.Dialogs.CreateInstanceStep4">
 
-	<StackPanel Spacing="16">
-		<StackPanel Spacing="4" Margin="0,0,0,8">
-			<TextBlock Text="{m:L Dialog_Summary}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
-			<TextBlock Text="{m:L Dialog_SummaryHint}" Foreground="{DynamicResource TextSecondary}" FontSize="12"/>
-		</StackPanel>
-
-		<Border Background="{DynamicResource BgCard}" CornerRadius="12" Padding="16">
-			<StackPanel Spacing="16">
-				<Grid ColumnDefinitions="Auto,*">
-					<Border Width="56" Height="56" CornerRadius="12" Background="{DynamicResource AccentLowBrush}" Margin="0,0,16,0">
-						<ic:SymbolIcon Symbol="Cube" FontSize="28" Foreground="{DynamicResource AccentBrush}"/>
-					</Border>
-					<StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
-						<TextBlock Text="{Binding InstanceName}" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
-						<TextBlock Foreground="{DynamicResource TextSecondary}" FontSize="12">
-							<Run Text="{Binding MinecraftVersion}"/>
-							<Run Text=" + "/>
-							<Run Text="{Binding LoaderType}"/>
-							<Run Text=" "/>
-							<Run Text="{Binding LoaderVersion}"/>
-						</TextBlock>
-					</StackPanel>
-				</Grid>
-
-				<Border Height="1" Background="{DynamicResource BorderDefault}"/>
-
-				<Grid ColumnDefinitions="*,*">
-					<StackPanel>
-						<TextBlock Text="{m:L Dialog_MinecraftVersion}" FontSize="10" Foreground="{DynamicResource TextMuted}"/>
-						<TextBlock Text="{Binding MinecraftVersion}" Foreground="{DynamicResource TextPrimary}"/>
-					</StackPanel>
-					<StackPanel Grid.Column="1">
-						<TextBlock Text="{m:L Dialog_LoaderType}" FontSize="10" Foreground="{DynamicResource TextMuted}"/>
-						<TextBlock Foreground="{DynamicResource TextPrimary}">
-							<Run Text="{Binding LoaderType}"/>
-							<Run Text=" "/>
-							<Run Text="{Binding LoaderVersion}"/>
-						</TextBlock>
-					</StackPanel>
-				</Grid>
-
-				<StackPanel>
-					<TextBlock Text="{m:L Dialog_GameDirectory}" FontSize="10" Foreground="{DynamicResource TextMuted}"/>
-					<TextBlock Text="{Binding GameDirectory}" Foreground="{DynamicResource TextSecondary}" FontSize="12" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding GameDirectory}"/>
-				</StackPanel>
+	<ScrollViewer>
+		<StackPanel Spacing="16">
+			<StackPanel Spacing="4" Margin="0,0,0,8">
+				<TextBlock Text="{m:L Dialog_Summary}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+				<TextBlock Text="{m:L Dialog_SummaryHint}" Foreground="{DynamicResource TextSecondary}" FontSize="12"/>
 			</StackPanel>
-		</Border>
-	</StackPanel>
+
+			<!-- 实例信息卡片 -->
+			<Border Background="{DynamicResource BgCard}" CornerRadius="12" Padding="16">
+				<StackPanel Spacing="16">
+					<Grid ColumnDefinitions="Auto,*">
+						<Border Width="56" Height="56" CornerRadius="12" Background="{DynamicResource AccentLowBrush}" Margin="0,0,16,0">
+							<ic:SymbolIcon Symbol="Cube" FontSize="28" Foreground="{DynamicResource AccentBrush}"/>
+						</Border>
+						<StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+							<TextBlock Text="{Binding InstanceName}" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" TextTrimming="CharacterEllipsis"/>
+							<TextBlock Foreground="{DynamicResource TextSecondary}" FontSize="12" TextTrimming="CharacterEllipsis">
+								<Run Text="{Binding MinecraftVersion}"/>
+								<Run Text=" · "/>
+								<Run Text="{Binding LoaderType}"/>
+							</TextBlock>
+						</StackPanel>
+					</Grid>
+
+					<Border Height="1" Background="{DynamicResource BorderDefault}"/>
+
+					<!-- 版本详情 -->
+					<Grid ColumnDefinitions="*,*">
+						<StackPanel>
+							<TextBlock Text="{m:L Dialog_MinecraftVersion}" FontSize="10" Foreground="{DynamicResource TextMuted}"/>
+							<TextBlock Text="{Binding MinecraftVersion}" Foreground="{DynamicResource TextPrimary}"/>
+						</StackPanel>
+						<StackPanel Grid.Column="1">
+							<TextBlock Text="{m:L Dialog_LoaderType}" FontSize="10" Foreground="{DynamicResource TextMuted}"/>
+							<TextBlock Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap">
+								<Run Text="{Binding LoaderType}"/>
+								<Run Text=" "/>
+								<Run Text="{Binding LoaderVersion}"/>
+							</TextBlock>
+						</StackPanel>
+					</Grid>
+
+					<!-- 已选加载器标签 -->
+					<StackPanel IsVisible="{Binding SelectedForgeVersion, Converter={x:Static ObjectConverters.IsNotNull}}">
+						<TextBlock Text="{m:L Dialog_SelectedLoaders}" FontSize="10" Foreground="{DynamicResource TextMuted}"/>
+						<WrapPanel>
+							<Border Background="{DynamicResource AccentLowBrush}" CornerRadius="4" Padding="8,4" Margin="0,0,8,4">
+								<TextBlock Foreground="{DynamicResource AccentBrush}" FontSize="12">
+									<Run Text="Forge "/>
+									<Run Text="{Binding SelectedForgeVersion.Version}"/>
+								</TextBlock>
+							</Border>
+							<Border Background="{DynamicResource AccentLowBrush}" CornerRadius="4" Padding="8,4" Margin="0,0,8,4"
+									IsVisible="{Binding SelectedFabricVersion, Converter={x:Static ObjectConverters.IsNotNull}}">
+								<TextBlock Foreground="{DynamicResource AccentBrush}" FontSize="12">
+									<Run Text="Fabric "/>
+									<Run Text="{Binding SelectedFabricVersion.Version}"/>
+								</TextBlock>
+							</Border>
+							<Border Background="{DynamicResource AccentLowBrush}" CornerRadius="4" Padding="8,4" Margin="0,0,8,4"
+									IsVisible="{Binding SelectedNeoForgeVersion, Converter={x:Static ObjectConverters.IsNotNull}}">
+								<TextBlock Foreground="{DynamicResource AccentBrush}" FontSize="12">
+									<Run Text="NeoForge "/>
+									<Run Text="{Binding SelectedNeoForgeVersion.Version}"/>
+								</TextBlock>
+							</Border>
+							<Border Background="{DynamicResource AccentLowBrush}" CornerRadius="4" Padding="8,4" Margin="0,0,8,4"
+									IsVisible="{Binding SelectedQuiltVersion, Converter={x:Static ObjectConverters.IsNotNull}}">
+								<TextBlock Foreground="{DynamicResource AccentBrush}" FontSize="12">
+									<Run Text="Quilt "/>
+									<Run Text="{Binding SelectedQuiltVersion.Version}"/>
+								</TextBlock>
+							</Border>
+							<Border Background="{DynamicResource AccentLowBrush}" CornerRadius="4" Padding="8,4" Margin="0,0,8,4"
+									IsVisible="{Binding SelectedLiteLoaderVersion, Converter={x:Static ObjectConverters.IsNotNull}}">
+								<TextBlock Foreground="{DynamicResource AccentBrush}" FontSize="12">
+									<Run Text="LiteLoader "/>
+									<Run Text="{Binding SelectedLiteLoaderVersion.Version}"/>
+								</TextBlock>
+							</Border>
+							<Border Background="{DynamicResource AccentLowBrush}" CornerRadius="4" Padding="8,4" Margin="0,0,8,4"
+									IsVisible="{Binding SelectedOptifineVersion, Converter={x:Static ObjectConverters.IsNotNull}}">
+								<TextBlock Foreground="{DynamicResource AccentBrush}" FontSize="12">
+									<Run Text="Optifine "/>
+									<Run Text="{Binding SelectedOptifineVersion.Version}"/>
+								</TextBlock>
+							</Border>
+						</WrapPanel>
+					</StackPanel>
+				</StackPanel>
+			</Border>
+
+			<!-- 操作提示 -->
+			<Border Background="{DynamicResource BgSecondary}" CornerRadius="8" Padding="12">
+				<StackPanel Orientation="Horizontal" Spacing="12">
+					<ic:SymbolIcon Symbol="ArrowDownload" FontSize="20" Foreground="{DynamicResource TextSecondary}"/>
+					<StackPanel>
+						<TextBlock Text="{m:L Dialog_WillDownload}" FontSize="13" Foreground="{DynamicResource TextPrimary}"/>
+						<TextBlock Text="{m:L Dialog_WillDownloadHint}" FontSize="11" Foreground="{DynamicResource TextMuted}"/>
+					</StackPanel>
+				</StackPanel>
+			</Border>
+		</StackPanel>
+	</ScrollViewer>
 </UserControl>

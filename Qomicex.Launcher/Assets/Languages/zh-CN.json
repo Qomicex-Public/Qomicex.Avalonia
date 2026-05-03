@@ -373,6 +373,9 @@
 
   "Dialog_Summary": "摘要",
   "Dialog_SummaryHint": "确认你的选择",
+  "Dialog_SelectedLoaders": "已选加载器",
+  "Dialog_WillDownload": "将要下载游戏文件",
+  "Dialog_WillDownloadHint": "点击完成后将开始下载并创建实例",
   "Dialog_Configure": "配置",
   "Dialog_ConfigureHint": "设置实例名称并选择加载器",
   "Dialog_SelectLoaderVersion": "选择加载器版本（选择后其他加载器将不可用）",

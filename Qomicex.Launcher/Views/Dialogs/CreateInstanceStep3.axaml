@@ -1,13 +1,13 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:ic="using:FluentIcons.Avalonia"
-             xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
-             xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
-             mc:Ignorable="d"
-             x:DataType="vm:CreateInstanceDialogViewModel"
-             x:Class="Qomicex.Launcher.Views.Dialogs.CreateInstanceStep3">
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+              xmlns:ic="using:FluentIcons.Avalonia"
+              xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+              xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
+              mc:Ignorable="d"
+              x:DataType="vm:CreateInstanceDialogViewModel"
+              x:Class="Qomicex.Launcher.Views.Dialogs.CreateInstanceStep3">
 
     <UserControl.Styles>
         <Style Selector="TextBox">
@@ -33,19 +33,11 @@
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
-        <Style Selector="Border.LoaderCard">
-            <Setter Property="Background" Value="{DynamicResource BgCard}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource BorderDefault}"/>
-            <Setter Property="BorderThickness" Value="1.5"/>
-            <Setter Property="CornerRadius" Value="12"/>
-            <Setter Property="Padding" Value="16"/>
-            <Setter Property="Margin" Value="0,0,0,12"/>
-        </Style>
     </UserControl.Styles>
 
     <ScrollViewer>
         <StackPanel Spacing="16">
-            <StackPanel Spacing="4" Margin="0,0,0,8">
+            <StackPanel Spacing="4" Margin="0,0,0,4">
                 <TextBlock Text="{m:L Dialog_Configure}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
                 <TextBlock Text="{m:L Dialog_ConfigureHint}" Foreground="{DynamicResource TextSecondary}" FontSize="12"/>
             </StackPanel>
@@ -56,7 +48,7 @@
                     <TextBox Text="{Binding InstanceName}" Watermark="{m:L Dialog_ExampleName}"/>
                 </StackPanel>
 
-                <Border Background="{DynamicResource BgCard}" CornerRadius="8" Padding="12">
+                <Border Theme="{DynamicResource InfoCardTheme}">
                     <StackPanel Spacing="8">
                         <Grid ColumnDefinitions="Auto,*">
                             <ic:SymbolIcon Symbol="Info" FontSize="16" Foreground="{DynamicResource AccentBrush}" Margin="0,0,8,0"/>
@@ -71,16 +63,16 @@
                     </StackPanel>
                 </Border>
 
-                <Border IsVisible="{Binding IsLoaderVersionsLoading}" Background="{DynamicResource BgCard}" CornerRadius="8" Padding="16" HorizontalAlignment="Center">
+                <Border IsVisible="{Binding IsLoaderVersionsLoading}" Theme="{DynamicResource InfoCardTheme}" Padding="16" HorizontalAlignment="Center">
                     <StackPanel Spacing="12" HorizontalAlignment="Center">
                         <ProgressBar Theme="{DynamicResource ProgressRing}" IsIndeterminate="True" Width="32" Height="32" HorizontalAlignment="Center"/>
                         <TextBlock Text="{m:L Dialog_LoadingLoaderVersions}" Foreground="{DynamicResource TextSecondary}" FontSize="12"/>
                     </StackPanel>
                 </Border>
 
-                <StackPanel Spacing="16" IsVisible="{Binding !IsLoaderVersionsLoading}">
+                <StackPanel Spacing="12" IsVisible="{Binding !IsLoaderVersionsLoading}">
                     <!-- Vanilla 提示 -->
-                    <StackPanel Spacing="4" Margin="0,0,0,8">
+                    <StackPanel Spacing="4" Margin="0,0,0,4">
                         <TextBlock Text="{m:L Dialog_LoaderVanilla}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
                         <TextBlock Text="{m:L Dialog_LoaderVanillaHint}" FontSize="11" Foreground="{DynamicResource TextMuted}"/>
                     </StackPanel>
@@ -88,12 +80,12 @@
                     <!-- 加载器卡片容器：两列布局 -->
                     <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto">
                         <!-- Forge 卡片 -->
-                        <Border Grid.Row="0" Grid.Column="0" Classes="LoaderCard" 
+                        <Border Grid.Row="0" Grid.Column="0" Theme="{DynamicResource LoaderCardTheme}" 
                                 IsVisible="{Binding HasForgeVersions}">
                             <StackPanel Spacing="8">
                                 <Grid ColumnDefinitions="Auto,*">
                                     <Border Width="36" Height="36" CornerRadius="8" Background="{DynamicResource AccentLowBrush}" Margin="0,0,12,0">
-                                        <ic:SymbolIcon Symbol="Cube" FontSize="18" Foreground="{DynamicResource AccentBrush}"/>
+                                        <ic:SymbolIcon Symbol="Fire" FontSize="18" Foreground="{DynamicResource AccentBrush}"/>
                                     </Border>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                         <TextBlock Text="{m:L Dialog_LoaderForge}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
@@ -114,12 +106,12 @@
                         </Border>
 
                         <!-- Fabric 卡片 -->
-                        <Border Grid.Row="0" Grid.Column="1" Classes="LoaderCard" Margin="8,0,0,12"
+                        <Border Grid.Row="0" Grid.Column="1" Theme="{DynamicResource LoaderCardTheme}" Margin="8,0,0,12"
                                 IsVisible="{Binding HasFabricVersions}">
                             <StackPanel Spacing="8">
                                 <Grid ColumnDefinitions="Auto,*">
                                     <Border Width="36" Height="36" CornerRadius="8" Background="{DynamicResource AccentLowBrush}" Margin="0,0,12,0">
-                                        <ic:SymbolIcon Symbol="Cube" FontSize="18" Foreground="{DynamicResource AccentBrush}"/>
+                                        <ic:SymbolIcon Symbol="BranchFork" FontSize="18" Foreground="{DynamicResource AccentBrush}"/>
                                     </Border>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                         <TextBlock Text="{m:L Dialog_LoaderFabric}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
@@ -140,12 +132,12 @@
                         </Border>
 
                         <!-- NeoForge 卡片 -->
-                        <Border Grid.Row="1" Grid.Column="0" Classes="LoaderCard"
+                        <Border Grid.Row="1" Grid.Column="0" Theme="{DynamicResource LoaderCardTheme}"
                                 IsVisible="{Binding HasNeoForgeVersions}">
                             <StackPanel Spacing="8">
                                 <Grid ColumnDefinitions="Auto,*">
                                     <Border Width="36" Height="36" CornerRadius="8" Background="{DynamicResource AccentLowBrush}" Margin="0,0,12,0">
-                                        <ic:SymbolIcon Symbol="Cube" FontSize="18" Foreground="{DynamicResource AccentBrush}"/>
+                                        <ic:SymbolIcon Symbol="Cloud" FontSize="18" Foreground="{DynamicResource AccentBrush}"/>
                                     </Border>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                         <TextBlock Text="{m:L Dialog_LoaderNeoForge}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
@@ -166,12 +158,12 @@
                         </Border>
 
                         <!-- Quilt 卡片 -->
-                        <Border Grid.Row="1" Grid.Column="1" Classes="LoaderCard" Margin="8,0,0,12"
+                        <Border Grid.Row="1" Grid.Column="1" Theme="{DynamicResource LoaderCardTheme}" Margin="8,0,0,12"
                                 IsVisible="{Binding HasQuiltVersions}">
                             <StackPanel Spacing="8">
                                 <Grid ColumnDefinitions="Auto,*">
                                     <Border Width="36" Height="36" CornerRadius="8" Background="{DynamicResource AccentLowBrush}" Margin="0,0,12,0">
-                                        <ic:SymbolIcon Symbol="Cube" FontSize="18" Foreground="{DynamicResource AccentBrush}"/>
+                                        <ic:SymbolIcon Symbol="SlideMultiple" FontSize="18" Foreground="{DynamicResource AccentBrush}"/>
                                     </Border>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                         <TextBlock Text="{m:L Dialog_LoaderQuilt}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
@@ -192,12 +184,12 @@
                         </Border>
 
                         <!-- LiteLoader 卡片 -->
-                        <Border Grid.Row="2" Grid.Column="0" Classes="LoaderCard"
+                        <Border Grid.Row="2" Grid.Column="0" Theme="{DynamicResource LoaderCardTheme}"
                                 IsVisible="{Binding HasLiteLoaderVersions}">
                             <StackPanel Spacing="8">
                                 <Grid ColumnDefinitions="Auto,*">
                                     <Border Width="36" Height="36" CornerRadius="8" Background="{DynamicResource AccentLowBrush}" Margin="0,0,12,0">
-                                        <ic:SymbolIcon Symbol="Cube" FontSize="18" Foreground="{DynamicResource AccentBrush}"/>
+                                        <ic:SymbolIcon Symbol="Clock" FontSize="18" Foreground="{DynamicResource AccentBrush}"/>
                                     </Border>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                         <TextBlock Text="{m:L Dialog_LoaderLiteLoader}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
@@ -218,12 +210,12 @@
                         </Border>
 
                         <!-- Optifine 卡片 -->
-                        <Border Grid.Row="2" Grid.Column="1" Classes="LoaderCard" Margin="8,0,0,12"
+                        <Border Grid.Row="2" Grid.Column="1" Theme="{DynamicResource LoaderCardTheme}" Margin="8,0,0,12"
                                 IsVisible="{Binding HasOptifineVersions}">
                             <StackPanel Spacing="8">
                                 <Grid ColumnDefinitions="Auto,*">
                                     <Border Width="36" Height="36" CornerRadius="8" Background="{DynamicResource AccentLowBrush}" Margin="0,0,12,0">
-                                        <ic:SymbolIcon Symbol="Cube" FontSize="18" Foreground="{DynamicResource AccentBrush}"/>
+                                        <ic:SymbolIcon Symbol="Settings" FontSize="18" Foreground="{DynamicResource AccentBrush}"/>
                                     </Border>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                         <TextBlock Text="{m:L Dialog_LoaderOptifine}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
