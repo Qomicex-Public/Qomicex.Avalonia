@@ -33,6 +33,14 @@
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
+        <Style Selector="Border.LoaderCard">
+            <Setter Property="Background" Value="{DynamicResource BgCard}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderDefault}"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+        </Style>
     </UserControl.Styles>
 
     <ScrollViewer>
@@ -71,91 +79,169 @@
                 </Border>
 
                 <StackPanel Spacing="16" IsVisible="{Binding !IsLoaderVersionsLoading}">
-                    <StackPanel Spacing="4">
+                    <!-- Vanilla 提示 -->
+                    <StackPanel Spacing="4" Margin="0,0,0,8">
                         <TextBlock Text="{m:L Dialog_LoaderVanilla}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
                         <TextBlock Text="{m:L Dialog_LoaderVanillaHint}" FontSize="11" Foreground="{DynamicResource TextMuted}"/>
                     </StackPanel>
 
-                    <StackPanel Spacing="12">
-                        <StackPanel Spacing="4" IsVisible="{Binding HasForgeVersions}">
-                            <TextBlock Text="{m:L Dialog_LoaderForge}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
-                            <Grid ColumnDefinitions="*,Auto">
-                                <ComboBox Grid.Column="0" ItemsSource="{Binding ForgeVersions}" SelectedItem="{Binding SelectedForgeVersion}" IsEnabled="{Binding IsForgeEnabled}" HorizontalAlignment="Stretch">
-                                    <ComboBox.ItemTemplate>
-                                        <DataTemplate><TextBlock Text="{Binding Version}"/></DataTemplate>
-                                    </ComboBox.ItemTemplate>
-                                </ComboBox>
-                                <Button Grid.Column="1" Classes="ClearBtn" Command="{Binding ClearLoaderCommand}" CommandParameter="Forge" IsVisible="{Binding SelectedForgeVersion, Converter={x:Static ObjectConverters.IsNotNull}}">
-                                    <ic:SymbolIcon Symbol="DismissCircle" Foreground="{DynamicResource SystemAccentColor}"/>
-                                </Button>
-                            </Grid>
-                        </StackPanel>
+                    <!-- 加载器卡片容器：两列布局 -->
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto">
+                        <!-- Forge 卡片 -->
+                        <Border Grid.Row="0" Grid.Column="0" Classes="LoaderCard" 
+                                IsVisible="{Binding HasForgeVersions}">
+                            <StackPanel Spacing="8">
+                                <Grid ColumnDefinitions="Auto,*">
+                                    <Border Width="36" Height="36" CornerRadius="8" Background="{DynamicResource AccentLowBrush}" Margin="0,0,12,0">
+                                        <ic:SymbolIcon Symbol="Cube" FontSize="18" Foreground="{DynamicResource AccentBrush}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{m:L Dialog_LoaderForge}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                                        <TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" Text="{Binding ForgeVersions.Count, StringFormat={}{0:N0} 版本}"/>
+                                    </StackPanel>
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <ComboBox Grid.Column="0" ItemsSource="{Binding ForgeVersions}" SelectedItem="{Binding SelectedForgeVersion}" IsEnabled="{Binding IsForgeEnabled}" HorizontalAlignment="Stretch">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate><TextBlock Text="{Binding Version}"/></DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                    <Button Grid.Column="1" Classes="ClearBtn" Command="{Binding ClearLoaderCommand}" CommandParameter="Forge" IsVisible="{Binding SelectedForgeVersion, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                        <ic:SymbolIcon Symbol="DismissCircle" Foreground="{DynamicResource SystemAccentColor}"/>
+                                    </Button>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
 
-                        <StackPanel Spacing="4" IsVisible="{Binding HasFabricVersions}">
-                            <TextBlock Text="{m:L Dialog_LoaderFabric}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
-                            <Grid ColumnDefinitions="*,Auto">
-                                <ComboBox Grid.Column="0" ItemsSource="{Binding FabricVersions}" SelectedItem="{Binding SelectedFabricVersion}" IsEnabled="{Binding IsFabricEnabled}" HorizontalAlignment="Stretch">
-                                    <ComboBox.ItemTemplate>
-                                        <DataTemplate><TextBlock Text="{Binding Version}"/></DataTemplate>
-                                    </ComboBox.ItemTemplate>
-                                </ComboBox>
-                                <Button Grid.Column="1" Classes="ClearBtn" Command="{Binding ClearLoaderCommand}" CommandParameter="Fabric" IsVisible="{Binding SelectedFabricVersion, Converter={x:Static ObjectConverters.IsNotNull}}">
-                                    <ic:SymbolIcon Symbol="DismissCircle" Foreground="{DynamicResource SystemAccentColor}"/>
-                                </Button>
-                            </Grid>
-                        </StackPanel>
-                    </StackPanel>
+                        <!-- Fabric 卡片 -->
+                        <Border Grid.Row="0" Grid.Column="1" Classes="LoaderCard" Margin="8,0,0,12"
+                                IsVisible="{Binding HasFabricVersions}">
+                            <StackPanel Spacing="8">
+                                <Grid ColumnDefinitions="Auto,*">
+                                    <Border Width="36" Height="36" CornerRadius="8" Background="{DynamicResource AccentLowBrush}" Margin="0,0,12,0">
+                                        <ic:SymbolIcon Symbol="Cube" FontSize="18" Foreground="{DynamicResource AccentBrush}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{m:L Dialog_LoaderFabric}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                                        <TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" Text="{Binding FabricVersions.Count, StringFormat={}{0:N0} 版本}"/>
+                                    </StackPanel>
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <ComboBox Grid.Column="0" ItemsSource="{Binding FabricVersions}" SelectedItem="{Binding SelectedFabricVersion}" IsEnabled="{Binding IsFabricEnabled}" HorizontalAlignment="Stretch">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate><TextBlock Text="{Binding Version}"/></DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                    <Button Grid.Column="1" Classes="ClearBtn" Command="{Binding ClearLoaderCommand}" CommandParameter="Fabric" IsVisible="{Binding SelectedFabricVersion, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                        <ic:SymbolIcon Symbol="DismissCircle" Foreground="{DynamicResource SystemAccentColor}"/>
+                                    </Button>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
 
-                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto">
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{m:L Dialog_LoaderNeoForge}" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,0,8,4" IsVisible="{Binding HasNeoForgeVersions}"/>
-                        <Grid Grid.Row="1" Grid.Column="0" ColumnDefinitions="*,Auto" Margin="0,0,8,0" IsVisible="{Binding HasNeoForgeVersions}">
-                            <ComboBox Grid.Column="0" ItemsSource="{Binding NeoForgeVersions}" SelectedItem="{Binding SelectedNeoForgeVersion}" IsEnabled="{Binding IsNeoForgeEnabled}" HorizontalAlignment="Stretch">
-                                <ComboBox.ItemTemplate>
-                                    <DataTemplate><TextBlock Text="{Binding Version}"/></DataTemplate>
-                                </ComboBox.ItemTemplate>
-                            </ComboBox>
-                            <Button Grid.Column="1" Classes="ClearBtn" Command="{Binding ClearLoaderCommand}" CommandParameter="NeoForge" IsVisible="{Binding SelectedNeoForgeVersion, Converter={x:Static ObjectConverters.IsNotNull}}">
-                                <ic:SymbolIcon Symbol="DismissCircle" />
-                            </Button>
-                        </Grid>
+                        <!-- NeoForge 卡片 -->
+                        <Border Grid.Row="1" Grid.Column="0" Classes="LoaderCard"
+                                IsVisible="{Binding HasNeoForgeVersions}">
+                            <StackPanel Spacing="8">
+                                <Grid ColumnDefinitions="Auto,*">
+                                    <Border Width="36" Height="36" CornerRadius="8" Background="{DynamicResource AccentLowBrush}" Margin="0,0,12,0">
+                                        <ic:SymbolIcon Symbol="Cube" FontSize="18" Foreground="{DynamicResource AccentBrush}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{m:L Dialog_LoaderNeoForge}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                                        <TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" Text="{Binding NeoForgeVersions.Count, StringFormat={}{0:N0} 版本}"/>
+                                    </StackPanel>
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <ComboBox Grid.Column="0" ItemsSource="{Binding NeoForgeVersions}" SelectedItem="{Binding SelectedNeoForgeVersion}" IsEnabled="{Binding IsNeoForgeEnabled}" HorizontalAlignment="Stretch">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate><TextBlock Text="{Binding Version}"/></DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                    <Button Grid.Column="1" Classes="ClearBtn" Command="{Binding ClearLoaderCommand}" CommandParameter="NeoForge" IsVisible="{Binding SelectedNeoForgeVersion, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                        <ic:SymbolIcon Symbol="DismissCircle" Foreground="{DynamicResource SystemAccentColor}"/>
+                                    </Button>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
 
-                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{m:L Dialog_LoaderQuilt}" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="8,0,0,4" IsVisible="{Binding HasQuiltVersions}"/>
-                        <Grid Grid.Row="1" Grid.Column="1" ColumnDefinitions="*,Auto" Margin="8,0,0,0" IsVisible="{Binding HasQuiltVersions}">
-                            <ComboBox Grid.Column="0" ItemsSource="{Binding QuiltVersions}" SelectedItem="{Binding SelectedQuiltVersion}" IsEnabled="{Binding IsQuiltEnabled}" HorizontalAlignment="Stretch">
-                                <ComboBox.ItemTemplate>
-                                    <DataTemplate><TextBlock Text="{Binding Version}"/></DataTemplate>
-                                </ComboBox.ItemTemplate>
-                            </ComboBox>
-                            <Button Grid.Column="1" Classes="ClearBtn" Command="{Binding ClearLoaderCommand}" CommandParameter="Quilt" IsVisible="{Binding SelectedQuiltVersion, Converter={x:Static ObjectConverters.IsNotNull}}">
-                                <ic:SymbolIcon Symbol="DismissCircle" />
-                            </Button>
-                        </Grid>
-                    </Grid>
+                        <!-- Quilt 卡片 -->
+                        <Border Grid.Row="1" Grid.Column="1" Classes="LoaderCard" Margin="8,0,0,12"
+                                IsVisible="{Binding HasQuiltVersions}">
+                            <StackPanel Spacing="8">
+                                <Grid ColumnDefinitions="Auto,*">
+                                    <Border Width="36" Height="36" CornerRadius="8" Background="{DynamicResource AccentLowBrush}" Margin="0,0,12,0">
+                                        <ic:SymbolIcon Symbol="Cube" FontSize="18" Foreground="{DynamicResource AccentBrush}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{m:L Dialog_LoaderQuilt}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                                        <TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" Text="{Binding QuiltVersions.Count, StringFormat={}{0:N0} 版本}"/>
+                                    </StackPanel>
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <ComboBox Grid.Column="0" ItemsSource="{Binding QuiltVersions}" SelectedItem="{Binding SelectedQuiltVersion}" IsEnabled="{Binding IsQuiltEnabled}" HorizontalAlignment="Stretch">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate><TextBlock Text="{Binding Version}"/></DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                    <Button Grid.Column="1" Classes="ClearBtn" Command="{Binding ClearLoaderCommand}" CommandParameter="Quilt" IsVisible="{Binding SelectedQuiltVersion, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                        <ic:SymbolIcon Symbol="DismissCircle" Foreground="{DynamicResource SystemAccentColor}"/>
+                                    </Button>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
 
-                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto">
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{m:L Dialog_LoaderLiteLoader}" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,0,8,4" IsVisible="{Binding HasLiteLoaderVersions}"/>
-                        <Grid Grid.Row="1" Grid.Column="0" ColumnDefinitions="*,Auto" Margin="0,0,8,0" IsVisible="{Binding HasLiteLoaderVersions}">
-                            <ComboBox Grid.Column="0" ItemsSource="{Binding LiteLoaderVersions}" SelectedItem="{Binding SelectedLiteLoaderVersion}" IsEnabled="{Binding IsLiteLoaderEnabled}" HorizontalAlignment="Stretch">
-                                <ComboBox.ItemTemplate>
-                                    <DataTemplate><TextBlock Text="{Binding Version}"/></DataTemplate>
-                                </ComboBox.ItemTemplate>
-                            </ComboBox>
-                            <Button Grid.Column="1" Classes="ClearBtn" Command="{Binding ClearLoaderCommand}" CommandParameter="LiteLoader" IsVisible="{Binding SelectedLiteLoaderVersion, Converter={x:Static ObjectConverters.IsNotNull}}">
-                                <ic:SymbolIcon Symbol="DismissCircle" />
-                            </Button>
-                        </Grid>
+                        <!-- LiteLoader 卡片 -->
+                        <Border Grid.Row="2" Grid.Column="0" Classes="LoaderCard"
+                                IsVisible="{Binding HasLiteLoaderVersions}">
+                            <StackPanel Spacing="8">
+                                <Grid ColumnDefinitions="Auto,*">
+                                    <Border Width="36" Height="36" CornerRadius="8" Background="{DynamicResource AccentLowBrush}" Margin="0,0,12,0">
+                                        <ic:SymbolIcon Symbol="Cube" FontSize="18" Foreground="{DynamicResource AccentBrush}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{m:L Dialog_LoaderLiteLoader}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                                        <TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" Text="{Binding LiteLoaderVersions.Count, StringFormat={}{0:N0} 版本}"/>
+                                    </StackPanel>
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <ComboBox Grid.Column="0" ItemsSource="{Binding LiteLoaderVersions}" SelectedItem="{Binding SelectedLiteLoaderVersion}" IsEnabled="{Binding IsLiteLoaderEnabled}" HorizontalAlignment="Stretch">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate><TextBlock Text="{Binding Version}"/></DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                    <Button Grid.Column="1" Classes="ClearBtn" Command="{Binding ClearLoaderCommand}" CommandParameter="LiteLoader" IsVisible="{Binding SelectedLiteLoaderVersion, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                        <ic:SymbolIcon Symbol="DismissCircle" Foreground="{DynamicResource SystemAccentColor}"/>
+                                    </Button>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
 
-                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{m:L Dialog_LoaderOptifine}" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="8,0,0,4" IsVisible="{Binding HasOptifineVersions}"/>
-                        <Grid Grid.Row="1" Grid.Column="1" ColumnDefinitions="*,Auto" Margin="8,0,0,0" IsVisible="{Binding HasOptifineVersions}">
-                            <ComboBox Grid.Column="0" ItemsSource="{Binding OptifineVersions}" SelectedItem="{Binding SelectedOptifineVersion}" IsEnabled="{Binding IsOptifineEnabled}" HorizontalAlignment="Stretch">
-                                <ComboBox.ItemTemplate>
-                                    <DataTemplate><TextBlock Text="{Binding Version}"/></DataTemplate>
-                                </ComboBox.ItemTemplate>
-                            </ComboBox>
-                            <Button Grid.Column="1" Classes="ClearBtn" Command="{Binding ClearLoaderCommand}" CommandParameter="Optifine" IsVisible="{Binding SelectedOptifineVersion, Converter={x:Static ObjectConverters.IsNotNull}}">
-                                <ic:SymbolIcon Symbol="DismissCircle" />
-                            </Button>
-                        </Grid>
+                        <!-- Optifine 卡片 -->
+                        <Border Grid.Row="2" Grid.Column="1" Classes="LoaderCard" Margin="8,0,0,12"
+                                IsVisible="{Binding HasOptifineVersions}">
+                            <StackPanel Spacing="8">
+                                <Grid ColumnDefinitions="Auto,*">
+                                    <Border Width="36" Height="36" CornerRadius="8" Background="{DynamicResource AccentLowBrush}" Margin="0,0,12,0">
+                                        <ic:SymbolIcon Symbol="Cube" FontSize="18" Foreground="{DynamicResource AccentBrush}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{m:L Dialog_LoaderOptifine}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                                        <TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" Text="{Binding OptifineVersions.Count, StringFormat={}{0:N0} 版本}"/>
+                                    </StackPanel>
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <ComboBox Grid.Column="0" ItemsSource="{Binding OptifineVersions}" SelectedItem="{Binding SelectedOptifineVersion}" IsEnabled="{Binding IsOptifineEnabled}" HorizontalAlignment="Stretch">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate><TextBlock Text="{Binding Version}"/></DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                    <Button Grid.Column="1" Classes="ClearBtn" Command="{Binding ClearLoaderCommand}" CommandParameter="Optifine" IsVisible="{Binding SelectedOptifineVersion, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                        <ic:SymbolIcon Symbol="DismissCircle" Foreground="{DynamicResource SystemAccentColor}"/>
+                                    </Button>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
                     </Grid>
                 </StackPanel>
             </StackPanel>
