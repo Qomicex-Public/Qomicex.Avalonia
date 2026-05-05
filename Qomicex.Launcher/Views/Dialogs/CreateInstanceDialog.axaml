@@ -5,48 +5,18 @@
 			 xmlns:ic="using:FluentIcons.Avalonia"
 			 xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
 			 xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
-			 xmlns:views="using:Qomicex.Launcher.Views.Dialogs"
+			 xmlns:models="using:Qomicex.Launcher.Models"
+			 xmlns:c="using:Qomicex.Launcher.Controls"
 			 xmlns:u="https://irihi.tech/ursa"
 			 mc:Ignorable="d"
-			 MinWidth="500"
-			 MaxHeight="650"
+			 MinWidth="550"
+			 MaxWidth="700"
+			 MinHeight="580"
+			 MaxHeight="680"
 			 x:DataType="vm:CreateInstanceDialogViewModel"
-			 x:Class="Qomicex.Launcher.Views.Dialogs.CreateInstanceDialog"
-			 >
+			 x:Class="Qomicex.Launcher.Views.Dialogs.CreateInstanceDialog">
 
 	<UserControl.Resources>
-		<!-- 实例类型卡片主题 -->
-		<ControlTheme x:Key="InstanceCardTheme" TargetType="RadioButton">
-			<Setter Property="Background" Value="{DynamicResource BgCard}"/>
-			<Setter Property="BorderBrush" Value="{DynamicResource BorderDefault}"/>
-			<Setter Property="BorderThickness" Value="1.5"/>
-			<Setter Property="CornerRadius" Value="12"/>
-			<Setter Property="Padding" Value="16"/>
-			<Setter Property="Margin" Value="0,0,0,12"/>
-			<Setter Property="HorizontalAlignment" Value="Stretch"/>
-			<Setter Property="Cursor" Value="Hand"/>
-			<Setter Property="Template">
-				<ControlTemplate>
-					<Border x:Name="PART_Border"
-							Background="{TemplateBinding Background}"
-							BorderBrush="{TemplateBinding BorderBrush}"
-							BorderThickness="{TemplateBinding BorderThickness}"
-							CornerRadius="{TemplateBinding CornerRadius}"
-							Padding="{TemplateBinding Padding}">
-						<ContentPresenter Content="{TemplateBinding Content}"/>
-					</Border>
-				</ControlTemplate>
-			</Setter>
-			<Style Selector="^:pointerover /template/ Border#PART_Border">
-				<Setter Property="Background" Value="{DynamicResource BgCardHover}"/>
-			</Style>
-			<Style Selector="^:checked /template/ Border#PART_Border">
-				<Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
-				<Setter Property="Background" Value="{DynamicResource AccentLowBrush}"/>
-			</Style>
-		</ControlTheme>
-
-		<!-- 加载器卡片样式 -->
 		<ControlTheme x:Key="LoaderCardTheme" TargetType="Border">
 			<Setter Property="Background" Value="{DynamicResource BgCard}"/>
 			<Setter Property="BorderBrush" Value="{DynamicResource BorderDefault}"/>
@@ -56,14 +26,12 @@
 			<Setter Property="Margin" Value="0,0,0,12"/>
 		</ControlTheme>
 
-		<!-- 信息卡片样式 -->
 		<ControlTheme x:Key="InfoCardTheme" TargetType="Border">
 			<Setter Property="Background" Value="{DynamicResource BgCard}"/>
 			<Setter Property="CornerRadius" Value="8"/>
 			<Setter Property="Padding" Value="12"/>
 		</ControlTheme>
 
-		<!-- 搜索框样��� -->
 		<ControlTheme x:Key="SearchTextBoxTheme" TargetType="TextBox">
 			<Setter Property="Background" Value="{DynamicResource BgSecondary}"/>
 			<Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
@@ -72,76 +40,250 @@
 			<Setter Property="Padding" Value="16,11"/>
 			<Setter Property="CornerRadius" Value="8"/>
 		</ControlTheme>
-
-		<!-- 筛选按钮样式 -->
-		<ControlTheme x:Key="FilterRadioTheme" TargetType="RadioButton">
-			<Setter Property="Theme" Value="{DynamicResource ButtonRadioButton}"/>
-			<Setter Property="CornerRadius" Value="10"/>
-			<Setter Property="FontWeight" Value="Light"/>
-			<Setter Property="Padding" Value="12,6"/>
-			<Setter Property="HorizontalContentAlignment" Value="Center"/>
-			<Setter Property="VerticalContentAlignment" Value="Center"/>
-		</ControlTheme>
 	</UserControl.Resources>
-
-	<UserControl.Styles>
-		<!-- 卡片图标样式 -->
-		<Style Selector="RadioButton Border.IconBox">
-			<Setter Property="Background" Value="{DynamicResource BgCard}"/>
-		</Style>
-		<Style Selector="RadioButton ic|SymbolIcon.Icon">
-			<Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
-		</Style>
-		<Style Selector="RadioButton:checked Border.IconBox">
-			<Setter Property="Background" Value="{DynamicResource AccentLowBrush}"/>
-		</Style>
-		<Style Selector="RadioButton:checked ic|SymbolIcon.Icon">
-			<Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
-		</Style>
-	</UserControl.Styles>
 
 	<HeaderedContentControl Theme="{DynamicResource GroupBox}">
 		<HeaderedContentControl.Header>
-			<Grid ColumnDefinitions="Auto, *, Auto" Margin="0,0,0,20">
+			<Grid ColumnDefinitions="Auto, *" Margin="0,0,0,16">
 				<Border Width="42" Height="42" CornerRadius="10" Background="{DynamicResource AccentLowBrush}" Margin="0,0,16,0">
 					<ic:SymbolIcon Symbol="Add" Foreground="{DynamicResource AccentBrush}" FontSize="20"/>
 				</Border>
 				<StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
 					<TextBlock Text="{m:L Dialog_NewInstance}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
-					<TextBlock FontSize="12" Foreground="{DynamicResource TextSecondary}">
-						<Run Text="{m:L Dialog_Step}"/>
-						<Run Text=" "/>
-						<Run Text="{Binding CurrentStep, StringFormat={}{0:N0}}"/>
-						<Run Text=" / 4"/>
-					</TextBlock>
+					<TextBlock Text="{m:L Dialog_CreateNewInstanceHint}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
 				</StackPanel>
 			</Grid>
 		</HeaderedContentControl.Header>
 
 		<Grid RowDefinitions="*, Auto">
-			<Carousel Grid.Row="0" x:Name="StepCarousel" SelectedIndex="{Binding CurrentStep, Mode=TwoWay}">
-				<Carousel.PageTransition>
-					<PageSlide Orientation="Horizontal" Duration="0.25"/>
-				</Carousel.PageTransition>
-				<views:CreateInstanceStep1/>
-				<views:CreateInstanceStep2/>
-				<views:CreateInstanceStep3/>
-				<views:CreateInstanceStep4/>
-			</Carousel>
-
-			<Grid Grid.Row="1" Margin="0,32,0,0">
-				<Button HorizontalAlignment="Left" CornerRadius="8" Padding="16,8" BorderBrush="{DynamicResource BorderHover}" BorderThickness="1"
-						Command="{Binding PreviousStepCommand}" IsEnabled="{Binding CanGoPrevious}">
-					<StackPanel Orientation="Horizontal" Spacing="8">
-						<ic:SymbolIcon Symbol="ChevronLeft" FontSize="12"/>
-						<TextBlock Text="{m:L Dialog_PreviousStep}" VerticalAlignment="Center"/>
+			<ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+				<StackPanel Spacing="20">
+					<!-- 实例名称 -->
+					<StackPanel Spacing="6">
+						<TextBlock Text="{m:L Dialog_InstanceName}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+						<TextBox Text="{Binding InstanceName}" Watermark="{m:L Dialog_ExampleName}" CornerRadius="8" Padding="12,10"
+								 Background="{DynamicResource BgSecondary}" BorderBrush="{DynamicResource BorderDefault}"/>
+						<TextBlock Text="{Binding ErrorMessage}" FontSize="11" Foreground="#FF6B6B" IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
 					</StackPanel>
-				</Button>
-				<Button HorizontalAlignment="Right" Theme="{DynamicResource SolidButton}" Classes="Primary" Foreground="White" CornerRadius="8" Padding="16,8"
-						Command="{Binding NextStepCommand}" IsEnabled="{Binding CanGoNext}">
+
+					<!-- 游戏配置标题 -->
+					<StackPanel Spacing="4">
+						<TextBlock Text="{m:L Dialog_GameConfig}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+					</StackPanel>
+
+					<!-- 版本选择区域 -->
+					<Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto">
+						<StackPanel Grid.Column="0" Spacing="6">
+							<TextBlock Text="{m:L Dialog_MinecraftVersion}" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
+							<Grid ColumnDefinitions="*, Auto">
+								<TextBox Grid.Column="0" Text="{Binding SearchText}" Theme="{DynamicResource SearchTextBoxTheme}" Watermark="{m:L Dialog_SearchVersion}"/>
+								<Border Grid.Column="1" Margin="8,0,0,0" Padding="2" Background="{DynamicResource BgSecondary}" BorderBrush="{DynamicResource BorderDefault}" BorderThickness="1" CornerRadius="8">
+									<StackPanel Orientation="Horizontal" Spacing="4">
+										<RadioButton Content="{m:L Dialog_VersionRelease}" GroupName="VersionType" Padding="10,4"
+													 Click="OnFilterChanged"
+													 IsChecked="{Binding SelectedFilter, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=正式版}"/>
+										<RadioButton Content="{m:L Dialog_VersionSnapshot}" GroupName="VersionType" Padding="10,4"
+													 Click="OnFilterChanged"
+													 IsChecked="{Binding SelectedFilter, Mode=OneWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=快照}"/>
+									</StackPanel>
+								</Border>
+							</Grid>
+						</StackPanel>
+					</Grid>
+
+					<!-- 版本列表 -->
+					<Border Background="{DynamicResource BgCard}" CornerRadius="8" Padding="8" MaxHeight="180">
+						<Grid>
+							<!-- 加载中 -->
+							<StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8" IsVisible="{Binding IsLoading}">
+								<ProgressBar IsIndeterminate="True" Width="24" Height="24" Theme="{DynamicResource ProgressRing}"/>
+								<TextBlock Text="{m:L Dialog_LoadingVersions}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+							</StackPanel>
+
+							<!-- 版本列表 -->
+							<ListBox Background="Transparent" BorderThickness="0" IsVisible="{Binding !IsLoading}"
+									 ItemsSource="{Binding VersionItems}" SelectedItem="{Binding SelectedVersion}">
+								<ListBox.Styles>
+									<Style Selector="ListBoxItem">
+										<Setter Property="Padding" Value="8"/>
+										<Setter Property="Margin" Value="0,0,0,4"/>
+										<Setter Property="Background" Value="Transparent"/>
+										<Setter Property="CornerRadius" Value="6"/>
+									</Style>
+									<Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
+										<Setter Property="Background" Value="{DynamicResource BgCardHover}"/>
+									</Style>
+									<Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+										<Setter Property="Background" Value="{DynamicResource AccentLowBrush}"/>
+									</Style>
+								</ListBox.Styles>
+								<ListBox.ItemTemplate>
+									<DataTemplate x:DataType="models:VersionItem">
+										<Grid ColumnDefinitions="*, Auto">
+											<TextBlock Text="{Binding Id}" VerticalAlignment="Center" FontWeight="Medium" Foreground="{DynamicResource TextPrimary}"/>
+											<StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+												<Border Background="{DynamicResource BgSecondary}" CornerRadius="4" Padding="6,2">
+													<TextBlock Text="{Binding DisplayType}" FontSize="10" Foreground="{DynamicResource TextSecondary}"/>
+												</Border>
+												<TextBlock Text="{Binding Date}" FontSize="10" Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center"/>
+											</StackPanel>
+										</Grid>
+									</DataTemplate>
+								</ListBox.ItemTemplate>
+							</ListBox>
+						</Grid>
+					</Border>
+
+					<!-- 已选版本信息 -->
+					<Border Theme="{DynamicResource InfoCardTheme}" IsVisible="{Binding SelectedVersion, Converter={x:Static ObjectConverters.IsNotNull}}">
+						<StackPanel Orientation="Horizontal" Spacing="8">
+							<ic:SymbolIcon Symbol="CheckmarkCircle" Foreground="{DynamicResource AccentBrush}" FontSize="16"/>
+							<TextBlock Foreground="{DynamicResource TextPrimary}">
+								<Run Text="{m:L Dialog_Selected}"/>
+								<Run Text=": "/>
+								<Run Text="{Binding MinecraftVersion}" FontWeight="SemiBold"/>
+							</TextBlock>
+						</StackPanel>
+					</Border>
+
+					<!-- Mod Loader 选择 -->
+					<StackPanel Spacing="12">
+						<StackPanel Spacing="4">
+							<TextBlock Text="{m:L Dialog_SelectLoader}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+							<TextBlock Text="{m:L Dialog_SelectLoaderHint}" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
+						</StackPanel>
+
+						<!-- Vanilla选项 -->
+						<Border Background="{DynamicResource BgCard}" CornerRadius="8" Padding="12" PointerPressed="OnVanillaSelected" Cursor="Hand">
+							<Grid ColumnDefinitions="Auto, *, Auto">
+								<Border Width="32" Height="32" CornerRadius="6" Background="{DynamicResource AccentLowBrush}" Margin="0,0,12,0">
+									<ic:SymbolIcon Symbol="Cube" FontSize="16" Foreground="{DynamicResource AccentBrush}"/>
+								</Border>
+								<StackPanel Grid.Column="1" VerticalAlignment="Center">
+									<TextBlock Text="{m:L Dialog_LoaderVanilla}" FontWeight="Medium" Foreground="{DynamicResource TextPrimary}"/>
+									<TextBlock Text="{m:L Dialog_LoaderVanillaHint}" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
+								</StackPanel>
+								<ic:SymbolIcon Grid.Column="2" Symbol="CheckmarkCircle" FontSize="20" Foreground="{DynamicResource AccentBrush}"
+											   IsVisible="{Binding !HasAnyLoaderSelected}"/>
+							</Grid>
+						</Border>
+
+						<!-- 加载器卡片区域 -->
+						<StackPanel Spacing="8" IsVisible="{Binding !IsLoaderVersionsLoading}">
+							<!-- Forge -->
+							<Border Theme="{DynamicResource LoaderCardTheme}" IsVisible="{Binding HasForgeVersions}">
+								<Grid ColumnDefinitions="Auto, *, Auto">
+									<Border Width="32" Height="32" CornerRadius="6" Background="{DynamicResource AccentLowBrush}" Margin="0,0,12,0">
+										<ic:SymbolIcon Symbol="Fire" FontSize="16" Foreground="{DynamicResource AccentBrush}"/>
+									</Border>
+									<StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+										<TextBlock Text="{m:L Dialog_LoaderForge}" FontWeight="Medium" Foreground="{DynamicResource TextPrimary}"/>
+										<TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" Text="{Binding ForgeVersions.Count, StringFormat={}{0:N0} 版本}"/>
+									</StackPanel>
+									<ComboBox Grid.Column="2" Width="180" ItemsSource="{Binding ForgeVersions}" SelectedItem="{Binding SelectedForgeVersion}" IsEnabled="{Binding IsForgeEnabled}">
+										<ComboBox.ItemTemplate>
+											<DataTemplate><TextBlock Text="{Binding Version}"/></DataTemplate>
+										</ComboBox.ItemTemplate>
+									</ComboBox>
+								</Grid>
+							</Border>
+
+							<!-- Fabric -->
+							<Border Theme="{DynamicResource LoaderCardTheme}" IsVisible="{Binding HasFabricVersions}">
+								<Grid ColumnDefinitions="Auto, *, Auto">
+									<Border Width="32" Height="32" CornerRadius="6" Background="{DynamicResource AccentLowBrush}" Margin="0,0,12,0">
+										<ic:SymbolIcon Symbol="BranchFork" FontSize="16" Foreground="{DynamicResource AccentBrush}"/>
+									</Border>
+									<StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+										<TextBlock Text="{m:L Dialog_LoaderFabric}" FontWeight="Medium" Foreground="{DynamicResource TextPrimary}"/>
+										<TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" Text="{Binding FabricVersions.Count, StringFormat={}{0:N0} 版本}"/>
+									</StackPanel>
+									<ComboBox Grid.Column="2" Width="180" ItemsSource="{Binding FabricVersions}" SelectedItem="{Binding SelectedFabricVersion}" IsEnabled="{Binding IsFabricEnabled}">
+										<ComboBox.ItemTemplate>
+											<DataTemplate><TextBlock Text="{Binding Version}"/></DataTemplate>
+										</ComboBox.ItemTemplate>
+									</ComboBox>
+								</Grid>
+							</Border>
+
+							<!-- NeoForge -->
+							<Border Theme="{DynamicResource LoaderCardTheme}" IsVisible="{Binding HasNeoForgeVersions}">
+								<Grid ColumnDefinitions="Auto, *, Auto">
+									<Border Width="32" Height="32" CornerRadius="6" Background="{DynamicResource AccentLowBrush}" Margin="0,0,12,0">
+										<ic:SymbolIcon Symbol="Cloud" FontSize="16" Foreground="{DynamicResource AccentBrush}"/>
+									</Border>
+									<StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+										<TextBlock Text="{m:L Dialog_LoaderNeoForge}" FontWeight="Medium" Foreground="{DynamicResource TextPrimary}"/>
+										<TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" Text="{Binding NeoForgeVersions.Count, StringFormat={}{0:N0} 版本}"/>
+									</StackPanel>
+									<ComboBox Grid.Column="2" Width="180" ItemsSource="{Binding NeoForgeVersions}" SelectedItem="{Binding SelectedNeoForgeVersion}" IsEnabled="{Binding IsNeoForgeEnabled}">
+										<ComboBox.ItemTemplate>
+											<DataTemplate><TextBlock Text="{Binding Version}"/></DataTemplate>
+										</ComboBox.ItemTemplate>
+									</ComboBox>
+								</Grid>
+							</Border>
+
+							<!-- Optifine -->
+							<Border Theme="{DynamicResource LoaderCardTheme}" IsVisible="{Binding HasOptifineVersions}">
+								<Grid ColumnDefinitions="Auto, *, Auto">
+									<Border Width="32" Height="32" CornerRadius="6" Background="{DynamicResource AccentLowBrush}" Margin="0,0,12,0">
+										<ic:SymbolIcon Symbol="Settings" FontSize="16" Foreground="{DynamicResource AccentBrush}"/>
+									</Border>
+									<StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+										<TextBlock Text="{m:L Dialog_LoaderOptifine}" FontWeight="Medium" Foreground="{DynamicResource TextPrimary}"/>
+										<TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" Text="{Binding OptifineVersions.Count, StringFormat={}{0:N0} 版本}"/>
+									</StackPanel>
+									<ComboBox Grid.Column="2" Width="180" ItemsSource="{Binding OptifineVersions}" SelectedItem="{Binding SelectedOptifineVersion}" IsEnabled="{Binding IsOptifineEnabled}">
+										<ComboBox.ItemTemplate>
+											<DataTemplate><TextBlock Text="{Binding Version}"/></DataTemplate>
+										</ComboBox.ItemTemplate>
+									</ComboBox>
+								</Grid>
+							</Border>
+						</StackPanel>
+
+						<!-- 加载Loader版本中 -->
+						<Border Theme="{DynamicResource InfoCardTheme}" Padding="16" HorizontalAlignment="Center"
+								IsVisible="{Binding IsLoaderVersionsLoading}">
+							<StackPanel Spacing="8" HorizontalAlignment="Center">
+								<ProgressBar IsIndeterminate="True" Width="24" Height="24" Theme="{DynamicResource ProgressRing}" HorizontalAlignment="Center"/>
+								<TextBlock Text="{m:L Dialog_LoadingLoaderVersions}" FontSize="12" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Center"/>
+							</StackPanel>
+						</Border>
+					</StackPanel>
+
+					<!-- 分割线 -->
+					<Border Height="1" Background="{DynamicResource BorderDefault}"/>
+
+					<!-- 导入整合包区域 -->
+					<StackPanel Spacing="8">
+						<TextBlock Text="{m:L Dialog_ImportModpack}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+						<Border Background="{DynamicResource BgSecondary}" BorderBrush="{DynamicResource BorderDefault}" BorderThickness="1.5"
+								CornerRadius="12" Padding="24" Cursor="Hand" PointerPressed="OnImportModpackPressed">
+							<StackPanel HorizontalAlignment="Center" Spacing="8">
+								<Border Width="48" Height="48" CornerRadius="12" Background="{DynamicResource BgCard}">
+									<ic:SymbolIcon Symbol="FolderArrowUp" FontSize="24" Foreground="{DynamicResource TextSecondary}"/>
+								</Border>
+								<StackPanel HorizontalAlignment="Center" Spacing="2">
+									<TextBlock Text="{m:L Dialog_SelectModpackFile}" FontSize="14" Foreground="{DynamicResource TextPrimary}" HorizontalAlignment="Center"/>
+									<TextBlock Text="{m:L Dialog_SupportedFormats}" FontSize="11" Foreground="{DynamicResource TextMuted}" HorizontalAlignment="Center"/>
+								</StackPanel>
+							</StackPanel>
+						</Border>
+					</StackPanel>
+				</StackPanel>
+			</ScrollViewer>
+
+			<!-- 底部按钮 -->
+			<Grid Grid.Row="1" Margin="0,20,0,0" ColumnDefinitions="*, Auto">
+				<Button Grid.Column="0" HorizontalAlignment="Left" Content="{m:L Dialog_Cancel}" CornerRadius="8" Padding="20,10"
+						BorderBrush="{DynamicResource BorderHover}" BorderThickness="1" Command="{Binding CancelCommand}"/>
+				<Button Grid.Column="1" Theme="{DynamicResource SolidButton}" Classes="Primary" CornerRadius="8" Padding="24,10"
+						Command="{Binding ConfirmCommand}" IsEnabled="{Binding CanConfirm}">
 					<StackPanel Orientation="Horizontal" Spacing="8">
-						<TextBlock Text="{Binding NextButtonText}" VerticalAlignment="Center" FontWeight="Bold"/>
-						<ic:SymbolIcon Symbol="ChevronRight" FontSize="12"/>
+						<ic:SymbolIcon Symbol="Checkmark" FontSize="14"/>
+						<TextBlock Text="{m:L Dialog_Create}" FontWeight="Bold"/>
 					</StackPanel>
 				</Button>
 			</Grid>
