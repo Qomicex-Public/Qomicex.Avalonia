@@ -1244,6 +1244,7 @@ namespace Qomicex.Launcher.ViewModels
                 GameDirectory = SelectedDirectory?.Path
                     ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), ".minecraft")
             };
+            _ = dialogVm.LoadVersionsAsync();
 
             var result = await DialogEx.ShowCustomModal<CreateInstanceDialog, CreateInstanceDialogViewModel, object>(
                 vm: dialogVm,
