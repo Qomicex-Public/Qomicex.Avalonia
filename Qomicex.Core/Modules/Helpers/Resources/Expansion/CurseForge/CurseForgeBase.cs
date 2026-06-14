@@ -1,5 +1,5 @@
-﻿using Newtonsoft.Json.Linq;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -233,6 +233,13 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
                         foreach (var mod in mods)
                         {
                             var modData = (JObject)mod;
+                            var latestFilesIndexes = modData["latestFilesIndexes"]?.ToArray();
+                            List<string> gameVersionsList = latestFilesIndexes?
+                                .Select(node => node["gameVersion"]?.ToString())
+                                .OfType<string>()
+                                .Distinct()
+                                .OrderBy(v => v)
+                                .ToList() ?? new List<string>();
                             var modResult = new CurseForgeSearchResult
                             {
                                 Id = modData["id"]?.ToString() ?? string.Empty,
@@ -240,9 +247,9 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
                                 Slug = modData["slug"]?.ToString() ?? string.Empty,
                                 Summary = modData["summary"]?.ToString() ?? string.Empty,
                                 Status = modData["status"]?.ToString() ?? string.Empty,
-                                GameVersion = modData["gameVersion"]?.ToString() ?? string.Empty,
+                                GameVersion = string.Join(", ", gameVersionsList),
                                 DownloadCount = modData["downloadCount"]?.ToString() ?? string.Empty,
-                                IconUrl = modData["iconUrl"]?.ToString() ?? string.Empty,
+                                IconUrl = modData["logo"]?["url"]?.ToString() ?? string.Empty,
                                 IsFeatured = modData["isFeatured"]?.Value<bool>() ?? false,
                                 Authors = modData["authors"]?.Select(a => new AuthorMeta
                                 {

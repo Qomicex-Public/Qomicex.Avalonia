@@ -71,6 +71,27 @@
                 Background="{DynamicResource BgCard}"
                 CornerRadius="12">
                 <DockPanel>
+                    <StackPanel Spacing="4">
+                        <TextBlock FontWeight="Bold" Text="{m:L Resource_DisplayMode}" />
+                        <TextBlock
+                            FontSize="12"
+                            Foreground="{DynamicResource TextSecondary}"
+                            Text="{m:L Resource_DisplayModeDesc}" />
+                    </StackPanel>
+                    <ComboBox
+                        Width="150"
+                        HorizontalAlignment="Right"
+                        DisplayMemberBinding="{Binding DisplayName}"
+                        ItemsSource="{Binding DisplayModeOptions}"
+                        SelectedItem="{Binding SelectedDisplayMode}" />
+                </DockPanel>
+            </Border>
+
+            <Border
+                Padding="20"
+                Background="{DynamicResource BgCard}"
+                CornerRadius="12">
+                <DockPanel>
                     <TextBlock
                         VerticalAlignment="Center"
                         FontWeight="Bold"

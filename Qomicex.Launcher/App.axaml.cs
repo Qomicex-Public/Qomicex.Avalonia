@@ -9,6 +9,7 @@ using Qomicex.Launcher.Interfaces;
 using Qomicex.Launcher.Services;
 using Qomicex.Launcher.ViewModels;
 using Qomicex.Launcher.ViewModels.Dialogs;
+using Qomicex.Launcher.ViewModels.Pages;
 using Qomicex.Launcher.Views;
 using System;
 using System.Diagnostics;
@@ -34,6 +35,9 @@ namespace Qomicex.Launcher
                 var services = new ServiceCollection();
 
                 services.AddSingleton<IToastService, UrsaToastService>();
+
+                // 注册资源获取服务
+                services.AddSingleton<Services.ResourceService>();
 
                 // 注册配置文件服务（使用 Protobuf 格式，支持加密）
                 services.AddSingleton<IConfigurationService, ConfigurationService>();
@@ -70,6 +74,14 @@ namespace Qomicex.Launcher
                 services.AddSingleton<JavaManagerViewModel>();
                 services.AddSingleton<PluginManagementViewModel>();
                 services.AddSingleton<RunningInstancesDialogViewModel>();
+
+                // 资源中心 ViewModels
+                services.AddSingleton<ViewModels.Pages.ResourceCenterViewModel>();
+                services.AddSingleton<ViewModels.Pages.ModpackListViewModel>();
+                services.AddSingleton<ViewModels.Pages.ModListViewModel>();
+                services.AddSingleton<ViewModels.Pages.ResourcePackListViewModel>();
+                services.AddSingleton<ViewModels.Pages.ShaderListViewModel>();
+                services.AddSingleton<ViewModels.Pages.SearchResultViewModel>();
                 services.AddSingleton<Qomicex.PluginSDK.Interfaces.IToastService>(
                         sp => (PluginSDK.Interfaces.IToastService)sp.GetRequiredService<Qomicex.Launcher.Interfaces.IToastService>());
                 services.AddSingleton(sp => sp);

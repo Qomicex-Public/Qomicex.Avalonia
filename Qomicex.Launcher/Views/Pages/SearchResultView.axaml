@@ -1,0 +1,176 @@
+<UserControl
+    x:Class="Qomicex.Launcher.Views.Pages.SearchResultView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:Qomicex.Launcher.Controls"
+    xmlns:converters="using:Qomicex.Launcher.Converters"
+    xmlns:ic="using:FluentIcons.Avalonia"
+    xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+    xmlns:models="using:Qomicex.Launcher.Models"
+    xmlns:vm="using:Qomicex.Launcher.ViewModels.Pages"
+    x:DataType="vm:SearchResultViewModel">
+
+    <UserControl.Resources>
+        <converters:DownloadCountConverter x:Key="DownloadCount" />
+        <converters:IsWaterfallConverter x:Key="IsWaterfall" />
+        <converters:IsCardGridConverter x:Key="IsCardGrid" />
+        <converters:IsHorizontalListConverter x:Key="IsHorizontalList" />
+    </UserControl.Resources>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*">
+
+        <!-- 第1行：返回 + 搜索结果标题 -->
+        <Grid Grid.Row="0" Margin="0,0,0,12" ColumnDefinitions="Auto,*">
+            <Button
+                Grid.Column="0"
+                Padding="10,6"
+                Background="Transparent"
+                Command="{Binding GoBackCommand}">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <ic:SymbolIcon FontSize="16" Symbol="ArrowLeft" />
+                    <TextBlock VerticalAlignment="Center" Text="{m:L Resource_Back}" />
+                </StackPanel>
+            </Button>
+
+            <TextBlock
+                Grid.Column="1"
+                VerticalAlignment="Center"
+                FontSize="18"
+                FontWeight="SemiBold"
+                Foreground="{DynamicResource TextPrimary}"
+                Text="{Binding ResultTitle}" />
+        </Grid>
+
+        <!-- 第2行：资源分类标签（ListBox Nav 横排） -->
+        <ListBox
+            Grid.Row="1"
+            Margin="0,0,0,10"
+            Background="Transparent"
+            Classes="Nav"
+            ItemsSource="{Binding CategoryTabs}"
+            SelectedItem="{Binding SelectedCategoryTab}">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="4" />
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="models:ResourceCategory">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold" Text="{Binding DisplayName}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- 第3行：来源 + 分类筛选 + 排序 -->
+        <StackPanel Grid.Row="2" Margin="0,0,0,10" Orientation="Horizontal" Spacing="12">
+            <!-- 来源 -->
+            <ComboBox
+                Width="130"
+                DisplayMemberBinding="{Binding DisplayName}"
+                ItemsSource="{Binding SourceOptions}"
+                SelectedItem="{Binding SelectedSource}" />
+
+            <!-- 分类筛选 -->
+            <ComboBox
+                Width="160"
+                DisplayMemberBinding="{Binding DisplayName}"
+                ItemsSource="{Binding CategoryFilters}"
+                SelectedItem="{Binding SelectedCategoryFilter}" />
+
+            <!-- 排序 -->
+            <ComboBox
+                Width="140"
+                DisplayMemberBinding="{Binding DisplayName}"
+                ItemsSource="{Binding SortOptions}"
+                SelectedItem="{Binding SelectedSort}" />
+        </StackPanel>
+
+        <!-- 第4行：结果数量 -->
+        <TextBlock
+            Grid.Row="3"
+            Margin="0,0,0,8"
+            FontSize="12"
+            Foreground="{DynamicResource TextSecondary}">
+            <Run Text="共 " />
+            <Run Text="{Binding ResultCount}" />
+            <Run Text=" 个结果" />
+        </TextBlock>
+
+        <!-- 第5行：结果列表（三种布局模式） -->
+        <!-- 瀑布流 -->
+        <ScrollViewer Grid.Row="4" IsVisible="{Binding DisplayMode, Converter={StaticResource IsWaterfall}}">
+            <ItemsControl ItemsSource="{Binding Results}">
+                <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate><DataTemplate x:DataType="models:ResourceItem"><c:ResourceCard Margin="6" /></DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- 网格 -->
+        <ScrollViewer Grid.Row="4" IsVisible="{Binding DisplayMode, Converter={StaticResource IsCardGrid}}">
+            <ItemsControl ItemsSource="{Binding Results}">
+                <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate><DataTemplate x:DataType="models:ResourceItem"><c:ResourceCard Margin="6" /></DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- 列表流 -->
+        <ScrollViewer Grid.Row="4" IsVisible="{Binding DisplayMode, Converter={StaticResource IsHorizontalList}}">
+            <ItemsControl ItemsSource="{Binding Results}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><StackPanel Spacing="0" /></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:ResourceItem">
+                        <Border Padding="12,10" Background="Transparent" BorderBrush="{DynamicResource BorderDefault}" BorderThickness="0,0,0,1">
+                            <Grid ColumnDefinitions="48,*,Auto">
+                                <c:AsyncImage Grid.Column="0" Width="48" Height="48" CornerRadius="8" FallbackIcon="Box" Url="{Binding IconUrl}" />
+                                <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center" Spacing="3">
+                                    <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock FontSize="12" Foreground="{DynamicResource TextSecondary}" MaxHeight="32" Text="{Binding Description}" TextTrimming="CharacterEllipsis" />
+                                    <StackPanel Orientation="Horizontal" Spacing="16">
+                                        <TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" Text="{Binding Author}" />
+                                        <TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}">
+                                            <Run Text="{Binding DownloadCount, Converter={StaticResource DownloadCount}}" /><Run Text=" 下载" />
+                                        </TextBlock>
+                                    </StackPanel>
+                                </StackPanel>
+                                <Border Grid.Column="2" Padding="8,3" VerticalAlignment="Center" Background="{DynamicResource BgSecondary}" CornerRadius="6">
+                                    <TextBlock FontSize="11" Foreground="{DynamicResource TextSecondary}" Text="{Binding ResourceTypeDisplay}" />
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- 加载中 -->
+        <Border
+            Grid.Row="4"
+            Padding="24"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            IsVisible="{Binding IsLoading}">
+            <StackPanel Spacing="16">
+                <ProgressBar IsIndeterminate="True" Theme="{DynamicResource ProgressRing}" />
+            </StackPanel>
+        </Border>
+
+        <!-- 空结果 -->
+        <Border
+            Grid.Row="4"
+            Margin="0,24"
+            Padding="24"
+            HorizontalAlignment="Center"
+            Background="{DynamicResource BgCard}"
+            CornerRadius="12"
+            IsVisible="{Binding ResultCount, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=0}">
+            <StackPanel HorizontalAlignment="Center" Spacing="12">
+                <ic:SymbolIcon FontSize="40" Foreground="{DynamicResource TextMuted}" Symbol="SearchInfo" />
+                <TextBlock Foreground="{DynamicResource TextMuted}" Text="{m:L Resource_NoSearchResults}" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

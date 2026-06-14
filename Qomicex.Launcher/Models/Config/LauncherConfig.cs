@@ -56,6 +56,11 @@ namespace Qomicex.Launcher.Models.Config
         /// 实例列表
         /// </summary>
         public List<InstanceModel> Instances { get; set; } = new();
+
+        /// <summary>
+        /// 资源中心个性化设置
+        /// </summary>
+        public ResourceCenterSettings ResourceCenter { get; set; } = new();
     }
 
     /// <summary>

@@ -21,6 +21,9 @@ namespace Qomicex.Launcher.Services
 
         public event Action<string>? NavigationRequested;
 
+        /// <summary>导航前设置，供目标页面获取参数</summary>
+        public string? PendingSearchKeyword { get; set; }
+
         public void NavigateTo(string pageTag)
         {
             NavigationRequested?.Invoke(pageTag);
@@ -29,6 +32,12 @@ namespace Qomicex.Launcher.Services
         public void NavigateToInstances()
         {
             NavigationRequested?.Invoke("Instances");
+        }
+
+        public void NavigateToSearchResult(string keyword)
+        {
+            PendingSearchKeyword = keyword;
+            NavigationRequested?.Invoke("SearchResult");
         }
     }
 }

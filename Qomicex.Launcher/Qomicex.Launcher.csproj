@@ -63,5 +63,6 @@
 	<ItemGroup>
 	  <Folder Include="Assets\Contributors\" />
 	  <Folder Include="Models\Plugin\" />
+	  <Folder Include="Views\Pages\" />
 	</ItemGroup>
 </Project>

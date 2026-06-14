@@ -6,7 +6,9 @@
     xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
     xmlns:u="https://irihi.tech/ursa"
     xmlns:views="using:Qomicex.Launcher.Views"
+    xmlns:pages="using:Qomicex.Launcher.Views.Pages"
     xmlns:vm="using:Qomicex.Launcher.ViewModels"
+    xmlns:vmp="using:Qomicex.Launcher.ViewModels.Pages"
     Title="{m:L App_Title}"
     Width="1100"
     Height="700"
@@ -41,6 +43,12 @@
         </DataTemplate>
         <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
             <views:SettingsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vmp:ResourceCenterViewModel}">
+            <pages:ResourceCenterView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vmp:SearchResultViewModel}">
+            <pages:SearchResultView />
         </DataTemplate>
     </Window.DataTemplates>
 

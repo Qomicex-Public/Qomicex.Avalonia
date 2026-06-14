@@ -1,0 +1,61 @@
+<UserControl
+    x:Class="Qomicex.Launcher.Views.Pages.ShaderListView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:Qomicex.Launcher.Controls"
+    xmlns:converters="using:Qomicex.Launcher.Converters"
+    xmlns:ic="using:FluentIcons.Avalonia"
+    xmlns:models="using:Qomicex.Launcher.Models"
+    xmlns:vm="using:Qomicex.Launcher.ViewModels.Pages"
+    x:DataType="vm:ShaderListViewModel">
+    <UserControl.Resources>
+        <converters:IsWaterfallConverter x:Key="IsWaterfall" />
+        <converters:IsCardGridConverter x:Key="IsCardGrid" />
+        <converters:IsHorizontalListConverter x:Key="IsHorizontalList" />
+        <converters:DownloadCountConverter x:Key="DownloadCount" />
+        <converters:ResourceTypeToSymbolConverter x:Key="TypeToSymbol" />
+    </UserControl.Resources>
+    <Grid RowDefinitions="*,Auto">
+        <Border Grid.Row="0" Padding="24" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsLoading}">
+            <StackPanel Spacing="16"><ProgressBar IsIndeterminate="True" Theme="{DynamicResource ProgressRing}" /><TextBlock Foreground="{DynamicResource TextSecondary}" Text="加载中..." /></StackPanel>
+        </Border>
+        <ScrollViewer x:Name="WaterfallScroll" Grid.Row="0" IsVisible="{Binding DisplayMode, Converter={StaticResource IsWaterfall}}">
+            <ItemsControl ItemsSource="{Binding Items}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate><DataTemplate x:DataType="models:ResourceItem"><c:ResourceCard Margin="6" /></DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+        <ScrollViewer x:Name="CardScroll" Grid.Row="0" IsVisible="{Binding DisplayMode, Converter={StaticResource IsCardGrid}}">
+            <ItemsControl ItemsSource="{Binding Items}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate><DataTemplate x:DataType="models:ResourceItem"><c:GridCard Margin="6" /></DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+        <ScrollViewer x:Name="ListScroll" Grid.Row="0" IsVisible="{Binding DisplayMode, Converter={StaticResource IsHorizontalList}}">
+            <ItemsControl ItemsSource="{Binding Items}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="0" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate><DataTemplate x:DataType="models:ResourceItem">
+                    <Border Margin="0,4" Padding="12" Background="{DynamicResource BgCard}" BorderBrush="{DynamicResource BorderDefault}" BorderThickness="1" CornerRadius="10">
+                        <Grid ColumnDefinitions="48,*,Auto">
+                            <c:AsyncImage Grid.Column="0" Width="48" Height="48" CornerRadius="8" FallbackIcon="{Binding ResourceType, Converter={StaticResource TypeToSymbol}}" Url="{Binding IconUrl}" />
+                            <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center" Spacing="3">
+                                <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                <TextBlock FontSize="12" Foreground="{DynamicResource TextSecondary}" MaxHeight="32" Text="{Binding Description}" TextTrimming="CharacterEllipsis" />
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" Text="{Binding Author}" />
+                                    <TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" Text="{Binding DownloadCount, Converter={StaticResource DownloadCount}}" />
+                                    <TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" Text="{Binding GameVersion}" />
+                                    <Border Padding="4,1" Background="{DynamicResource BgSecondary}" CornerRadius="3"><TextBlock FontSize="10" Foreground="{DynamicResource TextSecondary}" Text="光影" /></Border>
+                                </StackPanel>
+                            </StackPanel>
+                            <Button Grid.Column="2" Padding="14,6" VerticalAlignment="Center" Classes="Accent" CornerRadius="6" FontSize="12"><TextBlock Text="安装" /></Button>
+                        </Grid>
+                    </Border>
+                </DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+        <Border Grid.Row="0" Margin="0,24" Padding="24" HorizontalAlignment="Center" Background="{DynamicResource BgCard}" CornerRadius="12" IsVisible="{Binding Items.Count, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=0}">
+            <StackPanel HorizontalAlignment="Center" Spacing="12"><ic:SymbolIcon FontSize="40" Foreground="{DynamicResource TextMuted}" Symbol="BoxSearch" /><TextBlock Foreground="{DynamicResource TextMuted}" Text="暂无光影" /></StackPanel>
+        </Border>
+        <Border Grid.Row="1" Margin="0,12,0,0" Padding="12,8" Background="{DynamicResource BgCard}" CornerRadius="10">
+            <TextBlock FontSize="12" Foreground="{DynamicResource TextSecondary}"><Run Text="共 " /><Run Text="{Binding Items.Count}" /><Run Text=" 个光影" /></TextBlock>
+        </Border>
+    </Grid>
+</UserControl>

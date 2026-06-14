@@ -81,6 +81,7 @@ namespace Qomicex.Launcher.ViewModels
             new NavItem("Nav_Instances", Symbol.Games, "Instances"),
             new NavItem("Nav_Download", Symbol.ArrowDownload, "Download"),
             new NavItem("Nav_Accounts",Symbol.Person,"Accounts"),
+            new NavItem("Nav_ResourceCenter", Symbol.Library, "ResourceCenter"),
             new NavItem("Nav_Settings", Symbol.Settings, "Settings")
         ];
         partial void OnSelectedNavItemChanged(NavItem? value)
@@ -109,7 +110,8 @@ namespace Qomicex.Launcher.ViewModels
                 {
                     "Home" => _serviceProvider.GetRequiredService<HomeViewModel>(),
                     "Instances" => _serviceProvider.GetRequiredService<InstancesViewModel>(),
-                    //"Download" => _serviceProvider.GetRequiredService<DownloadViewModel>(),
+                    "ResourceCenter" => _serviceProvider.GetRequiredService<ViewModels.Pages.ResourceCenterViewModel>(),
+                    "SearchResult" => _serviceProvider.GetRequiredService<ViewModels.Pages.SearchResultViewModel>(),
                     "Settings" => _serviceProvider.GetRequiredService<SettingsViewModel>(),
                     "Accounts" => _serviceProvider.GetRequiredService<AccountManagementViewModel>(),
                     _ => _serviceProvider.GetRequiredService<HomeViewModel>()
@@ -117,6 +119,21 @@ namespace Qomicex.Launcher.ViewModels
             }
 
             CurrentPage = _pageCache[tag];
+
+            // 搜索结果页：传递关键词
+            if (tag == "SearchResult" && CurrentPage is ViewModels.Pages.SearchResultViewModel searchVm)
+            {
+                var keyword = Services.NavigationService.Instance.PendingSearchKeyword;
+                if (!string.IsNullOrEmpty(keyword))
+                {
+                    Services.NavigationService.Instance.PendingSearchKeyword = null;
+                    searchVm.SetSearchKeywordAsync(keyword).ContinueWith(t =>
+                    {
+                        if (t.IsFaulted)
+                            System.Diagnostics.Debug.WriteLine($"[SearchResult] 搜索失败: {t.Exception?.InnerException?.Message}");
+                    }, System.Threading.Tasks.TaskScheduler.Default);
+                }
+            }
         }
     }
 }
