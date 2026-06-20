@@ -75,6 +75,9 @@ namespace Qomicex.Launcher
                 services.AddSingleton<PluginManagementViewModel>();
                 services.AddSingleton<RunningInstancesDialogViewModel>();
 
+                // Download page
+                services.AddSingleton<ViewModels.Pages.DownloadViewModel>();
+
                 // 资源中心 ViewModels
                 services.AddSingleton<ViewModels.Pages.ResourceCenterViewModel>();
                 services.AddSingleton<ViewModels.Pages.ModpackListViewModel>();

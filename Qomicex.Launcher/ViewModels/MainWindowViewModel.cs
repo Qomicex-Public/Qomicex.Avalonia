@@ -110,6 +110,7 @@ namespace Qomicex.Launcher.ViewModels
                 {
                     "Home" => _serviceProvider.GetRequiredService<HomeViewModel>(),
                     "Instances" => _serviceProvider.GetRequiredService<InstancesViewModel>(),
+                    "Download" => _serviceProvider.GetRequiredService<ViewModels.Pages.DownloadViewModel>(),
                     "ResourceCenter" => _serviceProvider.GetRequiredService<ViewModels.Pages.ResourceCenterViewModel>(),
                     "SearchResult" => _serviceProvider.GetRequiredService<ViewModels.Pages.SearchResultViewModel>(),
                     "Settings" => _serviceProvider.GetRequiredService<SettingsViewModel>(),

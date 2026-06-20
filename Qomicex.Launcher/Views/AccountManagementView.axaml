@@ -7,448 +7,163 @@
     xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="using:Qomicex.Launcher.ViewModels"
+    x:Name="Root"
     d:DesignHeight="680"
     d:DesignWidth="860"
     x:DataType="vm:AccountManagementViewModel"
     mc:Ignorable="d">
 
-    <ScrollViewer
-        Padding="0,0,8,0"
-        HorizontalScrollBarVisibility="Disabled"
-        VerticalScrollBarVisibility="Auto">
+    <Grid ColumnDefinitions="180,1*" Margin="32" ColumnSpacing="16">
 
-        <StackPanel Margin="32" Spacing="40">
+        <!-- ========== LEFT SIDEBAR ========== -->
+        <Border
+            Grid.Column="0"
+            Background="{DynamicResource GlassCardBackground}"
+            BorderBrush="{DynamicResource BorderDefault}"
+            BorderThickness="1"
+            CornerRadius="16"
+            Padding="12,16">
+            <StackPanel Spacing="4">
 
-            <!--  当前账户  -->
-            <StackPanel Spacing="16">
                 <TextBlock
-                    FontSize="20"
+                    Margin="4,0,4,10"
+                    FontSize="11"
                     FontWeight="SemiBold"
-                    Foreground="{DynamicResource TextPrimary}"
-                    Text="{m:L Account_CurrentAccount}" />
-
-                <!--  未登录状态（玻璃空状态 + 主按钮）  -->
-                <Border
-                    Padding="32"
-                    Background="{DynamicResource GlassCardBackground}"
-                    BorderBrush="{DynamicResource BorderDefault}"
-                    BorderThickness="1"
-                    CornerRadius="16"
-                    IsVisible="{Binding !HasCurrentAccount}">
-                    <StackPanel HorizontalAlignment="Center" Spacing="20">
-                        <Border
-                            Width="80"
-                            Height="80"
-                            Background="{DynamicResource BgSecondary}"
-                            BorderBrush="{DynamicResource BorderDefault}"
-                            BorderThickness="2"
-                            CornerRadius="40">
-                            <ic:SymbolIcon
-                                FontSize="36"
-                                Foreground="{DynamicResource TextMuted}"
-                                Symbol="PersonAdd" />
-                        </Border>
-                        <StackPanel HorizontalAlignment="Center" Spacing="8">
-                            <TextBlock
-                                HorizontalAlignment="Center"
-                                FontSize="18"
-                                FontWeight="SemiBold"
-                                Foreground="{DynamicResource TextPrimary}"
-                                Text="{m:L Account_NoAccounts}" />
-                            <TextBlock
-                                HorizontalAlignment="Center"
-                                FontSize="13"
-                                Foreground="{DynamicResource TextMuted}"
-                                Text="{m:L Account_AddFirst}" />
-                        </StackPanel>
-
-                        <!--  添加第一个账户按钮（推荐绑定到 MicrosoftLoginCommand 或弹出选择）  -->
-                        <Button
-                            Padding="32,10"
-                            HorizontalAlignment="Center"
-                            Command="{Binding MicrosoftLoginCommand}"
-                            CornerRadius="12"
-                            FontSize="14"
-                            FontWeight="SemiBold"
-                            Theme="{StaticResource ButtonPrimary}">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <ic:SymbolIcon FontSize="18" Symbol="Add" />
-                                <TextBlock Text="{m:L Account_AddAccount}" />
-                            </StackPanel>
-                        </Button>
-                    </StackPanel>
-                </Border>
-
-                <!--  已登录状态（玻璃卡片 + 在线徽章叠加）  -->
-                <Border
-                    Padding="24"
-                    Background="{DynamicResource GlassCardBackground}"
-                    BorderBrush="{DynamicResource BorderDefault}"
-                    BorderThickness="1"
-                    CornerRadius="16"
-                    IsVisible="{Binding HasCurrentAccount}">
-                    <Grid ColumnDefinitions="Auto,*,Auto">
-                        <!--  头像 + 在线徽章  -->
-                        <Grid
-                            Grid.Column="0"
-                            Width="48"
-                            Height="48">
-                            <Border
-                                Width="48"
-                                Height="48"
-                                Background="Transparent"
-                                BorderBrush="Transparent"
-                                BorderThickness="0"
-                                CornerRadius="16">
-                                <Panel>
-                                    <ic:SymbolIcon
-                                        FontSize="36"
-                                        Foreground="{DynamicResource AccentBrush}"
-                                        IsVisible="{Binding CurrentAvatar, Converter={x:Static ObjectConverters.IsNull}}"
-                                        Symbol="Person" />
-                                    <Image
-                                        IsVisible="{Binding CurrentAvatar, Converter={x:Static ObjectConverters.IsNotNull}}"
-                                        Source="{Binding CurrentAvatar}"
-                                        Stretch="UniformToFill" />
-                                </Panel>
-                            </Border>
-                        </Grid>
-
-                        <!--  信息  -->
-                        <StackPanel
-                            Grid.Column="1"
-                            Margin="20,0,0,0"
-                            VerticalAlignment="Center"
-                            Spacing="6">
-                            <TextBlock
-                                FontSize="18"
-                                FontWeight="SemiBold"
-                                Foreground="{DynamicResource TextPrimary}"
-                                Text="{Binding CurrentAccountName}" />
-                            <StackPanel Orientation="Horizontal" Spacing="10">
-                                <TextBlock
-                                    FontSize="13"
-                                    Foreground="{DynamicResource TextSecondary}"
-                                    Text="{Binding CurrentAccountType}" />
-                                <TextBlock Foreground="{DynamicResource TextMuted}" Text="•" />
-                                <TextBlock
-                                    FontSize="13"
-                                    Foreground="{DynamicResource SuccessBrush}"
-                                    IsVisible="{Binding IsOnline}"
-                                    Text="{m:L Account_Online}" />
-                                <TextBlock
-                                    FontSize="13"
-                                    Foreground="{DynamicResource TextMuted}"
-                                    IsVisible="{Binding !IsOnline}"
-                                    Text="{m:L Account_Offline}" />
-                            </StackPanel>
-                        </StackPanel>
-
-                        <!--  刷新和登出按钮  -->
-                        <StackPanel
-                            Grid.Column="2"
-                            VerticalAlignment="Center"
-                            Orientation="Horizontal"
-                            Spacing="8">
-                            <!--  刷新按钮  -->
-                            <Button
-                                Padding="16,10"
-                                Command="{Binding RefreshCommand}"
-                                CornerRadius="12"
-                                IsVisible="{Binding HasCurrentAccount}"
-                                Theme="{StaticResource ButtonOutline}"
-                                ToolTip.Tip="{m:L Account_Refresh}">
-                                <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <ic:SymbolIcon
-                                        FontSize="16"
-                                        Foreground="{DynamicResource AccentBrush}"
-                                        Symbol="ArrowSync" />
-                                </StackPanel>
-                            </Button>
-
-                            <!--  登出按钮  -->
-                            <Button
-                                Padding="20,10"
-                                Command="{Binding LogoutCommand}"
-                                CornerRadius="12"
-                                Theme="{StaticResource ButtonOutline}">
-                                <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <ic:SymbolIcon FontSize="16" Symbol="SignOut" />
-                                    <TextBlock
-                                        FontSize="13"
-                                        FontWeight="Medium"
-                                        Text="{m:L Account_Logout}" />
-                                </StackPanel>
-                            </Button>
-                        </StackPanel>
-                    </Grid>
-                </Border>
-            </StackPanel>
-
-            <!--  添加账户  -->
-            <StackPanel Spacing="16">
-                <TextBlock
-                    FontSize="20"
-                    FontWeight="SemiBold"
-                    Foreground="{DynamicResource TextPrimary}"
+                    Foreground="{DynamicResource TextMuted}"
                     Text="{m:L Account_AddAccount}" />
 
-                <!--  三块玻璃磁贴  -->
-                <UniformGrid ColumnSpacing="12" Columns="3">
-                    <!--  Microsoft  -->
-                    <Button
-                        Padding="24,32"
-                        HorizontalAlignment="Stretch"
-                        Background="{DynamicResource GlassCardBackground}"
-                        BorderBrush="{DynamicResource BorderDefault}"
-                        BorderThickness="1"
-                        Command="{Binding MicrosoftLoginCommand}"
-                        CornerRadius="16">
-                        <StackPanel HorizontalAlignment="Center" Spacing="16">
-                            <Border
-                                Width="64"
-                                Height="64"
-                                Background="#0078D4"
-                                CornerRadius="16">
-                                <ic:SymbolIcon
-                                    FontSize="32"
-                                    Foreground="White"
-                                    Symbol="StoreMicrosoft" />
-                            </Border>
-                            <StackPanel HorizontalAlignment="Center" Spacing="4">
-                                <TextBlock
-                                    FontSize="15"
-                                    FontWeight="SemiBold"
-                                    Foreground="{DynamicResource TextPrimary}"
-                                    Text="{m:L Account_Microsoft}" />
-                                <TextBlock
-                                    FontSize="12"
-                                    Foreground="{DynamicResource TextSecondary}"
-                                    Text="{m:L Account_MicrosoftLogin}" />
-                            </StackPanel>
-                        </StackPanel>
-                    </Button>
-
-                    <!--  离线模式  -->
-                    <Button
-                        Padding="24,32"
-                        HorizontalAlignment="Stretch"
-                        Background="{DynamicResource GlassCardBackground}"
-                        BorderBrush="{DynamicResource BorderDefault}"
-                        BorderThickness="1"
-                        Command="{Binding OfflineLoginCommand}"
-                        CornerRadius="16">
-                        <StackPanel HorizontalAlignment="Center" Spacing="16">
-                            <Border
-                                Width="64"
-                                Height="64"
-                                Background="{DynamicResource AccentLowBrush}"
-                                CornerRadius="16">
-                                <ic:SymbolIcon
-                                    FontSize="32"
-                                    Foreground="{DynamicResource AccentBrush}"
-                                    Symbol="Person" />
-                            </Border>
-                            <StackPanel HorizontalAlignment="Center" Spacing="4">
-                                <TextBlock
-                                    FontSize="15"
-                                    FontWeight="SemiBold"
-                                    Foreground="{DynamicResource TextPrimary}"
-                                    Text="{m:L Account_OfflineMode}" />
-                                <TextBlock
-                                    FontSize="12"
-                                    Foreground="{DynamicResource TextSecondary}"
-                                    Text="{m:L Account_OfflineLogin}" />
-                            </StackPanel>
-                        </StackPanel>
-                    </Button>
-
-                    <!--  外置验证  -->
-                    <Button
-                        Padding="24,32"
-                        HorizontalAlignment="Stretch"
-                        Background="{DynamicResource GlassCardBackground}"
-                        BorderBrush="{DynamicResource BorderDefault}"
-                        BorderThickness="1"
-                        Command="{Binding ThirdPartyLoginCommand}"
-                        CornerRadius="16">
-                        <StackPanel HorizontalAlignment="Center" Spacing="16">
-                            <Border
-                                Width="64"
-                                Height="64"
-                                Background="{DynamicResource InfoLowBrush}"
-                                CornerRadius="16">
-                                <ic:SymbolIcon
-                                    FontSize="32"
-                                    Foreground="{DynamicResource InfoBrush}"
-                                    Symbol="Server" />
-                            </Border>
-                            <StackPanel HorizontalAlignment="Center" Spacing="4">
-                                <TextBlock
-                                    FontSize="15"
-                                    FontWeight="SemiBold"
-                                    Foreground="{DynamicResource TextPrimary}"
-                                    Text="{m:L Account_ThirdParty}" />
-                                <TextBlock
-                                    FontSize="12"
-                                    Foreground="{DynamicResource TextSecondary}"
-                                    Text="{m:L Account_ThirdPartyLogin}" />
-                            </StackPanel>
-                        </StackPanel>
-                    </Button>
-                </UniformGrid>
-            </StackPanel>
-
-            <!--  已保存的账户  -->
-            <StackPanel Spacing="16">
-                <TextBlock
-                    FontSize="20"
-                    FontWeight="SemiBold"
-                    Foreground="{DynamicResource TextPrimary}"
-                    Text="{m:L Account_SavedAccounts}" />
-
-                <!--  空状态  -->
-                <Border
-                    Padding="48"
-                    Background="{DynamicResource GlassCardBackground}"
-                    BorderBrush="{DynamicResource BorderDefault}"
-                    BorderThickness="1"
-                    CornerRadius="16"
-                    IsVisible="{Binding SavedAccounts.Count, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=0}">
-                    <StackPanel HorizontalAlignment="Center" Spacing="16">
-                        <ic:SymbolIcon
-                            FontSize="48"
-                            Foreground="{DynamicResource TextMuted}"
-                            Symbol="People" />
-                        <TextBlock
-                            HorizontalAlignment="Center"
-                            FontSize="15"
-                            Foreground="{DynamicResource TextSecondary}"
-                            Text="{m:L Account_NoAccounts}" />
+                <Button
+                    Height="40" Padding="10,0" CornerRadius="10"
+                    Background="Transparent" BorderThickness="0"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                    Command="{Binding ShowAddMicrosoftCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <Border Width="22" Height="22" Background="#0078D4" CornerRadius="5">
+                            <ic:SymbolIcon FontSize="12" Foreground="White" Symbol="StoreMicrosoft" />
+                        </Border>
+                        <TextBlock Text="{m:L Account_Microsoft}" FontSize="13" FontWeight="Medium" />
                     </StackPanel>
+                </Button>
+
+                <Button
+                    Height="40" Padding="10,0" CornerRadius="10"
+                    Background="Transparent" BorderThickness="0"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                    Command="{Binding ShowAddOfflineCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <Border Width="22" Height="22" Background="{DynamicResource AccentLowBrush}" CornerRadius="5">
+                            <ic:SymbolIcon FontSize="12" Foreground="{DynamicResource AccentBrush}" Symbol="Person" />
+                        </Border>
+                        <TextBlock Text="{m:L Account_OfflineMode}" FontSize="13" FontWeight="Medium" />
+                    </StackPanel>
+                </Button>
+
+                <Button
+                    Height="40" Padding="10,0" CornerRadius="10"
+                    Background="Transparent" BorderThickness="0"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                    Command="{Binding ShowAddExternalCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <Border Width="22" Height="22" Background="{DynamicResource InfoLowBrush}" CornerRadius="5">
+                            <ic:SymbolIcon FontSize="12" Foreground="{DynamicResource InfoBrush}" Symbol="Server" />
+                        </Border>
+                        <TextBlock Text="{m:L Account_ThirdParty}" FontSize="13" FontWeight="Medium" />
+                    </StackPanel>
+                </Button>
+
+            </StackPanel>
+        </Border>
+
+        <!-- ========== RIGHT: Account List ========== -->
+        <Border
+            Grid.Column="1"
+            Background="{DynamicResource GlassCardBackground}"
+            BorderBrush="{DynamicResource BorderDefault}"
+            BorderThickness="1"
+            CornerRadius="16">
+            <Grid>
+
+            <!-- Empty -->
+            <StackPanel IsVisible="{Binding IsEmptyState}" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16" Margin="32">
+                <Border Width="72" Height="72" HorizontalAlignment="Center" Background="{DynamicResource BgSecondary}"
+                        BorderBrush="{DynamicResource BorderDefault}" BorderThickness="2" CornerRadius="36">
+                    <ic:SymbolIcon FontSize="32" Foreground="{DynamicResource TextMuted}" Symbol="PersonAdd" />
                 </Border>
-
-                <!--  账户列表  -->
-                <ItemsControl IsVisible="{Binding SavedAccounts.Count, Converter={x:Static ObjectConverters.NotEqual}, ConverterParameter=0}" ItemsSource="{Binding SavedAccounts}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="vm:SavedAccount">
-                            <Border
-                                Margin="0,0,0,12"
-                                Padding="20"
-                                Background="{DynamicResource GlassCardBackground}"
-                                BorderBrush="{DynamicResource BorderDefault}"
-                                BorderThickness="1"
-                                CornerRadius="16">
-                                <Grid ColumnDefinitions="Auto,*,Auto,Auto">
-                                    <!--  头像  -->
-                                    <Border
-                                        Grid.Column="0"
-                                        Width="48"
-                                        Height="48"
-                                        Background="Transparent"
-                                        BorderBrush="Transparent"
-                                        BorderThickness="0"
-                                        CornerRadius="12">
-                                        <Panel>
-                                            <ic:SymbolIcon
-                                                FontSize="26"
-                                                Foreground="{DynamicResource AccentBrush}"
-                                                IsVisible="{Binding Avatar, Converter={x:Static ObjectConverters.IsNull}}"
-                                                Symbol="Person" />
-                                            <Image
-                                                IsVisible="{Binding Avatar, Converter={x:Static ObjectConverters.IsNotNull}}"
-                                                Source="{Binding Avatar}"
-                                                Stretch="UniformToFill" />
-                                        </Panel>
-                                    </Border>
-
-                                    <!--  信息  -->
-                                    <StackPanel
-                                        Grid.Column="1"
-                                        Margin="16,0"
-                                        VerticalAlignment="Center"
-                                        Spacing="4">
-                                        <StackPanel
-                                            VerticalAlignment="Center"
-                                            Orientation="Horizontal"
-                                            Spacing="8">
-                                            <TextBlock
-                                                FontSize="15"
-                                                FontWeight="SemiBold"
-                                                Foreground="{DynamicResource TextPrimary}"
-                                                Text="{Binding Name}" />
-                                            <Border
-                                                Padding="8,2"
-                                                Background="{DynamicResource AccentLowBrush}"
-                                                CornerRadius="6"
-                                                IsVisible="{Binding IsDefault}">
-                                                <TextBlock
-                                                    FontSize="10"
-                                                    FontWeight="Medium"
-                                                    Foreground="{DynamicResource AccentBrush}"
-                                                    Text="{m:L Directory_Default}" />
-                                            </Border>
-                                        </StackPanel>
-                                        <TextBlock
-                                            FontSize="12.5"
-                                            Foreground="{DynamicResource TextSecondary}"
-                                            Text="{Binding AccountType}" />
-                                    </StackPanel>
-
-                                    <!--  设置默认和刷新按钮  -->
-                                    <StackPanel
-                                        Grid.Column="2"
-                                        Orientation="Horizontal"
-                                        Spacing="8">
-                                        <!--  刷新按钮  -->
-                                        <Button
-                                            Padding="12,8"
-                                            Command="{Binding $parent[ItemsControl].((vm:AccountManagementViewModel)DataContext).RefreshAccountCommand}"
-                                            CommandParameter="{Binding}"
-                                            CornerRadius="10"
-                                            Theme="{StaticResource ButtonOutline}"
-                                            ToolTip.Tip="{m:L Account_Refresh}">
-                                            <ic:SymbolIcon
-                                                FontSize="14"
-                                                Foreground="{DynamicResource AccentBrush}"
-                                                Symbol="ArrowSync" />
-                                        </Button>
-
-                                        <!--  设置默认  -->
-                                        <Button
-                                            Margin="0,0,12,0"
-                                            Padding="16,8"
-                                            Command="{Binding $parent[ItemsControl].((vm:AccountManagementViewModel)DataContext).SetDefaultAccountCommand}"
-                                            CommandParameter="{Binding}"
-                                            CornerRadius="10"
-                                            FontSize="12.5"
-                                            IsVisible="{Binding !IsDefault}"
-                                            Theme="{StaticResource ButtonOutline}">
-                                            <TextBlock Text="{m:L Account_SetDefault}" />
-                                        </Button>
-                                    </StackPanel>
-
-                                    <!--  删除  -->
-                                    <Button
-                                        Grid.Column="3"
-                                        Padding="10"
-                                        Background="Transparent"
-                                        BorderBrush="Transparent"
-                                        Command="{Binding $parent[ItemsControl].((vm:AccountManagementViewModel)DataContext).DeleteAccountCommand}"
-                                        CommandParameter="{Binding}"
-                                        CornerRadius="10">
-                                        <ic:SymbolIcon
-                                            FontSize="18"
-                                            Foreground="{DynamicResource ErrorBrush}"
-                                            Symbol="Delete" />
-                                    </Button>
-                                </Grid>
-                            </Border>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                <TextBlock HorizontalAlignment="Center" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Text="{m:L Account_NoAccounts}" />
+                <TextBlock HorizontalAlignment="Center" FontSize="12" Foreground="{DynamicResource TextMuted}" Text="{m:L Account_AddFirst}" TextWrapping="Wrap" TextAlignment="Center" />
             </StackPanel>
 
-        </StackPanel>
-    </ScrollViewer>
+            <!-- List -->
+            <Grid IsVisible="{Binding IsListMode}" RowDefinitions="Auto,*">
+                <TextBlock Margin="20,16,20,8" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}">
+                    <Run Text="{m:L Account_SavedAccounts}" />
+                    <Run Text="·" />
+                    <Run Text="{Binding AccountCount}" />
+                </TextBlock>
+
+                <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl Margin="16,4,16,16" ItemsSource="{Binding SavedAccounts}" Background="Transparent" BorderThickness="0">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Spacing="8" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:SavedAccount">
+                                <Border Padding="14,12" CornerRadius="12" Background="{DynamicResource BgSecondary}" BorderThickness="0">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                        <Button Grid.ColumnSpan="2"
+                                                Background="Transparent" BorderThickness="0"
+                                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                                Command="{Binding #Root.DataContext.SelectAccountCommand}"
+                                                CommandParameter="{Binding}">
+                                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                                <Border Width="40" Height="40" CornerRadius="10" Background="Transparent">
+                                                    <Panel>
+                                                        <ic:SymbolIcon FontSize="22" Foreground="{DynamicResource AccentBrush}"
+                                                                       IsVisible="{Binding Avatar, Converter={x:Static ObjectConverters.IsNull}}" Symbol="Person" />
+                                                        <Image Source="{Binding Avatar}"
+                                                               IsVisible="{Binding Avatar, Converter={x:Static ObjectConverters.IsNotNull}}" Stretch="UniformToFill" />
+                                                    </Panel>
+                                                </Border>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                                        <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" />
+                                                        <Border Padding="5,1" CornerRadius="3" Background="{DynamicResource AccentLowBrush}" IsVisible="{Binding IsDefault}">
+                                                            <TextBlock Text="{m:L Directory_Default}" FontSize="9" Foreground="{DynamicResource AccentBrush}" FontWeight="Medium" />
+                                                        </Border>
+                                                    </StackPanel>
+                                                    <TextBlock Text="{Binding AccountType}" FontSize="11" Foreground="{DynamicResource TextSecondary}" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </Button>
+
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Spacing="4">
+                                            <Button Width="32" Height="32" CornerRadius="8" Background="Transparent" BorderThickness="0"
+                                                    Command="{Binding #Root.DataContext.SetAsDefaultCommand}" CommandParameter="{Binding}"
+                                                    IsVisible="{Binding !IsDefault}" ToolTip.Tip="{m:L Account_SetDefault}">
+                                                <ic:SymbolIcon FontSize="14" Foreground="{DynamicResource TextSecondary}" Symbol="BookmarkMultiple" />
+                                            </Button>
+                                            <Button Width="32" Height="32" CornerRadius="8" Background="Transparent" BorderThickness="0"
+                                                    Command="{Binding #Root.DataContext.RefreshAccountCommand}" CommandParameter="{Binding}"
+                                                    ToolTip.Tip="{m:L Account_Refresh}">
+                                                <ic:SymbolIcon FontSize="14" Foreground="{DynamicResource TextSecondary}" Symbol="ArrowSync" />
+                                            </Button>
+                                            <Button Width="32" Height="32" CornerRadius="8" Background="Transparent" BorderThickness="0"
+                                                    Command="{Binding #Root.DataContext.DeleteAccountCommand}" CommandParameter="{Binding}"
+                                                    ToolTip.Tip="{m:L Common_Delete}">
+                                                <ic:SymbolIcon FontSize="14" Foreground="{DynamicResource TextSecondary}" Symbol="Delete" />
+                                            </Button>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+            </Grid>
+        </Border>
+
+    </Grid>
 </UserControl>
