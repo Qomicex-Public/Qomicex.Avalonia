@@ -1,0 +1,267 @@
+﻿<UserControl
+    x:Class="Qomicex.Launcher.Views.GameSettingsView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ic="using:FluentIcons.Avalonia"
+    xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:Qomicex.Launcher.ViewModels"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    x:DataType="vm:GameSettingsViewModel"
+    mc:Ignorable="d">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+
+        <StackPanel Margin="0,0,10,0" Spacing="25">
+
+            <!--  页面标题  -->
+            <TextBlock
+                FontSize="20"
+                FontWeight="Bold"
+                Foreground="{DynamicResource TextPrimary}"
+                Text="{m:L Settings_GameSettings}" />
+
+            <!--  Java 运行时设置  -->
+            <Border
+                Padding="20"
+                Background="{DynamicResource BgCard}"
+                CornerRadius="12">
+                <StackPanel Spacing="15">
+                    <TextBlock
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Foreground="{DynamicResource TextPrimary}"
+                        Text="{m:L Settings_JavaRuntime}" />
+
+                    <!--  Java 选择模式  -->
+                    <StackPanel Spacing="10">
+                        <RadioButton
+                            Content="{m:L Settings_AutoSelect}"
+                            GroupName="JavaSelectionMode"
+                            IsChecked="{Binding IsAutoSelectJava}" />
+                        <RadioButton
+                            Content="{m:L Settings_ManualSelect}"
+                            GroupName="JavaSelectionMode"
+                            IsChecked="{Binding !IsAutoSelectJava}" />
+                    </StackPanel>
+
+                    <DockPanel IsEnabled="{Binding !IsAutoSelectJava}">
+                        <TextBlock
+                            Width="80"
+                            Margin="0,0,12,0"
+                            VerticalAlignment="Center"
+                            Foreground="{DynamicResource TextSecondary}"
+                            Text="{m:L Settings_JavaPath}" />
+                        <ComboBox
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center"
+                            ItemsSource="{Binding AvailableJavaVersions}"
+                            SelectedItem="{Binding SelectedJava}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock FontWeight="SemiBold" Text="{Binding Name}" />
+                                        <TextBlock
+                                            FontSize="12"
+                                            Foreground="{DynamicResource TextSecondary}"
+                                            Text="{Binding Version}" />
+                                        <TextBlock
+                                            FontSize="12"
+                                            Foreground="{DynamicResource TextSecondary}"
+                                            Text="{Binding Arch}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <Button
+                            Margin="12,0,0,0"
+                            HorizontalAlignment="Right"
+                            Command="{Binding ManageJavaCommand}"
+                            Content="{m:L Settings_ManageJava}"
+                            Theme="{StaticResource SolidButton}" />
+                    </DockPanel>
+
+                    <!--  当前选中的 Java 信息  -->
+                    <Border
+                        Padding="12"
+                        Background="{DynamicResource BgSecondary}"
+                        CornerRadius="8"
+                        IsVisible="{Binding SelectedJava, Converter={x:Static ObjectConverters.IsNotNull}}">
+                        <StackPanel Spacing="6">
+                            <TextBlock
+                                FontSize="13"
+                                FontWeight="SemiBold"
+                                Foreground="{DynamicResource TextPrimary}"
+                                Text="{m:L Settings_CurrentConfig}" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <ic:SymbolIcon
+                                    FontSize="14"
+                                    Foreground="{DynamicResource AccentBrush}"
+                                    Symbol="CodeBlock" />
+                                <TextBlock
+                                    FontSize="12"
+                                    Foreground="{DynamicResource TextSecondary}"
+                                    Text="{Binding SelectedJava.Name}" />
+                                <TextBlock
+                                    FontSize="12"
+                                    Foreground="{DynamicResource TextSecondary}"
+                                    Text="•" />
+                                <TextBlock
+                                    FontSize="12"
+                                    Foreground="{DynamicResource TextSecondary}"
+                                    Text="{Binding SelectedJava.Version}" />
+                            </StackPanel>
+                            <TextBlock
+                                FontSize="11"
+                                Foreground="{DynamicResource TextSecondary}"
+                                Text="{Binding SelectedJava.Path}"
+                                TextTrimming="CharacterEllipsis"
+                                ToolTip.Tip="{Binding SelectedJava.Path}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!--  性能分配  -->
+            <Border
+                Padding="20"
+                Background="{DynamicResource BgCard}"
+                CornerRadius="12">
+                <StackPanel Spacing="20">
+                    <TextBlock
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Foreground="{DynamicResource TextPrimary}"
+                        Text="{m:L Settings_Performance}" />
+
+                    <StackPanel Spacing="10">
+                        <RadioButton
+                            Content="{m:L Settings_AutoConfig}"
+                            GroupName="MemMode"
+                            IsChecked="{Binding IsAutoConfig}" />
+                        <RadioButton
+                            Content="{m:L Settings_CustomConfig}"
+                            GroupName="MemMode"
+                            IsChecked="{Binding !IsAutoConfig}" />
+                    </StackPanel>
+
+                    <Slider
+                        IsEnabled="{Binding !IsAutoConfig}"
+                        Maximum="{Binding SliderMaximum}"
+                        Minimum="512"
+                        Theme="{StaticResource PureSlider}"
+                        Value="{Binding AllocatedMemory}" />
+
+                    <StackPanel Margin="0,10,0,0" Spacing="8">
+                        <!--  内存显示区域  -->
+                        <Grid Height="8" Margin="0,5,0,5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="{Binding UsedMemoryGridLength}" />
+                                <ColumnDefinition Width="{Binding GameMemoryGridLength}" />
+                                <ColumnDefinition Width="{Binding EmptyMemoryGridLength}" />
+                            </Grid.ColumnDefinitions>
+
+                            <!--  已使用内存（蓝色）  -->
+                            <Border
+                                Grid.Column="0"
+                                Background="{DynamicResource SemiBlue5}"
+                                CornerRadius="4,0,0,4" />
+
+                            <!--  游戏分配内存（绿色强调色）  -->
+                            <Border
+                                Grid.Column="1"
+                                Background="{DynamicResource AccentBrush}"
+                                Opacity="0.8" />
+
+                            <!--  剩余空白（灰色）  -->
+                            <Border
+                                Grid.Column="2"
+                                Background="{DynamicResource SemiGrey2}"
+                                CornerRadius="0,4,4,0" />
+                        </Grid>
+
+                        <!--  内存使用详情文本  -->
+                        <Grid ColumnDefinitions="*, Auto">
+                            <TextBlock
+                                Grid.Column="0"
+                                FontSize="12"
+                                Foreground="{DynamicResource TextSecondary}"
+                                Text="{Binding MemoryInfoText}" />
+
+                            <TextBlock
+                                Grid.Column="1"
+                                FontSize="12"
+                                Foreground="{DynamicResource AccentBrush}"
+                                Text="{Binding GameAllocText}" />
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!--  启动选项  -->
+            <Border
+                Padding="20"
+                Background="{DynamicResource BgCard}"
+                CornerRadius="12">
+                <StackPanel Spacing="20">
+                    <TextBlock
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Foreground="{DynamicResource TextPrimary}"
+                        Text="{m:L Settings_LaunchOptions}" />
+
+                    <StackPanel Spacing="10">
+                        <TextBlock
+                            FontSize="13"
+                            Foreground="{DynamicResource TextSecondary}"
+                            Text="{m:L Settings_VersionIsolation}" />
+                        <RadioButton
+                            Content="{m:L Settings_Isolation_Off}"
+                            GroupName="VersionIsolation"
+                            IsChecked="{Binding !IsIsolated}" />
+                        <RadioButton
+                            Content="{m:L Settings_Isolation_On}"
+                            GroupName="VersionIsolation"
+                            IsChecked="{Binding IsIsolated}" />
+                    </StackPanel>
+
+                    <Separator Height="1" Background="{DynamicResource BorderDefault}" />
+
+                    <StackPanel Spacing="10">
+                        <TextBlock
+                            FontSize="13"
+                            Foreground="{DynamicResource TextSecondary}"
+                            Text="{m:L Settings_WindowSize}" />
+                        <Grid ColumnDefinitions="*, Auto, *">
+                            <NumericUpDown
+                                Minimum="800"
+                                Watermark="{m:L Watermark_Width}"
+                                Value="{Binding WindowWidth}" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="10,0"
+                                VerticalAlignment="Center"
+                                Foreground="{DynamicResource TextSecondary}"
+                                Text="×" />
+                            <NumericUpDown
+                                Grid.Column="2"
+                                Minimum="600"
+                                Watermark="{m:L Watermark_Height}"
+                                Value="{Binding WindowHeight}" />
+                        </Grid>
+                        <CheckBox Content="{m:L Settings_FullScreen}" IsChecked="{Binding IsFullScreen}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!--  重置按钮  -->
+            <Button
+                HorizontalAlignment="Right"
+                Command="{Binding ResetToDefaultCommand}"
+                Content="{m:L Button_ResetDefault}"
+                Theme="{StaticResource ButtonOutline}" />
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

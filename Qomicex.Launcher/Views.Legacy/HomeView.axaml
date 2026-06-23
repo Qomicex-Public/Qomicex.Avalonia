@@ -1,0 +1,317 @@
+﻿<UserControl
+    x:Class="Qomicex.Launcher.Views.HomeView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ic="using:FluentIcons.Avalonia"
+    xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:Qomicex.Launcher.Models"
+    xmlns:services="using:Qomicex.Launcher.Services"
+    xmlns:vm="using:Qomicex.Launcher.ViewModels"
+    d:DesignHeight="700"
+    d:DesignWidth="900"
+    x:DataType="vm:HomeViewModel"
+    mc:Ignorable="d">
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Border Padding="16,12">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock
+                        FontSize="20"
+                        FontWeight="Heavy"
+                        Text="{Binding WelcomeText}" />
+
+                    <TextBlock FontSize="14" Foreground="{DynamicResource TextSecondary}">
+                        <Run Text="{Binding TodayPlayTime}" />
+                        <Run Text=" " />
+                        <Run Text="{Binding Source={x:Static services:LanguageManager.Instance}, Path=[Home_Hours]}" />
+                        <Run Text="  |  " />
+                        <Run Text="{Binding Source={x:Static services:LanguageManager.Instance}, Path=[Home_LastPlayed]}" />
+                        <Run Text=": " />
+                        <Run Text="{Binding LastPlayedText}" />
+                    </TextBlock>
+                </StackPanel>
+
+                <StackPanel
+                    Grid.Column="1"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="15">
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <ic:SymbolIcon
+                            FontSize="16"
+                            Foreground="{DynamicResource TextSecondary}"
+                            Symbol="Box" />
+                        <TextBlock FontSize="14" Foreground="{DynamicResource TextSecondary}">
+                            <Run Text="{Binding TotalInstances}" />
+                            <Run Text=" " />
+                            <Run Text="{Binding Source={x:Static services:LanguageManager.Instance}, Path=[Home_Instances]}" />
+                        </TextBlock>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <ic:SymbolIcon
+                            FontSize="16"
+                            Foreground="{DynamicResource TextSecondary}"
+                            Symbol="Clock" />
+                        <TextBlock FontSize="14" Foreground="{DynamicResource TextSecondary}">
+                            <Run Text="{Binding TotalPlayTime}" />
+                            <Run Text=" " />
+                            <Run Text="{Binding Source={x:Static services:LanguageManager.Instance}, Path=[Home_Hours]}" />
+                        </TextBlock>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <ic:SymbolIcon
+                            FontSize="16"
+                            Foreground="{DynamicResource AccentBrush}"
+                            Symbol="Play" />
+                        <TextBlock FontSize="14" Foreground="{DynamicResource AccentBrush}">
+                            <Run Text="{Binding RunningCount}" />
+                            <Run Text=" " />
+                            <Run Text="{Binding Source={x:Static services:LanguageManager.Instance}, Path=[Home_Running]}" />
+                        </TextBlock>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid
+            Grid.Row="1"
+            Margin="20,0,20,20"
+            ColumnDefinitions="*,*">
+            <StackPanel>
+                <Border Height="250">
+                    <Border
+                        Padding="16"
+                        Background="{DynamicResource BgCard}"
+                        CornerRadius="12">
+                        <StackPanel Spacing="12">
+                            <TextBlock
+                                FontSize="16"
+                                FontWeight="SemiBold"
+                                Text="{m:L Home_QuickActions}" />
+
+                            <Button
+                                Padding="12"
+                                HorizontalAlignment="Stretch"
+                                Background="{DynamicResource BgSecondary}"
+                                Command="{Binding QuickLaunchCommand}">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <ic:SymbolIcon
+                                        FontSize="24"
+                                        Foreground="{DynamicResource AccentBrush}"
+                                        Symbol="Rocket" />
+                                    <StackPanel>
+                                        <TextBlock FontWeight="SemiBold" Text="{m:L Home_QuickLaunch}" />
+                                        <TextBlock
+                                            FontSize="12"
+                                            Foreground="{DynamicResource TextSecondary}"
+                                            Text="{m:L Home_QuickLaunchDesc}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Button>
+
+                            <Button
+                                Padding="12"
+                                HorizontalAlignment="Stretch"
+                                Background="{DynamicResource BgSecondary}"
+                                Command="{Binding NewInstanceCommand}">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <ic:SymbolIcon
+                                        FontSize="24"
+                                        Foreground="{DynamicResource AccentBrush}"
+                                        Symbol="Add" />
+                                    <StackPanel>
+                                        <TextBlock FontWeight="SemiBold" Text="{m:L Home_NewInstance}" />
+                                        <TextBlock
+                                            FontSize="12"
+                                            Foreground="{DynamicResource TextSecondary}"
+                                            Text="{m:L Home_NewInstanceDesc}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Button>
+
+                            <Button
+                                Padding="12"
+                                HorizontalAlignment="Stretch"
+                                Background="{DynamicResource BgSecondary}"
+                                Command="{Binding DownloadModsCommand}">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <ic:SymbolIcon
+                                        FontSize="24"
+                                        Foreground="{DynamicResource AccentBrush}"
+                                        Symbol="ArrowDownload" />
+                                    <StackPanel>
+                                        <TextBlock FontWeight="SemiBold" Text="{m:L Home_DownloadMods}" />
+                                        <TextBlock
+                                            FontSize="12"
+                                            Foreground="{DynamicResource TextSecondary}"
+                                            Text="{m:L Home_DownloadModsDesc}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+                </Border>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                <Border Height="250">
+                    <Border
+                        Padding="16"
+                        Background="{DynamicResource BgCard}"
+                        CornerRadius="12">
+                        <StackPanel Spacing="12">
+                            <TextBlock
+                                FontSize="16"
+                                FontWeight="SemiBold"
+                                Text="{m:L Home_SystemInfo}" />
+
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <ic:SymbolIcon
+                                    FontSize="16"
+                                    Foreground="{DynamicResource TextSecondary}"
+                                    Symbol="Info" />
+                                <TextBlock Foreground="{DynamicResource TextSecondary}">
+                                    <Run Text="{Binding Source={x:Static services:LanguageManager.Instance}, Path=[Home_JavaVersion]}" />
+                                    <Run Text=": " />
+                                    <Run
+                                        FontWeight="SemiBold"
+                                        Foreground="{DynamicResource TextPrimary}"
+                                        Text="{Binding JavaVersion}" />
+                                </TextBlock>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <ic:SymbolIcon
+                                    FontSize="16"
+                                    Foreground="{DynamicResource TextSecondary}"
+                                    Symbol="Desktop" />
+                                <TextBlock Foreground="{DynamicResource TextSecondary}">
+                                    <Run Text="{Binding Source={x:Static services:LanguageManager.Instance}, Path=[Home_LauncherVersion]}" />
+                                    <Run
+                                        FontWeight="SemiBold"
+                                        Foreground="{DynamicResource TextPrimary}"
+                                        Text=": 1.0.0" />
+                                </TextBlock>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+
+        <Border
+            Grid.Row="2"
+            Margin="0,0,20,10"
+            Padding="20"
+            Background="{DynamicResource BgCard}"
+            CornerRadius="16"
+            IsVisible="{Binding HasPinnedInstance}">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ic:SymbolIcon
+                            FontSize="14"
+                            Foreground="{DynamicResource AccentBrush}"
+                            Symbol="Pin" />
+                        <TextBlock
+                            FontSize="12"
+                            Foreground="{DynamicResource AccentBrush}"
+                            Text="{m:L Home_PinnedInstance}" />
+                    </StackPanel>
+
+                    <Button
+                        Padding="0"
+                        HorizontalAlignment="Left"
+                        Command="{Binding GoToInstancesCommand}"
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        Foreground="{DynamicResource AccentBrush}"
+                        Theme="{DynamicResource BorderlessButton}">
+                        <TextBlock Text="{Binding PinnedInstance.Name}" />
+                    </Button>
+
+                    <StackPanel
+                        Margin="0,6,0,0"
+                        Orientation="Horizontal"
+                        Spacing="15">
+                        <TextBlock FontSize="12" Foreground="{DynamicResource TextSecondary}">
+                            <Run Text="{Binding Source={x:Static services:LanguageManager.Instance}, Path=[Home_Version]}" />
+                            <Run Text=": " />
+                            <Run
+                                FontWeight="SemiBold"
+                                Foreground="{DynamicResource TextPrimary}"
+                                Text="{Binding PinnedVersion}" />
+                        </TextBlock>
+
+                        <TextBlock FontSize="12" Foreground="{DynamicResource TextSecondary}">
+                            <Run Text="{Binding Source={x:Static services:LanguageManager.Instance}, Path=[Home_ModCount]}" />
+                            <Run Text=": " />
+                            <Run
+                                FontWeight="SemiBold"
+                                Foreground="{DynamicResource TextPrimary}"
+                                Text="{Binding ModCount}" />
+                        </TextBlock>
+
+                        <TextBlock FontSize="12" Foreground="{DynamicResource TextSecondary}">
+                            <Run Text="{Binding Source={x:Static services:LanguageManager.Instance}, Path=[Home_PlayTime]}" />
+                            <Run Text=": " />
+                            <Run
+                                FontWeight="SemiBold"
+                                Foreground="{DynamicResource TextPrimary}"
+                                Text="{Binding PinnedPlayTime}" />
+                            <Run Text=" " />
+                            <Run Text="{Binding Source={x:Static services:LanguageManager.Instance}, Path=[Home_Hours]}" />
+                        </TextBlock>
+                    </StackPanel>
+                </StackPanel>
+
+                <Button
+                    Grid.Column="1"
+                    Padding="20,10"
+                    VerticalAlignment="Center"
+                    Classes="Flat"
+                    Command="{Binding QuickLaunchCommand}"
+                    CornerRadius="8"
+                    FontWeight="Regular"
+                    Theme="{DynamicResource SolidButton}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ic:SymbolIcon FontSize="16" Symbol="Play" />
+                        <TextBlock Text="{m:L Button_Launch}" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+
+        <Border
+            Grid.Row="2"
+            Margin="0,0,20,10"
+            Padding="20"
+            Background="{DynamicResource BgCard}"
+            CornerRadius="16"
+            IsVisible="{Binding HasPinnedInstance, Converter={x:Static BoolConverters.Not}}">
+            <StackPanel
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Spacing="8">
+                <ic:SymbolIcon
+                    HorizontalAlignment="Center"
+                    FontSize="32"
+                    Foreground="{DynamicResource TextMuted}"
+                    Symbol="PinOff" />
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    FontSize="14"
+                    Foreground="{DynamicResource TextMuted}"
+                    Text="{m:L Home_NoPinnedInstance}" />
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    FontSize="12"
+                    Foreground="{DynamicResource TextMuted}"
+                    Text="{m:L Home_SetPinnedHint}" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

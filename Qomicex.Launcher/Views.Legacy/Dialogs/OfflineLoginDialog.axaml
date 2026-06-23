@@ -1,0 +1,40 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+             xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
+             mc:Ignorable="d" d:DesignWidth="350" d:DesignHeight="220"
+             x:DataType="vm:OfflineLoginDialogViewModel"
+             x:Class="Qomicex.Launcher.Views.Dialogs.OfflineLoginDialog">
+
+    <StackPanel Spacing="12" MinWidth="280">
+        <TextBlock Text="{m:L Dialog_OfflineAccountHint}" FontSize="12" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap"/>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="{m:L Dialog_Username}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+            <TextBox Text="{Binding Username}" Watermark="Steve" Background="{DynamicResource BgSecondary}"/>
+        </StackPanel>
+
+        <Border IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                Background="{DynamicResource ErrorLightBrush}" CornerRadius="8" Padding="10,6">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <ic:SymbolIcon Symbol="ErrorCircle" FontSize="14" Foreground="{DynamicResource ErrorBrush}"/>
+                <TextBlock Text="{Binding ErrorMessage}" Foreground="{DynamicResource ErrorBrush}" FontSize="12"/>
+            </StackPanel>
+        </Border>
+
+        <Grid ColumnDefinitions="*,*" Margin="0,4,0,0">
+            <Button Grid.Column="0" Command="{Binding CancelAndCloseCommand}"
+                    Theme="{StaticResource ButtonOutline}" HorizontalAlignment="Stretch" CornerRadius="8">
+                <TextBlock Text="{m:L Common_Cancel}" FontSize="12"/>
+            </Button>
+            <Button Grid.Column="1" Command="{Binding ConfirmAndCreateCommand}"
+                    Theme="{StaticResource ButtonPrimary}" HorizontalAlignment="Stretch"
+                    Margin="8,0,0,0" CornerRadius="8">
+                <TextBlock Text="{m:L Common_Confirm}" FontSize="12"/>
+            </Button>
+        </Grid>
+    </StackPanel>
+</UserControl>

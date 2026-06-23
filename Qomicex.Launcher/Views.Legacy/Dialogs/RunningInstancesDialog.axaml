@@ -1,0 +1,95 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+             xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
+             xmlns:models="using:Qomicex.Launcher.Models"
+             x:DataType="vm:RunningInstancesDialogViewModel"
+             x:Class="Qomicex.Launcher.Views.Dialogs.RunningInstancesDialog"
+             Height="550" Width="800"
+             >
+
+  <UserControl.Styles>
+    <Style Selector="Button.StopBtn">
+      <Setter Property="Background" Value="{DynamicResource ErrorBrush}"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Padding" Value="12,6"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Grid.Row="0" Height="70" Background="{DynamicResource BgSecondary}" 
+            BorderBrush="{DynamicResource BorderDefault}" BorderThickness="0,0,0,1" Padding="20,0">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel VerticalAlignment="Center" Spacing="2">
+          <TextBlock Text="{m:L Running_Title}" FontSize="18" FontWeight="Bold"/>
+          <TextBlock Text="{Binding TotalRunningTime}" FontSize="12" Foreground="{DynamicResource AccentBrush}"/>
+        </StackPanel>
+        <Button Grid.Column="1" Command="{Binding StopAllInstancesCommand}" Classes="StopBtn" Width="120">
+          <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+            <ic:SymbolIcon Symbol="Stop" FontSize="14"/>
+            <TextBlock Text="{m:L Running_StopAll}"/>
+          </StackPanel>
+        </Button>
+      </Grid>
+    </Border>
+
+    <ScrollViewer Grid.Row="1">
+      <ItemsControl ItemsSource="{Binding RunningInstances}" Margin="16">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="models:RunningInstanceInfo">
+            <Border Background="{DynamicResource BgCard}" BorderBrush="{DynamicResource BorderDefault}"
+                    BorderThickness="1" CornerRadius="8" Margin="0,0,0,8" Padding="12">
+              
+              <Grid ColumnDefinitions="40, *, 80, 100">
+                
+                <TextBlock Grid.Column="0" Text="{Binding StateIcon}" FontSize="20" VerticalAlignment="Center"/>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0">
+                  <TextBlock Text="{Binding InstanceName}" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock Text="{Binding RunningDurationText}" FontSize="11" Foreground="{DynamicResource TextMuted}"/>
+                  <TextBlock Text="{Binding LastLogOutput}" FontSize="10" Opacity="0.6" 
+                             TextTrimming="CharacterEllipsis" MaxWidth="250"
+                             IsVisible="{Binding LastLogOutput, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Center">
+                  <TextBlock Text="PID" FontSize="9" Opacity="0.5" HorizontalAlignment="Center"/>
+                  <TextBlock Text="{Binding ProcessId}" FontSize="12" FontFamily="Consolas" HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <Panel Grid.Column="3" VerticalAlignment="Center">
+                  <Button Command="{Binding $parent[ItemsControl].((vm:RunningInstancesDialogViewModel)DataContext).StopSessionCommand}"
+                          CommandParameter="{Binding}"
+                          IsVisible="{Binding CanStop}"
+                          Classes="StopBtn">
+                    <TextBlock Text="{m:L Running_Stop}" FontSize="11" HorizontalAlignment="Center"/>
+                  </Button>
+                  
+                  <Border IsVisible="{Binding IsCompleted}" 
+                          Background="{DynamicResource SuccessLightBrush}" 
+                          CornerRadius="6" Height="32">
+                    <TextBlock Text="{m:L Running_Completed}" FontSize="11" 
+                               Foreground="{DynamicResource SuccessBrush}" 
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                </Panel>
+                
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+
+    <Border Grid.Row="2" Background="{DynamicResource BgSecondary}" Padding="16">
+      <Grid ColumnDefinitions="Auto,*">
+        <Button Command="{Binding CleanupCompletedCommand}" Content="{m:L Running_Cleanup}" Theme="{StaticResource ButtonOutline}"/>
+        <Button Grid.Column="1" HorizontalAlignment="Right" Command="{Binding ConfirmCommand}" 
+                Classes="Accent" Content="{m:L Running_Close}" Width="100"/>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

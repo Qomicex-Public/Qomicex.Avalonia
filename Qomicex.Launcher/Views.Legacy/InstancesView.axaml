@@ -1,0 +1,304 @@
+﻿<UserControl
+    x:Class="Qomicex.Launcher.Views.InstancesView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:Qomicex.Launcher.Controls"
+    xmlns:config="using:Qomicex.Launcher.Models.Config"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ic="using:FluentIcons.Avalonia"
+    xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:Qomicex.Launcher.Models"
+    xmlns:vm="using:Qomicex.Launcher.ViewModels"
+    d:DesignHeight="600"
+    d:DesignWidth="900"
+    x:DataType="vm:InstancesViewModel"
+    mc:Ignorable="d">
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*">
+
+        <Grid
+            Grid.Row="0"
+            Margin="24,24,24,10"
+            ColumnDefinitions="*, Auto">
+            <StackPanel>
+                <TextBlock
+                    FontSize="24"
+                    FontWeight="Bold"
+                    Foreground="{DynamicResource TextPrimary}"
+                    Text="{m:L Nav_Instances}" />
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                    <TextBlock
+                        Margin="0,4,0,0"
+                        FontSize="12"
+                        Foreground="{DynamicResource TextSecondary}"
+                        Text="{Binding InstanceCount}" />
+                    <TextBlock
+                        Margin="0,4,0,0"
+                        FontSize="12"
+                        Foreground="{DynamicResource TextSecondary}"
+                        Text="{m:L Instances_CountUnit}" />
+                    <!--  多实例运行状态指示器  -->
+                    <StackPanel
+                        Margin="8,4,0,0"
+                        IsVisible="{Binding HasRunningInstances}"
+                        Orientation="Horizontal"
+                        Spacing="6">
+                        <Border
+                            Width="8"
+                            Height="8"
+                            Background="{DynamicResource ErrorBrush}"
+                            CornerRadius="4">
+                            <Border.Transitions>
+                                <Transitions>
+                                    <DoubleTransition Property="Opacity" Duration="0:0:0.5" />
+                                </Transitions>
+                            </Border.Transitions>
+                        </Border>
+                        <TextBlock
+                            FontSize="12"
+                            FontWeight="SemiBold"
+                            Foreground="{DynamicResource ErrorBrush}">
+                            <Run Text="{m:L Instances_RunningPrefix}" />
+                            <Run Text="{Binding RunningCount}" />
+                            <Run Text="{m:L Instances_CountUnit}" />
+                        </TextBlock>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel
+                Grid.Column="1"
+                Orientation="Horizontal"
+                Spacing="8">
+                <!--  停止所有实例按钮  -->
+                <Button
+                    Padding="12,8"
+                    Background="{DynamicResource ErrorBrush}"
+                    Command="{Binding StopAllInstancesCommand}"
+                    CornerRadius="8"
+                    Foreground="{DynamicResource TextInverse}"
+                    IsVisible="{Binding HasRunningInstances}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ic:SymbolIcon FontSize="18" Symbol="Stop" />
+                        <TextBlock VerticalAlignment="Center" Text="{m:L Instances_StopAll}" />
+                    </StackPanel>
+                </Button>
+
+                <Button
+                    Padding="12,8"
+                    Classes="Accent"
+                    Command="{Binding CreateNewInstanceCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ic:SymbolIcon FontSize="18" Symbol="Add" />
+                        <TextBlock VerticalAlignment="Center" Text="{m:L Instances_CreateNew}" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!--  运行中实例提示条  -->
+        <Border
+            Grid.Row="1"
+            Margin="24,0,24,10"
+            Padding="16,12"
+            Background="{DynamicResource AccentLowBrush}"
+            BorderBrush="{DynamicResource AccentBrush}"
+            BorderThickness="1"
+            CornerRadius="12"
+            IsVisible="{Binding HasRunningInstances}">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel
+                    Grid.Column="0"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="12">
+                    <ic:SymbolIcon
+                        FontSize="18"
+                        Foreground="{DynamicResource AccentBrush}"
+                        Symbol="Games" />
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontWeight="SemiBold"
+                        Foreground="{DynamicResource AccentBrush}"
+                        Text="{Binding RunningCountText}" />
+                </StackPanel>
+                <Button
+                    Grid.Column="1"
+                    Padding="16,6"
+                    Background="{DynamicResource AccentBrush}"
+                    Command="{Binding OpenRunningInstancesDialogCommand}"
+                    CornerRadius="8"
+                    Foreground="{DynamicResource TextInverse}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <ic:SymbolIcon FontSize="14" Symbol="AppsList" />
+                        <TextBlock
+                            FontSize="12"
+                            FontWeight="SemiBold"
+                            Text="{m:L Instances_ManageRunning}" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!--  目录选择行  -->
+        <Grid
+            Grid.Row="2"
+            Margin="24,10,24,0"
+            ColumnDefinitions="*, Auto">
+            <ComboBox
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Center"
+                ItemsSource="{Binding GameDirectories}"
+                SelectedItem="{Binding SelectedDirectory}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="config:GameDirectory">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <ic:SymbolIcon FontSize="14" Symbol="Folder" />
+                            <TextBlock FontWeight="SemiBold" Text="{Binding Name}" />
+                            <TextBlock
+                                FontSize="12"
+                                Foreground="{DynamicResource TextSecondary}"
+                                Text="{Binding Path}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <StackPanel
+                Grid.Column="1"
+                Margin="12,0,0,0"
+                Orientation="Horizontal"
+                Spacing="8">
+                <Button
+                    Padding="8"
+                    Command="{Binding ManageDirectoriesCommand}"
+                    Theme="{StaticResource ButtonOutline}">
+                    <ic:SymbolIcon FontSize="20" Symbol="FolderList" />
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <Grid
+            Grid.Row="3"
+            Margin="24,10"
+            ColumnDefinitions="*, Auto">
+            <TextBox
+                Padding="10,8"
+                Background="{DynamicResource BgSecondary}"
+                BorderBrush="{DynamicResource BorderDefault}"
+                Classes="ClearButton"
+                CornerRadius="8"
+                Text="{Binding SearchText}"
+                Watermark="{m:L Instances_Search}">
+                <TextBox.InnerLeftContent>
+                    <ic:SymbolIcon
+                        FontSize="18"
+                        Foreground="{DynamicResource TextMuted}"
+                        Symbol="Search" />
+                </TextBox.InnerLeftContent>
+            </TextBox>
+
+            <StackPanel
+                Grid.Column="1"
+                Margin="12,0,0,0"
+                Orientation="Horizontal"
+                Spacing="8">
+                <Button
+                    Padding="8"
+                    Command="{Binding LoadInstancesCommand}"
+                    Theme="{StaticResource ButtonOutline}">
+                    <ic:SymbolIcon FontSize="20" Symbol="ArrowSync" />
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <ScrollViewer Grid.Row="4">
+            <StackPanel Margin="24,10">
+                <!--  加载中提示  -->
+                <Border
+                    Margin="0,24"
+                    Padding="24"
+                    HorizontalAlignment="Center"
+                    Background="{DynamicResource BgCard}"
+                    CornerRadius="12"
+                    IsVisible="{Binding IsLoading}">
+                    <StackPanel HorizontalAlignment="Center" Spacing="16">
+                        <ProgressBar IsIndeterminate="True" Theme="{DynamicResource ProgressRing}" />
+                        <TextBlock Foreground="{DynamicResource TextSecondary}" Text="{m:L Common_Loading}" />
+                    </StackPanel>
+                </Border>
+
+                <!--  实例列表  -->
+                <ItemsControl IsVisible="{Binding !IsLoading}" ItemsSource="{Binding FilteredInstances}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="models:InstanceModel">
+                            <c:InstanceCard
+                                Title="{Binding Name}"
+                                CopyInstanceCommand="{Binding $parent[ItemsControl].((vm:InstancesViewModel)DataContext).CopyInstanceCommand}"
+                                CopyInstanceCommandParameter="{Binding}"
+                                DeleteInstanceCommand="{Binding $parent[ItemsControl].((vm:InstancesViewModel)DataContext).DeleteInstanceCommand}"
+                                DeleteInstanceCommandParameter="{Binding}"
+                                IconPath="/Assets/icon.ico"
+                                LaunchCommand="{Binding $parent[ItemsControl].((vm:InstancesViewModel)DataContext).LaunchInstanceCommand}"
+                                LaunchCommandParameter="{Binding}"
+                                OpenFolderCommand="{Binding $parent[ItemsControl].((vm:InstancesViewModel)DataContext).OpenFolderCommand}"
+                                OpenFolderCommandParameter="{Binding}"
+                                PlayTimeSeconds="{Binding PlayTimeSeconds}"
+                                PinToHomeCommand="{Binding $parent[ItemsControl].((vm:InstancesViewModel)DataContext).PinToHomeCommand}"
+                                PinToHomeCommandParameter="{Binding}"
+                                IsPinned="{Binding Metadata.IsPinned}"
+                                RunningDurationText="{Binding RunningDurationText}"
+                                RunningState="{Binding RunningState}"
+                                RunningStateDescription="{Binding RunningStateDescription}"
+                                SettingsCommand="{Binding $parent[ItemsControl].((vm:InstancesViewModel)DataContext).OpenSettingsCommand}"
+                                SettingsCommandParameter="{Binding}"
+                                StopCommand="{Binding $parent[ItemsControl].((vm:InstancesViewModel)DataContext).StopInstanceCommand}"
+                                StopCommandParameter="{Binding}"
+                                Tags="{Binding Tags}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!--  空状态  -->
+                <Border
+                    Margin="0,24"
+                    Padding="24"
+                    Background="{DynamicResource BgCard}"
+                    CornerRadius="12"
+                    IsVisible="{Binding FilteredInstances.Count, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=0}">
+                    <StackPanel HorizontalAlignment="Center" Spacing="16">
+                        <ic:SymbolIcon
+                            FontSize="48"
+                            Foreground="{DynamicResource TextPrimary}"
+                            Symbol="BoxSearch" />
+                        <TextBlock FontWeight="SemiBold" Text="{m:L Instances_NotFound}" />
+                        <Button Command="{Binding LoadInstancesCommand}" Content="{m:L Instances_Refresh}" />
+                    </StackPanel>
+                </Border>
+
+                <!--  状态栏  -->
+                <Border
+                    Margin="0,12,0,0"
+                    Padding="16,10"
+                    Background="{DynamicResource BgCard}"
+                    BoxShadow="{DynamicResource ShadowMd}"
+                    CornerRadius="12"
+                    IsVisible="{Binding !IsLoading}">
+                    <StackPanel
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="8">
+                        <ic:SymbolIcon
+                            FontSize="14"
+                            Foreground="{DynamicResource AccentBrush}"
+                            Symbol="Info" />
+                        <TextBlock
+                            FontSize="12"
+                            Foreground="{DynamicResource TextSecondary}"
+                            Text="{Binding StatusMessage}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

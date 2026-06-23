@@ -1,0 +1,147 @@
+<UserControl
+    x:Name="Root"
+    x:Class="Qomicex.Launcher.Views.Pages.DownloadView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ic="using:FluentIcons.Avalonia"
+    xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:Qomicex.Launcher.ViewModels.Pages"
+    d:DesignHeight="680"
+    d:DesignWidth="860"
+    x:DataType="vm:DownloadViewModel"
+    mc:Ignorable="d">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Search Bar -->
+        <Border Margin="24,20,24,0" CornerRadius="12" Background="{DynamicResource BgSecondary}"
+                BorderBrush="{DynamicResource BorderDefault}" BorderThickness="1" Padding="4">
+            <Grid ColumnDefinitions="Auto,*">
+                <ic:SymbolIcon Margin="10,0,0,0" FontSize="16" Foreground="{DynamicResource TextMuted}" Symbol="Search" VerticalAlignment="Center" />
+                <TextBox Grid.Column="1" Text="{Binding SearchText}"
+                         Background="Transparent" BorderThickness="0"
+                         CornerRadius="0" Padding="8,8"
+                         FontSize="13" Foreground="{DynamicResource TextPrimary}"
+                         Watermark="{m:L Download_SearchPlaceholder}" />
+            </Grid>
+        </Border>
+
+        <!-- Loading -->
+        <StackPanel Grid.Row="1" IsVisible="{Binding IsLoading}" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16">
+            <ProgressBar IsIndeterminate="True" Theme="{DynamicResource ProgressRing}" Width="32" Height="32" />
+            <TextBlock FontSize="13" Foreground="{DynamicResource TextMuted}" Text="{m:L Download_Loading}" />
+        </StackPanel>
+
+        <!-- Empty state -->
+        <StackPanel Grid.Row="1" IsVisible="{Binding IsEmpty}" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
+            <ic:SymbolIcon FontSize="40" Foreground="{DynamicResource TextMuted}" Symbol="ArrowDownload" HorizontalAlignment="Center" />
+            <TextBlock FontSize="14" Foreground="{DynamicResource TextMuted}" Text="{m:L Download_NoVersions}" />
+        </StackPanel>
+
+        <!-- Version List -->
+        <ScrollViewer Grid.Row="1" IsVisible="{Binding HasContent}"
+                      HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"
+                      Margin="24,12,24,24">
+            <ItemsControl ItemsSource="{Binding Groups}" Background="Transparent" BorderThickness="0">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Spacing="4" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:VersionGroup">
+                        <StackPanel IsVisible="{Binding IsVisible}" Spacing="2">
+
+                            <!-- Group Header (clickable to toggle) -->
+                            <Button Background="Transparent" BorderThickness="0" Padding="8,8"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                    CornerRadius="8"
+                                    Command="{Binding $parent[ItemsControl].DataContext.ToggleGroupCommand}"
+                                    CommandParameter="{Binding}">
+                                <Grid ColumnDefinitions="Auto,*,Auto">
+                                    <ic:SymbolIcon FontSize="14" Foreground="{DynamicResource TextSecondary}"
+                                                   VerticalAlignment="Center" Symbol="ChevronDown"
+                                                   IsVisible="{Binding IsExpanded}" />
+                                    <ic:SymbolIcon FontSize="14" Foreground="{DynamicResource TextSecondary}"
+                                                   VerticalAlignment="Center" Symbol="ChevronRight"
+                                                   IsVisible="{Binding !IsExpanded}" />
+                                    <TextBlock Grid.Column="1" Margin="8,0" FontSize="14" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"
+                                               Text="{Binding Name}" />
+                                    <Border Grid.Column="2" Padding="8,2" CornerRadius="6" Background="{DynamicResource BgSecondary}"
+                                            VerticalAlignment="Center">
+                                        <TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}"
+                                                   Text="{Binding Items.Count}" />
+                                    </Border>
+                                </Grid>
+                            </Button>
+
+                            <!-- Version Items -->
+                            <ItemsControl ItemsSource="{Binding Items}" Background="Transparent" BorderThickness="0"
+                                          IsVisible="{Binding IsExpanded}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Spacing="2" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:VersionItem">
+                                        <Border IsVisible="{Binding IsVisible}" Margin="24,0,0,0"
+                                                Padding="12,10" CornerRadius="10"
+                                                Background="{DynamicResource BgSecondary}" BorderThickness="0">
+                                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+                                                <StackPanel VerticalAlignment="Center" Spacing="2">
+                                                    <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"
+                                                               Text="{Binding Id}" />
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <Border Padding="6,1" CornerRadius="3"
+                                                                Background="{DynamicResource AccentLowBrush}">
+                                                            <TextBlock FontSize="10" FontWeight="Medium" Foreground="{DynamicResource AccentBrush}"
+                                                                       Text="{Binding TypeLabel}" />
+                                                        </Border>
+                                                        <TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}"
+                                                                   Text="{Binding ReleaseTime, StringFormat={}{0:yyyy-MM-dd}}" />
+                                                    </StackPanel>
+                                                </StackPanel>
+
+                                                <!-- Latest badges -->
+                                                <Border Grid.Column="1" Padding="6,2" CornerRadius="4"
+                                                        Background="{DynamicResource InfoLowBrush}"
+                                                        IsVisible="{Binding IsLatestRelease}"
+                                                        VerticalAlignment="Center">
+                                                    <TextBlock FontSize="10" FontWeight="Medium" Foreground="{DynamicResource InfoBrush}"
+                                                               Text="{m:L Download_Latest}" />
+                                                </Border>
+                                                <Border Grid.Column="1" Padding="6,2" CornerRadius="4"
+                                                        Background="{DynamicResource WarningLightBrush}"
+                                                        IsVisible="{Binding IsLatestSnapshot}"
+                                                        VerticalAlignment="Center">
+                                                    <TextBlock FontSize="10" FontWeight="Medium" Foreground="{DynamicResource WarningBrush}"
+                                                               Text="{m:L Download_Latest}" />
+                                                </Border>
+
+                                                <Button Grid.Column="2" Padding="14,6" CornerRadius="8"
+                                                        VerticalAlignment="Center"
+                                                        Command="{Binding #Root.DataContext.InstallVersionCommand}"
+                                                        CommandParameter="{Binding}">
+                                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                                        <ic:SymbolIcon FontSize="13" Symbol="ArrowDownload" />
+                                                        <TextBlock Text="{m:L Download_Install}" FontSize="12" FontWeight="Medium" />
+                                                    </StackPanel>
+                                                </Button>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+    </Grid>
+</UserControl>

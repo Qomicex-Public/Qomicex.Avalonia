@@ -1,0 +1,122 @@
+<UserControl
+    x:Class="Qomicex.Launcher.Controls.ResourceCard"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:Qomicex.Launcher.Controls"
+    xmlns:converters="using:Qomicex.Launcher.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ic="using:FluentIcons.Avalonia"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:Qomicex.Launcher.Models"
+    x:DataType="models:ResourceItem"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <converters:DownloadCountConverter x:Key="DownloadCount" />
+        <converters:ResourceTypeToSymbolConverter x:Key="TypeToSymbol" />
+    </UserControl.Resources>
+
+    <Border
+        Width="280"
+        Background="{DynamicResource BgCard}"
+        CornerRadius="12"
+        ClipToBounds="True"
+        BoxShadow="0 4 12 0 #20000000">
+        <Grid RowDefinitions="140,Auto,Auto,Auto">
+            <!-- ====== 顶部截图区 ====== -->
+            <Grid Grid.Row="0">
+                <!-- 截图背景 -->
+                <c:AsyncImage
+                    CornerRadius="0"
+                    FallbackIcon="Image"
+                    Stretch="UniformToFill"
+                    Url="{Binding ScreenshotUrl}" />
+                <!-- 渐变遮罩 -->
+                <Border Background="Transparent">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0.6" EndPoint="0,1">
+                            <GradientStop Offset="0" Color="Transparent" />
+                            <GradientStop Offset="1" Color="#CC1a1a2e" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+                <!-- 叠加信息：图标 + 标题 + 作者 -->
+                <StackPanel
+                    Margin="12,0,12,10"
+                    VerticalAlignment="Bottom"
+                    Spacing="6">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Border
+                            Width="32"
+                            Height="32"
+                            Background="#CC1a1a2e"
+                            CornerRadius="6"
+                            ClipToBounds="True">
+                            <c:AsyncImage
+                                FallbackIcon="{Binding ResourceType, Converter={StaticResource TypeToSymbol}}"
+                                Url="{Binding IconUrl}" />
+                        </Border>
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            FontSize="14"
+                            FontWeight="Bold"
+                            Foreground="White"
+                            Text="{Binding Name}"
+                            TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                    <TextBlock
+                        Margin="40,0,0,0"
+                        FontSize="11"
+                        Foreground="#CCFFFFFF"
+                        Text="{Binding Author}" />
+                </StackPanel>
+            </Grid>
+
+            <!-- ====== 描述区 ====== -->
+            <StackPanel Grid.Row="1" Margin="12,8" Spacing="4">
+                <TextBlock
+                    FontSize="12"
+                    Foreground="{DynamicResource TextSecondary}"
+                    MaxHeight="30"
+                    Text="{Binding Description}"
+                    TextTrimming="CharacterEllipsis"
+                    TextWrapping="NoWrap" />
+            </StackPanel>
+
+            <!-- ====== 底部：安装按钮 ====== -->
+            <Grid Grid.Row="3" Margin="12,4,12,10" ColumnDefinitions="Auto,*,Auto">
+                <!-- 类型标签 -->
+                <!--
+                <Border
+                    Grid.Column="0"
+                    Padding="6,2"
+                    Background="{DynamicResource BgSecondary}"
+                    CornerRadius="4">
+                    <TextBlock
+                        FontSize="10"
+                        Foreground="{DynamicResource TextSecondary}"
+                        Text="{Binding ResourceTypeDisplay}" />
+                </Border>-->
+                <!-- ====== 元信息行 ====== -->
+            <StackPanel Grid.Row="2" Margin="12,0" Orientation="Horizontal" Spacing="14">
+                <TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" Text="{Binding DownloadCount, Converter={StaticResource DownloadCount}}" />
+                <TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" Text="{Binding GameVersion}" />
+                <Border Padding="4,1" Background="{DynamicResource BgSecondary}" CornerRadius="3">
+                    <TextBlock FontSize="10" Foreground="{DynamicResource TextSecondary}" Text="{Binding ResourceTypeDisplay}" />
+                </Border>
+            </StackPanel>
+                <!-- 间距 -->
+                <StackPanel Grid.Column="1" />
+                <!-- 安装按钮 -->
+                <Button
+                    Grid.Column="2"
+                    Padding="12,4"
+                    Classes="Accent"
+                    CornerRadius="6"
+                    FontSize="12">
+                    <TextBlock Text="安装" />
+                </Button>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

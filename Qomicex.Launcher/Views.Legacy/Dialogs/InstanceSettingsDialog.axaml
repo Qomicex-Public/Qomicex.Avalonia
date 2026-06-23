@@ -1,0 +1,129 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+             xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
+             mc:Ignorable="d" d:DesignWidth="550" d:DesignHeight="500"
+             x:DataType="vm:InstanceSettingsDialogViewModel"
+             x:Class="Qomicex.Launcher.Views.Dialogs.InstanceSettingsDialog">
+    <ScrollViewer>
+        <StackPanel Spacing="20">
+            <!-- 基本信息 -->
+            <Border Background="{DynamicResource BgSecondary}" 
+                    CornerRadius="8" 
+                    Padding="16">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="{m:L InstanceSettings_BasicInfo}" 
+                               FontWeight="SemiBold" 
+                               FontSize="14"/>
+                    
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="{m:L InstanceSettings_InstanceName}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                        <TextBox Text="{Binding InstanceName}"
+                                 Background="{DynamicResource BgTertiary}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Java 设置 -->
+            <Border Background="{DynamicResource BgSecondary}" 
+                    CornerRadius="8" 
+                    Padding="16">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="{m:L InstanceSettings_JavaSettings}" 
+                               FontWeight="SemiBold" 
+                               FontSize="14"/>
+                    
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="{m:L InstanceSettings_MaxMemory}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                        <TextBox Text="{Binding MaxMemory}"
+                                 Background="{DynamicResource BgTertiary}"
+                                 HorizontalAlignment="Left"
+                                 Width="200"/>
+                    </StackPanel>
+
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="{m:L InstanceSettings_JavaPath}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBox Grid.Column="0" 
+                                     Text="{Binding JavaPath}"
+                                     Watermark="{m:L InstanceSettings_UseAutoJava}"
+                                     Background="{DynamicResource BgTertiary}"/>
+                            <Button Grid.Column="1" 
+                                    Theme="{StaticResource ButtonOutline}"
+                                    Margin="8,0,0,0"
+                                    Command="{Binding BrowseJavaCommand}">
+                                <ic:SymbolIcon Symbol="Search" FontSize="16"/>
+                            </Button>
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="{m:L InstanceSettings_JVMArgs}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                        <TextBox Text="{Binding JvmArguments}"
+                                 Watermark="{m:L InstanceSettings_JVMArgsHint}"
+                                 Background="{DynamicResource BgTertiary}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- 窗口设置 -->
+            <Border Background="{DynamicResource BgSecondary}" 
+                    CornerRadius="8" 
+                    Padding="16">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="{m:L InstanceSettings_WindowSettings}" 
+                               FontWeight="SemiBold" 
+                               FontSize="14"/>
+                    
+                    <CheckBox Content="{m:L InstanceSettings_FullScreen}"
+                              IsChecked="{Binding FullScreen}"/>
+
+                    <Grid ColumnDefinitions="*,*" 
+                          IsVisible="{Binding FullScreen, Converter={x:Static BoolConverters.Not}}"
+                          IsEnabled="{Binding FullScreen, Converter={x:Static BoolConverters.Not}}"
+                          Opacity="{Binding FullScreen, Converter={x:Static BoolConverters.Not}}">
+                        <StackPanel Grid.Column="0" Spacing="6" Margin="0,0,8,0">
+                            <TextBlock Text="{m:L InstanceSettings_WindowWidth}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                            <TextBox Text="{Binding WindowWidth}"
+                                     Background="{DynamicResource BgTertiary}"/>
+                        </StackPanel>
+                        
+                        <StackPanel Grid.Column="1" Spacing="6" Margin="8,0,0,0">
+                            <TextBlock Text="{m:L InstanceSettings_WindowHeight}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                            <TextBox Text="{Binding WindowHeight}"
+                                     Background="{DynamicResource BgTertiary}"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 优化设置 -->
+            <Border Background="{DynamicResource BgSecondary}" 
+                    CornerRadius="8" 
+                    Padding="16">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="{m:L InstanceSettings_Optimization}" 
+                               FontWeight="SemiBold" 
+                               FontSize="14"/>
+                    
+                    <CheckBox Content="{m:L InstanceSettings_EnableOptimization}"
+                              IsChecked="{Binding EnableOptimization}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 错误提示 -->
+            <Border IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                    Background="{DynamicResource ErrorLightBrush}"
+                    CornerRadius="6"
+                    Padding="12,8">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <ic:SymbolIcon Symbol="ErrorCircle" FontSize="16" Foreground="{DynamicResource ErrorBrush}"/>
+                    <TextBlock Text="{Binding ErrorMessage}" Foreground="{DynamicResource ErrorBrush}"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

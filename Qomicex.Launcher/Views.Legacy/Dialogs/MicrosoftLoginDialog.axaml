@@ -1,0 +1,75 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+             xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
+             mc:Ignorable="d" d:DesignWidth="360" d:DesignHeight="340"
+             x:DataType="vm:MicrosoftLoginDialogViewModel"
+             x:Class="Qomicex.Launcher.Views.Dialogs.MicrosoftLoginDialog">
+
+    <StackPanel Spacing="16" MinWidth="320">
+        <!-- Device code flow -->
+        <StackPanel Spacing="10" IsVisible="{Binding !LoginCompleted}">
+            <TextBlock Text="{Binding StatusMessage}" FontSize="13" Foreground="{DynamicResource TextSecondary}"
+                       TextWrapping="Wrap" HorizontalAlignment="Center"/>
+
+            <Border IsVisible="{Binding UserCode, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                    Background="{DynamicResource BgSecondary}" CornerRadius="10" Padding="16,12"
+                    BorderBrush="{DynamicResource BorderDefault}" BorderThickness="1">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="{m:L Dialog_EnterCode}" FontSize="11" Foreground="{DynamicResource TextMuted}"
+                               HorizontalAlignment="Center"/>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0"
+                                   Text="{Binding UserCode}" FontSize="24" FontWeight="Bold"
+                                   FontFamily="Consolas, monospace" Foreground="{DynamicResource AccentBrush}"
+                                   HorizontalAlignment="Center" LetterSpacing="3"/>
+                        <Button Grid.Column="1" Command="{Binding CopyUserCodeCommand}"
+                                Background="Transparent" Padding="6" VerticalAlignment="Center">
+                            <ic:SymbolIcon Symbol="Copy" FontSize="16" Foreground="{DynamicResource TextSecondary}"/>
+                        </Button>
+                    </Grid>
+                    <Button Command="{Binding OpenUrlCommand}" CommandParameter="{Binding VerificationUrl}"
+                            Theme="{StaticResource ButtonPrimary}" HorizontalAlignment="Center"
+                            Padding="20,8" CornerRadius="8">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <ic:SymbolIcon Symbol="Open" FontSize="14"/>
+                            <TextBlock Text="{m:L Dialog_OpenBrowser}" FontSize="12"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <TextBlock IsVisible="{Binding IsLoggingIn}" HorizontalAlignment="Center" FontSize="11" Foreground="{DynamicResource TextMuted}">
+                <Run Text="{m:L Dialog_ExpiresIn}"/><Run Text="{Binding RemainingSeconds}"/><Run Text="{m:L Dialog_Seconds}"/>
+            </TextBlock>
+
+            <Border IsVisible="{Binding LoginFailed}" Background="{DynamicResource ErrorLightBrush}" CornerRadius="8" Padding="10,6">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <ic:SymbolIcon Symbol="ErrorCircle" FontSize="14" Foreground="{DynamicResource ErrorBrush}"/>
+                    <TextBlock Text="{Binding ErrorMessage}" Foreground="{DynamicResource ErrorBrush}" TextWrapping="Wrap" FontSize="12"/>
+                </StackPanel>
+            </Border>
+
+            <Button IsVisible="{Binding LoginFailed}" Command="{Binding CancelLoginCommand}"
+                    Theme="{StaticResource ButtonOutline}" HorizontalAlignment="Center" Padding="20,8" CornerRadius="8">
+                <TextBlock Text="{m:L Common_Close}" FontSize="12"/>
+            </Button>
+        </StackPanel>
+
+        <!-- Success -->
+        <StackPanel Spacing="12" IsVisible="{Binding LoginCompleted}" HorizontalAlignment="Center">
+            <Border Width="56" Height="56" CornerRadius="28" Background="{DynamicResource SuccessLightBrush}">
+                <ic:SymbolIcon Symbol="Checkmark" FontSize="28" Foreground="{DynamicResource SuccessBrush}"/>
+            </Border>
+            <TextBlock Text="{Binding StatusMessage}" FontSize="14" FontWeight="SemiBold"
+                       Foreground="{DynamicResource SuccessBrush}" HorizontalAlignment="Center"/>
+            <Button Command="{Binding CancelLoginCommand}" Theme="{StaticResource ButtonPrimary}"
+                    HorizontalAlignment="Center" Padding="20,8" CornerRadius="8">
+                <TextBlock Text="{m:L Common_Close}" FontSize="12"/>
+            </Button>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

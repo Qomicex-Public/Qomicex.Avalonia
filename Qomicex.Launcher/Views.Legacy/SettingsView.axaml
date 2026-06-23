@@ -1,0 +1,68 @@
+﻿<UserControl
+    x:Class="Qomicex.Launcher.Views.SettingsView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ic="using:FluentIcons.Avalonia"
+    xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:views="using:Qomicex.Launcher.Views"
+    xmlns:vm="using:Qomicex.Launcher.ViewModels"
+    x:DataType="vm:SettingsViewModel"
+    mc:Ignorable="d">
+
+    <UserControl.DataTemplates>
+        <DataTemplate DataType="{x:Type vm:AppearanceSettingsViewModel}">
+            <views:AppearanceSettingsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:GameSettingsViewModel}">
+            <views:GameSettingsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AboutSettingsViewModel}">
+            <views:AboutSettingsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PluginManagementViewModel}">
+            <views:PluginManagementView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PluginHostViewModel}">
+            <ContentPresenter Content="{Binding PluginView}" />
+        </DataTemplate>
+    </UserControl.DataTemplates>
+
+    <Grid ColumnDefinitions="200, *">
+        <ListBox
+            Grid.Column="0"
+            Background="Transparent"
+            Classes="Nav"
+            ItemsSource="{Binding Categories}"
+            SelectedItem="{Binding SelectedCategory}">
+
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Border
+                            Name="Indicator"
+                            Width="3"
+                            Height="16"
+                            HorizontalAlignment="Left"
+                            Background="{DynamicResource AccentBrush}"
+                            CornerRadius="2"
+                            IsVisible="False" />
+
+                        <StackPanel
+                            Margin="12,0,0,0"
+                            Orientation="Horizontal"
+                            Spacing="14">
+                            <ic:SymbolIcon FontSize="18" Symbol="{Binding Icon}" />
+                            <TextBlock VerticalAlignment="Center" Text="{Binding Name}" />
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Grid Grid.Column="1" Margin="30,0,30,0">
+            <ContentControl Content="{Binding CurrentModule}" />
+        </Grid>
+    </Grid>
+</UserControl>

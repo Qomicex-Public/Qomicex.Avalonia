@@ -1,0 +1,49 @@
+﻿
+<Application
+    x:Class="Qomicex.Launcher.App"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="using:Qomicex.Launcher.Converters"
+    xmlns:local="using:Qomicex.Launcher"
+    xmlns:semi="https://irihi.tech/semi"
+    xmlns:u="https://irihi.tech/ursa"
+    xmlns:u-semi="https://irihi.tech/ursa/themes/semi"
+    RequestedThemeVariant="Dark">
+    <!--  "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options.  -->
+
+    <Application.DataTemplates>
+        <local:ViewLocator />
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <semi:SemiTheme Locale="zh-CN" />
+        <u-semi:SemiTheme Locale="zh-CN" />
+        <semi:SemiPopupAnimations />
+        <StyleInclude Source="avares://Qomicex.Launcher/Styles/NavListBoxStyles.axaml" />
+        <Style Selector="HeaderedContentControl">
+            <Setter Property="Background" Value="{DynamicResource BgSecondary}" />
+        </Style>
+    </Application.Styles>
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="avares://Qomicex.Launcher/Styles/Themes.axaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <ResourceDictionary.MergedDictionaries>
+                        <ResourceInclude Source="avares://Qomicex.Launcher/Themes/Light/LightTheme.axaml" />
+                    </ResourceDictionary.MergedDictionaries>
+                    <SolidColorBrush x:Key="ButtonDefaultPrimaryForeground" Color="{DynamicResource TextPrimaryColor}" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <ResourceDictionary.MergedDictionaries>
+                        <ResourceInclude Source="avares://Qomicex.Launcher/Themes/Dark/DarkTheme.axaml" />
+                    </ResourceDictionary.MergedDictionaries>
+                    <SolidColorBrush x:Key="ButtonDefaultPrimaryForeground" Color="{DynamicResource TextPrimaryColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
