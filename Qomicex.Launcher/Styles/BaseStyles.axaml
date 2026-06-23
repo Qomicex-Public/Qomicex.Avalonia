@@ -1,5 +1,6 @@
 <Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:helpers="using:Qomicex.Launcher.Helpers">
 
   <Style Selector=":is(Button):focus-visible, :is(TextBox):focus-visible, :is(ComboBox):focus-visible">
     <Setter Property="BorderBrush" Value="{DynamicResource FocusOutlineBrush}" />
@@ -43,6 +44,23 @@
   <Style Selector="MenuItem">
     <Setter Property="CornerRadius" Value="8" />
     <Setter Property="Margin" Value="0,1" />
+  </Style>
+
+  <Style Selector="ScrollViewer">
+    <Setter Property="helpers:SmoothScrollBehavior.IsEnabled" Value="True" />
+  </Style>
+
+  <Style Selector="ScrollBar">
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+
+  <Style Selector="ScrollBar /template/ Border#Track">
+    <Setter Property="CornerRadius" Value="4" />
+  </Style>
+
+  <Style Selector="ScrollBar /template/ Thumb">
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="MinHeight" Value="32" />
   </Style>
 
 </Styles>

@@ -5,6 +5,7 @@
     xmlns:c="using:Qomicex.Launcher.Controls"
     xmlns:config="using:Qomicex.Launcher.Models.Config"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:helpers="using:Qomicex.Launcher.Helpers"
     xmlns:ic="using:FluentIcons.Avalonia"
     xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -212,7 +213,7 @@
             </StackPanel>
         </Grid>
 
-        <ScrollViewer Grid.Row="4">
+        <ScrollViewer Grid.Row="4" helpers:SmoothScrollBehavior.IsEnabled="True">
             <StackPanel Margin="24,10">
                 <StackPanel
                     IsVisible="{Binding IsLoading}"
