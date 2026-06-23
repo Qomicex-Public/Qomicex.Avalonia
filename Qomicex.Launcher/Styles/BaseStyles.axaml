@@ -1,28 +1,25 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-  <!-- 焦点可见性 -->
   <Style Selector=":is(Button):focus-visible, :is(TextBox):focus-visible, :is(ComboBox):focus-visible">
     <Setter Property="BorderBrush" Value="{DynamicResource FocusOutlineBrush}" />
     <Setter Property="BorderThickness" Value="2" />
   </Style>
 
-  <!-- Dialog 容器 -->
   <Style Selector="Border.DialogContainer">
     <Setter Property="Background" Value="{DynamicResource GlassMediumBrush}" />
-    <Setter Property="CornerRadius" Value="{StaticResource RadiusXl}" />
-    <Setter Property="BoxShadow" Value="{StaticResource ShadowXl}" />
+    <Setter Property="CornerRadius" Value="16" />
+    <Setter Property="BoxShadow" Value="0 20 25 -5 #0000001A" />
     <Setter Property="MaxWidth" Value="560" />
     <Setter Property="BorderBrush" Value="{DynamicResource GlassBorderBrush}" />
     <Setter Property="BorderThickness" Value="1" />
   </Style>
 
-  <!-- 卡片基础 -->
   <Style Selector="Border.BaseCard">
     <Setter Property="Background" Value="{DynamicResource BgCard}" />
     <Setter Property="BorderBrush" Value="{DynamicResource BorderDefault}" />
     <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="{StaticResource RadiusLg}" />
+    <Setter Property="CornerRadius" Value="12" />
     <Setter Property="Transitions">
       <Transitions>
         <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.2" />
@@ -33,19 +30,18 @@
   </Style>
 
   <Style Selector="Border.BaseCard:pointerover">
-    <Setter Property="BoxShadow" Value="{StaticResource ShadowCard}" />
+    <Setter Property="BoxShadow" Value="0 2 8 -2 #00000026, 0 4 12 -4 #0000001A" />
     <Setter Property="BorderBrush" Value="{DynamicResource BorderHover}" />
     <Setter Property="Background" Value="{DynamicResource CardHoverBackground}" />
   </Style>
 
-  <!-- 菜单统一样式 -->
   <Style Selector="MenuFlyoutPresenter">
     <Setter Property="CornerRadius" Value="10" />
     <Setter Property="Padding" Value="4" />
   </Style>
 
   <Style Selector="MenuItem">
-    <Setter Property="CornerRadius" Value="{StaticResource RadiusMd}" />
+    <Setter Property="CornerRadius" Value="8" />
     <Setter Property="Margin" Value="0,1" />
   </Style>
 

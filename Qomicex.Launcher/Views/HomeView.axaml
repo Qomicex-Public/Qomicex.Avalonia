@@ -84,7 +84,7 @@
                     <Border
                         Padding="16"
                         Background="{DynamicResource BgCard}"
-                        CornerRadius="{StaticResource RadiusLg}">
+                        CornerRadius="12">
                         <StackPanel Spacing="12">
                             <TextBlock
                                 FontSize="16"
@@ -160,7 +160,7 @@
                     <Border
                         Padding="16"
                         Background="{DynamicResource BgCard}"
-                        CornerRadius="{StaticResource RadiusLg}">
+                        CornerRadius="12">
                         <StackPanel Spacing="12">
                             <TextBlock
                                 FontSize="16"
@@ -207,7 +207,7 @@
             Margin="0,0,20,10"
             Padding="20"
             Background="{DynamicResource BgCard}"
-            CornerRadius="{StaticResource RadiusXl}"
+            CornerRadius="16"
             IsVisible="{Binding HasPinnedInstance}">
             <Grid ColumnDefinitions="*,Auto">
                 <StackPanel VerticalAlignment="Center">
@@ -290,7 +290,7 @@
             Margin="0,0,20,10"
             Padding="20"
             Background="{DynamicResource BgCard}"
-            CornerRadius="{StaticResource RadiusXl}"
+            CornerRadius="16"
             IsVisible="{Binding HasPinnedInstance, Converter={x:Static BoolConverters.Not}}">
             <StackPanel
                 HorizontalAlignment="Center"

@@ -9,7 +9,7 @@
     <Border Background="{DynamicResource GlassMediumBrush}"
             BorderBrush="{DynamicResource GlassBorderBrush}"
             BorderThickness="1"
-            CornerRadius="{StaticResource RadiusXl}">
+            CornerRadius="16">
         <TextBlock Text="{Binding Message}"
                    TextWrapping="Wrap"
                    FontSize="14"

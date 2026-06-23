@@ -22,7 +22,7 @@
             <Border
                 Padding="20"
                 Background="{DynamicResource BgCard}"
-                CornerRadius="{StaticResource RadiusLg}">
+                CornerRadius="12">
                 <DockPanel>
                     <StackPanel Spacing="5">
                         <TextBlock FontWeight="Bold" Text="{m:L Settings_DarkMode}" />
@@ -42,7 +42,7 @@
             <Border
                 Padding="20"
                 Background="{DynamicResource BgCard}"
-                CornerRadius="{StaticResource RadiusLg}">
+                CornerRadius="12">
                 <StackPanel Spacing="15">
                     <TextBlock FontWeight="Bold" Text="{m:L Settings_AccentColor}" />
                     <ItemsControl ItemsSource="{Binding PresetColors}">
@@ -69,7 +69,7 @@
             <Border
                 Padding="20"
                 Background="{DynamicResource BgCard}"
-                CornerRadius="{StaticResource RadiusLg}">
+                CornerRadius="12">
                 <DockPanel>
                     <StackPanel Spacing="4">
                         <TextBlock FontWeight="Bold" Text="{m:L Resource_DisplayMode}" />
@@ -90,7 +90,7 @@
             <Border
                 Padding="20"
                 Background="{DynamicResource BgCard}"
-                CornerRadius="{StaticResource RadiusLg}">
+                CornerRadius="12">
                 <DockPanel>
                     <TextBlock
                         VerticalAlignment="Center"

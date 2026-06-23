@@ -1,4 +1,4 @@
-﻿<UserControl
+<UserControl
     x:Class="Qomicex.Launcher.Controls.InstanceCard"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -38,7 +38,7 @@
         Background="{DynamicResource BgCard}"
         BorderBrush="{DynamicResource BorderDefault}"
         BorderThickness="1"
-        CornerRadius="{StaticResource RadiusLg}"
+        CornerRadius="12"
         BoxShadow="{Binding RevealShadow, ElementName=Root}">
         <Border.Transitions>
             <Transitions>
@@ -52,7 +52,7 @@
                 Grid.Column="0"
                 Width="48" Height="48"
                 ClipToBounds="True"
-                CornerRadius="{StaticResource RadiusMd}">
+                CornerRadius="8">
                 <Panel>
                     <Image Source="{Binding IconPath, ElementName=Root, Converter={StaticResource IconPathConverter}}" />
                     <Border
@@ -161,7 +161,7 @@
                 Background="{DynamicResource BgSecondary}"
                 Command="{Binding SettingsCommand, ElementName=Root}"
                 CommandParameter="{Binding SettingsCommandParameter, ElementName=Root}"
-                CornerRadius="{StaticResource RadiusMd}">
+                CornerRadius="8">
                 <ic:SymbolIcon FontSize="18" Foreground="{DynamicResource TextPrimary}" Symbol="Settings" />
             </Button>
 
@@ -172,7 +172,7 @@
                 Background="{DynamicResource AccentBrush}"
                 Command="{Binding LaunchCommand, ElementName=Root}"
                 CommandParameter="{Binding LaunchCommandParameter, ElementName=Root}"
-                CornerRadius="{StaticResource RadiusMd}"
+                CornerRadius="8"
                 FontWeight="Bold"
                 Foreground="{DynamicResource TextInverse}"
                 IsVisible="{Binding RunningState, ElementName=Root, Converter={StaticResource IsRunningConverter}, ConverterParameter=Inverse}">
@@ -189,7 +189,7 @@
                 Background="{DynamicResource ErrorBrush}"
                 Command="{Binding StopCommand, ElementName=Root}"
                 CommandParameter="{Binding StopCommandParameter, ElementName=Root}"
-                CornerRadius="{StaticResource RadiusMd}"
+                CornerRadius="8"
                 FontWeight="Bold"
                 Foreground="{DynamicResource TextInverse}"
                 IsVisible="{Binding RunningState, ElementName=Root, Converter={StaticResource IsRunningConverter}}">
@@ -208,7 +208,7 @@
                 VerticalAlignment="Center"
                 Background="Transparent"
                 BorderThickness="0"
-                CornerRadius="{StaticResource RadiusMd}">
+                CornerRadius="8">
                 <ic:SymbolIcon FontSize="18" Foreground="{DynamicResource TextMuted}" Symbol="MoreHorizontal" />
                 <Button.Flyout>
                     <MenuFlyout Placement="BottomEdgeAlignedRight">

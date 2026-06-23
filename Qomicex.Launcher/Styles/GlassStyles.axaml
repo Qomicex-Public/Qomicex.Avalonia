@@ -11,7 +11,7 @@
     <Setter Property="Background" Value="{DynamicResource GlassMediumBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource GlassBorderBrush}" />
     <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="{StaticResource RadiusXl}" />
+    <Setter Property="CornerRadius" Value="16" />
   </Style>
 
   <Style Selector="Border.GlassLight">

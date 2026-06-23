@@ -1,4 +1,4 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ic="using:FluentIcons.Avalonia"
              xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
@@ -22,7 +22,7 @@
   <Border Background="{DynamicResource GlassMediumBrush}"
           BorderBrush="{DynamicResource GlassBorderBrush}"
           BorderThickness="1"
-          CornerRadius="{StaticResource RadiusXl}">
+          CornerRadius="16">
     <Grid RowDefinitions="Auto,*,Auto">
     <Border Grid.Row="0" Height="70" Background="{DynamicResource BgSecondary}" 
             BorderBrush="{DynamicResource BorderDefault}" BorderThickness="0,0,0,1" Padding="20,0">

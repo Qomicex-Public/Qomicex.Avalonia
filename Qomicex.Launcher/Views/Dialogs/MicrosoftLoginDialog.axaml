@@ -12,7 +12,7 @@
     <Border Background="{DynamicResource GlassMediumBrush}"
             BorderBrush="{DynamicResource GlassBorderBrush}"
             BorderThickness="1"
-            CornerRadius="{StaticResource RadiusXl}">
+            CornerRadius="16">
         <StackPanel Spacing="16" MinWidth="320">
         <!-- Device code flow -->
         <StackPanel Spacing="10" IsVisible="{Binding !LoginCompleted}">

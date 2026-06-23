@@ -14,7 +14,7 @@
     <Border Background="{DynamicResource GlassMediumBrush}"
             BorderBrush="{DynamicResource GlassBorderBrush}"
             BorderThickness="1"
-            CornerRadius="{StaticResource RadiusXl}">
+            CornerRadius="16">
         <StackPanel Spacing="16">
         <!-- 目录名称 -->
         <StackPanel Spacing="6">

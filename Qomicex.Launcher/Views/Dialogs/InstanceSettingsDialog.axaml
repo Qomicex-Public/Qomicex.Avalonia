@@ -11,7 +11,7 @@
     <Border Background="{DynamicResource GlassMediumBrush}"
             BorderBrush="{DynamicResource GlassBorderBrush}"
             BorderThickness="1"
-            CornerRadius="{StaticResource RadiusXl}">
+            CornerRadius="16">
         <ScrollViewer>
             <StackPanel Spacing="20">
             <!-- 基本信息 -->

@@ -15,7 +15,7 @@
     <Border Background="{DynamicResource GlassMediumBrush}"
             BorderBrush="{DynamicResource GlassBorderBrush}"
             BorderThickness="1"
-            CornerRadius="{StaticResource RadiusXl}">
+            CornerRadius="16">
         <HeaderedContentControl Theme="{DynamicResource GroupBox}">
         <HeaderedContentControl.Header>
             <TextBlock Text="{m:L Dialog_NewInstance}"

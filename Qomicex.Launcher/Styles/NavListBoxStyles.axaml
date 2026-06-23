@@ -3,7 +3,7 @@
 
   <Style Selector="ListBox.Nav > ListBoxItem">
     <Setter Property="Padding" Value="12,10" />
-    <Setter Property="CornerRadius" Value="{StaticResource RadiusMd}" />
+    <Setter Property="CornerRadius" Value="8" />
     <Setter Property="Margin" Value="8,2" />
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource TextMuted}" />

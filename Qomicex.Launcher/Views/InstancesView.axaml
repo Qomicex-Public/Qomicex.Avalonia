@@ -1,4 +1,4 @@
-﻿<UserControl
+<UserControl
     x:Class="Qomicex.Launcher.Views.InstancesView"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -220,13 +220,13 @@
                     Spacing="12">
                     <Border Height="80"
                             Background="{DynamicResource BgCard}"
-                            CornerRadius="{StaticResource RadiusLg}" />
+                            CornerRadius="12" />
                     <Border Height="80"
                             Background="{DynamicResource BgCard}"
-                            CornerRadius="{StaticResource RadiusLg}" />
+                            CornerRadius="12" />
                     <Border Height="80"
                             Background="{DynamicResource BgCard}"
-                            CornerRadius="{StaticResource RadiusLg}" />
+                            CornerRadius="12" />
                 </StackPanel>
 
                 <!--  实例列表  -->
