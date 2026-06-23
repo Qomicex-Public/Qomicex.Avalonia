@@ -17,7 +17,7 @@ namespace Qomicex.Launcher.Helpers
         /// <summary>
         /// 配置目录路径（相对于应用程序目录）
         /// </summary>
-        public static readonly string ConfigDirectory = Path.Combine(".", "QML", "Config");
+        public static readonly string ConfigDirectory = Path.Combine(AppContext.BaseDirectory, "QML", "Config");
 
         /// <summary>
         /// 获取指定配置文件的路径

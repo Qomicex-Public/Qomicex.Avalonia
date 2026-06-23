@@ -40,6 +40,8 @@
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
+		<!-- Promote vulnerable transitive dependency to a safe version -->
+		<PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -62,6 +64,7 @@
 
 	<ItemGroup>
 	  <Folder Include="Assets\Contributors\" />
+	  <Folder Include="Assets\Blocks\" />
 	  <Folder Include="Models\Plugin\" />
 	  <Folder Include="Views\Pages\" />
 	</ItemGroup>

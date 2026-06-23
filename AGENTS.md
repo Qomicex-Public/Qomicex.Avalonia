@@ -1,75 +1,29 @@
-# AGENTS.md - Qomicex.Avalonia
+# Repository Notes
 
-## Build & Test
+- Target `net10.0` across all projects; use a .NET 10 SDK/runtime for any build or run command.
+- There is no solution file and no test project in this repo. Work at the project level with `dotnet build <project>.csproj` and `dotnet run --project Qomicex.Launcher/Qomicex.Launcher.csproj`.
+- The practical app entrypoint is `Qomicex.Launcher/Program.cs`; DI is assembled in `Qomicex.Launcher/App.axaml.cs`.
 
-```bash
-dotnet build Qomicex.Avalonia.slnx
-dotnet run --project Qomicex.Launcher/Qomicex.Launcher.csproj    # Run the UI
-dotnet publish Qomicex.Launcher/Qomicex.Launcher.csproj -c Release -r win-x64
-dotnet format --verify-no-changes                                 # Lint check
-dotnet format                                                     # Apply lint fixes
-```
+# Project Boundaries
 
-Tests live in `Qomicex.Core/Tests/` as manual runners (not a test project). Run via:
-```bash
-dotnet run --project Qomicex.Core/Qomicex.Core.csproj
-```
-Uncomment the test method call in `Qomicex.Core/Program.cs` first.
+- `Qomicex.Launcher/` is the Avalonia desktop app and the main integration point.
+- `Qomicex.Core/` holds shared launcher logic and embedded resources; it references `Qomicex.Downloader/`.
+- `Qomicex.PluginSDK/` contains plugin-facing contracts used by the launcher plugin loader.
+- `Qomicex.ModRecommenderModelLib/` is a separate DI-based library and is not wired into launcher startup by default.
+- `Qomicex.Docs/` is a DocFX site for `Qomicex.Core` API/docs, built independently from the app.
 
-## Project Reference Chain
+# Commands
 
-```
-Qomicex.Downloader          (standalone, no deps)
-    ↑
-Qomicex.Core                (refs Downloader)
-    ↑
-Qomicex.PluginSDK           (refs Core, adds Avalonia)
-    ↑
-Qomicex.Launcher            (WinExe, refs Core + PluginSDK)
+- Build launcher: `dotnet build Qomicex.Launcher/Qomicex.Launcher.csproj`
+- Build a library: `dotnet build Qomicex.Core/Qomicex.Core.csproj`
+- Run launcher: `dotnet run --project Qomicex.Launcher/Qomicex.Launcher.csproj`
+- Build docs: run `docfx build` in `Qomicex.Docs`
+- Serve docs: run `docfx docfx.json --serve` in `Qomicex.Docs`
 
-Standalone: Qomicex.ModRecommenderModelLib (ML), Qomicex.ScaffoldingConnector
-Docs:       Qomicex.Docs (docfx, sources Qomicex.Core)
-```
+# Repo-Specific Gotchas
 
-## .csproj Quirks
-
-| Project | ImplicitUsings | Notable |
-|---------|---------------|---------|
-| Core | enable | SkiaSharp, Newtonsoft.Json |
-| Downloader | enable | None (pure .NET) |
-| Launcher | **NOT set** | `WinExe`, `BuiltInComInteropSupport=true`, `AvaloniaUseCompiledBindingsByDefault=true`, Protobuf codegen via Grpc.Tools |
-| PluginSDK | enable | Ref Avalonia |
-| ModRecommenderModelLib | enable | Microsoft.ML, ML.Recommender |
-| ScaffoldingConnector | enable | Empty (no package refs) |
-
-## Namespace Convention (REQUIRED)
-
-- **Qomicex.Core** → file-scoped: `namespace Qomicex.Core.Modules;`
-- **All else** → block: `namespace Qomicex.Launcher.ViewModels { }`
-
-## Code Style
-
-- **Nullable**: enabled everywhere. Prefer `value is not null` over `!= null`.
-- **Collections**: use `[]`, `new()`, avoid `new List<T>()`.
-- **Error handling**: `Result<TValue, TError>` from `Qomicex.Core.Common` for expected failures (Railway-Oriented Programming). `Match(success:, failure:)` to consume. Do **not** use exceptions for control flow.
-- **Async**: `ValueTask<T>` for sync-over-async paths; `Task<T>` for genuinely async; always pass `CancellationToken`.
-- **MVVM**: `[ObservableProperty]`, `[RelayCommand]` via CommunityToolkit.Mvvm. All ViewModels are `AddSingleton` in `App.axaml.cs`. ViewLocator resolves by convention: `HomeViewModel` → `HomeView`.
-- **Private fields**: `_camelCase`. Classes/methods: PascalCase. Async suffix: `Async`.
-
-## UI Rules
-
-- **i18n**: XAML text → `{me:L Key}`. C# → `LanguageManager.Instance["Key"]`. Keys: `Category_ElementName`. Files: `Assets/Languages/{zh-CN,en-US}.json`.
-- **Theming**: Colors via `{DynamicResource BgPrimary}` etc. Defined in `Themes/{Dark,Light}/*.axaml`. App.axaml sets `RequestedThemeVariant="Dark"`.
-- **Compiled bindings**: `x:DataType` required on all XAML elements.
-
-## ProtoBuf
-
-`Qomicex.Launcher/Protos/config.proto` → `Qomicex.Launcher.Protos` namespace. Grpc.Tools generates C# at build time. Used by `ConfigurationService` for binary config files (encryption optional).
-
-## Docs
-
-Docfx project at `Qomicex.Docs/`. Build: `dotnet docfx Qomicex.Docs/docfx.json` (requires docfx CLI).
-
-## Skills
-
-Installed: `brainstorming` (from `obra/superpowers`). Activate via the skill tool before creative work.
+- Launcher config and plugin data are stored under `AppContext.BaseDirectory/QML/...`, not `%AppData%`. `ConfigurationService` writes `.qmcx` files to `QML/Config`, and `PluginService` loads plugins from `QML/Plugins`.
+- `Qomicex.Launcher` generates code from `Protos/config.proto` via `Grpc.Tools`; avoid editing generated protobuf outputs manually.
+- `Qomicex.Core/Resources/Resources.Designer.cs` is generated from `Resources.resx`; update the `.resx`, not the designer file.
+- In launcher startup, many view models and stateful services are intentionally registered as singletons in `App.axaml.cs`; changing lifetimes can break shared UI state.
+- File/folder pickers are expected to go through `IFileSelectionService` so they resolve the current Avalonia `TopLevel` correctly.

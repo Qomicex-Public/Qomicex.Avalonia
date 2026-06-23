@@ -34,7 +34,7 @@ public class AvatarService : IAvatarService
     {
         _httpClient = new HttpClient();
         _httpClient.Timeout = TimeSpan.FromSeconds(10);
-        _skinCacheDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "skins");
+        _skinCacheDir = Path.Combine(AppContext.BaseDirectory, "skins");
         Directory.CreateDirectory(_skinCacheDir);
     }
 
@@ -284,7 +284,7 @@ public class AvatarService : IAvatarService
     {
         return await Task.Run(() =>
         {
-            var defaultPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Assets", "default_avatar.png");
+            var defaultPath = Path.Combine(AppContext.BaseDirectory, "Assets", "default_avatar.png");
             if (File.Exists(defaultPath))
             {
                 try

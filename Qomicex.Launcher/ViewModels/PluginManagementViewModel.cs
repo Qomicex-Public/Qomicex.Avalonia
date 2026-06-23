@@ -39,7 +39,7 @@ namespace Qomicex.Launcher.ViewModels
             _toast = toast;
 
             PluginsDir = Path.Combine(
-                AppDomain.CurrentDomain.BaseDirectory, "QML", "Plugins");
+                AppContext.BaseDirectory, "QML", "Plugins");
 
             LoadPlugins();
         }

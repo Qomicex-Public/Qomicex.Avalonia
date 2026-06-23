@@ -109,7 +109,6 @@ namespace Qomicex.Launcher.ViewModels
         private void ChangeAccent(Color color)
         {
             // ThemeManager.ChangeAccentColor(color);
-            // ConfigService.Save(); 
         }
     }
 

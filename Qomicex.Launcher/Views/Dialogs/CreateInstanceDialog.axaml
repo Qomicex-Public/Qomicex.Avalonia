@@ -1,177 +1,358 @@
 <UserControl xmlns="https://github.com/avaloniaui"
-			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-			 xmlns:ic="using:FluentIcons.Avalonia"
-			 xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
-			 xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
-			 xmlns:models="using:Qomicex.Launcher.Models"
-			 xmlns:u="https://irihi.tech/ursa"
-			 mc:Ignorable="d"
-			 MinWidth="420"
-			 MaxWidth="520"
-			 x:DataType="vm:CreateInstanceDialogViewModel"
-			 x:Class="Qomicex.Launcher.Views.Dialogs.CreateInstanceDialog">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+             xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
+             xmlns:models="using:Qomicex.Launcher.Models"
+             mc:Ignorable="d"
+             MinWidth="560"
+             MaxWidth="720"
+             x:DataType="vm:CreateInstanceDialogViewModel"
+             x:Class="Qomicex.Launcher.Views.Dialogs.CreateInstanceDialog">
 
-	<HeaderedContentControl Theme="{DynamicResource GroupBox}">
-		<HeaderedContentControl.Header>
-			<Grid ColumnDefinitions="Auto, *" Margin="0,0,0,16">
-				<Border Width="42" Height="42" CornerRadius="10" Background="{DynamicResource AccentLowBrush}" Margin="0,0,16,0">
-					<ic:SymbolIcon Symbol="Add" Foreground="{DynamicResource AccentBrush}" FontSize="20"/>
-				</Border>
-				<StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
-					<TextBlock Text="{m:L Dialog_NewInstance}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
-					<TextBlock Text="{m:L Dialog_CreateNewInstanceHint}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
-				</StackPanel>
-			</Grid>
-		</HeaderedContentControl.Header>
+    <HeaderedContentControl Theme="{DynamicResource GroupBox}">
+        <HeaderedContentControl.Header>
+            <TextBlock Text="{m:L Dialog_NewInstance}"
+                       FontSize="18"
+                       FontWeight="Bold" />
+        </HeaderedContentControl.Header>
 
-		<Grid RowDefinitions="*, Auto">
-			<ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
-				<StackPanel Spacing="16">
+        <Grid RowDefinitions="*,Auto" Width="620">
+            <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="18">
 
-					<!-- Instance Name -->
-					<StackPanel Spacing="6">
-						<TextBlock Text="{m:L Dialog_InstanceName}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
-						<TextBox Text="{Binding InstanceName}" Watermark="{m:L Dialog_ExampleName}"
-								 CornerRadius="8" Padding="12,10"
-								 Background="{DynamicResource BgSecondary}" BorderBrush="{DynamicResource BorderDefault}"/>
-					</StackPanel>
+                    <Border Padding="12"
+                            Background="{DynamicResource BgSecondary}"
+                            CornerRadius="8">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="当前配置"
+                                       FontSize="12"
+                                       Foreground="{DynamicResource TextSecondary}" />
+                            <TextBlock Text="{Binding CreationSummary}"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimary}" />
+                            <TextBlock Text="当前实例目录：{Binding CurrentDirectoryName}"
+                                       FontSize="11"
+                                       Foreground="{DynamicResource TextMuted}" />
+                        </StackPanel>
+                    </Border>
 
-					<!-- Minecraft Version (selector mode) -->
-					<StackPanel Spacing="6" IsVisible="{Binding !IsVersionReadOnly}">
-						<TextBlock Text="{m:L Dialog_MinecraftVersion}" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
-						<TextBox Text="{Binding SearchText}" Watermark="{m:L Dialog_SearchVersion}"
-								 CornerRadius="8" Padding="12,10"
-								 Background="{DynamicResource BgSecondary}" BorderBrush="{DynamicResource BorderDefault}"/>
-						<Border Background="{DynamicResource BgCard}" CornerRadius="8" Padding="4" MaxHeight="220">
-							<ListBox Background="Transparent" BorderThickness="0"
-									 ItemsSource="{Binding VersionItems}" SelectedItem="{Binding SelectedVersion}">
-								<ListBox.Styles>
-									<Style Selector="ListBoxItem">
-										<Setter Property="Padding" Value="8,6"/>
-										<Setter Property="Margin" Value="0,0,0,2"/>
-										<Setter Property="CornerRadius" Value="6"/>
-									</Style>
-									<Style Selector="ListBoxItem:selected /template/ ContentPresenter">
-										<Setter Property="Background" Value="{DynamicResource AccentLowBrush}"/>
-									</Style>
-								</ListBox.Styles>
-								<ListBox.ItemTemplate>
-									<DataTemplate x:DataType="models:VersionItem">
-										<Grid ColumnDefinitions="*, Auto, Auto">
-											<TextBlock Text="{Binding Id}" VerticalAlignment="Center" FontWeight="Medium"
-													   Foreground="{DynamicResource TextPrimary}"/>
-											<Border Grid.Column="1" Background="{DynamicResource BgSecondary}"
-													CornerRadius="4" Padding="6,2" Margin="8,0,0,0">
-												<TextBlock Text="{Binding DisplayType}" FontSize="10"
-														   Foreground="{DynamicResource TextSecondary}"/>
-											</Border>
-											<TextBlock Grid.Column="2" Text="{Binding Date}" FontSize="10"
-													   Foreground="{DynamicResource TextMuted}" Margin="8,0,0,0"
-													   VerticalAlignment="Center"/>
-										</Grid>
-									</DataTemplate>
-								</ListBox.ItemTemplate>
-							</ListBox>
-						</Border>
-					</StackPanel>
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Minecraft 版本"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimary}" />
 
-					<!-- Minecraft Version (read-only mode) -->
-					<StackPanel Spacing="6" IsVisible="{Binding IsVersionReadOnly}">
-						<TextBlock Text="{m:L Dialog_MinecraftVersion}" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
-						<Border Padding="12,10" CornerRadius="8" Background="{DynamicResource BgSecondary}"
-								BorderBrush="{DynamicResource BorderDefault}" BorderThickness="1">
-							<Grid ColumnDefinitions="Auto, *">
-								<ic:SymbolIcon Symbol="CheckmarkCircle" Foreground="{DynamicResource AccentBrush}"
-											   FontSize="16" VerticalAlignment="Center"/>
-								<TextBlock Grid.Column="1" Margin="8,0,0,0" Text="{Binding MinecraftVersion}"
-										   FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"
-										   VerticalAlignment="Center"/>
-							</Grid>
-						</Border>
-					</StackPanel>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <Border Padding="12,10"
+                                    Background="{DynamicResource BgSecondary}"
+                                    BorderBrush="{DynamicResource BorderDefault}"
+                                    BorderThickness="1"
+                                    CornerRadius="8">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <StackPanel Spacing="2">
+                                        <TextBlock Text="{Binding VersionSummary}"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextPrimary}" />
+                                        <TextBlock Text="{Binding SelectedVersionTypeLabel}"
+                                                   FontSize="11"
+                                                   Foreground="{DynamicResource TextSecondary}" />
+                                    </StackPanel>
+                                    <Border Grid.Column="1"
+                                            Padding="8,2"
+                                            Background="{DynamicResource AccentLowBrush}"
+                                            CornerRadius="999"
+                                            VerticalAlignment="Center"
+                                            IsVisible="{Binding HasSelectedVersion}">
+                                        <TextBlock Text="已选择"
+                                                   FontSize="10"
+                                                   Foreground="{DynamicResource AccentBrush}" />
+                                    </Border>
+                                </Grid>
+                            </Border>
 
-					<!-- Mod Loader -->
-					<StackPanel Spacing="6">
-						<TextBlock Text="{m:L Dialog_SelectLoader}" FontSize="13" FontWeight="SemiBold"
-								   Foreground="{DynamicResource TextPrimary}"/>
-						<Grid ColumnDefinitions="Auto, *">
-							<ComboBox ItemsSource="{Binding LoaderTypeItems}" SelectedItem="{Binding SelectedLoaderType}"
-									  MinWidth="130"
-									  CornerRadius="8" Padding="8,6"
-									  Background="{DynamicResource BgSecondary}"
-									  BorderBrush="{DynamicResource BorderDefault}">
-								<ComboBox.ItemTemplate>
-									<DataTemplate>
-										<TextBlock Text="{Binding }"/>
-									</DataTemplate>
-								</ComboBox.ItemTemplate>
-							</ComboBox>
-							<ComboBox Grid.Column="1" Margin="8,0,0,0"
-									  ItemsSource="{Binding LoaderVersions}" SelectedItem="{Binding SelectedLoaderVersion}"
-									  MinWidth="180"
-									  CornerRadius="8" Padding="8,6"
-									  Background="{DynamicResource BgSecondary}"
-									  BorderBrush="{DynamicResource BorderDefault}"
-									  IsVisible="{Binding IsLoaderVersionVisible}">
-								<ComboBox.ItemTemplate>
-									<DataTemplate>
-										<Grid ColumnDefinitions="Auto, *">
-											<ic:SymbolIcon Symbol="Star" FontSize="12" Foreground="{DynamicResource AccentBrush}"
-														   IsVisible="{Binding IsRecommended}"
-														   Margin="0,0,6,0" VerticalAlignment="Center"/>
-											<TextBlock Grid.Column="1" Text="{Binding Version}"
-													   Foreground="{DynamicResource TextPrimary}"/>
-										</Grid>
-									</DataTemplate>
-								</ComboBox.ItemTemplate>
-							</ComboBox>
-						</Grid>
-					</StackPanel>
+                            <Button Grid.Column="1"
+                                    Padding="14,10"
+                                    CornerRadius="8"
+                                    Theme="{StaticResource ButtonOutline}"
+                                    Command="{Binding ToggleVersionPickerCommand}"
+                                    IsEnabled="{Binding CanBrowseVersionList}">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <ic:SymbolIcon Symbol="Search" FontSize="14" />
+                                    <TextBlock Text="{Binding VersionPickerToggleText}" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
 
-					<!-- Game Directory -->
-					<StackPanel Spacing="6">
-						<TextBlock Text="{m:L Dialog_GameDirectory}" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
-						<TextBox Text="{Binding GameDirectory}" IsReadOnly="True"
-								 CornerRadius="8" Padding="12,10"
-								 Background="{DynamicResource BgSecondary}"
-								 BorderBrush="{DynamicResource BorderDefault}"/>
-					</StackPanel>
+                        <Border IsVisible="{Binding ShowVersionPicker}"
+                                Padding="10"
+                                Background="{DynamicResource BgCard}"
+                                BorderBrush="{DynamicResource BorderDefault}"
+                                BorderThickness="1"
+                                CornerRadius="8">
+                            <StackPanel Spacing="10">
+                                <TextBox Text="{Binding SearchText}"
+                                         Watermark="搜索版本，例如 1.21、1.20.1、snapshot"
+                                         Padding="10,8"
+                                         Background="{DynamicResource BgSecondary}"
+                                         BorderBrush="{DynamicResource BorderDefault}"
+                                         CornerRadius="8" />
 
-					<!-- Error Message -->
-					<TextBlock Text="{Binding ErrorMessage}" FontSize="11" Foreground="#FF6B6B"
-							   IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                                <Border MaxHeight="260"
+                                        Background="{DynamicResource BgSecondary}"
+                                        CornerRadius="8">
+                                    <ListBox ItemsSource="{Binding VersionItems}"
+                                             SelectedItem="{Binding SelectedVersion}"
+                                             Background="Transparent"
+                                             BorderThickness="0">
+                                        <ListBox.Styles>
+                                            <Style Selector="ListBoxItem">
+                                                <Setter Property="Padding" Value="10,8" />
+                                                <Setter Property="Margin" Value="4,4,4,0" />
+                                                <Setter Property="CornerRadius" Value="8" />
+                                            </Style>
+                                            <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+                                                <Setter Property="Background" Value="{DynamicResource AccentLowBrush}" />
+                                            </Style>
+                                        </ListBox.Styles>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate x:DataType="models:VersionItem">
+                                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                                    <StackPanel Spacing="2">
+                                                        <TextBlock Text="{Binding Id}"
+                                                                   FontWeight="SemiBold"
+                                                                   Foreground="{DynamicResource TextPrimary}" />
+                                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                                            <TextBlock Text="{Binding DisplayType}"
+                                                                       FontSize="11"
+                                                                       Foreground="{DynamicResource TextSecondary}" />
+                                                            <TextBlock Text="{Binding Date}"
+                                                                       FontSize="11"
+                                                                       Foreground="{DynamicResource TextMuted}" />
+                                                        </StackPanel>
+                                                    </StackPanel>
 
-					<!-- Loader loading indicator -->
-					<Border Padding="12,8" CornerRadius="8" Background="{DynamicResource BgCard}"
-							HorizontalAlignment="Center"
-							IsVisible="{Binding IsLoaderVersionsLoading}">
-						<StackPanel Orientation="Horizontal" Spacing="8">
-							<ProgressBar IsIndeterminate="True" Width="16" Height="16" Theme="{DynamicResource ProgressRing}"/>
-							<TextBlock Text="{m:L Dialog_LoadingLoaderVersions}" FontSize="12"
-									   Foreground="{DynamicResource TextSecondary}"/>
-						</StackPanel>
-					</Border>
+                                                    <ic:SymbolIcon Grid.Column="1"
+                                                                   Symbol="ChevronRight"
+                                                                   FontSize="14"
+                                                                   VerticalAlignment="Center"
+                                                                   Foreground="{DynamicResource TextMuted}" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
 
-				</StackPanel>
-			</ScrollViewer>
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="实例名称"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimary}" />
+                        <TextBox Text="{Binding InstanceName}"
+                                 Watermark="输入实例名称"
+                                 Padding="12,10"
+                                 Background="{DynamicResource BgSecondary}"
+                                 BorderBrush="{DynamicResource BorderDefault}"
+                                 CornerRadius="8" />
+                        <TextBlock Text="默认会跟随版本名，手动修改后将保留您的命名。"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource TextMuted}" />
+                    </StackPanel>
 
-			<!-- Bottom Buttons -->
-			<Grid Grid.Row="1" Margin="0,20,0,0" ColumnDefinitions="*, Auto">
-				<Button Grid.Column="0" HorizontalAlignment="Left" Content="{m:L Dialog_Cancel}"
-						CornerRadius="8" Padding="20,10"
-						BorderBrush="{DynamicResource BorderHover}" BorderThickness="1"
-						Command="{Binding CancelCommand}"/>
-				<Button Grid.Column="1" Theme="{DynamicResource SolidButton}" Classes="Primary"
-						CornerRadius="8" Padding="24,10"
-						Command="{Binding ConfirmCommand}" IsEnabled="{Binding CanConfirm}">
-					<StackPanel Orientation="Horizontal" Spacing="8">
-						<ic:SymbolIcon Symbol="Checkmark" FontSize="14"/>
-						<TextBlock Text="{m:L Dialog_Create}" FontWeight="Bold"/>
-					</StackPanel>
-				</Button>
-			</Grid>
-		</Grid>
-	</HeaderedContentControl>
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="当前游戏目录"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimary}" />
+                        <Border Padding="12,10"
+                                Background="{DynamicResource BgSecondary}"
+                                BorderBrush="{DynamicResource BorderDefault}"
+                                BorderThickness="1"
+                                CornerRadius="8">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                <ic:SymbolIcon Symbol="Folder"
+                                               FontSize="15"
+                                               VerticalAlignment="Center"
+                                               Foreground="{DynamicResource AccentBrush}" />
+                                <StackPanel Grid.Column="1" Spacing="2">
+                                    <TextBlock Text="{Binding CurrentDirectoryName}"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextPrimary}" />
+                                    <TextBlock Text="{Binding GameDirectory}"
+                                               FontSize="11"
+                                               Foreground="{DynamicResource TextSecondary}"
+                                               TextTrimming="CharacterEllipsis"
+                                               ToolTip.Tip="{Binding GameDirectory}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <TextBlock Text="目录由实例页面当前选中的游戏目录决定，如需更改请先返回实例页面切换。"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource TextMuted}" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="加载器"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimary}" />
+                        <TextBlock Text="当前默认下载原版，可按需为当前版本添加模组加载器。"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource TextMuted}" />
+
+                        <Button Padding="12"
+                                Background="#2B2B2B"
+                                BorderBrush="{DynamicResource AccentBrush}"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                Command="{Binding SelectVanillaCommand}">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                <Image Width="34" Height="34" Source="avares://Qomicex.Launcher/Assets/Blocks/Grass.png" />
+                                <StackPanel Grid.Column="1" Spacing="4">
+                                    <TextBlock Text="原版"
+                                               FontSize="12"
+                                               Foreground="#C8C8C8" />
+                                    <TextBlock Text="不安装任何加载器"
+                                               FontSize="15"
+                                               FontWeight="Bold"
+                                               Foreground="White" />
+                                    <TextBlock Text="随时可切换回原版下载"
+                                               FontSize="11"
+                                               Foreground="#C8C8C8" />
+                                </StackPanel>
+                            </Grid>
+                        </Button>
+
+                        <Border IsVisible="{Binding ForgeEntry.HasAvailableVersions}" Padding="12" Background="#2B2B2B" CornerRadius="10">
+                            <StackPanel Spacing="8">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                    <Image Width="34" Height="34" Source="avares://Qomicex.Launcher/Assets/Blocks/Anvil.png" />
+                                    <StackPanel Grid.Column="1" Spacing="4">
+                                        <TextBlock Text="Forge" FontSize="12" Foreground="#C8C8C8" />
+                                        <TextBlock Text="{Binding ForgeEntry.SelectedVersion.Version}" FontSize="15" FontWeight="Bold" Foreground="White" />
+                                        <TextBlock Text="{Binding ForgeEntry.PublishedAtText}" FontSize="11" Foreground="#C8C8C8" />
+                                    </StackPanel>
+                                </Grid>
+                                <ComboBox ItemsSource="{Binding ForgeEntry.Versions}" SelectedItem="{Binding ForgeEntry.SelectedVersion}" Padding="8,6" Background="{DynamicResource BgSecondary}" BorderBrush="{DynamicResource BorderDefault}" CornerRadius="8" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border IsVisible="{Binding NeoForgeEntry.HasAvailableVersions}" Padding="12" Background="#2B2B2B" CornerRadius="10">
+                            <StackPanel Spacing="8">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                    <Image Width="34" Height="34" Source="avares://Qomicex.Launcher/Assets/Blocks/NeoForge.png" />
+                                    <StackPanel Grid.Column="1" Spacing="4">
+                                        <TextBlock Text="NeoForge" FontSize="12" Foreground="#C8C8C8" />
+                                        <TextBlock Text="{Binding NeoForgeEntry.SelectedVersion.Version}" FontSize="15" FontWeight="Bold" Foreground="White" />
+                                        <TextBlock Text="{Binding NeoForgeEntry.PublishedAtText}" FontSize="11" Foreground="#C8C8C8" />
+                                    </StackPanel>
+                                </Grid>
+                                <ComboBox ItemsSource="{Binding NeoForgeEntry.Versions}" SelectedItem="{Binding NeoForgeEntry.SelectedVersion}" Padding="8,6" Background="{DynamicResource BgSecondary}" BorderBrush="{DynamicResource BorderDefault}" CornerRadius="8" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border IsVisible="{Binding FabricEntry.HasAvailableVersions}" Padding="12" Background="#2B2B2B" CornerRadius="10">
+                            <StackPanel Spacing="8">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                    <Image Width="34" Height="34" Source="avares://Qomicex.Launcher/Assets/Blocks/Fabric.png" />
+                                    <StackPanel Grid.Column="1" Spacing="4">
+                                        <TextBlock Text="Fabric" FontSize="12" Foreground="#C8C8C8" />
+                                        <TextBlock Text="{Binding FabricEntry.SelectedVersion.Version}" FontSize="15" FontWeight="Bold" Foreground="White" />
+                                        <TextBlock Text="{Binding FabricEntry.PublishedAtText}" FontSize="11" Foreground="#C8C8C8" />
+                                    </StackPanel>
+                                </Grid>
+                                <ComboBox ItemsSource="{Binding FabricEntry.Versions}" SelectedItem="{Binding FabricEntry.SelectedVersion}" Padding="8,6" Background="{DynamicResource BgSecondary}" BorderBrush="{DynamicResource BorderDefault}" CornerRadius="8" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border IsVisible="{Binding QuiltEntry.HasAvailableVersions}" Padding="12" Background="#2B2B2B" CornerRadius="10">
+                            <StackPanel Spacing="8">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                    <Image Width="34" Height="34" Source="avares://Qomicex.Launcher/Assets/Blocks/Quilt.png" />
+                                    <StackPanel Grid.Column="1" Spacing="4">
+                                        <TextBlock Text="Quilt" FontSize="12" Foreground="#C8C8C8" />
+                                        <TextBlock Text="{Binding QuiltEntry.SelectedVersion.Version}" FontSize="15" FontWeight="Bold" Foreground="White" />
+                                        <TextBlock Text="{Binding QuiltEntry.PublishedAtText}" FontSize="11" Foreground="#C8C8C8" />
+                                    </StackPanel>
+                                </Grid>
+                                <ComboBox ItemsSource="{Binding QuiltEntry.Versions}" SelectedItem="{Binding QuiltEntry.SelectedVersion}" Padding="8,6" Background="{DynamicResource BgSecondary}" BorderBrush="{DynamicResource BorderDefault}" CornerRadius="8" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border IsVisible="{Binding OptifineEntry.HasAvailableVersions}" Padding="12" Background="#2B2B2B" CornerRadius="10">
+                            <StackPanel Spacing="8">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                    <Image Width="34" Height="34" Source="avares://Qomicex.Launcher/Assets/Blocks/GrassPath.png" />
+                                    <StackPanel Grid.Column="1" Spacing="4">
+                                        <TextBlock Text="OptiFine" FontSize="12" Foreground="#C8C8C8" />
+                                        <TextBlock Text="{Binding OptifineEntry.SelectedVersion.Version}" FontSize="15" FontWeight="Bold" Foreground="White" />
+                                        <TextBlock Text="{Binding OptifineEntry.PublishedAtText}" FontSize="11" Foreground="#C8C8C8" />
+                                    </StackPanel>
+                                </Grid>
+                                <ComboBox ItemsSource="{Binding OptifineEntry.Versions}" SelectedItem="{Binding OptifineEntry.SelectedVersion}" Padding="8,6" Background="{DynamicResource BgSecondary}" BorderBrush="{DynamicResource BorderDefault}" CornerRadius="8" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border IsVisible="{Binding IsLoaderVersionsLoading}"
+                                Padding="10,8"
+                                Background="{DynamicResource BgSecondary}"
+                                CornerRadius="8">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <ProgressBar Width="16"
+                                             Height="16"
+                                             IsIndeterminate="True"
+                                             Theme="{DynamicResource ProgressRing}" />
+                                <TextBlock Text="正在获取可用加载器版本..."
+                                           FontSize="11"
+                                           Foreground="{DynamicResource TextSecondary}" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <Border IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                            Padding="10,8"
+                            Background="{DynamicResource ErrorLightBrush}"
+                            CornerRadius="8">
+                        <TextBlock Text="{Binding ErrorMessage}"
+                                   FontSize="12"
+                                   Foreground="{DynamicResource ErrorBrush}"
+                                   TextWrapping="Wrap" />
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Grid Grid.Row="1" Margin="0,20,0,0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                        <TextBlock VerticalAlignment="Center"
+                                   Text="确认后将保存当前创建配置。"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource TextMuted}" />
+
+                <Button Grid.Column="1"
+                        Padding="20,10"
+                        CornerRadius="8"
+                        Command="{Binding CancelCommand}">
+                    <TextBlock Text="{m:L Dialog_Cancel}" />
+                </Button>
+
+                        <Button Grid.Column="2"
+                                Padding="24,10"
+                                CornerRadius="8"
+                                Theme="{DynamicResource SolidButton}"
+                                Classes="Primary"
+                                Command="{Binding ConfirmCommand}"
+                                IsEnabled="{Binding CanConfirm}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <ic:SymbolIcon Symbol="ArrowDownload" FontSize="14" />
+                                <TextBlock Text="{Binding PrimaryButtonText}" FontWeight="Bold" />
+                            </StackPanel>
+                        </Button>
+            </Grid>
+        </Grid>
+    </HeaderedContentControl>
 </UserControl>

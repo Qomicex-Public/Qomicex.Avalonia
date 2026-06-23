@@ -24,7 +24,7 @@ public sealed partial class PluginService
     public PluginService()
     {
         _pluginsDir = Path.Combine(
-            AppDomain.CurrentDomain.BaseDirectory,
+            AppContext.BaseDirectory,
             "QML", "Plugins");
         if (!Directory.Exists(_pluginsDir))
         {

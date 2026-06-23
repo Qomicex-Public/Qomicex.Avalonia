@@ -2,6 +2,8 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Qomicex.Core.Modules.Helpers.Resources;
 using Qomicex.Launcher.Helpers;
+using Qomicex.Launcher.Models.Config;
+using Qomicex.Launcher.Services;
 using Qomicex.Launcher.ViewModels.Dialogs;
 using Qomicex.Launcher.Views.Dialogs;
 using System;
@@ -16,13 +18,22 @@ namespace Qomicex.Launcher.ViewModels.Pages
 {
     public partial class DownloadViewModel : PageViewModelBase
     {
+        private const string LauncherConfigKey = "LauncherConfig";
+
         public override string Title => "下载游戏";
         public override string Icon => "ArrowDownload";
 
         private readonly GameResourceHelper _gameResourceHelper = new();
+        private readonly IConfigurationService _configurationService;
+        private readonly InstancesViewModel _instancesViewModel;
 
-        public DownloadViewModel()
+        public DownloadViewModel(
+            IConfigurationService configurationService,
+            InstancesViewModel instancesViewModel)
         {
+            _configurationService = configurationService;
+            _instancesViewModel = instancesViewModel;
+
             Groups.CollectionChanged += (_, _) =>
             {
                 OnPropertyChanged(nameof(IsEmpty));
@@ -202,9 +213,7 @@ namespace Qomicex.Launcher.ViewModels.Pages
 
             var dialogVm = new CreateInstanceDialogViewModel
             {
-                GameDirectory = Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-                    ".minecraft"),
+                GameDirectory = GetDefaultGameDirectory(),
                 MinecraftVersion = version.Id,
             };
             _ = dialogVm.InitializeAsync();
@@ -220,6 +229,29 @@ namespace Qomicex.Launcher.ViewModels.Pages
                     CanLightDismiss = false,
                     CanDragMove = true,
                 });
+        }
+
+        private string GetDefaultGameDirectory()
+        {
+            var currentDirectory = _instancesViewModel.SelectedDirectory?.Path;
+            if (!string.IsNullOrWhiteSpace(currentDirectory))
+            {
+                return currentDirectory;
+            }
+
+            var config = _configurationService.Load<LauncherConfig>(LauncherConfigKey);
+            var enabledDirectories = config?.GameDirectories?.Where(d => d.IsEnabled).ToList();
+            var configuredDirectory = enabledDirectories != null
+                && config != null
+                && config.SelectedDirectoryIndex >= 0
+                && config.SelectedDirectoryIndex < enabledDirectories.Count
+                ? enabledDirectories[config.SelectedDirectoryIndex].Path
+                : enabledDirectories?.FirstOrDefault(d => d.IsDefault)?.Path
+                  ?? enabledDirectories?.FirstOrDefault()?.Path;
+
+            return string.IsNullOrWhiteSpace(configuredDirectory)
+                ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), ".minecraft")
+                : configuredDirectory;
         }
     }
 

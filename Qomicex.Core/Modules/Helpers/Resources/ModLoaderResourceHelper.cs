@@ -40,8 +40,14 @@ namespace Qomicex.Core.Modules.Helpers.Resources
             public string DownloadUrl { get; set; } = string.Empty;
             public string Sha1 { get; set; } = string.Empty;
             public bool IsRecommended { get; set; } = false;
+            public DateTime? PublishedAt { get; set; }
             public string InstallerFileName => $"{Type.ToString().ToLower()}-{MinecraftVersion}-{Version}-installer.jar";
             public string VersionJsonPath => $"{MinecraftVersion}-{Type.ToString().ToLower()}-{Version}/{MinecraftVersion}-{Type.ToString().ToLower()}-{Version}.json";
+
+            public override string ToString()
+            {
+                return Version;
+            }
         }
 
         private readonly DownloadSource? _downloadSource;
@@ -202,7 +208,8 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                                 MinecraftVersion = minecraftVersion,
                                 DownloadUrl = GetForgeDownloadUrl(minecraftVersion, version["build"]?.ToString() ?? string.Empty), //使用build为了BMCLAPI的获取下载链接方式
                                 Sha1 = installerFile["hash"]?.ToString() ?? string.Empty,
-                                IsRecommended = IsRecommendedVersion(version["build"]?.ToString() ?? string.Empty, forgeLoaders)
+                                IsRecommended = IsRecommendedVersion(version["build"]?.ToString() ?? string.Empty, forgeLoaders),
+                                PublishedAt = version["modified"]?.ToObject<DateTime?>()
                             });
                         }
                     }
@@ -551,7 +558,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                     {
                         // 1. 验证游戏版本是否支持
                         var gameVersions = await GetSupportedGameVersions(client, $"{baseUrl}/game");
-                        if (!gameVersions.Contains(minecraftVersion))
+                        if (!SupportsMinecraftVersion(gameVersions, minecraftVersion))
                         {
                             Debug.WriteLine($"Fabric官方 API：Fabric 不支持 MC 版本 {minecraftVersion}");
                             return versions;
@@ -629,7 +636,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                     {
                         // 1. 验证游戏版本是否支持
                         var gameVersions = await GetSupportedGameVersions(client, $"{baseUrl}/game");
-                        if (!gameVersions.Contains(minecraftVersion))
+                        if (!SupportsMinecraftVersion(gameVersions, minecraftVersion))
                         {
                             Debug.WriteLine($"BMCLAPI：Fabric 不支持 MC 版本 {minecraftVersion}");
                             return versions;
@@ -715,6 +722,86 @@ namespace Qomicex.Core.Modules.Helpers.Resources
             return gameVersions!;
         }
 
+        private static string NormalizeMinecraftVersion(string version)
+        {
+            if (string.IsNullOrWhiteSpace(version))
+            {
+                return string.Empty;
+            }
+
+            version = version.Trim();
+
+            if (version.StartsWith("1.", StringComparison.Ordinal))
+            {
+                return version;
+            }
+
+            var dashIndex = version.IndexOf('-');
+            var baseVersion = dashIndex >= 0 ? version[..dashIndex] : version;
+            var parts = baseVersion.Split('.', StringSplitOptions.RemoveEmptyEntries);
+
+            if (parts.Length < 2)
+            {
+                return version;
+            }
+
+            return int.TryParse(parts[0], out var major) && major >= 22
+                ? $"1.{baseVersion}"
+                : version;
+        }
+
+        private static IEnumerable<string> GetMinecraftVersionAliases(string version)
+        {
+            var aliases = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (string.IsNullOrWhiteSpace(version))
+            {
+                return aliases;
+            }
+
+            aliases.Add(version);
+
+            var normalized = NormalizeMinecraftVersion(version);
+            aliases.Add(normalized);
+
+            if (normalized.StartsWith("1.", StringComparison.Ordinal))
+            {
+                aliases.Add(normalized[2..]);
+            }
+            else
+            {
+                aliases.Add($"1.{normalized}");
+            }
+
+            return aliases;
+        }
+
+        private static bool MatchesMinecraftVersion(string candidateVersion, string requestedVersion)
+        {
+            if (string.IsNullOrWhiteSpace(candidateVersion) || string.IsNullOrWhiteSpace(requestedVersion))
+            {
+                return false;
+            }
+
+            var candidateAliases = GetMinecraftVersionAliases(candidateVersion);
+            var requestedAliases = GetMinecraftVersionAliases(requestedVersion);
+
+            return candidateAliases.Intersect(requestedAliases, StringComparer.OrdinalIgnoreCase).Any();
+        }
+
+        private static bool SupportsMinecraftVersion(IEnumerable<string> supportedVersions, string requestedVersion)
+        {
+            var normalizedSupportedVersions = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var supportedVersion in supportedVersions)
+            {
+                foreach (var alias in GetMinecraftVersionAliases(supportedVersion))
+                {
+                    normalizedSupportedVersions.Add(alias);
+                }
+            }
+
+            return GetMinecraftVersionAliases(requestedVersion).Any(normalizedSupportedVersions.Contains);
+        }
+
 
         /// <summary>
         /// 创建配置好的 HttpClient
@@ -768,7 +855,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                     var metaResult = await metaTask;
 
                     var versions = new List<ModLoaderInfo>();
-                    if (minecraftVersion == "1.20.1")
+                    if (MatchesMinecraftVersion("1.20.1", minecraftVersion))
                     {
 
                         // 处理 1.20.1 专用版本（旧 API）
@@ -793,7 +880,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                         var mcVersion = ParseMinecraftVersion(version);
                         if (string.IsNullOrEmpty(mcVersion)) continue;
 
-                        if (!string.IsNullOrEmpty(minecraftVersion) && !mcVersion.Equals(minecraftVersion))
+                        if (!string.IsNullOrEmpty(minecraftVersion) && !MatchesMinecraftVersion(mcVersion, minecraftVersion))
                             continue;
 
                         versions.Add(CreateNeoForgeModLoaderInfo(
@@ -837,7 +924,8 @@ namespace Qomicex.Core.Modules.Helpers.Resources
         {
             try
             {
-                // 示例：版本号格式 20.4.30-beta → 对应 MC 1.20.4
+                // 示例：版本号格式 20.4.30-beta -> 对应 MC 1.20.4
+                // 新版本格式 26.2.0.0-beta -> 对应 MC 26.2
                 var firstDot = neoForgeVersion.IndexOf('.');
                 var secondDot = neoForgeVersion.IndexOf('.', firstDot + 1);
                 if (firstDot == -1 || secondDot == -1)
@@ -845,6 +933,11 @@ namespace Qomicex.Core.Modules.Helpers.Resources
 
                 // 提取主版本号
                 var majorVersion = int.Parse(neoForgeVersion.Substring(0, firstDot));
+                if (majorVersion >= 22)
+                {
+                    return neoForgeVersion.Substring(0, secondDot);
+                }
+
                 if (majorVersion == 0)
                 {
                     // 快照版本处理
@@ -1033,7 +1126,16 @@ namespace Qomicex.Core.Modules.Helpers.Resources
 
         private async Task<List<ModLoaderInfo>> GetOptifineFromBmclApiAsync(string minecraftVersion)
         {
-            var optifineList = await GetOptifineListFromBmclApiAsync(minecraftVersion);
+            var optifineList = new List<OptifineVersionInfo>();
+            foreach (var alias in GetMinecraftVersionAliases(minecraftVersion))
+            {
+                var list = await GetOptifineListFromBmclApiAsync(alias);
+                if (list.Count > 0)
+                {
+                    optifineList = list;
+                    break;
+                }
+            }
             var result = new List<ModLoaderInfo>();
             try
             {
@@ -1311,27 +1413,58 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                     {
                         // 1. 验证游戏版本是否支持
                         var gameVersions = await GetSupportedGameVersions(client, $"{baseUrl}/game");
-                        if (!gameVersions.Contains(minecraftVersion))
+                        if (!SupportsMinecraftVersion(gameVersions, minecraftVersion))
                         {
                             Debug.WriteLine($"Quilt官方 API：Quilt 不支持 MC 版本 {minecraftVersion}");
                             return versions;
                         }
 
-                        // 2. 获取指定 MC 版本的 Loader 列表（使用 /v3/versions/loader/:game_version 端点）
-                        var encodedMcVersion = Uri.EscapeDataString(minecraftVersion);
-                        var loaderResponse = await client.GetAsync($"{baseUrl}/loader/{encodedMcVersion}");
-                        loaderResponse.EnsureSuccessStatusCode();
+                        JArray loaderArray = new();
 
-                        var loaderJson = await loaderResponse.Content.ReadAsStringAsync();
-                        var loaderArray = JArray.Parse(loaderJson);
+                        // 2. 优先尝试按版本端点获取 Loader 列表
+                        foreach (var alias in GetMinecraftVersionAliases(minecraftVersion))
+                        {
+                            var encodedMcVersion = Uri.EscapeDataString(alias);
+                            var loaderResponse = await client.GetAsync($"{baseUrl}/loader/{encodedMcVersion}");
+                            if (!loaderResponse.IsSuccessStatusCode)
+                            {
+                                continue;
+                            }
 
-                        // 3. 解析 Loader 版本信息
+                            var loaderJson = await loaderResponse.Content.ReadAsStringAsync();
+                            loaderArray = JArray.Parse(loaderJson);
+                            if (loaderArray.Count > 0)
+                            {
+                                break;
+                            }
+                        }
+
+                        // 3. 若版本端点没有数据，则回退到全量 Loader 列表做兼容过滤
+                        if (loaderArray.Count == 0)
+                        {
+                            var globalLoaderResponse = await client.GetAsync($"{baseUrl}/loader");
+                            globalLoaderResponse.EnsureSuccessStatusCode();
+                            var globalLoaderJson = await globalLoaderResponse.Content.ReadAsStringAsync();
+                            var globalLoaderItems = JArray.Parse(globalLoaderJson).Children<JObject>();
+
+                            loaderArray = new JArray(globalLoaderItems.Where(item =>
+                            {
+                                var hashedVersion = item["hashed"]?["version"]?.ToString();
+                                var intermediaryVersion = item["intermediary"]?["version"]?.ToString();
+
+                                return MatchesMinecraftVersion(hashedVersion ?? string.Empty, minecraftVersion)
+                                    || MatchesMinecraftVersion(intermediaryVersion ?? string.Empty, minecraftVersion);
+                            }));
+                        }
+
+                        // 4. 解析 Loader 版本信息
                         foreach (var item in loaderArray.Children<JObject>())
                         {
                             var loaderInfo = item["loader"] as JObject;
                             var intermediaryInfo = item["intermediary"] as JObject;
+                            var hashedInfo = item["hashed"] as JObject;
 
-                            if (loaderInfo == null || intermediaryInfo == null)
+                            if (loaderInfo == null || (intermediaryInfo == null && hashedInfo == null))
                             {
                                 Debug.WriteLine("跳过无效的 Loader 条目（缺少必要字段）");
                                 continue;
