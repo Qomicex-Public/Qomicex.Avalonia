@@ -233,9 +233,9 @@ public partial class InstanceCard : UserControl
         {
             OffsetX = offsetX,
             OffsetY = offsetY,
-            Blur = 12,
-            Spread = -4,
-            Color = Color.FromArgb(0x33, 0, 0, 0)
+            Blur = 16,
+            Spread = -2,
+            Color = Color.FromArgb(0x55, 0, 0, 0)
         });
     }
 

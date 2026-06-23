@@ -23,6 +23,15 @@
     </UserControl.Resources>
 
     <UserControl.Styles>
+        <Style Selector="Border#MainContainer">
+            <Setter Property="RenderTransform" Value="scale(1)" />
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+        </Style>
+        <Style Selector="Border#MainContainer:pointerover">
+            <Setter Property="RenderTransform" Value="scale(1.01)" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderHover}" />
+            <Setter Property="Background" Value="{DynamicResource CardHoverBackground}" />
+        </Style>
         <Style Selector="Button#LaunchBtn:pressed">
             <Setter Property="RenderTransform" Value="scale(0.95)" />
         </Style>
@@ -44,6 +53,8 @@
             <Transitions>
                 <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.2" />
                 <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+                <BrushTransition Property="Background" Duration="0:0:0.15" />
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.15" />
             </Transitions>
         </Border.Transitions>
 

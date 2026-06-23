@@ -214,19 +214,28 @@
 
         <ScrollViewer Grid.Row="4">
             <StackPanel Margin="24,10">
-                <!--  骨架屏加载  -->
                 <StackPanel
                     IsVisible="{Binding IsLoading}"
                     Spacing="12">
-                    <Border Height="80"
-                            Background="{DynamicResource BgCard}"
-                            CornerRadius="12" />
-                    <Border Height="80"
-                            Background="{DynamicResource BgCard}"
-                            CornerRadius="12" />
-                    <Border Height="80"
-                            Background="{DynamicResource BgCard}"
-                            CornerRadius="12" />
+                    <StackPanel.Styles>
+                        <Style Selector="Border.SkeletonPulse">
+                            <Setter Property="Background" Value="{DynamicResource SkeletonPulseStartBrush}" />
+                            <Setter Property="CornerRadius" Value="12" />
+                            <Style.Animations>
+                                <Animation Duration="0:0:1.2" IterationCount="Infinite" PlaybackDirection="Alternate">
+                                    <KeyFrame Cue="0%">
+                                        <Setter Property="Background" Value="{DynamicResource SkeletonPulseStartBrush}" />
+                                    </KeyFrame>
+                                    <KeyFrame Cue="100%">
+                                        <Setter Property="Background" Value="{DynamicResource SkeletonPulseEndBrush}" />
+                                    </KeyFrame>
+                                </Animation>
+                            </Style.Animations>
+                        </Style>
+                    </StackPanel.Styles>
+                    <Border Height="80" Classes="SkeletonPulse" />
+                    <Border Height="80" Classes="SkeletonPulse" />
+                    <Border Height="80" Classes="SkeletonPulse" />
                 </StackPanel>
 
                 <!--  实例列表  -->
