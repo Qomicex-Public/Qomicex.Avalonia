@@ -1,23 +1,29 @@
-﻿<Window
+﻿<u:UrsaWindow
     x:Class="Qomicex.Launcher.Views.MainWindow"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:ic="using:FluentIcons.Avalonia"
     xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+    xmlns:u="https://irihi.tech/ursa"
     xmlns:views="using:Qomicex.Launcher.Views"
     xmlns:pages="using:Qomicex.Launcher.Views.Pages"
     xmlns:vm="using:Qomicex.Launcher.ViewModels"
     xmlns:vmp="using:Qomicex.Launcher.ViewModels.Pages"
-    Classes.collapsed="{Binding !IsPaneOpen}"
     Title="{m:L App_Title}"
     Width="1100"
     Height="700"
     MinWidth="900"
     MinHeight="600"
     x:DataType="vm:MainWindowViewModel"
+    ExtendClientAreaToDecorationsHint="True"
     Icon="/Assets/icon.ico"
-    WindowStartupLocation="CenterScreen"
-    Background="Transparent">
+    IsFullScreenButtonVisible="{OnPlatform {x:True}, macOS={x:False}}"
+    IsManagedResizerVisible="{OnPlatform {x:False}, Linux={x:True}}"
+    WindowStartupLocation="CenterScreen">
+
+    <Classes.collapsed>
+        <Binding Path="!IsPaneOpen" />
+    </Classes.collapsed>
 
     <Design.DataContext>
         <vm:MainWindowViewModel />
@@ -49,157 +55,148 @@
             <Setter Property="Width" Value="260" />
             <Setter Property="Transitions">
                 <Transitions>
-                    <DoubleTransition Easing="CubicEaseOut" Property="Width" Duration="0:0:0.3" />
+                    <DoubleTransition Easing="QuarticEaseOut" Property="Width" Duration="0:0:0.3" />
                 </Transitions>
             </Setter>
         </Style>
         <Style Selector=":is(Window).collapsed Border#SideBar">
             <Setter Property="Width" Value="64" />
         </Style>
+        <Style Selector="Button#ToggleBtn">
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="Margin" Value="16,0,0,12" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.15" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button#ToggleBtn:pointerover">
+            <Setter Property="Background" Value="{DynamicResource BgCardHover}" />
+        </Style>
+        <Style Selector=":is(Window).collapsed Button#ToggleBtn">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+        </Style>
+        <Style Selector=":is(Window).collapsed Border#SideBar TextBlock.NavText">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector=":is(Window).collapsed Border#UserCard">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector=":is(Window).collapsed Grid#UserGrid">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+        </Style>
     </Window.Styles>
 
-    <Panel>
-        <Grid RowDefinitions="Auto,*">
-            <Border
-                Grid.Row="0"
-                Height="36"
-                Background="{DynamicResource GlassStrongBrush}"
-                BorderBrush="{DynamicResource GlassBorderBrush}"
-                BorderThickness="0,0,0,1"
-                IsHitTestVisible="False">
-                <Grid ColumnDefinitions="*,Auto">
-                    <StackPanel
-                        Grid.Column="0"
-                        Margin="12,0"
-                        VerticalAlignment="Center"
-                        Orientation="Horizontal"
-                        Spacing="8">
-                        <Border Width="16" Height="16" CornerRadius="4">
-                            <Image Source="/Assets/icon.ico" Stretch="Uniform" />
-                        </Border>
-                        <TextBlock
-                            VerticalAlignment="Center"
-                            FontSize="12"
-                            Foreground="{DynamicResource TextPrimary}"
-                            Text="{m:L App_Name}" />
-                    </StackPanel>
-                </Grid>
-            </Border>
+    <Grid ColumnDefinitions="Auto, *">
+        <Border
+            Name="SideBar"
+            Grid.Column="0"
+            Background="{DynamicResource GlassStrongBrush}"
+            BorderBrush="{DynamicResource GlassBorderBrush}"
+            BorderThickness="0,0,1,0">
+            <Grid Margin="0,24" RowDefinitions="Auto, *, Auto">
+                <StackPanel Grid.Row="0">
+                    <Button
+                        Name="ToggleBtn"
+                        Padding="8"
+                        Background="Transparent"
+                        Command="{Binding TogglePaneCommand}">
+                        <ic:SymbolIcon FontSize="20" Symbol="Navigation" />
+                    </Button>
+                </StackPanel>
 
-            <Grid Grid.Row="1" ColumnDefinitions="Auto,*">
-                <Border
-                    Name="SideBar"
-                    Grid.Column="0"
-                    Background="{DynamicResource GlassStrongBrush}"
-                    BorderBrush="{DynamicResource GlassBorderBrush}"
-                    BorderThickness="0,0,1,0">
-                    <Grid Margin="0,8" RowDefinitions="Auto,*,Auto">
-                        <Button
-                            Name="ToggleBtn"
-                            Grid.Row="0"
-                            Padding="8"
-                            HorizontalAlignment="Left"
-                            Margin="16,0,0,12"
-                            Background="Transparent"
-                            Command="{Binding TogglePaneCommand}">
-                            <ic:SymbolIcon FontSize="20" Symbol="Navigation" />
-                        </Button>
-
-                        <ListBox
-                            Grid.Row="1"
-                            Background="Transparent"
-                            Classes="Nav"
-                            ItemsSource="{Binding NavItems}"
-                            SelectedItem="{Binding SelectedNavItem}">
-                            <ListBox.ItemTemplate>
-                                <DataTemplate>
-                                    <Grid ToolTip.Tip="{Binding Title}">
-                                        <Border
-                                            Name="Indicator"
-                                            Width="3"
-                                            Height="16"
-                                            Margin="-6,0,0,0"
-                                            HorizontalAlignment="Left"
-                                            VerticalAlignment="Center"
-                                            Background="{DynamicResource AccentBrush}"
-                                            CornerRadius="2"
-                                            IsVisible="False" />
-                                        <StackPanel Orientation="Horizontal" Spacing="14">
-                                            <ic:SymbolIcon FontSize="20" Symbol="{Binding Icon}" />
-                                            <TextBlock
-                                                VerticalAlignment="Center"
-                                                FontWeight="Medium"
-                                                Text="{Binding Title}" />
-                                        </StackPanel>
-                                    </Grid>
-                                </DataTemplate>
-                            </ListBox.ItemTemplate>
-                        </ListBox>
-
-                        <Border
-                            Name="UserCard"
-                            Grid.Row="2"
-                            Margin="12,0"
-                            Padding="12"
-                            Background="{DynamicResource BgCard}"
-                            BorderBrush="{DynamicResource BorderDefault}"
-                            BorderThickness="1"
-                            CornerRadius="12">
-                            <Grid ColumnDefinitions="Auto,*,Auto">
+                <ListBox
+                    Grid.Row="1"
+                    Background="Transparent"
+                    Classes="Nav"
+                    ItemsSource="{Binding NavItems}"
+                    SelectedItem="{Binding SelectedNavItem}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ToolTip.Tip="{Binding Title}">
                                 <Border
-                                    Grid.Column="0"
-                                    Width="36"
-                                    Height="36"
-                                    BorderBrush="{DynamicResource AccentBrush}"
-                                    BorderThickness="2"
-                                    ClipToBounds="True"
-                                    CornerRadius="8">
-                                    <Image Source="/Assets/avalonia-logo.ico" />
-                                </Border>
-                                <StackPanel
-                                    Grid.Column="1"
-                                    Margin="12,0"
-                                    VerticalAlignment="Center"
-                                    IsVisible="{Binding IsPaneOpen}">
+                                    Name="Indicator"
+                                    Width="3"
+                                    Height="16"
+                                    Margin="-6,0,0,0"
+                                    HorizontalAlignment="Left"
+                                    Background="{DynamicResource AccentBrush}"
+                                    CornerRadius="2"
+                                    IsVisible="False" />
+                                <StackPanel Orientation="Horizontal" Spacing="14">
+                                    <ic:SymbolIcon FontSize="20" Symbol="{Binding Icon}" />
                                     <TextBlock
-                                        FontWeight="Bold"
-                                        Foreground="{DynamicResource TextPrimary}"
-                                        Text="{m:L User_DefaultName}" />
-                                    <StackPanel Orientation="Horizontal" Spacing="4">
-                                        <Border
-                                            Width="6"
-                                            Height="6"
-                                            Background="{DynamicResource SuccessBrush}"
-                                            CornerRadius="3" />
-                                        <TextBlock
-                                            FontSize="10"
-                                            Foreground="{DynamicResource TextSecondary}"
-                                            Text="{m:L User_OnlineStatus}" />
-                                    </StackPanel>
+                                        VerticalAlignment="Center"
+                                        Classes="NavText"
+                                        FontWeight="Medium"
+                                        Text="{Binding Title}" />
                                 </StackPanel>
-                                <Button
-                                    Grid.Column="2"
-                                    Padding="4"
-                                    Classes="Ghost"
-                                    IsVisible="{Binding IsPaneOpen}">
-                                    <ic:SymbolIcon
-                                        FontSize="16"
-                                        Foreground="{DynamicResource TextMuted}"
-                                        Symbol="SignOut" />
-                                </Button>
                             </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <Border
+                    Name="UserCard"
+                    Grid.Row="2"
+                    Margin="12,0"
+                    Padding="12"
+                    Background="{DynamicResource BgCard}"
+                    BorderBrush="{DynamicResource BorderDefault}"
+                    BorderThickness="1"
+                    CornerRadius="12">
+                    <Grid Name="UserGrid" ColumnDefinitions="Auto, *, Auto">
+                        <Border
+                            Grid.Column="0"
+                            Width="36" Height="36"
+                            BorderBrush="{DynamicResource AccentBrush}"
+                            BorderThickness="2"
+                            ClipToBounds="True"
+                            CornerRadius="8">
+                            <Image Source="/Assets/avalonia-logo.ico" />
                         </Border>
+                        <StackPanel
+                            Grid.Column="1"
+                            Margin="12,0"
+                            VerticalAlignment="Center"
+                            IsVisible="{Binding IsPaneOpen}">
+                            <TextBlock
+                                FontWeight="Bold"
+                                Foreground="{DynamicResource TextPrimary}"
+                                Text="{m:L User_DefaultName}" />
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <Border Width="6" Height="6"
+                                        Background="{DynamicResource SuccessBrush}"
+                                        CornerRadius="3" />
+                                <TextBlock
+                                    FontSize="10"
+                                    Foreground="{DynamicResource TextSecondary}"
+                                    Text="{m:L User_OnlineStatus}" />
+                            </StackPanel>
+                        </StackPanel>
+                        <Button
+                            Grid.Column="2"
+                            Padding="4"
+                            Classes="Ghost"
+                            IsVisible="{Binding IsPaneOpen}">
+                            <ic:SymbolIcon FontSize="16"
+                                           Foreground="{DynamicResource TextMuted}"
+                                           Symbol="SignOut" />
+                        </Button>
                     </Grid>
                 </Border>
-
-                <Grid Grid.Column="1" Margin="32">
-                    <TransitioningContentControl Content="{Binding CurrentPage}">
-                        <TransitioningContentControl.PageTransition>
-                            <CrossFade Duration="0:0:0.3" />
-                        </TransitioningContentControl.PageTransition>
-                    </TransitioningContentControl>
-                </Grid>
             </Grid>
+        </Border>
+
+        <Grid Grid.Column="1" Margin="32">
+            <TransitioningContentControl Content="{Binding CurrentPage}">
+                <TransitioningContentControl.PageTransition>
+                    <CrossFade Duration="0:0:0.3" />
+                </TransitioningContentControl.PageTransition>
+            </TransitioningContentControl>
         </Grid>
-    </Panel>
-</Window>
+    </Grid>
+</u:UrsaWindow>
