@@ -19,7 +19,11 @@
     </Style>
   </UserControl.Styles>
 
-  <Grid RowDefinitions="Auto,*,Auto">
+  <Border Background="{DynamicResource GlassMediumBrush}"
+          BorderBrush="{DynamicResource GlassBorderBrush}"
+          BorderThickness="1"
+          CornerRadius="{StaticResource RadiusXl}">
+    <Grid RowDefinitions="Auto,*,Auto">
     <Border Grid.Row="0" Height="70" Background="{DynamicResource BgSecondary}" 
             BorderBrush="{DynamicResource BorderDefault}" BorderThickness="0,0,0,1" Padding="20,0">
       <Grid ColumnDefinitions="*,Auto">
@@ -91,5 +95,6 @@
                 Classes="Accent" Content="{m:L Running_Close}" Width="100"/>
       </Grid>
     </Border>
-  </Grid>
+    </Grid>
+  </Border>
 </UserControl>

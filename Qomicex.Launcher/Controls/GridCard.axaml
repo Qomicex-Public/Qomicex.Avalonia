@@ -22,7 +22,7 @@
         Background="{DynamicResource BgCard}"
         BorderBrush="{DynamicResource BorderDefault}"
         BorderThickness="1"
-        CornerRadius="12">
+        CornerRadius="{StaticResource RadiusLg}">
         <Grid RowDefinitions="Auto,Auto,Auto,Auto">
             <!-- 图标 + 标题 + 作者 -->
             <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto">

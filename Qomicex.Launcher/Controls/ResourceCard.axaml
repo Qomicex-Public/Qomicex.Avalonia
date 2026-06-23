@@ -36,7 +36,7 @@
                     <Border.Background>
                         <LinearGradientBrush StartPoint="0,0.6" EndPoint="0,1">
                             <GradientStop Offset="0" Color="Transparent" />
-                            <GradientStop Offset="1" Color="#CC1a1a2e" />
+                            <GradientStop Offset="1" Color="{DynamicResource GlassGradientEndColor}" />
                         </LinearGradientBrush>
                     </Border.Background>
                 </Border>
@@ -49,7 +49,7 @@
                         <Border
                             Width="32"
                             Height="32"
-                            Background="#CC1a1a2e"
+                            Background="{DynamicResource GlassOverlayBrush}"
                             CornerRadius="6"
                             ClipToBounds="True">
                             <c:AsyncImage
@@ -60,14 +60,14 @@
                             VerticalAlignment="Center"
                             FontSize="14"
                             FontWeight="Bold"
-                            Foreground="White"
+                            Foreground="{DynamicResource TextOnImageBrush}"
                             Text="{Binding Name}"
                             TextTrimming="CharacterEllipsis" />
                     </StackPanel>
                     <TextBlock
                         Margin="40,0,0,0"
                         FontSize="11"
-                        Foreground="#CCFFFFFF"
+                        Foreground="{DynamicResource TextSecondary}"
                         Text="{Binding Author}" />
                 </StackPanel>
             </Grid>

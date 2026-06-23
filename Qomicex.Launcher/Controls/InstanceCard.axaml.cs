@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Qomicex.Launcher.Models;
@@ -208,6 +209,40 @@ public partial class InstanceCard : UserControl
                 _ => FluentIcons.Common.Icon.Question
             };
         }
+    }
+
+    public static readonly StyledProperty<BoxShadows> RevealShadowProperty =
+        AvaloniaProperty.Register<InstanceCard, BoxShadows>(nameof(RevealShadow));
+
+    public BoxShadows RevealShadow
+    {
+        get => GetValue(RevealShadowProperty);
+        set => SetValue(RevealShadowProperty, value);
+    }
+
+    protected override void OnPointerMoved(PointerEventArgs e)
+    {
+        base.OnPointerMoved(e);
+        if (MainContainer == null) return;
+        var pos = e.GetPosition(MainContainer);
+        var centerX = MainContainer.Bounds.Width / 2;
+        var centerY = MainContainer.Bounds.Height / 2;
+        var offsetX = (pos.X - centerX) * 0.05;
+        var offsetY = (pos.Y - centerY) * 0.05;
+        RevealShadow = new BoxShadows(new BoxShadow
+        {
+            OffsetX = offsetX,
+            OffsetY = offsetY,
+            Blur = 12,
+            Spread = -4,
+            Color = Color.FromArgb(0x33, 0, 0, 0)
+        });
+    }
+
+    protected override void OnPointerExited(PointerEventArgs e)
+    {
+        base.OnPointerExited(e);
+        RevealShadow = default;
     }
 
     public InstanceCard()

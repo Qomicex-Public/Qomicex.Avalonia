@@ -1,4 +1,4 @@
-﻿<UserControl
+<UserControl
     x:Class="Qomicex.Launcher.Views.HomeView"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -84,7 +84,7 @@
                     <Border
                         Padding="16"
                         Background="{DynamicResource BgCard}"
-                        CornerRadius="12">
+                        CornerRadius="{StaticResource RadiusLg}">
                         <StackPanel Spacing="12">
                             <TextBlock
                                 FontSize="16"
@@ -160,7 +160,7 @@
                     <Border
                         Padding="16"
                         Background="{DynamicResource BgCard}"
-                        CornerRadius="12">
+                        CornerRadius="{StaticResource RadiusLg}">
                         <StackPanel Spacing="12">
                             <TextBlock
                                 FontSize="16"
@@ -207,7 +207,7 @@
             Margin="0,0,20,10"
             Padding="20"
             Background="{DynamicResource BgCard}"
-            CornerRadius="16"
+            CornerRadius="{StaticResource RadiusXl}"
             IsVisible="{Binding HasPinnedInstance}">
             <Grid ColumnDefinitions="*,Auto">
                 <StackPanel VerticalAlignment="Center">
@@ -290,7 +290,7 @@
             Margin="0,0,20,10"
             Padding="20"
             Background="{DynamicResource BgCard}"
-            CornerRadius="16"
+            CornerRadius="{StaticResource RadiusXl}"
             IsVisible="{Binding HasPinnedInstance, Converter={x:Static BoolConverters.Not}}">
             <StackPanel
                 HorizontalAlignment="Center"

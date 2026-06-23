@@ -9,7 +9,11 @@
              x:DataType="vm:OfflineLoginDialogViewModel"
              x:Class="Qomicex.Launcher.Views.Dialogs.OfflineLoginDialog">
 
-    <StackPanel Spacing="12" MinWidth="280">
+    <Border Background="{DynamicResource GlassMediumBrush}"
+            BorderBrush="{DynamicResource GlassBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="{StaticResource RadiusXl}">
+        <StackPanel Spacing="12" MinWidth="280">
         <TextBlock Text="{m:L Dialog_OfflineAccountHint}" FontSize="12" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap"/>
 
         <StackPanel Spacing="4">
@@ -36,5 +40,6 @@
                 <TextBlock Text="{m:L Common_Confirm}" FontSize="12"/>
             </Button>
         </Grid>
-    </StackPanel>
+        </StackPanel>
+    </Border>
 </UserControl>

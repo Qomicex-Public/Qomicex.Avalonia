@@ -8,8 +8,12 @@
              mc:Ignorable="d" d:DesignWidth="550" d:DesignHeight="500"
              x:DataType="vm:InstanceSettingsDialogViewModel"
              x:Class="Qomicex.Launcher.Views.Dialogs.InstanceSettingsDialog">
-    <ScrollViewer>
-        <StackPanel Spacing="20">
+    <Border Background="{DynamicResource GlassMediumBrush}"
+            BorderBrush="{DynamicResource GlassBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="{StaticResource RadiusXl}">
+        <ScrollViewer>
+            <StackPanel Spacing="20">
             <!-- 基本信息 -->
             <Border Background="{DynamicResource BgSecondary}" 
                     CornerRadius="8" 
@@ -124,6 +128,7 @@
                     <TextBlock Text="{Binding ErrorMessage}" Foreground="{DynamicResource ErrorBrush}"/>
                 </StackPanel>
             </Border>
-        </StackPanel>
-    </ScrollViewer>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
 </UserControl>

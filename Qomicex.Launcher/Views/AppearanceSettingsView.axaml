@@ -1,4 +1,4 @@
-﻿<UserControl
+<UserControl
     x:Class="Qomicex.Launcher.Views.AppearanceSettingsView"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -22,7 +22,7 @@
             <Border
                 Padding="20"
                 Background="{DynamicResource BgCard}"
-                CornerRadius="12">
+                CornerRadius="{StaticResource RadiusLg}">
                 <DockPanel>
                     <StackPanel Spacing="5">
                         <TextBlock FontWeight="Bold" Text="{m:L Settings_DarkMode}" />
@@ -42,7 +42,7 @@
             <Border
                 Padding="20"
                 Background="{DynamicResource BgCard}"
-                CornerRadius="12">
+                CornerRadius="{StaticResource RadiusLg}">
                 <StackPanel Spacing="15">
                     <TextBlock FontWeight="Bold" Text="{m:L Settings_AccentColor}" />
                     <ItemsControl ItemsSource="{Binding PresetColors}">
@@ -69,7 +69,7 @@
             <Border
                 Padding="20"
                 Background="{DynamicResource BgCard}"
-                CornerRadius="12">
+                CornerRadius="{StaticResource RadiusLg}">
                 <DockPanel>
                     <StackPanel Spacing="4">
                         <TextBlock FontWeight="Bold" Text="{m:L Resource_DisplayMode}" />
@@ -90,7 +90,7 @@
             <Border
                 Padding="20"
                 Background="{DynamicResource BgCard}"
-                CornerRadius="12">
+                CornerRadius="{StaticResource RadiusLg}">
                 <DockPanel>
                     <TextBlock
                         VerticalAlignment="Center"

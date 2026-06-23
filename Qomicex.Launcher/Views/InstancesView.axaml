@@ -214,19 +214,20 @@
 
         <ScrollViewer Grid.Row="4">
             <StackPanel Margin="24,10">
-                <!--  加载中提示  -->
-                <Border
-                    Margin="0,24"
-                    Padding="24"
-                    HorizontalAlignment="Center"
-                    Background="{DynamicResource BgCard}"
-                    CornerRadius="12"
-                    IsVisible="{Binding IsLoading}">
-                    <StackPanel HorizontalAlignment="Center" Spacing="16">
-                        <ProgressBar IsIndeterminate="True" Theme="{DynamicResource ProgressRing}" />
-                        <TextBlock Foreground="{DynamicResource TextSecondary}" Text="{m:L Common_Loading}" />
-                    </StackPanel>
-                </Border>
+                <!--  骨架屏加载  -->
+                <StackPanel
+                    IsVisible="{Binding IsLoading}"
+                    Spacing="12">
+                    <Border Height="80"
+                            Background="{DynamicResource BgCard}"
+                            CornerRadius="{StaticResource RadiusLg}" />
+                    <Border Height="80"
+                            Background="{DynamicResource BgCard}"
+                            CornerRadius="{StaticResource RadiusLg}" />
+                    <Border Height="80"
+                            Background="{DynamicResource BgCard}"
+                            CornerRadius="{StaticResource RadiusLg}" />
+                </StackPanel>
 
                 <!--  实例列表  -->
                 <ItemsControl IsVisible="{Binding !IsLoading}" ItemsSource="{Binding FilteredInstances}">

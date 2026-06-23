@@ -9,7 +9,11 @@
              x:DataType="vm:MicrosoftLoginDialogViewModel"
              x:Class="Qomicex.Launcher.Views.Dialogs.MicrosoftLoginDialog">
 
-    <StackPanel Spacing="16" MinWidth="320">
+    <Border Background="{DynamicResource GlassMediumBrush}"
+            BorderBrush="{DynamicResource GlassBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="{StaticResource RadiusXl}">
+        <StackPanel Spacing="16" MinWidth="320">
         <!-- Device code flow -->
         <StackPanel Spacing="10" IsVisible="{Binding !LoginCompleted}">
             <TextBlock Text="{Binding StatusMessage}" FontSize="13" Foreground="{DynamicResource TextSecondary}"
@@ -71,5 +75,6 @@
                 <TextBlock Text="{m:L Common_Close}" FontSize="12"/>
             </Button>
         </StackPanel>
-    </StackPanel>
+        </StackPanel>
+    </Border>
 </UserControl>

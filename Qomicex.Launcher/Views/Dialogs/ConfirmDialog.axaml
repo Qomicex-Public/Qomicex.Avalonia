@@ -6,10 +6,14 @@
              mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="120"
              x:DataType="vm:ConfirmDialogViewModel"
              x:Class="Qomicex.Launcher.Views.Dialogs.ConfirmDialog">
-    <!-- 只有内容区域，标题和按钮由 DefaultDialogControl 提供 -->
-    <TextBlock Text="{Binding Message}"
-               TextWrapping="Wrap"
-               FontSize="14"
-               Foreground="{DynamicResource TextSecondary}"
-               Margin="0,8"/>
+    <Border Background="{DynamicResource GlassMediumBrush}"
+            BorderBrush="{DynamicResource GlassBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="{StaticResource RadiusXl}">
+        <TextBlock Text="{Binding Message}"
+                   TextWrapping="Wrap"
+                   FontSize="14"
+                   Foreground="{DynamicResource TextSecondary}"
+                   Margin="0,8"/>
+    </Border>
 </UserControl>

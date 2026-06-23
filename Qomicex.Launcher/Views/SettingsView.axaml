@@ -62,7 +62,15 @@
         </ListBox>
 
         <Grid Grid.Column="1" Margin="30,0,30,0">
-            <ContentControl Content="{Binding CurrentModule}" />
+            <Grid RowDefinitions="*,Auto">
+                <ContentControl Content="{Binding CurrentModule}" />
+                <TextBlock
+                    Grid.Row="1"
+                    Margin="0,16"
+                    FontSize="11"
+                    Foreground="{DynamicResource TextMuted}"
+                    Text="旧版 UI 归档于 git 分支 ui-refactor (Views.Legacy/)" />
+            </Grid>
         </Grid>
     </Grid>
 </UserControl>
