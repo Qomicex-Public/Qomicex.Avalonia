@@ -1,27 +1,31 @@
 <Styles xmlns="https://github.com/avaloniaui"
-		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-	<Design.PreviewWith>
-		<TextBlock Text="Nav Item Preview"/>
-	</Design.PreviewWith>
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-	<Style Selector="ListBox.Nav > ListBoxItem">
-		<Setter Property="Padding" Value="12,10"/>
-		<Setter Property="CornerRadius" Value="8"/>
-		<Setter Property="Margin" Value="8,2"/>
-		<Setter Property="Background" Value="Transparent"/>
-		<Setter Property="Foreground" Value="{DynamicResource TextMuted}"/>
+  <Style Selector="ListBox.Nav > ListBoxItem">
+    <Setter Property="Padding" Value="12,10" />
+    <Setter Property="CornerRadius" Value="{StaticResource RadiusMd}" />
+    <Setter Property="Margin" Value="8,2" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource TextMuted}" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.15" />
+        <BrushTransition Property="Foreground" Duration="0:0:0.15" />
+      </Transitions>
+    </Setter>
+  </Style>
 
-	</Style>
+  <Style Selector="ListBox.Nav > ListBoxItem:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AccentLowBrush}" />
+  </Style>
 
-	<Style Selector="ListBox.Nav > ListBoxItem:pointerover /template/ ContentPresenter">
-		<Setter Property="Background" Value="{DynamicResource AccentLowBrush}"/>
-	</Style>
-	<Style Selector="ListBox.Nav > ListBoxItem:selected /template/ ContentPresenter">
-		<Setter Property="Background" Value="{DynamicResource AccentLowBrush}"/>
-		<Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
-	</Style>
-	<Style Selector="ListBox.Nav > ListBoxItem:selected Border#Indicator">
-		<Setter Property="IsVisible" Value="True"/>
-	</Style>
+  <Style Selector="ListBox.Nav > ListBoxItem:selected /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AccentLowBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+  </Style>
+
+  <Style Selector="ListBox.Nav > ListBoxItem:selected Border#Indicator">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
 
 </Styles>
