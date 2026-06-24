@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:c="using:Qomicex.Launcher.Controls"
     xmlns:converters="using:Qomicex.Launcher.Converters"
+    xmlns:helpers="using:Qomicex.Launcher.Helpers"
     xmlns:ic="using:FluentIcons.Avalonia"
     xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
     xmlns:models="using:Qomicex.Launcher.Models"
@@ -100,7 +101,7 @@
 
         <!-- 第5行：结果列表（三种布局模式） -->
         <!-- 瀑布流 -->
-        <ScrollViewer Grid.Row="4" IsVisible="{Binding DisplayMode, Converter={StaticResource IsWaterfall}}">
+        <ScrollViewer Grid.Row="4" IsVisible="{Binding DisplayMode, Converter={StaticResource IsWaterfall}}" helpers:SmoothScrollBehavior.IsEnabled="True">
             <ItemsControl ItemsSource="{Binding Results}">
                 <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate><DataTemplate x:DataType="models:ResourceItem"><c:ResourceCard Margin="6" /></DataTemplate></ItemsControl.ItemTemplate>
@@ -108,7 +109,7 @@
         </ScrollViewer>
 
         <!-- 网格 -->
-        <ScrollViewer Grid.Row="4" IsVisible="{Binding DisplayMode, Converter={StaticResource IsCardGrid}}">
+        <ScrollViewer Grid.Row="4" IsVisible="{Binding DisplayMode, Converter={StaticResource IsCardGrid}}" helpers:SmoothScrollBehavior.IsEnabled="True">
             <ItemsControl ItemsSource="{Binding Results}">
                 <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate><DataTemplate x:DataType="models:ResourceItem"><c:ResourceCard Margin="6" /></DataTemplate></ItemsControl.ItemTemplate>
@@ -116,7 +117,7 @@
         </ScrollViewer>
 
         <!-- 列表流 -->
-        <ScrollViewer Grid.Row="4" IsVisible="{Binding DisplayMode, Converter={StaticResource IsHorizontalList}}">
+        <ScrollViewer Grid.Row="4" IsVisible="{Binding DisplayMode, Converter={StaticResource IsHorizontalList}}" helpers:SmoothScrollBehavior.IsEnabled="True">
             <ItemsControl ItemsSource="{Binding Results}">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate><StackPanel Spacing="0" /></ItemsPanelTemplate>

@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:c="using:Qomicex.Launcher.Controls"
     xmlns:converters="using:Qomicex.Launcher.Converters"
+    xmlns:helpers="using:Qomicex.Launcher.Helpers"
     xmlns:ic="using:FluentIcons.Avalonia"
     xmlns:models="using:Qomicex.Launcher.Models"
     xmlns:vm="using:Qomicex.Launcher.ViewModels.Pages"
@@ -19,17 +20,17 @@
         <Border Grid.Row="0" Padding="24" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsLoading}">
             <StackPanel Spacing="16"><ProgressBar IsIndeterminate="True" Theme="{DynamicResource ProgressRing}" /><TextBlock Foreground="{DynamicResource TextSecondary}" Text="加载中..." /></StackPanel>
         </Border>
-        <ScrollViewer x:Name="WaterfallScroll" Grid.Row="0" IsVisible="{Binding DisplayMode, Converter={StaticResource IsWaterfall}}">
+        <ScrollViewer x:Name="WaterfallScroll" Grid.Row="0" IsVisible="{Binding DisplayMode, Converter={StaticResource IsWaterfall}}" helpers:SmoothScrollBehavior.IsEnabled="True">
             <ItemsControl ItemsSource="{Binding Items}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate><DataTemplate x:DataType="models:ResourceItem"><c:ResourceCard Margin="6" /></DataTemplate></ItemsControl.ItemTemplate>
             </ItemsControl>
         </ScrollViewer>
-        <ScrollViewer x:Name="CardScroll" Grid.Row="0" IsVisible="{Binding DisplayMode, Converter={StaticResource IsCardGrid}}">
+        <ScrollViewer x:Name="CardScroll" Grid.Row="0" IsVisible="{Binding DisplayMode, Converter={StaticResource IsCardGrid}}" helpers:SmoothScrollBehavior.IsEnabled="True">
             <ItemsControl ItemsSource="{Binding Items}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate><DataTemplate x:DataType="models:ResourceItem"><c:GridCard Margin="6" /></DataTemplate></ItemsControl.ItemTemplate>
             </ItemsControl>
         </ScrollViewer>
-        <ScrollViewer x:Name="ListScroll" Grid.Row="0" IsVisible="{Binding DisplayMode, Converter={StaticResource IsHorizontalList}}">
+        <ScrollViewer x:Name="ListScroll" Grid.Row="0" IsVisible="{Binding DisplayMode, Converter={StaticResource IsHorizontalList}}" helpers:SmoothScrollBehavior.IsEnabled="True">
             <ItemsControl ItemsSource="{Binding Items}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="0" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate><DataTemplate x:DataType="models:ResourceItem">
                     <Border Margin="0,4" Padding="12" Background="{DynamicResource BgCard}" BorderBrush="{DynamicResource BorderDefault}" BorderThickness="1" CornerRadius="10">
