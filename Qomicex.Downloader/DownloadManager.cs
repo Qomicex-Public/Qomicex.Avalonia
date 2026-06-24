@@ -9,6 +9,7 @@ namespace Qomicex.Downloader
     public class DownloadManager : IDisposable
     {
         private readonly Dictionary<int, DownloadTask> _tasks = new();
+        private readonly object _sync = new();
         private int _nextTaskId = 0;
         private readonly Timer _progressTimer;
         private readonly int _intervalMs;
@@ -34,39 +35,52 @@ namespace Qomicex.Downloader
             _progressTimer = new Timer(_ => ReportAllProgress(), null, _intervalMs, _intervalMs);
         }
 
-        public int CreateTask(int threadNum = 1, int maxRetries = 4)
+        public int CreateTask(int maxConcurrentFiles = 1, int singleFileThreadCount = 0, int maxRetries = 4, bool ignoreRangeProbe200Ok = false)
         {
-            var taskId = _nextTaskId++;
-            var task = new DownloadTask(threadNum, maxRetries);
-
-            task.OnProgressUpdated += (info) =>
+            lock (_sync)
             {
-                OnTaskProgressUpdated?.Invoke(taskId, info);
-                if (info.CompletedFiles + info.FailedFiles + info.CanceledFiles == info.TotalFiles)
+                var taskId = _nextTaskId++;
+                var task = new DownloadTask(maxConcurrentFiles, singleFileThreadCount, maxRetries, ignoreRangeProbe200Ok);
+
+                task.OnProgressUpdated += (info) =>
                 {
-                    OnTaskCompleted?.Invoke(taskId);
-                }
-            };
+                    OnTaskProgressUpdated?.Invoke(taskId, info);
+                    if (info.CompletedFiles + info.FailedFiles + info.CanceledFiles == info.TotalFiles)
+                    {
+                        OnTaskCompleted?.Invoke(taskId);
+                    }
+                };
 
-            _tasks[taskId] = task;
-            _lastBytes[taskId] = 0;
-            _lastTime[taskId] = DateTimeOffset.Now;
+                _tasks[taskId] = task;
+                _lastBytes[taskId] = 0;
+                _lastTime[taskId] = DateTimeOffset.Now;
 
-            return taskId;
+                return taskId;
+            }
         }
 
         public int AddFileToTask(int taskId, string url, string destinationPath)
         {
-            if (_tasks.TryGetValue(taskId, out var task))
+            lock (_sync)
             {
-                return task.AddFile(url, destinationPath);
+                if (_tasks.TryGetValue(taskId, out var task))
+                {
+                    return task.AddFile(url, destinationPath);
+                }
             }
-            throw new ArgumentException($"»ŒŒÒ ID {taskId} ≤ª¥Ê‘⁄");
+
+            throw new ArgumentException($"‰ªªÂä° ID {taskId} ‰∏çÂ≠òÂú®");
         }
 
         public async Task StartTaskAsync(int taskId, CancellationToken token, string? ua = null)
         {
-            if (_tasks.TryGetValue(taskId, out var task))
+            DownloadTask? task;
+            lock (_sync)
+            {
+                _tasks.TryGetValue(taskId, out task);
+            }
+
+            if (task is not null)
             {
                 await task.StartDownloadAsync(token, ua);
             }
@@ -74,53 +88,76 @@ namespace Qomicex.Downloader
 
         public void PauseTask(int taskId)
         {
-            if (_tasks.TryGetValue(taskId, out var task))
+            lock (_sync)
             {
-                task.PauseDownload(-1);
+                if (_tasks.TryGetValue(taskId, out var task))
+                {
+                    task.PauseDownload(-1);
+                }
             }
         }
 
         public void ContinueTask(int taskId)
         {
-            if (_tasks.TryGetValue(taskId, out var task))
+            lock (_sync)
             {
-                task.ContinueDownload(-1);
+                if (_tasks.TryGetValue(taskId, out var task))
+                {
+                    task.ContinueDownload(-1);
+                }
             }
         }
 
         public void StopTask(int taskId)
         {
-            if (_tasks.TryGetValue(taskId, out var task))
+            lock (_sync)
             {
-                task.StopDownload(-1);
+                if (_tasks.TryGetValue(taskId, out var task))
+                {
+                    task.StopDownload(-1);
+                }
             }
         }
 
         public IReadOnlyDictionary<int, DownloadTask.TaskInfo> GetAllTaskInfos()
         {
-            return _tasks.ToDictionary(kvp => kvp.Key, kvp => kvp.Value.GetTaskInfo());
+            KeyValuePair<int, DownloadTask>[] snapshot;
+            lock (_sync)
+            {
+                snapshot = _tasks.ToArray();
+            }
+
+            return snapshot.ToDictionary(kvp => kvp.Key, kvp => kvp.Value.GetTaskInfo());
         }
 
         public IReadOnlyList<(int Id, string Name, double Progress, DownloadTask.FileStatus Status)> GetTaskFileStatuses(int taskId)
         {
-            if (_tasks.TryGetValue(taskId, out var task))
+            lock (_sync)
             {
-                return task.GetFileStatuses();
+                if (_tasks.TryGetValue(taskId, out var task))
+                {
+                    return task.GetFileStatuses();
+                }
             }
+
             return new List<(int, string, double, DownloadTask.FileStatus)>();
         }
 
         public DownloadTask.FileMeta? GetFileMeta(int taskId, int fileId)
         {
-            if (_tasks.TryGetValue(taskId, out var task))
+            lock (_sync)
             {
-                return task.GetFileMeta(fileId);
+                if (_tasks.TryGetValue(taskId, out var task))
+                {
+                    return task.GetFileMeta(fileId);
+                }
             }
+
             return null;
         }
 
         /// <summary>
-        /// ∂® ±∆˜µ˜”√£¨∏¸–¬À˘”–»ŒŒÒµƒΩ¯∂»∫ÕÀŸ∂»
+        /// ÂÆöÊó∂Ê±áÊä•ÊâÄÊúâ‰ªªÂä°ÁöÑËøõÂ∫¶ÂíåÈÄüÂ∫¶„ÄÇ
         /// </summary>
         private void ReportAllProgress()
         {
@@ -128,27 +165,55 @@ namespace Qomicex.Downloader
             double totalSpeed = 0;
             int runningTasks = 0;
 
-            foreach (var kvp in _tasks)
+            KeyValuePair<int, DownloadTask>[] snapshot;
+            lock (_sync)
+            {
+                snapshot = _tasks.ToArray();
+            }
+
+            foreach (var kvp in snapshot)
             {
                 int taskId = kvp.Key;
                 var task = kvp.Value;
 
                 task.UpdateProgress();
                 var info = task.GetTaskInfo();
+                var fileStatuses = task.GetFileStatuses();
 
-                // º∆À„ÀŸ∂»
-                long currentBytes = task.GetTaskInfo().DownloadingFiles > 0
-                    ? task.GetFileStatuses().Sum(f => (long)task.GetFileMeta(f.Id)?.DownloadedBytes!)
-                    : 0;
+                long currentBytes = 0;
+                if (info.DownloadingFiles > 0)
+                {
+                    foreach (var fileStatus in fileStatuses)
+                    {
+                        var meta = task.GetFileMeta(fileStatus.Id);
+                        if (meta is not null)
+                        {
+                            currentBytes += meta.DownloadedBytes;
+                        }
+                    }
+                }
 
                 var now = DateTimeOffset.Now;
-                var elapsed = (now - _lastTime[taskId]).TotalSeconds;
+                DateTimeOffset lastTime;
+                long lastBytes;
+                lock (_sync)
+                {
+                    if (!_lastTime.TryGetValue(taskId, out lastTime) || !_lastBytes.TryGetValue(taskId, out lastBytes))
+                    {
+                        continue;
+                    }
+                }
+
+                var elapsed = (now - lastTime).TotalSeconds;
                 if (elapsed > 0.5)
                 {
-                    double speed = (currentBytes - _lastBytes[taskId]) / elapsed;
+                    double speed = (currentBytes - lastBytes) / elapsed;
                     info.Speed = speed;
-                    _lastBytes[taskId] = currentBytes;
-                    _lastTime[taskId] = now;
+                    lock (_sync)
+                    {
+                        _lastBytes[taskId] = currentBytes;
+                        _lastTime[taskId] = now;
+                    }
                 }
 
                 OnTaskProgressUpdated?.Invoke(taskId, info);
@@ -158,13 +223,13 @@ namespace Qomicex.Downloader
                 if (task.IsRunning) runningTasks++;
             }
 
-            if (_tasks.Count > 0)
+            if (snapshot.Length > 0)
             {
                 var globalInfo = new GlobalInfo
                 {
-                    TotalProgress = totalProgress / _tasks.Count,
+                    TotalProgress = totalProgress / snapshot.Length,
                     TotalSpeed = totalSpeed,
-                    TotalTasks = _tasks.Count,
+                    TotalTasks = snapshot.Length,
                     RunningTasks = runningTasks
                 };
                 OnGlobalProgressUpdated?.Invoke(globalInfo);

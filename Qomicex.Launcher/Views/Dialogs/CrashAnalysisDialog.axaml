@@ -10,8 +10,12 @@
              d:DesignHeight="600"
              x:DataType="vm:CrashAnalysisDialogViewModel"
              x:Class="Qomicex.Launcher.Views.Dialogs.CrashAnalysisDialog">
-  <ScrollViewer VerticalScrollBarVisibility="Auto"
-               HorizontalScrollBarVisibility="Disabled">
+  <Border Background="{DynamicResource GlassMediumBrush}"
+          BorderBrush="{DynamicResource GlassBorderBrush}"
+          BorderThickness="1"
+          CornerRadius="16">
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
      <Grid RowDefinitions="Auto,*,Auto" ColumnDefinitions="*,Auto" 
            Margin="0,0,0,16">
       
@@ -210,5 +214,6 @@
       </StackPanel>
       
     </Grid>
-  </ScrollViewer>
+    </ScrollViewer>
+  </Border>
 </UserControl>

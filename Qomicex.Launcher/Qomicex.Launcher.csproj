@@ -48,10 +48,16 @@
 		<Protobuf Include="Protos\config.proto" GrpcServices="None" />
 	</ItemGroup>
 
-	<ItemGroup>
-		<ProjectReference Include="..\Qomicex.Core\Qomicex.Core.csproj" />
-		<ProjectReference Include="..\Qomicex.PluginSDK\Qomicex.PluginSDK.csproj" />
-	</ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Qomicex.Core\Qomicex.Core.csproj" />
+    <ProjectReference Include="..\Qomicex.PluginSDK\Qomicex.PluginSDK.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaXaml Remove="Views.Legacy\**\*.axaml" />
+    <Compile Remove="Views.Legacy\**\*.cs" />
+    <None Remove="Views.Legacy\**\*" />
+  </ItemGroup>
 
 	<ItemGroup>
 		<Compile Update="Views\AccountManagementView.axaml.cs">

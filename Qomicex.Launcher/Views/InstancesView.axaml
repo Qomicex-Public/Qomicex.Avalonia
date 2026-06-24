@@ -1,10 +1,11 @@
-﻿<UserControl
+<UserControl
     x:Class="Qomicex.Launcher.Views.InstancesView"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:c="using:Qomicex.Launcher.Controls"
     xmlns:config="using:Qomicex.Launcher.Models.Config"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:helpers="using:Qomicex.Launcher.Helpers"
     xmlns:ic="using:FluentIcons.Avalonia"
     xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -212,21 +213,31 @@
             </StackPanel>
         </Grid>
 
-        <ScrollViewer Grid.Row="4">
+        <ScrollViewer Grid.Row="4" helpers:SmoothScrollBehavior.IsEnabled="True">
             <StackPanel Margin="24,10">
-                <!--  加载中提示  -->
-                <Border
-                    Margin="0,24"
-                    Padding="24"
-                    HorizontalAlignment="Center"
-                    Background="{DynamicResource BgCard}"
-                    CornerRadius="12"
-                    IsVisible="{Binding IsLoading}">
-                    <StackPanel HorizontalAlignment="Center" Spacing="16">
-                        <ProgressBar IsIndeterminate="True" Theme="{DynamicResource ProgressRing}" />
-                        <TextBlock Foreground="{DynamicResource TextSecondary}" Text="{m:L Common_Loading}" />
-                    </StackPanel>
-                </Border>
+                <StackPanel
+                    IsVisible="{Binding IsLoading}"
+                    Spacing="12">
+                    <StackPanel.Styles>
+                        <Style Selector="Border.SkeletonPulse">
+                            <Setter Property="Background" Value="{DynamicResource SkeletonPulseStartBrush}" />
+                            <Setter Property="CornerRadius" Value="12" />
+                            <Style.Animations>
+                                <Animation Duration="0:0:1.2" IterationCount="Infinite" PlaybackDirection="Alternate">
+                                    <KeyFrame Cue="0%">
+                                        <Setter Property="Background" Value="{DynamicResource SkeletonPulseStartBrush}" />
+                                    </KeyFrame>
+                                    <KeyFrame Cue="100%">
+                                        <Setter Property="Background" Value="{DynamicResource SkeletonPulseEndBrush}" />
+                                    </KeyFrame>
+                                </Animation>
+                            </Style.Animations>
+                        </Style>
+                    </StackPanel.Styles>
+                    <Border Height="80" Classes="SkeletonPulse" />
+                    <Border Height="80" Classes="SkeletonPulse" />
+                    <Border Height="80" Classes="SkeletonPulse" />
+                </StackPanel>
 
                 <!--  实例列表  -->
                 <ItemsControl IsVisible="{Binding !IsLoading}" ItemsSource="{Binding FilteredInstances}">

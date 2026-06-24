@@ -10,7 +10,11 @@
 			 x:DataType="vm:ManageDirectoriesDialogViewModel"
 			 x:Class="Qomicex.Launcher.Views.Dialogs.ManageDirectoriesDialog"
 			 MaxWidth="600">
-	<HeaderedContentControl Theme="{DynamicResource GroupBox}">
+	<Border Background="{DynamicResource GlassMediumBrush}"
+	        BorderBrush="{DynamicResource GlassBorderBrush}"
+	        BorderThickness="1"
+	        CornerRadius="16">
+		<HeaderedContentControl Theme="{DynamicResource GroupBox}">
 		<HeaderedContentControl.Header>
 			<TextBlock Text="{m:L Dialog_ManageDirectories}" FontSize="18" FontWeight="Bold"/>
 		</HeaderedContentControl.Header>
@@ -226,6 +230,7 @@
 			</StackPanel>
 
 		</Grid>
-	</HeaderedContentControl>
+		</HeaderedContentControl>
+	</Border>
 
 </UserControl>

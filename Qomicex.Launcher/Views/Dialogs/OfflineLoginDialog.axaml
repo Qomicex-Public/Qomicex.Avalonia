@@ -1,4 +1,4 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -9,7 +9,11 @@
              x:DataType="vm:OfflineLoginDialogViewModel"
              x:Class="Qomicex.Launcher.Views.Dialogs.OfflineLoginDialog">
 
-    <StackPanel Spacing="12" MinWidth="280">
+    <Border Background="{DynamicResource GlassMediumBrush}"
+            BorderBrush="{DynamicResource GlassBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="16">
+        <StackPanel Spacing="12" MinWidth="280">
         <TextBlock Text="{m:L Dialog_OfflineAccountHint}" FontSize="12" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap"/>
 
         <StackPanel Spacing="4">
@@ -36,5 +40,6 @@
                 <TextBlock Text="{m:L Common_Confirm}" FontSize="12"/>
             </Button>
         </Grid>
-    </StackPanel>
+        </StackPanel>
+    </Border>
 </UserControl>

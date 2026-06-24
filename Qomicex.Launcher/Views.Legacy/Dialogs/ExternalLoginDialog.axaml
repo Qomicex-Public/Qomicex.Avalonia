@@ -1,0 +1,144 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+             xmlns:vm="using:Qomicex.Launcher.ViewModels.Dialogs"
+             xmlns:conv="using:Avalonia.Data.Converters"
+             mc:Ignorable="d" d:DesignWidth="360" d:DesignHeight="460"
+             x:DataType="vm:ExternalLoginDialogViewModel"
+             x:Class="Qomicex.Launcher.Views.Dialogs.ExternalLoginDialog">
+
+    <StackPanel Spacing="12" MinWidth="320">
+        <!-- Login form -->
+        <StackPanel Spacing="10" IsVisible="{Binding !ShowCharacterSelection}">
+            <!-- Server selector -->
+            <StackPanel Spacing="4">
+                <TextBlock Text="{m:L Dialog_SelectAuthServer}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                <Grid ColumnDefinitions="*,Auto">
+                    <ComboBox Grid.Column="0"
+                              ItemsSource="{Binding ServerList}"
+                              SelectedItem="{Binding SelectedServer}"
+                              IsEnabled="{Binding !UseCustomServer}"
+                              HorizontalAlignment="Stretch"
+                              Background="{DynamicResource BgSecondary}"/>
+                    <ToggleSwitch Grid.Column="1" Margin="8,0,0,0"
+                                  ToolTip.Tip="{m:L Dialog_UseCustomServer}"
+                                  IsChecked="{Binding UseCustomServer}"/>
+                </Grid>
+            </StackPanel>
+
+            <!-- Custom URL -->
+            <StackPanel Spacing="4" IsVisible="{Binding UseCustomServer}">
+                <TextBlock Text="{m:L Dialog_ServerUrl}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                <TextBox Text="{Binding CustomServerUrl}" Watermark="https://example.com/api/yggdrasil"
+                         Background="{DynamicResource BgSecondary}"/>
+            </StackPanel>
+
+            <!-- Tongyi ServerId -->
+            <StackPanel Spacing="4" IsVisible="{Binding IsTongyi}">
+                <TextBlock Text="{m:L Dialog_ServerId}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                <TextBox Text="{Binding ServerId}" Watermark="server_id" Background="{DynamicResource BgSecondary}"/>
+            </StackPanel>
+
+            <!-- Email -->
+            <StackPanel Spacing="4">
+                <TextBlock Text="{m:L Dialog_Email}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                <TextBox Text="{Binding Email}" Watermark="user@example.com" Background="{DynamicResource BgSecondary}"/>
+            </StackPanel>
+
+            <!-- Password -->
+            <StackPanel Spacing="4">
+                <TextBlock Text="{m:L Dialog_Password}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                <TextBox Text="{Binding Password}" PasswordChar="*" Background="{DynamicResource BgSecondary}"/>
+            </StackPanel>
+
+            <!-- Register link -->
+            <Button Command="{Binding OpenRegisterPageCommand}"
+                    Background="Transparent" Padding="6,2"
+                    HorizontalAlignment="Center"
+                    IsVisible="{Binding !UseCustomServer}">
+                <TextBlock Text="{m:L Dialog_RegisterAccount}"
+                           FontSize="11" Foreground="{DynamicResource AccentBrush}"
+                           TextDecorations="Underline"/>
+            </Button>
+        </StackPanel>
+
+        <!-- Character selection -->
+        <StackPanel Spacing="10" IsVisible="{Binding ShowCharacterSelection}">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <ic:SymbolIcon Symbol="Person" FontSize="18" Foreground="{DynamicResource AccentBrush}"/>
+                <TextBlock Text="{m:L Dialog_SelectCharacter}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+            </StackPanel>
+            <TextBlock Text="{m:L Dialog_SelectCharacterDesc}" FontSize="12" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap"/>
+            <ListBox ItemsSource="{Binding AvailableCharacters}"
+                     SelectedItem="{Binding SelectedCharacter}"
+                     Background="Transparent" MaxHeight="160">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="6">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Grid Width="36" Height="36">
+                                    <Border CornerRadius="18" Background="{DynamicResource BgSecondary}"
+                                            IsVisible="{Binding Avatar, Converter={x:Static conv:ObjectConverters.IsNull}}">
+                                        <ic:SymbolIcon Symbol="Person" FontSize="16" Foreground="{DynamicResource TextMuted}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <Border CornerRadius="18" ClipToBounds="True"
+                                            IsVisible="{Binding Avatar, Converter={x:Static conv:ObjectConverters.IsNotNull}}">
+                                        <Image Source="{Binding Avatar}" Width="36" Height="36" Stretch="UniformToFill"/>
+                                    </Border>
+                                </Grid>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="13"/>
+                                    <TextBlock Text="{Binding Uuid}" FontSize="10" Foreground="{DynamicResource TextMuted}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </StackPanel>
+
+        <!-- Error -->
+        <Border IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                Background="{DynamicResource ErrorLightBrush}" CornerRadius="8" Padding="10,6">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <ic:SymbolIcon Symbol="ErrorCircle" FontSize="14" Foreground="{DynamicResource ErrorBrush}"/>
+                <TextBlock Text="{Binding ErrorMessage}" Foreground="{DynamicResource ErrorBrush}" TextWrapping="Wrap" FontSize="12"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Loading -->
+        <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" IsVisible="{Binding IsLoggingIn}">
+            <ProgressBar IsIndeterminate="True" Width="14" Height="14"/>
+            <TextBlock Text="{m:L Dialog_LoggingIn}" Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center" FontSize="12"/>
+        </StackPanel>
+
+        <!-- Buttons -->
+        <Grid ColumnDefinitions="*,*" Margin="0,4,0,0" IsVisible="{Binding !ShowCharacterSelection}">
+            <Button Grid.Column="0" Command="{Binding CancelAndCloseCommand}"
+                    Theme="{StaticResource ButtonOutline}" HorizontalAlignment="Stretch" CornerRadius="8">
+                <TextBlock Text="{m:L Common_Cancel}" FontSize="12"/>
+            </Button>
+            <Button Grid.Column="1" Command="{Binding LoginCommand}"
+                    Theme="{StaticResource ButtonPrimary}" HorizontalAlignment="Stretch"
+                    Margin="8,0,0,0" CornerRadius="8">
+                <TextBlock Text="{m:L Dialog_Login}" FontSize="12"/>
+            </Button>
+        </Grid>
+
+        <Grid ColumnDefinitions="*,*" Margin="0,4,0,0" IsVisible="{Binding ShowCharacterSelection}">
+            <Button Grid.Column="0" Command="{Binding CancelAndCloseCommand}"
+                    Theme="{StaticResource ButtonOutline}" HorizontalAlignment="Stretch" CornerRadius="8">
+                <TextBlock Text="{m:L Common_Cancel}" FontSize="12"/>
+            </Button>
+            <Button Grid.Column="1" Command="{Binding ConfirmCharacterSelectionCommand}"
+                    Theme="{StaticResource ButtonPrimary}" HorizontalAlignment="Stretch"
+                    Margin="8,0,0,0" CornerRadius="8">
+                <TextBlock Text="{m:L Common_Confirm}" FontSize="12"/>
+            </Button>
+        </Grid>
+    </StackPanel>
+</UserControl>

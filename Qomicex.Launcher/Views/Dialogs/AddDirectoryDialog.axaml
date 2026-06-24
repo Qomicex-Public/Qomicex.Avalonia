@@ -11,7 +11,11 @@
              x:DataType="vm:AddDirectoryDialogViewModel"
              x:Class="Qomicex.Launcher.Views.Dialogs.AddDirectoryDialog">
     
-    <StackPanel Spacing="16">
+    <Border Background="{DynamicResource GlassMediumBrush}"
+            BorderBrush="{DynamicResource GlassBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="16">
+        <StackPanel Spacing="16">
         <!-- 目录名称 -->
         <StackPanel Spacing="6">
             <TextBlock Text="{m:L Directory_Name}" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
@@ -59,6 +63,7 @@
                 <TextBlock Text="{Binding ErrorMessage}" Foreground="{DynamicResource ErrorBrush}"/>
             </StackPanel>
         </Border>
-    </StackPanel>
+        </StackPanel>
+    </Border>
 
 </UserControl>

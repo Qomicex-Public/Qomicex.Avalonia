@@ -1,4 +1,4 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
 					xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 					xmlns:converters="clr-namespace:Qomicex.Launcher.Converters"
 					xmlns:Ursa="clr-namespace:Ursa.Controls;assembly=Irihi.Ursa">
@@ -213,5 +213,26 @@
 
 	<!-- 百分比转换器 -->
 	<converters:PercentageConverter x:Key="PercentageConverter" />
+
+	<!-- ==================== 毛玻璃令牌 (Glass Tokens) ==================== -->
+	<Color x:Key="GlassStrongColor">#1A1A24</Color>
+	<SolidColorBrush x:Key="GlassStrongBrush" Color="{StaticResource GlassStrongColor}" Opacity="0.88" />
+	<Color x:Key="GlassMediumColor">#222230</Color>
+	<SolidColorBrush x:Key="GlassMediumBrush" Color="{StaticResource GlassMediumColor}" Opacity="0.82" />
+	<Color x:Key="GlassLightColor">#161620</Color>
+	<SolidColorBrush x:Key="GlassLightBrush" Color="{StaticResource GlassLightColor}" Opacity="0.65" />
+	<Color x:Key="GlassHoverColor">#2A2A3C</Color>
+	<SolidColorBrush x:Key="GlassHoverBrush" Color="{StaticResource GlassHoverColor}" Opacity="0.75" />
+	<SolidColorBrush x:Key="GlassBorderBrush" Color="#FFFFFF" Opacity="0.10" />
+	<SolidColorBrush x:Key="FocusOutlineBrush" Color="#4ADE80" Opacity="0.50" />
+	<SolidColorBrush x:Key="TextOnImageBrush" Color="#FFFFFF" />
+	<SolidColorBrush x:Key="GlassOverlayBrush" Color="#1A1A2E" Opacity="0.80" />
+	<Color x:Key="GlassGradientStartColor">#00FFFFFF</Color>
+	<Color x:Key="GlassGradientEndColor">#CC1A1A2E</Color>
+
+	<!-- ==================== 骨架屏令牌 (Skeleton Tokens) ==================== -->
+	<SolidColorBrush x:Key="SkeletonPulseStartBrush" Color="#2D2D2F" />
+	<SolidColorBrush x:Key="SkeletonPulseEndBrush" Color="#3D3D3F" />
+	<SolidColorBrush x:Key="CardHoverBackground" Color="{StaticResource AccentLowColor}" Opacity="0.15" />
 
 </ResourceDictionary>

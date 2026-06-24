@@ -1,10 +1,8 @@
-﻿using Qomicex.Downloader;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using System.Net.Http;
-using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Qomicex.Downloader
@@ -19,9 +17,9 @@ namespace Qomicex.Downloader
             public long Size { get; set; } = 0;
             public double Progress { get; set; } = 0;
             public long DownloadedBytes { get; set; } = 0;
-            public int Speed { get; set; } = 0;
+            public double Speed { get; set; } = 0;
             public int Id { get; set; } = 0;
-            public int Status { get; set; } = 0;
+            public FileStatus Status { get; set; } = FileStatus.Pending;
             public IDownloadEngine? EngineInstance { get; set; }
         }
 
@@ -49,16 +47,30 @@ namespace Qomicex.Downloader
         }
 
         private readonly List<FileMeta> _files = new();
-        private readonly int _threadNum;
+        private readonly int _maxConcurrentFiles;
+        private readonly int _singleFileThreadCount;
         private readonly int _maxRetries;
+        private readonly bool _ignoreRangeProbe200Ok;
 
         public event Action<TaskInfo>? OnProgressUpdated;
         public event Action? OnAllDownloadsCompleted;
 
-        public DownloadTask(int threadNum = 1, int maxRetries = 3)
+        public DownloadTask(int maxConcurrentFiles = 1, int singleFileThreadCount = 0, int maxRetries = 3, bool ignoreRangeProbe200Ok = false)
         {
-            _threadNum = threadNum;
+            if (maxConcurrentFiles <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(maxConcurrentFiles), "maxConcurrentFiles 必须大于 0。");
+            }
+
+            if (singleFileThreadCount < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(singleFileThreadCount), "singleFileThreadCount 不能小于 0。");
+            }
+
+            _maxConcurrentFiles = maxConcurrentFiles;
+            _singleFileThreadCount = singleFileThreadCount;
             _maxRetries = maxRetries;
+            _ignoreRangeProbe200Ok = ignoreRangeProbe200Ok;
         }
 
         public int AddFile(string url, string destinationPath)
@@ -70,14 +82,14 @@ namespace Qomicex.Downloader
                 Path = destinationPath,
                 Name = System.IO.Path.GetFileName(destinationPath),
                 Id = id,
-                Status = (int)FileStatus.Pending
+                Status = FileStatus.Pending
             });
             return id;
         }
 
         public async Task StartDownloadAsync(CancellationToken token, string? ua = null)
         {
-            SemaphoreSlim semaphore = new(_threadNum);
+            SemaphoreSlim semaphore = new(_maxConcurrentFiles);
             Task[] tasks = new Task[_files.Count];
 
             for (int i = 0; i < _files.Count; i++)
@@ -89,22 +101,42 @@ namespace Qomicex.Downloader
                 {
                     await semaphore.WaitAsync(token);
 
-                    IDownloadEngine engine = new Core(_threadNum, _maxRetries, autoUpdate: false);
+                    IDownloadEngine engine = new Core(
+                        _singleFileThreadCount,
+                        _maxRetries,
+                        autoUpdate: false,
+                        ignoreRangeProbe200Ok: _ignoreRangeProbe200Ok);
                     file.EngineInstance = engine;
+                    var progress = new Progress<DownloadProgress>(p =>
+                    {
+                        file.Progress = p.Progress;
+                        file.DownloadedBytes = p.DownloadedBytes;
+                        file.Size = p.TotalBytes;
+                        file.Speed = p.Speed;
+
+                        if (p.IsCompleted)
+                        {
+                            file.Status = FileStatus.Completed;
+                        }
+                    });
 
                     try
                     {
-                        file.Status = (int)FileStatus.Downloading;
-                        await engine.DownloadFileAsync(file.Url, file.Path, null, token, ua);
-                        file.Status = (int)FileStatus.Completed;
+                        file.Status = FileStatus.Downloading;
+                        await engine.DownloadFileAsync(file.Url, file.Path, progress, token, ua);
+
+                        if (file.Status != FileStatus.Canceled)
+                        {
+                            file.Status = FileStatus.Completed;
+                        }
                     }
                     catch (OperationCanceledException)
                     {
-                        file.Status = (int)FileStatus.Canceled;
+                        file.Status = FileStatus.Canceled;
                     }
                     catch (Exception ex)
                     {
-                        file.Status = (int)FileStatus.Failed;
+                        file.Status = FileStatus.Failed;
                         Debug.WriteLine($"下载失败: {file.Name}, 错误: {ex.Message}");
                     }
                     finally
@@ -123,26 +155,36 @@ namespace Qomicex.Downloader
         {
             foreach (var file in _files.Where(f => id == -1 || f.Id == id))
             {
-                file.EngineInstance?.Cancel();
-                file.Status = (int)FileStatus.Canceled;
+                if (file.EngineInstance is null)
+                {
+                    if (file.Status is FileStatus.Pending or FileStatus.Paused)
+                    {
+                        file.Status = FileStatus.Canceled;
+                    }
+
+                    continue;
+                }
+
+                file.EngineInstance.Cancel();
+                file.Status = FileStatus.Canceled;
             }
         }
 
         public void PauseDownload(int id)
         {
-            foreach (var file in _files.Where(f => id == -1 || f.Id == id))
+            foreach (var file in _files.Where(f => id == -1 || (f.Id == id && f.EngineInstance is not null)))
             {
-                file.EngineInstance?.Pause();
-                file.Status = (int)FileStatus.Paused;
+                file.EngineInstance!.Pause();
+                file.Status = FileStatus.Paused;
             }
         }
 
         public void ContinueDownload(int id)
         {
-            foreach (var file in _files.Where(f => id == -1 || f.Id == id))
+            foreach (var file in _files.Where(f => id == -1 || (f.Id == id && f.EngineInstance is not null)))
             {
-                file.EngineInstance?.Resume();
-                file.Status = (int)FileStatus.Downloading;
+                file.EngineInstance!.Resume();
+                file.Status = FileStatus.Downloading;
             }
         }
 
@@ -163,12 +205,12 @@ namespace Qomicex.Downloader
             return new TaskInfo
             {
                 TotalFiles = _files.Count,
-                CompletedFiles = _files.Count(f => f.Status == (int)FileStatus.Completed),
-                FailedFiles = _files.Count(f => f.Status == (int)FileStatus.Failed),
-                PendingFiles = _files.Count(f => f.Status == (int)FileStatus.Pending),
-                DownloadingFiles = _files.Count(f => f.Status == (int)FileStatus.Downloading),
-                PausedFiles = _files.Count(f => f.Status == (int)FileStatus.Paused),
-                CanceledFiles = _files.Count(f => f.Status == (int)FileStatus.Canceled),
+                CompletedFiles = _files.Count(f => f.Status == FileStatus.Completed),
+                FailedFiles = _files.Count(f => f.Status == FileStatus.Failed),
+                PendingFiles = _files.Count(f => f.Status == FileStatus.Pending),
+                DownloadingFiles = _files.Count(f => f.Status == FileStatus.Downloading),
+                PausedFiles = _files.Count(f => f.Status == FileStatus.Paused),
+                CanceledFiles = _files.Count(f => f.Status == FileStatus.Canceled),
                 Progress = _files.Count > 0 ? Math.Round(_files.Average(f => f.Progress), 2) : 0,
                 Speed = _files.Sum(f => f.Speed)
             };
@@ -181,6 +223,6 @@ namespace Qomicex.Downloader
 
         public FileMeta? GetFileMeta(int id) => _files.FirstOrDefault(f => f.Id == id);
 
-        public bool IsRunning => _files.Any(f => f.Status == (int)FileStatus.Downloading);
+        public bool IsRunning => _files.Any(f => f.Status == FileStatus.Downloading);
     }
 }

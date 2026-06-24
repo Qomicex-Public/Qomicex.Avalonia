@@ -1,0 +1,58 @@
+<UserControl
+    x:Class="Qomicex.Launcher.Controls.GridCard"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:Qomicex.Launcher.Controls"
+    xmlns:converters="using:Qomicex.Launcher.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ic="using:FluentIcons.Avalonia"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:Qomicex.Launcher.Models"
+    x:DataType="models:ResourceItem"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <converters:DownloadCountConverter x:Key="DownloadCount" />
+        <converters:ResourceTypeToSymbolConverter x:Key="TypeToSymbol" />
+    </UserControl.Resources>
+
+    <Border
+        Width="260"
+        Padding="16"
+        Background="{DynamicResource BgCard}"
+        BorderBrush="{DynamicResource BorderDefault}"
+        BorderThickness="1"
+        CornerRadius="12">
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto">
+            <!-- 图标 + 标题 + 作者 -->
+            <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto">
+                <c:AsyncImage
+                    Grid.Column="0"
+                    Width="44"
+                    Height="44"
+                    CornerRadius="10"
+                    FallbackIcon="{Binding ResourceType, Converter={StaticResource TypeToSymbol}}"
+                    Url="{Binding IconUrl}" />
+                <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                    <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" Text="{Binding Author}" />
+                </StackPanel>
+                <ic:SymbolIcon Grid.Column="2" FontSize="16" Foreground="{DynamicResource SuccessBrush}" Symbol="CheckmarkCircle" IsVisible="{Binding IsInstalled}" />
+            </Grid>
+
+            <!-- 描述 -->
+            <TextBlock Grid.Row="1" Margin="0,10,0,0" FontSize="12" Foreground="{DynamicResource TextSecondary}" MaxHeight="32" Text="{Binding Description}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+
+            <!-- 元信息：版本 + 下载量 -->
+            <StackPanel Grid.Row="2" Margin="0,10,0,0" Orientation="Horizontal" Spacing="14">
+                <TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" Text="{Binding GameVersion}" />
+                <TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" Text="{Binding DownloadCount, Converter={StaticResource DownloadCount}}" />
+            </StackPanel>
+
+            <!-- 安装按钮 -->
+            <Button Grid.Row="3" Margin="0,12,0,0" Padding="0,8" HorizontalAlignment="Stretch" Classes="Accent" CornerRadius="8">
+                <TextBlock FontSize="13" FontWeight="SemiBold" Text="安装" />
+            </Button>
+        </Grid>
+    </Border>
+</UserControl>

@@ -16,12 +16,31 @@
         <converters:ResourceTypeToSymbolConverter x:Key="TypeToSymbol" />
     </UserControl.Resources>
 
+    <UserControl.Styles>
+        <Style Selector="Border#CardRoot">
+            <Setter Property="RenderTransform" Value="scale(1)" />
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+        </Style>
+        <Style Selector="Border#CardRoot:pointerover">
+            <Setter Property="RenderTransform" Value="scale(1.015)" />
+            <Setter Property="BoxShadow" Value="0 8 24 -8 #00000040, 0 12 32 -12 #00000033" />
+        </Style>
+    </UserControl.Styles>
+
     <Border
+        Name="CardRoot"
         Width="280"
         Background="{DynamicResource BgCard}"
         CornerRadius="12"
         ClipToBounds="True"
         BoxShadow="0 4 12 0 #20000000">
+        <Border.Transitions>
+            <Transitions>
+                <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.2" />
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.15" />
+            </Transitions>
+        </Border.Transitions>
         <Grid RowDefinitions="140,Auto,Auto,Auto">
             <!-- ====== 顶部截图区 ====== -->
             <Grid Grid.Row="0">
@@ -36,7 +55,7 @@
                     <Border.Background>
                         <LinearGradientBrush StartPoint="0,0.6" EndPoint="0,1">
                             <GradientStop Offset="0" Color="Transparent" />
-                            <GradientStop Offset="1" Color="#CC1a1a2e" />
+                            <GradientStop Offset="1" Color="{DynamicResource GlassGradientEndColor}" />
                         </LinearGradientBrush>
                     </Border.Background>
                 </Border>
@@ -49,7 +68,7 @@
                         <Border
                             Width="32"
                             Height="32"
-                            Background="#CC1a1a2e"
+                            Background="{DynamicResource GlassOverlayBrush}"
                             CornerRadius="6"
                             ClipToBounds="True">
                             <c:AsyncImage
@@ -60,14 +79,14 @@
                             VerticalAlignment="Center"
                             FontSize="14"
                             FontWeight="Bold"
-                            Foreground="White"
+                            Foreground="{DynamicResource TextOnImageBrush}"
                             Text="{Binding Name}"
                             TextTrimming="CharacterEllipsis" />
                     </StackPanel>
                     <TextBlock
                         Margin="40,0,0,0"
                         FontSize="11"
-                        Foreground="#CCFFFFFF"
+                        Foreground="{DynamicResource TextSecondary}"
                         Text="{Binding Author}" />
                 </StackPanel>
             </Grid>

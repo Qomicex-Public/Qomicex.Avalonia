@@ -1,0 +1,169 @@
+﻿<UserControl
+    x:Class="Qomicex.Launcher.Views.AccountManagementView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ic="using:FluentIcons.Avalonia"
+    xmlns:m="using:Qomicex.Launcher.MarkupExtensions"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:Qomicex.Launcher.ViewModels"
+    x:Name="Root"
+    d:DesignHeight="680"
+    d:DesignWidth="860"
+    x:DataType="vm:AccountManagementViewModel"
+    mc:Ignorable="d">
+
+    <Grid ColumnDefinitions="180,1*" Margin="32" ColumnSpacing="16">
+
+        <!-- ========== LEFT SIDEBAR ========== -->
+        <Border
+            Grid.Column="0"
+            Background="{DynamicResource GlassCardBackground}"
+            BorderBrush="{DynamicResource BorderDefault}"
+            BorderThickness="1"
+            CornerRadius="16"
+            Padding="12,16">
+            <StackPanel Spacing="4">
+
+                <TextBlock
+                    Margin="4,0,4,10"
+                    FontSize="11"
+                    FontWeight="SemiBold"
+                    Foreground="{DynamicResource TextMuted}"
+                    Text="{m:L Account_AddAccount}" />
+
+                <Button
+                    Height="40" Padding="10,0" CornerRadius="10"
+                    Background="Transparent" BorderThickness="0"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                    Command="{Binding ShowAddMicrosoftCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <Border Width="22" Height="22" Background="#0078D4" CornerRadius="5">
+                            <ic:SymbolIcon FontSize="12" Foreground="White" Symbol="StoreMicrosoft" />
+                        </Border>
+                        <TextBlock Text="{m:L Account_Microsoft}" FontSize="13" FontWeight="Medium" />
+                    </StackPanel>
+                </Button>
+
+                <Button
+                    Height="40" Padding="10,0" CornerRadius="10"
+                    Background="Transparent" BorderThickness="0"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                    Command="{Binding ShowAddOfflineCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <Border Width="22" Height="22" Background="{DynamicResource AccentLowBrush}" CornerRadius="5">
+                            <ic:SymbolIcon FontSize="12" Foreground="{DynamicResource AccentBrush}" Symbol="Person" />
+                        </Border>
+                        <TextBlock Text="{m:L Account_OfflineMode}" FontSize="13" FontWeight="Medium" />
+                    </StackPanel>
+                </Button>
+
+                <Button
+                    Height="40" Padding="10,0" CornerRadius="10"
+                    Background="Transparent" BorderThickness="0"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                    Command="{Binding ShowAddExternalCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <Border Width="22" Height="22" Background="{DynamicResource InfoLowBrush}" CornerRadius="5">
+                            <ic:SymbolIcon FontSize="12" Foreground="{DynamicResource InfoBrush}" Symbol="Server" />
+                        </Border>
+                        <TextBlock Text="{m:L Account_ThirdParty}" FontSize="13" FontWeight="Medium" />
+                    </StackPanel>
+                </Button>
+
+            </StackPanel>
+        </Border>
+
+        <!-- ========== RIGHT: Account List ========== -->
+        <Border
+            Grid.Column="1"
+            Background="{DynamicResource GlassCardBackground}"
+            BorderBrush="{DynamicResource BorderDefault}"
+            BorderThickness="1"
+            CornerRadius="16">
+            <Grid>
+
+            <!-- Empty -->
+            <StackPanel IsVisible="{Binding IsEmptyState}" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16" Margin="32">
+                <Border Width="72" Height="72" HorizontalAlignment="Center" Background="{DynamicResource BgSecondary}"
+                        BorderBrush="{DynamicResource BorderDefault}" BorderThickness="2" CornerRadius="36">
+                    <ic:SymbolIcon FontSize="32" Foreground="{DynamicResource TextMuted}" Symbol="PersonAdd" />
+                </Border>
+                <TextBlock HorizontalAlignment="Center" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Text="{m:L Account_NoAccounts}" />
+                <TextBlock HorizontalAlignment="Center" FontSize="12" Foreground="{DynamicResource TextMuted}" Text="{m:L Account_AddFirst}" TextWrapping="Wrap" TextAlignment="Center" />
+            </StackPanel>
+
+            <!-- List -->
+            <Grid IsVisible="{Binding IsListMode}" RowDefinitions="Auto,*">
+                <TextBlock Margin="20,16,20,8" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}">
+                    <Run Text="{m:L Account_SavedAccounts}" />
+                    <Run Text="·" />
+                    <Run Text="{Binding AccountCount}" />
+                </TextBlock>
+
+                <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl Margin="16,4,16,16" ItemsSource="{Binding SavedAccounts}" Background="Transparent" BorderThickness="0">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Spacing="8" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:SavedAccount">
+                                <Border Padding="14,12" CornerRadius="12" Background="{DynamicResource BgSecondary}" BorderThickness="0">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                        <Button Grid.ColumnSpan="2"
+                                                Background="Transparent" BorderThickness="0"
+                                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                                Command="{Binding #Root.DataContext.SelectAccountCommand}"
+                                                CommandParameter="{Binding}">
+                                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                                <Border Width="40" Height="40" CornerRadius="10" Background="Transparent">
+                                                    <Panel>
+                                                        <ic:SymbolIcon FontSize="22" Foreground="{DynamicResource AccentBrush}"
+                                                                       IsVisible="{Binding Avatar, Converter={x:Static ObjectConverters.IsNull}}" Symbol="Person" />
+                                                        <Image Source="{Binding Avatar}"
+                                                               IsVisible="{Binding Avatar, Converter={x:Static ObjectConverters.IsNotNull}}" Stretch="UniformToFill" />
+                                                    </Panel>
+                                                </Border>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                                        <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" />
+                                                        <Border Padding="5,1" CornerRadius="3" Background="{DynamicResource AccentLowBrush}" IsVisible="{Binding IsDefault}">
+                                                            <TextBlock Text="{m:L Directory_Default}" FontSize="9" Foreground="{DynamicResource AccentBrush}" FontWeight="Medium" />
+                                                        </Border>
+                                                    </StackPanel>
+                                                    <TextBlock Text="{Binding AccountType}" FontSize="11" Foreground="{DynamicResource TextSecondary}" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </Button>
+
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Spacing="4">
+                                            <Button Width="32" Height="32" CornerRadius="8" Background="Transparent" BorderThickness="0"
+                                                    Command="{Binding #Root.DataContext.SetAsDefaultCommand}" CommandParameter="{Binding}"
+                                                    IsVisible="{Binding !IsDefault}" ToolTip.Tip="{m:L Account_SetDefault}">
+                                                <ic:SymbolIcon FontSize="14" Foreground="{DynamicResource TextSecondary}" Symbol="BookmarkMultiple" />
+                                            </Button>
+                                            <Button Width="32" Height="32" CornerRadius="8" Background="Transparent" BorderThickness="0"
+                                                    Command="{Binding #Root.DataContext.RefreshAccountCommand}" CommandParameter="{Binding}"
+                                                    ToolTip.Tip="{m:L Account_Refresh}">
+                                                <ic:SymbolIcon FontSize="14" Foreground="{DynamicResource TextSecondary}" Symbol="ArrowSync" />
+                                            </Button>
+                                            <Button Width="32" Height="32" CornerRadius="8" Background="Transparent" BorderThickness="0"
+                                                    Command="{Binding #Root.DataContext.DeleteAccountCommand}" CommandParameter="{Binding}"
+                                                    ToolTip.Tip="{m:L Common_Delete}">
+                                                <ic:SymbolIcon FontSize="14" Foreground="{DynamicResource TextSecondary}" Symbol="Delete" />
+                                            </Button>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+            </Grid>
+        </Border>
+
+    </Grid>
+</UserControl>

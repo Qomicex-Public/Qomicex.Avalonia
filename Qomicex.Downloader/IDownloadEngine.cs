@@ -1,9 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Qomicex.Downloader
+﻿namespace Qomicex.Downloader
 {
+    public sealed class DownloadProgress
+    {
+        public double Progress { get; set; }
+        public long DownloadedBytes { get; set; }
+        public long TotalBytes { get; set; }
+        public double Speed { get; set; }
+        public bool IsCompleted { get; set; }
+    }
+
     public interface IDownloadEngine
     {
         /// <summary>
@@ -12,7 +17,7 @@ namespace Qomicex.Downloader
         Task DownloadFileAsync(
             string url,
             string outputPath,
-            IProgress<Core.FileProgress>? progress,
+            IProgress<DownloadProgress>? progress,
             CancellationToken cancellationToken,
             string? userAgent = null);
 
