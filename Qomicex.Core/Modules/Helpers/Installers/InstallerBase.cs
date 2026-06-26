@@ -241,9 +241,29 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             string artifact = parts[1].Trim();
             string version = parts[2].Trim();
 
-            // 处理可选的classifier（第4部分）和 type（第5部分，通常为 jar）
-            string classifier = parts.Length >= 4 ? parts[3].Trim() : string.Empty;
-            string type = parts.Length >= 5 ? parts[4].Trim() : "jar"; // 默认类型为 jar
+            // 处理可选的classifier和type，兼容 classifier@type 与 classifier:type 两种格式
+            string classifier = string.Empty;
+            string type = "jar";
+            if (parts.Length >= 4)
+            {
+                var classifierPart = parts[3].Trim();
+                if (classifierPart.Contains('@', StringComparison.Ordinal))
+                {
+                    var classifierParts = classifierPart.Split('@', 2);
+                    classifier = classifierParts[0].Trim();
+                    type = classifierParts.Length > 1 && !string.IsNullOrWhiteSpace(classifierParts[1])
+                        ? classifierParts[1].Trim()
+                        : "jar";
+                }
+                else
+                {
+                    classifier = classifierPart;
+                    if (parts.Length >= 5 && !string.IsNullOrWhiteSpace(parts[4]))
+                    {
+                        type = parts[4].Trim();
+                    }
+                }
+            }
 
             // 验证基础部分有效性
             if (string.IsNullOrEmpty(group) || string.IsNullOrEmpty(artifact) || string.IsNullOrEmpty(version))
@@ -267,7 +287,8 @@ namespace Qomicex.Core.Modules.Helpers.Installers
 
         internal string GetJarMainClass(string jarPath)
         {
-            var mf = GeneralHelper.ReadSpecifyFileFromZip(jarPath, "META-INF/MANIFEST.MF").ToString();
+            var manifestBytes = GeneralHelper.ReadSpecifyFileFromZip(jarPath, "META-INF/MANIFEST.MF");
+            var mf = Encoding.UTF8.GetString(manifestBytes);
             if (string.IsNullOrEmpty(mf))
             {
                 return string.Empty;

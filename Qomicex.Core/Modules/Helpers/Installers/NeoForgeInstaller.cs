@@ -2,6 +2,7 @@
 using Qomicex.Core.Modules.Helpers.Resources;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Text;
 
 namespace Qomicex.Core.Modules.Helpers.Installers
@@ -39,25 +40,42 @@ namespace Qomicex.Core.Modules.Helpers.Installers
 
         public async void InstallAsync(string versionId, string inheritsFromJson, string? javaPath, string? neoForgeInstallerPath, string? para3, string? para4)
         {
+            await InstallAsyncTask(versionId, inheritsFromJson, javaPath, neoForgeInstallerPath, para3, para4);
+        }
+
+        public async Task InstallAsyncTask(string versionId, string inheritsFromJson, string? javaPath, string? neoForgeInstallerPath, string? para3, string? para4)
+        {
             if (string.IsNullOrEmpty(javaPath))
                 throw new ArgumentNullException(nameof(javaPath));
             if (string.IsNullOrEmpty(neoForgeInstallerPath))
                 throw new ArgumentNullException(nameof(neoForgeInstallerPath));
 
             _installerPath = neoForgeInstallerPath;
-            _mainJarPath = Path.Combine(this.gameVersion, "versions", this.gameVersion, $"{this.gameVersion}.jar");
-            InstallNeoForge(versionId, inheritsFromJson, javaPath, neoForgeInstallerPath);
+            _mainJarPath = Path.Combine("versions", this.gameVersion, $"{this.gameVersion}.jar");
+            await InstallNeoForge(versionId, inheritsFromJson, javaPath, neoForgeInstallerPath);
             return;
         }
-        private async void InstallNeoForge(string versionId, string inheritsFromJson, string javaPath, string neoForgeInstallerPath)
+
+        private async Task InstallNeoForge(string versionId, string inheritsFromJson, string javaPath, string neoForgeInstallerPath)
         {
             List<string> backFiles = new List<string>();
             List<string> backDirs = new List<string>();
-            var jsonData = Encoding.UTF8.GetString(GeneralHelper.ReadSpecifyFileFromZip(neoForgeInstallerPath, "version.json"));
-            var installProfileData = Encoding.UTF8.GetString(GeneralHelper.ReadSpecifyFileFromZip(neoForgeInstallerPath, "install_profile.json"));
-            var clientLzma = GeneralHelper.ReadSpecifyFileFromZip(neoForgeInstallerPath, "data/client.lzma");
+            string jsonData;
+            string installProfileData;
+            byte[] clientLzma;
+            try
+            {
+                jsonData = Encoding.UTF8.GetString(GeneralHelper.ReadSpecifyFileFromZip(neoForgeInstallerPath, "version.json"));
+                installProfileData = Encoding.UTF8.GetString(GeneralHelper.ReadSpecifyFileFromZip(neoForgeInstallerPath, "install_profile.json"));
+                clientLzma = GeneralHelper.ReadSpecifyFileFromZip(neoForgeInstallerPath, "data/client.lzma");
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("读取NeoForge安装器内容失败，请检查安装器文件是否正确", ex);
+            }
+
             var installProfileJson = JObject.Parse(installProfileData!);
-            string profileName = installProfileJson["profile"]?.ToString() ?? string.Empty;
+            string profileName = installProfileJson["profile"]?.ToString().ToLower() ?? string.Empty;
             if (profileName != "neoforge" && !(gameVersion == "1.20.1" && profileName == "forge"))
             {
                 throw new Exception("安装器版本不正确，请检查安装器文件是否正确");
@@ -92,18 +110,34 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                 backDirs.Add(versionDir);
             }
             string targetJsonPath = Path.Combine(versionDir, $"{versionId}.json");
-            File.WriteAllText(targetJsonPath, jsonData);
+            try
+            {
+                File.WriteAllText(targetJsonPath, jsonData);
+            }
+            catch (Exception ex)
+            {
+                BackInstall(backFiles, backDirs);
+                throw new Exception($"写出NeoForge版本Json失败: {ex.Message}", ex);
+            }
             backFiles.Add(targetJsonPath);
 
             // 写出 client.lzma
-            var lzmaDir = Path.Combine(this.gameDir, "libraries", "net", "neoforged", "neoforge", $"{this.gameVersion}-{versionId}");
+            var lzmaDir = Path.Combine(this.gameDir, "libraries", "net", "neoforged", "neoforge", versionId);
             if (!Directory.Exists(lzmaDir))
             {
                 Directory.CreateDirectory(lzmaDir);
                 backDirs.Add(lzmaDir);
             }
             string clientLzmaPath = Path.Combine(lzmaDir, "client.lzma");
-            File.WriteAllBytes(clientLzmaPath, clientLzma);
+            try
+            {
+                File.WriteAllBytes(clientLzmaPath, clientLzma);
+            }
+            catch (Exception ex)
+            {
+                BackInstall(backFiles, backDirs);
+                throw new Exception($"写出NeoForge LZMA失败: {ex.Message}", ex);
+            }
             backFiles.Add(clientLzmaPath);
 
             // 更新 BINPATCH
@@ -113,7 +147,15 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             var libs = GetMissNeoForgeLibraries(neoForgeInstallerPath, versionId);
             foreach (var lib in libs)
             {
-                await DownloadFileAsync(lib.Url, lib.Path);
+                try
+                {
+                    await DownloadFileAsync(lib.Url, lib.Path);
+                }
+                catch (Exception ex)
+                {
+                    BackInstall(backFiles, backDirs);
+                    throw new Exception($"下载NeoForge缺失库失败: {lib.Path}\n{ex.Message}", ex);
+                }
             }
 
             // 执行 processors
@@ -122,7 +164,21 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             {
                 foreach (var processor in processors)
                 {
-                    await RunProcessor(installProfileJson, (JObject)processor, versionId, this.gameDir, javaPath);
+                    var processorObject = (JObject)processor;
+                    if (!ShouldRunProcessor(processorObject, "client"))
+                    {
+                        continue;
+                    }
+
+                    try
+                    {
+                        await RunProcessor(installProfileJson, processorObject, versionId, this.gameDir, javaPath);
+                    }
+                    catch (Exception ex)
+                    {
+                        BackInstall(backFiles, backDirs);
+                        throw new Exception($"处理NeoForge处理器失败: {processorObject["jar"]}\n{ex.Message}", ex);
+                    }
                 }
             }
 
@@ -153,6 +209,10 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             // 获取缺失 libs
             var libs = LocalResourceHelper.GetLibraries(installProfileData!);
             libs.AddRange(LocalResourceHelper.GetLibraries(versionData!));
+            foreach (var coordinate in ExtractMavenCoordinatesFromProcessors(JObject.Parse(installProfileData!)))
+            {
+                libs.Add(new LocalResourceHelper.LibInfo { FullName = coordinate });
+            }
             libs = LocalResourceHelper.CheckLibsVer(libs);
 
             var missFiles = new List<LocalResourceHelper.MissFileData>();
@@ -184,6 +244,58 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                 }
             }
             return missFiles;
+        }
+
+        private void BackInstall(List<string> files, List<string> dirs)
+        {
+            int deletedFileCount = 0;
+            int deletedDirCount = 0;
+
+            for (int i = files.Count - 1; i >= 0; i--)
+            {
+                string file = files[i];
+                try
+                {
+                    if (File.Exists(file))
+                    {
+                        File.Delete(file);
+                        Debug.WriteLine($"回滚删除文件: {file}");
+                        deletedFileCount++;
+                    }
+                }
+                catch (Exception e)
+                {
+                    Debug.WriteLine($"回滚删除文件失败: {file}, 原因: {e.Message}");
+                }
+            }
+
+            var dirList = new List<string>();
+            foreach (var dir in dirs)
+            {
+                if (!dirList.Contains(dir))
+                    dirList.Add(dir);
+            }
+
+            dirList.Sort((a, b) => b.Length.CompareTo(a.Length));
+
+            foreach (var dir in dirList)
+            {
+                try
+                {
+                    if (Directory.Exists(dir) && !Directory.EnumerateFileSystemEntries(dir).Any())
+                    {
+                        Directory.Delete(dir, false);
+                        Debug.WriteLine($"回滚删除目录: {dir}");
+                        deletedDirCount++;
+                    }
+                }
+                catch (Exception e)
+                {
+                    Debug.WriteLine($"回滚删除目录失败: {dir}, 原因: {e.Message}");
+                }
+            }
+
+            Debug.WriteLine($"回滚操作完成 - 成功删除 {deletedFileCount}/{files.Count} 个文件，{deletedDirCount}/{dirs.Count} 个目录");
         }
 
     }

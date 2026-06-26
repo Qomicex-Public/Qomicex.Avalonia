@@ -34,21 +34,26 @@ namespace Qomicex.Core.Modules.Helpers.Installers
         }
         public async void InstallAsync(string versionId, string inheritsFromJson, string? javaPath, string? forgeInstallerPath, string? para3, string? para4)
         {
+            await InstallAsyncTask(versionId, inheritsFromJson, javaPath, forgeInstallerPath, para3, para4);
+        }
+
+        public async Task InstallAsyncTask(string versionId, string inheritsFromJson, string? javaPath, string? forgeInstallerPath, string? para3, string? para4)
+        {
             if (string.IsNullOrEmpty(javaPath))
                 throw new ArgumentNullException(nameof(javaPath));
             if (string.IsNullOrEmpty(forgeInstallerPath))
                 throw new ArgumentNullException(nameof(forgeInstallerPath));
 
             _installerPath = forgeInstallerPath;
-            _mainJarPath = Path.Combine(this.gameVersion, "versions", this.gameVersion, $"{this.gameVersion}.jar");
+            _mainJarPath = Path.Combine("versions", this.gameVersion, $"{this.gameVersion}.jar");
             if (IsLegacyForgeInstaller(forgeInstallerPath))
-                InstallLegacyForge(versionId, inheritsFromJson, javaPath, forgeInstallerPath);
+                await InstallLegacyForge(versionId, inheritsFromJson, javaPath, forgeInstallerPath);
             else
-                InstallForge(versionId, inheritsFromJson, javaPath, forgeInstallerPath);
+                await InstallForge(versionId, inheritsFromJson, javaPath, forgeInstallerPath);
             return;
         }
 
-        private async void InstallForge(string versionId, string inheritsFromJson, string javaPath, string forgeInstallerPath)
+        private async Task InstallForge(string versionId, string inheritsFromJson, string javaPath, string forgeInstallerPath)
         {
             //初始化回滚列表
             List<string> backFiles = new List<string>();
@@ -140,7 +145,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                 backDirs.Add(lzmaDir);
             }
 
-            string clientLzmaPath = Path.Combine(lzmaDir, "client.lama");
+            string clientLzmaPath = Path.Combine(lzmaDir, "client.lzma");
             backFiles.Add(clientLzmaPath);
             try
             {
@@ -204,10 +209,9 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                     string processorJar = processorObj["jar"]?.ToString() ?? "未知";
                     Debug.WriteLine($"处理Processor: {processorJar}");
 
-                    //跳过服务端处理器
-                    if (processorObj.ContainsKey("sides") && processorObj["sides"]?.ToString() == "server")
+                    if (!ShouldRunProcessor(processorObj, "client"))
                     {
-                        Debug.WriteLine("该Processor为服务端专用，跳过执行");
+                        Debug.WriteLine("该Processor不适用于当前side=client，跳过执行");
                         continue;
                     }
 
@@ -230,7 +234,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
 
             Debug.WriteLine($"高版本Forge安装成功 - 版本ID: {versionId}");
         }
-        private async void InstallLegacyForge(string versionId, string inheritsFromJson, string javaPath, string forgeInstallerPath)
+        private async Task InstallLegacyForge(string versionId, string inheritsFromJson, string javaPath, string forgeInstallerPath)
         {
             //初始化回滚列表
             List<string> backFiles = new List<string>();

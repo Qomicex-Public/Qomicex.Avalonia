@@ -3,6 +3,7 @@ using System;
 using System.Buffers.Text;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Text.RegularExpressions;
 using System.Text;
 
 namespace Qomicex.Core.Modules.Helpers.Installers
@@ -39,11 +40,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             var outputPaths = ReplaceOutputs(ipObj, processor, gameDir);
             foreach (var output in outputPaths)
             {
-                string rawKey = output.Key.TrimEnd(']').TrimStart('[');
-                string libMavenPath = MavenToPath(rawKey);
-                string filePath = Path.Combine(this.gameDir, "libraries", libMavenPath);
-                filePath = filePath.Substring(0, filePath.Length - 4);
-                filePath = filePath.Contains("@") ? filePath.Replace("@", ".") : $"{filePath}.jar";
+                string filePath = ResolveProcessorOutputPath(output.Key);
                 string fileSha1 = output.Value.Trim('\'');
 
                 Debug.WriteLine($"校验文件: {filePath}，预期SHA1: {fileSha1}");
@@ -78,11 +75,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                 throw new Exception($"Processor Jar格式错误: {jar}");
             }
 
-            string jarPath = Path.Combine(gameDir, "libraries",
-                jarParts[0].Replace(".", "/"),
-                jarParts[1],
-                jarParts[2],
-                $"{jarParts[1]}-{jarParts[2]}.jar");
+            string jarPath = ResolveLibraryPath(gameDir, jar);
             Debug.WriteLine($"Processor依赖Jar路径: {jarPath}");
 
             if (!File.Exists(jarPath))
@@ -119,11 +112,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                         throw new Exception($"Classpath格式错误: {cpStr}");
                     }
 
-                    string cpJarPath = Path.Combine(gameDir, "libraries",
-                        cpParts[0].Replace(".", "/"),
-                        cpParts[1],
-                        cpParts[2],
-                        $"{cpParts[1]}-{cpParts[2]}.jar");
+                    string cpJarPath = ResolveLibraryPath(gameDir, cpStr);
                     Debug.WriteLine($"处理classpath依赖: {cpJarPath}");
 
                     if (!File.Exists(cpJarPath))
@@ -187,11 +176,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             outputPaths = ReplaceOutputs(ipObj, processor, gameDir);
             foreach (var output in outputPaths)
             {
-                string rawKey = output.Key.TrimEnd(']').TrimStart('[');
-                string libMavenPath = MavenToPath(rawKey);
-                string filePath = Path.Combine(this.gameDir, "libraries", libMavenPath);
-                filePath = filePath.Substring(0, filePath.Length - 4);
-                filePath = filePath.Contains("@") ? filePath.Replace("@", ".") : $"{filePath}.jar";
+                string filePath = ResolveProcessorOutputPath(output.Key);
                 string fileSha1 = output.Value.Trim('\'');
 
                 Debug.WriteLine($"校验文件: {filePath}，预期SHA1: {fileSha1}");
@@ -209,6 +194,40 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             }
 
             Debug.WriteLine($"Processor {processorJar} 执行成功");
+        }
+
+        internal string ResolveLibraryPath(string gameDir, string mavenCoordinate)
+        {
+            var relativePath = MavenToPath(mavenCoordinate);
+            if (string.IsNullOrWhiteSpace(relativePath))
+            {
+                throw new Exception($"无效的Maven坐标: {mavenCoordinate}");
+            }
+
+            var normalizedRelativePath = relativePath.Replace('/', Path.DirectorySeparatorChar);
+            return Path.Combine(gameDir, "libraries", normalizedRelativePath);
+        }
+
+        internal string ResolveProcessorOutputPath(string outputKey)
+        {
+            if (string.IsNullOrWhiteSpace(outputKey))
+            {
+                return string.Empty;
+            }
+
+            if (Path.IsPathRooted(outputKey))
+            {
+                return outputKey;
+            }
+
+            var rawKey = outputKey.TrimEnd(']').TrimStart('[');
+            var libMavenPath = MavenToPath(rawKey);
+            if (string.IsNullOrWhiteSpace(libMavenPath))
+            {
+                return outputKey;
+            }
+
+            return Path.Combine(this.gameDir, "libraries", libMavenPath.Replace('/', Path.DirectorySeparatorChar));
         }
 
         internal Dictionary<string, string> ReplaceOutputs(JObject ipObj, JObject processor, string gameDir)
@@ -260,8 +279,9 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                         string placeholder = $"{{{name}}}";
                         if (args.Contains(placeholder))
                         {
-                            args = args.Replace(placeholder, value);
-                            Debug.WriteLine($"替换变量 {placeholder} -> {value}");
+                            var normalizedValue = NormalizeProcessorValue(value);
+                            args = args.Replace(placeholder, normalizedValue);
+                            Debug.WriteLine($"替换变量 {placeholder} -> {normalizedValue}");
                         }
                     }
                 }
@@ -275,7 +295,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             var replacements = new Dictionary<string, string>
     {
         { "{MINECRAFT_VERSION}", this.gameVersion },
-        { "{MINECRAFT_JAR}", _mainJarPath },
+        { "{MINECRAFT_JAR}", Path.IsPathRooted(_mainJarPath) ? _mainJarPath : Path.Combine(this.gameDir, _mainJarPath) },
         { "{ROOT}", this.gameDir },
         { "{LIBRARY_DIR}", $"{this.gameDir}/libraries" },
         { "{INSTALLER}", _installerPath },
@@ -291,8 +311,101 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                 }
             }
 
+            args = ReplaceInlineMavenCoordinates(args);
+
             Debug.WriteLine($"替换后的参数: {args}");
             return args;
+        }
+
+        internal string NormalizeProcessorValue(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                return value;
+            }
+
+            if (value.StartsWith('[') && value.EndsWith(']'))
+            {
+                var mavenCoordinate = value[1..^1];
+                return ResolveLibraryPath(this.gameDir, mavenCoordinate);
+            }
+
+            return value.Trim('\'');
+        }
+
+        internal string ReplaceInlineMavenCoordinates(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                return value;
+            }
+
+            var result = value;
+            var matches = System.Text.RegularExpressions.Regex.Matches(value, "\\[(.+?)\\]");
+            foreach (System.Text.RegularExpressions.Match match in matches)
+            {
+                if (!match.Success)
+                {
+                    continue;
+                }
+
+                var replacement = ResolveLibraryPath(this.gameDir, match.Groups[1].Value);
+                result = result.Replace(match.Value, replacement, StringComparison.Ordinal);
+            }
+
+            return result;
+        }
+
+        internal List<string> ExtractMavenCoordinatesFromProcessors(JObject installProfileJson)
+        {
+            var coordinates = new List<string>();
+            var processors = installProfileJson["processors"] as JArray;
+            if (processors == null)
+            {
+                return coordinates;
+            }
+
+            foreach (var processor in processors.OfType<JObject>())
+            {
+                var args = processor["args"] as JArray;
+                if (args == null)
+                {
+                    continue;
+                }
+
+                foreach (var arg in args)
+                {
+                    var text = arg?.ToString();
+                    if (string.IsNullOrWhiteSpace(text))
+                    {
+                        continue;
+                    }
+
+                    var matches = Regex.Matches(text, "\\[(.+?)\\]");
+                    foreach (Match match in matches)
+                    {
+                        if (match.Success)
+                        {
+                            coordinates.Add(match.Groups[1].Value);
+                        }
+                    }
+                }
+            }
+
+            return coordinates;
+        }
+
+        internal bool ShouldRunProcessor(JObject processor, string side)
+        {
+            var sides = processor["sides"] as JArray;
+            if (sides == null || sides.Count == 0)
+            {
+                return true;
+            }
+
+            return sides
+                .Select(token => token?.ToString())
+                .Any(value => string.Equals(value, side, StringComparison.OrdinalIgnoreCase));
         }
     }
 }

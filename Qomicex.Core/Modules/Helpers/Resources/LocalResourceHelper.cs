@@ -375,13 +375,28 @@ namespace Qomicex.Core.Modules.Helpers.Resources
             string artifact = RemoveOptionalSuffix(parts[1].Trim());
             string version = parts[2].Trim();
 
-            // 处理可选的classifier（第4部分）和 type（第5部分，通常为 jar）
-            string classifier = parts.Length >= 4 ? parts[3].Trim() : string.Empty;
-            string type = parts.Length >= 5 ? parts[4].Trim() : "jar"; // 默认类型为 jar
-            if (version.Contains("@"))
+            // 处理可选的classifier和type，兼容 classifier@type 与 classifier:type 两种格式
+            string classifier = string.Empty;
+            string type = "jar";
+            if (parts.Length >= 4)
             {
-                type = version.Split('@')[1].Trim(); // 如果版本中包含@，则取@后面的部分作为类型
-                version = version.Split('@')[0].Trim(); // 去掉@及其后面的部分
+                var classifierPart = parts[3].Trim();
+                if (classifierPart.Contains('@', StringComparison.Ordinal))
+                {
+                    var classifierParts = classifierPart.Split('@', 2);
+                    classifier = classifierParts[0].Trim();
+                    type = classifierParts.Length > 1 && !string.IsNullOrWhiteSpace(classifierParts[1])
+                        ? classifierParts[1].Trim()
+                        : "jar";
+                }
+                else
+                {
+                    classifier = classifierPart;
+                    if (parts.Length >= 5 && !string.IsNullOrWhiteSpace(parts[4]))
+                    {
+                        type = parts[4].Trim();
+                    }
+                }
             }
 
             // 验证基础部分有效性
