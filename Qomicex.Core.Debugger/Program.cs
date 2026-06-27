@@ -10,6 +10,8 @@ var commands = new IDebugCommand[]
     new SystemInfoCommand(),
     new JavaSearchCommand(),
     new InstallModLoaderCommand(),
+    new OptionsHelperCommand(),
+    new ServersHelperCommand(),
 };
 
 var router = new CommandRouter(commands);
