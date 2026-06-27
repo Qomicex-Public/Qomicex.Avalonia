@@ -9,6 +9,7 @@ var commands = new IDebugCommand[]
 {
     new SystemInfoCommand(),
     new JavaSearchCommand(),
+    new JavaResourceCommand(),
     new InstallModLoaderCommand(),
     new OptionsHelperCommand(),
     new ServersHelperCommand(),
