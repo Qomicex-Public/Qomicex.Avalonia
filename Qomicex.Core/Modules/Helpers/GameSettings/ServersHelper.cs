@@ -5,6 +5,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
+using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Text;
 using System.Diagnostics;
@@ -159,33 +160,104 @@ namespace Qomicex.Core.Modules.Helpers.GameSettings
                 Name = TryGetServerNameByAddress(address)
             };
 
+            var endpoint = ResolveStatusEndpoint(address);
+            var tcpConnected = false;
+
             try
             {
-                var endpoint = ResolveStatusEndpoint(address);
-                using var client = new TcpClient();
-                client.ReceiveTimeout = 5000;
-                client.SendTimeout = 5000;
-                client.ConnectAsync(endpoint.ConnectHost, endpoint.ConnectPort)
-                    .WaitAsync(TimeSpan.FromSeconds(5))
-                    .GetAwaiter()
-                    .GetResult();
-
-                using var stream = client.GetStream();
-                SendHandshake(stream, endpoint.HandshakeHost, endpoint.ConnectPort);
-                SendStatusRequest(stream);
-
-                using var responseDocument = ReadStatusResponse(stream);
-                PopulateStateFromResponse(state, responseDocument.RootElement);
-
-                state.Ping = MeasurePing(stream);
-                state.IsOnline = true;
-                return state;
+                return QueryModernServerState(endpoint, state, out tcpConnected);
             }
             catch (Exception ex) when (ex is SocketException or IOException or InvalidDataException or JsonException or FormatException or TimeoutException)
             {
+                if (tcpConnected && ShouldFallbackToLegacy(ex))
+                {
+                    return QueryLegacyServerState(endpoint, state, ex.Message);
+                }
+
                 state.IsOnline = false;
                 state.ErrorMessage = ex.Message;
                 return state;
+            }
+        }
+
+        public IReadOnlyList<LanServerEntry> DiscoverLanServers(TimeSpan timeout)
+        {
+            using var cancellationTokenSource = new CancellationTokenSource(timeout);
+            var entries = new List<LanServerEntry>();
+
+            try
+            {
+                var enumerator = DiscoverLanServersAsync(cancellationTokenSource.Token).GetAsyncEnumerator(cancellationTokenSource.Token);
+                try
+                {
+                    while (enumerator.MoveNextAsync().AsTask().GetAwaiter().GetResult())
+                    {
+                        entries.Add(enumerator.Current);
+                    }
+                }
+                finally
+                {
+                    enumerator.DisposeAsync().AsTask().GetAwaiter().GetResult();
+                }
+            }
+            catch (OperationCanceledException)
+            {
+            }
+
+            return entries;
+        }
+
+        public async IAsyncEnumerable<LanServerEntry> DiscoverLanServersAsync([EnumeratorCancellation] CancellationToken cancellationToken = default)
+        {
+            UdpClient? client = null;
+
+            try
+            {
+                client = CreateLanDiscoveryClient();
+            }
+            catch (SocketException)
+            {
+                yield break;
+            }
+            catch (IOException)
+            {
+                yield break;
+            }
+
+            using (client)
+            {
+                var seen = new HashSet<string>(StringComparer.Ordinal);
+
+                while (!cancellationToken.IsCancellationRequested)
+                {
+                    UdpReceiveResult result;
+
+                    try
+                    {
+                        result = await client.ReceiveAsync(cancellationToken);
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        yield break;
+                    }
+                    catch (SocketException)
+                    {
+                        yield break;
+                    }
+
+                    var payload = Encoding.UTF8.GetString(result.Buffer);
+                    var entry = ParseLanBroadcast(payload, result.RemoteEndPoint.Address.ToString());
+                    if (entry is null)
+                    {
+                        continue;
+                    }
+
+                    var key = $"{entry.Address}|{entry.Port}|{entry.Motd}";
+                    if (seen.Add(key))
+                    {
+                        yield return entry;
+                    }
+                }
             }
         }
 
@@ -364,6 +436,240 @@ namespace Qomicex.Core.Modules.Helpers.GameSettings
             {
                 return new StatusEndpoint(host, port, host);
             }
+        }
+
+        private static ServerState QueryModernServerState(StatusEndpoint endpoint, ServerState state, out bool tcpConnected)
+        {
+            using var client = new TcpClient();
+            client.ReceiveTimeout = 5000;
+            client.SendTimeout = 5000;
+            client.ConnectAsync(endpoint.ConnectHost, endpoint.ConnectPort)
+                .WaitAsync(TimeSpan.FromSeconds(5))
+                .GetAwaiter()
+                .GetResult();
+
+            tcpConnected = true;
+
+            using var stream = client.GetStream();
+            SendHandshake(stream, endpoint.HandshakeHost, endpoint.ConnectPort);
+            SendStatusRequest(stream);
+
+            using var responseDocument = ReadStatusResponse(stream);
+            PopulateStateFromResponse(state, responseDocument.RootElement);
+
+            state.Ping = MeasurePing(stream);
+            state.IsOnline = true;
+            state.ErrorMessage = string.Empty;
+            return state;
+        }
+
+        private static bool ShouldFallbackToLegacy(Exception exception)
+        {
+            return exception is InvalidDataException or JsonException or EndOfStreamException;
+        }
+
+        private static ServerState QueryLegacyServerState(StatusEndpoint endpoint, ServerState state, string priorError)
+        {
+            try
+            {
+                var response = QueryLegacyPingHost(endpoint);
+                PopulateStateFromLegacyResponse(state, response);
+                state.IsOnline = true;
+                state.ErrorMessage = string.Empty;
+                return state;
+            }
+            catch (Exception ex) when (ex is InvalidDataException or IOException or SocketException or TimeoutException)
+            {
+                try
+                {
+                    var response = QueryLegacyFe01(endpoint);
+                    PopulateStateFromLegacyResponse(state, response);
+                    state.IsOnline = true;
+                    state.ErrorMessage = string.Empty;
+                    return state;
+                }
+                catch (Exception fallbackEx) when (fallbackEx is InvalidDataException or IOException or SocketException or TimeoutException)
+                {
+                    state.IsOnline = false;
+                    state.ErrorMessage = string.IsNullOrWhiteSpace(fallbackEx.Message) ? priorError : fallbackEx.Message;
+                    return state;
+                }
+            }
+        }
+
+        private static LegacyServerResponse QueryLegacyPingHost(StatusEndpoint endpoint)
+        {
+            using var client = CreateStatusClient(endpoint);
+            using var stream = client.GetStream();
+            SendLegacyPingHostRequest(stream, endpoint.HandshakeHost, endpoint.ConnectPort);
+            return ReadLegacyResponse(stream);
+        }
+
+        private static LegacyServerResponse QueryLegacyFe01(StatusEndpoint endpoint)
+        {
+            using var client = CreateStatusClient(endpoint);
+            using var stream = client.GetStream();
+            stream.WriteByte(0xFE);
+            stream.WriteByte(0x01);
+            return ReadLegacyResponse(stream);
+        }
+
+        private static TcpClient CreateStatusClient(StatusEndpoint endpoint)
+        {
+            var client = new TcpClient();
+            try
+            {
+                client.ReceiveTimeout = 5000;
+                client.SendTimeout = 5000;
+                client.ConnectAsync(endpoint.ConnectHost, endpoint.ConnectPort)
+                    .WaitAsync(TimeSpan.FromSeconds(5))
+                    .GetAwaiter()
+                    .GetResult();
+                return client;
+            }
+            catch
+            {
+                client.Dispose();
+                throw;
+            }
+        }
+
+        private static void SendLegacyPingHostRequest(Stream stream, string host, ushort port)
+        {
+            var hostBytes = Encoding.BigEndianUnicode.GetBytes(host);
+            var payloadLength = (ushort)(7 + hostBytes.Length);
+
+            stream.WriteByte(0xFE);
+            stream.WriteByte(0x01);
+            stream.WriteByte(0xFA);
+            WriteUInt16BigEndian(stream, 11);
+            stream.Write(Encoding.BigEndianUnicode.GetBytes("MC|PingHost"));
+            WriteUInt16BigEndian(stream, payloadLength);
+            stream.WriteByte(127);
+            WriteUInt16BigEndian(stream, (ushort)host.Length);
+            stream.Write(hostBytes);
+            WriteInt32BigEndian(stream, port);
+        }
+
+        private static LegacyServerResponse ReadLegacyResponse(Stream stream)
+        {
+            var header = stream.ReadByte();
+            if (header != 0xFF)
+            {
+                throw new InvalidDataException($"Unexpected legacy response header {header}.");
+            }
+
+            var length = ReadUInt16BigEndian(stream);
+            var bytes = new byte[length * 2];
+            ReadExactly(stream, bytes, "Legacy server response");
+            var text = Encoding.BigEndianUnicode.GetString(bytes);
+
+            return ParseLegacyResponse(text);
+        }
+
+        private static LegacyServerResponse ParseLegacyResponse(string text)
+        {
+            if (text.StartsWith("§1\0", StringComparison.Ordinal))
+            {
+                var parts = text.Split('\0');
+                if (parts.Length < 6)
+                {
+                    throw new InvalidDataException("Legacy server response does not contain all expected fields.");
+                }
+
+                return new LegacyServerResponse(
+                    parts[3],
+                    ParseLegacyPlayerCount(parts[4], "online players"),
+                    ParseLegacyPlayerCount(parts[5], "max players"),
+                    parts[2]);
+            }
+
+            var segments = text.Split('§');
+            if (segments.Length < 3)
+            {
+                throw new InvalidDataException("Legacy server response format is not recognized.");
+            }
+
+            return new LegacyServerResponse(
+                segments[0],
+                ParseLegacyPlayerCount(segments[1], "online players"),
+                ParseLegacyPlayerCount(segments[2], "max players"),
+                string.Empty);
+        }
+
+        private static int ParseLegacyPlayerCount(string text, string valueName)
+        {
+            if (!int.TryParse(text, out var value))
+            {
+                throw new InvalidDataException($"Legacy server response contains an invalid {valueName} value '{text}'.");
+            }
+
+            return value;
+        }
+
+        private static void PopulateStateFromLegacyResponse(ServerState state, LegacyServerResponse response)
+        {
+            state.Description = response.Motd;
+            state.OnlinePlayers = response.OnlinePlayers;
+            state.MaxPlayers = response.MaxPlayers;
+            state.Version = response.VersionName;
+            state.Ping = 0;
+        }
+
+        private static UdpClient CreateLanDiscoveryClient()
+        {
+            var client = new UdpClient(AddressFamily.InterNetwork);
+            try
+            {
+                client.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
+                client.ExclusiveAddressUse = false;
+                client.Client.Bind(new IPEndPoint(IPAddress.Any, 4445));
+                client.JoinMulticastGroup(IPAddress.Parse("224.0.2.60"));
+                return client;
+            }
+            catch
+            {
+                client.Dispose();
+                throw;
+            }
+        }
+
+        private static LanServerEntry? ParseLanBroadcast(string payload, string sourceAddress)
+        {
+            var motd = ExtractLanTag(payload, "MOTD") ?? "missing no";
+            var portText = ExtractLanTag(payload, "AD");
+            if (!int.TryParse(portText, out var port))
+            {
+                return null;
+            }
+
+            return new LanServerEntry
+            {
+                Motd = motd,
+                Address = sourceAddress,
+                Port = port,
+                DisplayAddress = $"{sourceAddress}:{port}"
+            };
+        }
+
+        private static string? ExtractLanTag(string payload, string tagName)
+        {
+            var startTag = $"[{tagName}]";
+            var endTag = $"[/{tagName}]";
+            var startIndex = payload.IndexOf(startTag, StringComparison.Ordinal);
+            if (startIndex < 0)
+            {
+                return null;
+            }
+
+            startIndex += startTag.Length;
+            var endIndex = payload.IndexOf(endTag, startIndex, StringComparison.Ordinal);
+            if (endIndex < 0)
+            {
+                return null;
+            }
+
+            return payload[startIndex..endIndex];
         }
 
         private string TryGetServerNameByAddress(string address)
@@ -675,6 +981,19 @@ namespace Qomicex.Core.Modules.Helpers.GameSettings
             return BitConverter.ToUInt16(bytes);
         }
 
+        private static ushort ReadUInt16BigEndian(Stream stream)
+        {
+            Span<byte> bytes = stackalloc byte[sizeof(ushort)];
+            ReadExactly(stream, bytes, "UInt16");
+
+            if (BitConverter.IsLittleEndian)
+            {
+                bytes.Reverse();
+            }
+
+            return BitConverter.ToUInt16(bytes);
+        }
+
         private static void ReadExactly(BinaryReader reader, Span<byte> buffer, string valueName)
         {
             var totalRead = 0;
@@ -769,6 +1088,18 @@ namespace Qomicex.Core.Modules.Helpers.GameSettings
             stream.Write(bytes);
         }
 
+        private static void WriteInt32BigEndian(Stream stream, int value)
+        {
+            Span<byte> bytes = stackalloc byte[sizeof(int)];
+            BitConverter.TryWriteBytes(bytes, value);
+            if (BitConverter.IsLittleEndian)
+            {
+                bytes.Reverse();
+            }
+
+            stream.Write(bytes);
+        }
+
         private static void WriteUInt16BigEndian(BinaryWriter writer, ushort value)
         {
             Span<byte> bytes = stackalloc byte[sizeof(ushort)];
@@ -822,6 +1153,8 @@ namespace Qomicex.Core.Modules.Helpers.GameSettings
 
         private readonly record struct StatusEndpoint(string ConnectHost, ushort ConnectPort, string HandshakeHost);
 
+        private readonly record struct LegacyServerResponse(string Motd, int OnlinePlayers, int MaxPlayers, string VersionName);
+
         private static class NbtTagType
         {
             public const byte End = 0;
@@ -862,5 +1195,16 @@ namespace Qomicex.Core.Modules.Helpers.GameSettings
         public string Description { get; set; } = string.Empty;
 
         public string ErrorMessage { get; set; } = string.Empty;
+    }
+
+    public sealed class LanServerEntry
+    {
+        public string Motd { get; set; } = string.Empty;
+
+        public string Address { get; set; } = string.Empty;
+
+        public int Port { get; set; }
+
+        public string DisplayAddress { get; set; } = string.Empty;
     }
 }

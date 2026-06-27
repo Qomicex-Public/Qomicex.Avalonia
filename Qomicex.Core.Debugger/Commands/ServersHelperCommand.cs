@@ -8,7 +8,7 @@ internal sealed class ServersHelperCommand : IDebugCommand
 {
     public string Name => "servers-helper";
     public string Description => "Inspect or update Minecraft servers.dat entries through ServersHelper.";
-    public string Usage => "servers-helper --game-dir <path> --game-version <version> [--version-specific <true|false>] [--action <list|get|add|remove|state-by-address|state-by-name|clear>] [--name <server name>] [--address <server address>] [--icon <base64>] [--accept-textures <true|false>]";
+    public string Usage => "servers-helper --game-dir <path> --game-version <version> [--version-specific <true|false>] [--action <list|get|add|remove|state-by-address|state-by-name|discover-lan|clear>] [--name <server name>] [--address <server address>] [--icon <base64>] [--accept-textures <true|false>] [--timeout-seconds <number>]";
 
     public Task<CommandResult> ExecuteAsync(ParsedCommand command, CancellationToken cancellationToken = default)
     {
@@ -36,6 +36,9 @@ internal sealed class ServersHelperCommand : IDebugCommand
                     break;
                 case "state-by-name":
                     WriteStateByName(helper, request.Name!);
+                    break;
+                case "discover-lan":
+                    WriteLanServers(helper.DiscoverLanServers(TimeSpan.FromSeconds(request.TimeoutSeconds)));
                     break;
                 case "clear":
                     helper.ClearServers();
@@ -74,6 +77,9 @@ internal sealed class ServersHelperCommand : IDebugCommand
             AcceptTextures = command.TryGetOption("accept-textures", out var acceptTextures)
                 ? ParseBool(acceptTextures, "accept-textures")
                 : null,
+            TimeoutSeconds = command.TryGetOption("timeout-seconds", out var timeoutSeconds)
+                ? ParsePositiveInt(timeoutSeconds, "timeout-seconds")
+                : 5,
         };
 
         if (RequiresExistingGameDirectory(request.Action) && !Directory.Exists(request.GameDirectory))
@@ -174,6 +180,19 @@ internal sealed class ServersHelperCommand : IDebugCommand
         ConsoleOutput.WriteLine($"Error: {state.ErrorMessage}");
     }
 
+    private static void WriteLanServers(IReadOnlyList<LanServerEntry> servers)
+    {
+        ConsoleOutput.WriteSuccess($"Discovered {servers.Count} LAN servers");
+        for (var index = 0; index < servers.Count; index++)
+        {
+            var server = servers[index];
+            ConsoleOutput.WriteLine($"{index + 1}. {server.Motd}");
+            ConsoleOutput.WriteLine($"   Address: {server.Address}");
+            ConsoleOutput.WriteLine($"   Port: {server.Port}");
+            ConsoleOutput.WriteLine($"   DisplayAddress: {server.DisplayAddress}");
+        }
+    }
+
     private static void WriteServerSummary(int index, ServerEntry server)
     {
         ConsoleOutput.WriteLine($"{index}. {server.Name}");
@@ -217,6 +236,16 @@ internal sealed class ServersHelperCommand : IDebugCommand
         return parsed;
     }
 
+    private static int ParsePositiveInt(string value, string optionName)
+    {
+        if (!int.TryParse(value, out var parsed) || parsed <= 0)
+        {
+            throw new ArgumentException($"Invalid value for --{optionName}. Allowed values: positive integers.");
+        }
+
+        return parsed;
+    }
+
     private static bool RequiresExistingGameDirectory(string action)
     {
         return action is "list" or "get" or "add" or "remove" or "state-by-name" or "clear";
@@ -232,5 +261,6 @@ internal sealed class ServersHelperCommand : IDebugCommand
         public string? Address { get; init; }
         public string? Icon { get; init; }
         public bool? AcceptTextures { get; init; }
+        public int TimeoutSeconds { get; init; }
     }
 }
