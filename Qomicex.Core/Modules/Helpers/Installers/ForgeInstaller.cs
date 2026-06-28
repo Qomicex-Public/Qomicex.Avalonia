@@ -243,19 +243,15 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             //读取Forge安装器内容
             var jsonData = string.Empty;
             var installProfileData = string.Empty;
-            byte[] clientLzma;
             try
             {
                 jsonData = Encoding.UTF8.GetString(GeneralHelper.ReadSpecifyFileFromZip(forgeInstallerPath, "version.json"));
                 installProfileData = Encoding.UTF8.GetString(GeneralHelper.ReadSpecifyFileFromZip(forgeInstallerPath, "install_profile.json"));
-                clientLzma = GeneralHelper.ReadSpecifyFileFromZip(forgeInstallerPath, "data/client.lzma");
 
                 if (string.IsNullOrEmpty(jsonData))
                     throw new FileLoadException("提取的version.json内容为空");
                 if (string.IsNullOrEmpty(installProfileData))
                     throw new FileLoadException("提取的install_profile.json内容为空");
-                if (clientLzma.Length == 0)
-                    throw new FileLoadException("提取的client.lzma文件大小为0");
             }
             catch (Exception e)
             {
