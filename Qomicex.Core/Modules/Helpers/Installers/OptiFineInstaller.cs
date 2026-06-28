@@ -33,7 +33,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             _gameVersion = gameVersion;
         }
 
-        public async void InstallAsync(string versionId, string inheritsFromJson, string? modLoaderVersion, string? installerFilePath, string? javaPath, string? para4)
+        public async Task InstallAsync(string versionId, string inheritsFromJson, string? modLoaderVersion, string? installerFilePath, string? javaPath, string? para4)
         {
             // para1: modLoaderVersion (Type-Patch格式，如"HD_U_G5")
             // para2: installerFilePath (安装器路径)
