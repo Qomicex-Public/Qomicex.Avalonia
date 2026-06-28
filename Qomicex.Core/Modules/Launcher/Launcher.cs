@@ -8,7 +8,6 @@ using System.Linq;
 using System.Text;
 using static Qomicex.Core.DataModules;
 using static Qomicex.Core.DataModules.DataDetails;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Qomicex.Core.Modules.Launcher
 {
@@ -148,18 +147,6 @@ namespace Qomicex.Core.Modules.Launcher
                     jvmParams.RemoveAll(p => p.StartsWith("-Dstderr.encoding="));
                 }
                 paramList.AddRange(jvmParams);
-
-                // 处理Java字符串Bug
-                if (Environment.OSVersion.Platform == PlatformID.Win32NT)
-                {
-                    // 写出JavaLaunchWapper
-                    if (param.Java.VersionID <= 19)
-                    {
-                        File.WriteAllBytes(Path.Combine(Path.GetTempPath(), "JavaLaunchWrapper.jar"), Resources.Resources.JavaLaunchWrapper);
-                        paramList.Add("-jar");
-                        paramList.Add($"\"{Path.Combine(Path.GetTempPath(), "JavaLaunchWrapper.jar")}\"");
-                    }
-                }
 
                 // 拼接 mainClass
                 if (data.ContainsKey("mainClass"))
