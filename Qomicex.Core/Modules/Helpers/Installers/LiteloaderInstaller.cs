@@ -36,7 +36,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             }
         }
 
-        public async void InstallAsync(string versionId, string inheritsFromJson, string? modLoaderVersion, string? gameVersion, string? para3, string? para4)
+        public async Task InstallAsync(string versionId, string inheritsFromJson, string? modLoaderVersion, string? gameVersion, string? para3, string? para4)
         {
             // para1: modLoaderVersion (LiteLoader版本，如"1.12.2-SNAPSHOT")
             // para2: gameVersion (Minecraft版本)

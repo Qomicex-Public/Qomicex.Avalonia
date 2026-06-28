@@ -8,6 +8,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
 {
     public class Microsoft
     {
+        public string ClientId { get => _clientId; set => _clientId = value; }
         private string _clientId = string.Empty;
 
         public class OAuthResponse

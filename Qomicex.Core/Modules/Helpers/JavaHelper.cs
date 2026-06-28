@@ -748,7 +748,7 @@ namespace Qomicex.Core.Modules.Helpers
             return javaList
                 .Where(j => j.State == JavaState.Valid)
                 .OrderByDescending(j => CheckJavaCompatibility(j, minecraftVersion, gameDir))
-                .ThenByDescending(j => j.VersionID)
+                .ThenBy(j => j.VersionID)
                 .ToList();
         }
         #endregion

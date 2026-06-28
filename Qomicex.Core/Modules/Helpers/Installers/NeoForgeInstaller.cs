@@ -38,7 +38,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             this.gameVersion = gameVersion;
         }
 
-        public async void InstallAsync(string versionId, string inheritsFromJson, string? javaPath, string? neoForgeInstallerPath, string? para3, string? para4)
+        public async Task InstallAsync(string versionId, string inheritsFromJson, string? javaPath, string? neoForgeInstallerPath, string? para3, string? para4)
         {
             await InstallAsyncTask(versionId, inheritsFromJson, javaPath, neoForgeInstallerPath, para3, para4);
         }

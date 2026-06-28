@@ -36,7 +36,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
         /// <param name="gameVersion">Fabric 应安装的游戏版本。必须是受支持的游戏版本。</param>
         /// <param name="installerFilePath">Fabric 安装无需填写此参数，可传入 <see langword="null"/>。</param>
         /// <param name="javaPath">Fabric 安装无需填写此参数，可传入 <see langword="null"/>。</param>
-        public async void InstallAsync(string versionId, string inheritsFromJson, string? fabricVersion, string? gameVersion, string? para3, string? para4)
+        public async Task InstallAsync(string versionId, string inheritsFromJson, string? fabricVersion, string? gameVersion, string? para3, string? para4)
         {
             if (fabricVersion == null) throw new ArgumentNullException(nameof(fabricVersion));
             if (gameVersion == null) throw new ArgumentNullException(nameof(gameVersion));

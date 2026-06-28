@@ -32,7 +32,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             this.gameDir = gameDir;
             this.gameVersion = gameVersion;
         }
-        public async void InstallAsync(string versionId, string inheritsFromJson, string? javaPath, string? forgeInstallerPath, string? para3, string? para4)
+        public async Task InstallAsync(string versionId, string inheritsFromJson, string? javaPath, string? forgeInstallerPath, string? para3, string? para4)
         {
             await InstallAsyncTask(versionId, inheritsFromJson, javaPath, forgeInstallerPath, para3, para4);
         }
