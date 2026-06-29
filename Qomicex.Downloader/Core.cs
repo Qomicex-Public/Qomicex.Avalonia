@@ -44,6 +44,11 @@ namespace Qomicex.Downloader
             _isCanceled = false;
             _isPaused = false;
 
+            if (!Directory.Exists(Path.GetDirectoryName(outputPath)))
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(outputPath));
+            }
+
             var headRequest = new HttpRequestMessage(HttpMethod.Head, url);
             ApplyUserAgent(headRequest, ua);
             var response = await _httpClient.SendAsync(headRequest, cancellationToken);
