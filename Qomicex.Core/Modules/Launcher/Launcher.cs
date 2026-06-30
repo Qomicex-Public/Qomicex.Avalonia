@@ -80,7 +80,7 @@ namespace Qomicex.Core.Modules.Launcher
                 }
 
                 // Windows适配
-                if (Environment.OSVersion.Platform == PlatformID.Win32NT)
+                if (OperatingSystem.IsWindows())
                 {
                     System.Version os_ver = Environment.OSVersion.Version;
                     if (os_ver.Major >= 10)

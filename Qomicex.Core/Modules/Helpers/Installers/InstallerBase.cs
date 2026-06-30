@@ -316,7 +316,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             if (program == null)
             {
                 // 默认执行 shell
-                program = isWindows ? "cmd.exe" : "/bin/bash";
+                program = isWindows ? "cmd.exe" : (File.Exists("/bin/bash") ? "/bin/bash" : "/bin/sh");
             }
 
             process.StartInfo.FileName = program;

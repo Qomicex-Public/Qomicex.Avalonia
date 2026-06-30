@@ -157,10 +157,14 @@ namespace Qomicex.Core.Modules.Helpers.Resources
         private static string GetNativesInfo(JObject obj, int type = 0)
         {
             string nativesName = string.Empty;
-            //DataModules.SystemInfo sysInfo = Modules.Helpers.GeneralHelper.GetSystemInfo();
 
             if (obj.ContainsKey("natives"))
-                nativesName = obj["natives"]![SystemInfoHelper.OsName]!.ToString();
+            {
+                var natives = (JObject?)obj["natives"];
+                if (natives == null || !natives.ContainsKey(SystemInfoHelper.OsName))
+                    return nativesName;
+                nativesName = natives[SystemInfoHelper.OsName]!.ToString();
+            }
             if (Environment.Is64BitOperatingSystem)
                 nativesName = nativesName.Replace("${arch}", "64");
             else

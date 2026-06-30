@@ -84,38 +84,44 @@ namespace Qomicex.Core.Modules.Helpers
             "Docker", "containerd"
         };
 
-        private static readonly List<string> HighPriorityPaths = new()
+        private static List<string> HighPriorityPaths => _highPriorityPaths.Value;
+        private static readonly Lazy<List<string>> _highPriorityPaths = new(() =>
         {
-            @"C:\Program Files\Java",
-            @"C:\Program Files\Eclipse Adoptium",
-            @"C:\Program Files\Eclipse Foundation",
-            @"C:\Program Files\Amazon Corretto",
-            @"C:\Program Files\Microsoft\jdk",
-            @"C:\Program Files\BellSoft",
-            @"C:\Program Files\Semeru",
-            @"C:\Program Files\Zulu",
-            @"C:\Program Files\SapMachine",
-            @"C:\Program Files\RedHat",
-            @"C:\Program Files\ojdkbuild",
-            @"C:\Program Files\GraalVM",
-            @"C:\Program Files\Liberica",
-            @"C:\Program Files\Temurin",
-            @"C:\Program Files (x86)\Java",
-            @"C:\Program Files (x86)\Eclipse Adoptium",
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "JetBrains"),
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "JetBrains"),
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Android"),
-            @"C:\Android",
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".jdks"),
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs\\Java"),
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "scoop\\apps"),
-            @"C:\tools\java",
-            @"C:\ProgramData\chocolatey\lib",
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".sdkman\\candidates\\java"),
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".jenv\\versions"),
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".jabba\\jdk"),
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".asdf\\installs\\java")
-        };
+            var pf = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
+            var pf86 = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86);
+            var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            var userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            var commonAppData = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
+            var systemDrive = Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.System)) ?? @"C:\";
+            return new List<string>
+            {
+                Path.Combine(pf, "Java"),
+                Path.Combine(pf, "Eclipse Adoptium"),
+                Path.Combine(pf, "Eclipse Foundation"),
+                Path.Combine(pf, "Amazon Corretto"),
+                Path.Combine(pf, "Microsoft", "jdk"),
+                Path.Combine(pf, "BellSoft"),
+                Path.Combine(pf, "Semeru"),
+                Path.Combine(pf, "Zulu"),
+                Path.Combine(pf, "SapMachine"),
+                Path.Combine(pf, "RedHat"),
+                Path.Combine(pf, "ojdkbuild"),
+                Path.Combine(pf, "GraalVM"),
+                Path.Combine(pf, "Liberica"),
+                Path.Combine(pf, "Temurin"),
+                Path.Combine(pf86, "Java"),
+                Path.Combine(pf86, "Eclipse Adoptium"),
+                Path.Combine(localAppData, "JetBrains"),
+                Path.Combine(pf, "JetBrains"),
+                Path.Combine(pf, "Android"),
+                Path.Combine(systemDrive, "Android"),
+                Path.Combine(userProfile, ".jdks"),
+                Path.Combine(localAppData, "Programs", "Java"),
+                Path.Combine(userProfile, "scoop", "apps"),
+                Path.Combine(systemDrive, "tools", "java"),
+                Path.Combine(commonAppData, "chocolatey", "lib")
+            };
+        });
 
         private static readonly List<string> LinuxPaths = new()
         {
@@ -315,7 +321,7 @@ namespace Qomicex.Core.Modules.Helpers
                     return true;
             }
 
-            if (fullPath.StartsWith("\\\\") || fullPath.StartsWith("//"))
+            if (OperatingSystem.IsWindows() && fullPath.StartsWith("\\\\"))
                 return true;
 
             if (dirName.StartsWith(".") &&

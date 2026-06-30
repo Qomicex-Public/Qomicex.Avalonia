@@ -69,16 +69,16 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                 {
                     jsonData = MergeVersionJson(inheritsFromJson, jsonData, versionId);
                 }
-                else if (File.Exists($"{_gameDir}/versions/{gameVersion}/{gameVersion}.json"))
+                else if (File.Exists(Path.Combine(_gameDir, "versions", gameVersion, $"{gameVersion}.json")))
                 {
-                    var mainVersionJson = await File.ReadAllTextAsync($"{_gameDir}/versions/{gameVersion}/{gameVersion}.json");
+                    var mainVersionJson = await File.ReadAllTextAsync(Path.Combine(_gameDir, "versions", gameVersion, $"{gameVersion}.json"));
                     jsonData = MergeVersionJson(mainVersionJson, jsonData, versionId);
                 }
                 else
                 {
                     throw new Exception("主版本JSON文件不存在");
                 }
-                await File.WriteAllTextAsync($"{_gameDir}/versions/{versionId}/{versionId}.json", jsonData);
+                await File.WriteAllTextAsync(Path.Combine(_gameDir, "versions", versionId, $"{versionId}.json"), jsonData);
                 return true;
             }
             catch (Exception ex)
