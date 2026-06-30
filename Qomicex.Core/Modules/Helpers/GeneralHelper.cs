@@ -532,7 +532,7 @@ namespace Qomicex.Core.Modules.Helpers
                     string jsonPath = Path.Combine(dir, $"{dirName}.json");
                     if (!File.Exists(jsonPath))
                     {
-                        Debug.WriteLine($"[SearchVersions] Skipping invalid version directory (no JSON): {dirName}");
+                        Trace.WriteLine($"[SearchVersions] Skipping invalid version directory (no JSON): {dirName}");
                         continue;
                     }
 
@@ -559,7 +559,7 @@ namespace Qomicex.Core.Modules.Helpers
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"解压失败：{ex.Message}");
+                Trace.WriteLine($"解压失败：{ex.Message}");
                 return false;
             }
         }

@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json.Linq;
+using Newtonsoft.Json.Linq;
 using Qomicex.Core.Modules.Helpers.Resources;
 using System;
 using System.Collections.Generic;
@@ -116,7 +116,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                     }
                     else
                     {
-                        Debug.WriteLine("依赖版本JSON不存在，直接写出版本文件");
+                        Trace.WriteLine("依赖版本JSON不存在，直接写出版本文件");
                     }
                 }
 
@@ -160,7 +160,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
 
             //更新install_profile.json中的BINPATCH路径
             string binPatchPath = $"\"{Path.Combine(this.gameDir, "libraries", "net", "minecraftforge", "forge", $"{this.gameVersion}-{versionId}", "client.lzma")}\"";
-            Debug.WriteLine($"更新install_profile.json的BINPATCH路径为: {binPatchPath}");
+            Trace.WriteLine($"更新install_profile.json的BINPATCH路径为: {binPatchPath}");
             installProfileJson["data"]!["BINPATCH"]!["client"] = binPatchPath;
 
             //解压Forge Jar
@@ -181,18 +181,18 @@ namespace Qomicex.Core.Modules.Helpers.Installers
 
             //下载缺失lib
             var libs = GetMissForgeLibraries(forgeInstallerPath, versionId);
-            Debug.WriteLine($"发现 {libs.Count} 个缺失的库文件");
+            Trace.WriteLine($"发现 {libs.Count} 个缺失的库文件");
             foreach (var lib in libs)
             {
-                Debug.WriteLine($"下载库文件: {lib.Name} -> {lib.Path}");
+                Trace.WriteLine($"下载库文件: {lib.Name} -> {lib.Path}");
                 try
                 {
                     await DownloadFileAsync(lib.Url, lib.Path);
-                    Debug.WriteLine($"库文件 {lib.Name} 下载成功");
+                    Trace.WriteLine($"库文件 {lib.Name} 下载成功");
                 }
                 catch (Exception e)
                 {
-                    Debug.WriteLine($"下载库文件失败，触发回滚: {e.Message}");
+                    Trace.WriteLine($"下载库文件失败，触发回滚: {e.Message}");
                     BackInstall(backFiles, backDirs);
                     throw new Exception($"下载缺失的库文件失败: {lib.Path}\n{e.Message}");
                 }
@@ -202,23 +202,23 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             var processors = installProfileJson["processors"] as JArray;
             if (processors != null && processors.Count > 0)
             {
-                Debug.WriteLine($"开始执行Processor后处理，共 {processors.Count} 个处理器");
+                Trace.WriteLine($"开始执行Processor后处理，共 {processors.Count} 个处理器");
                 foreach (var processor in processors)
                 {
                     var processorObj = (JObject)processor;
                     string processorJar = processorObj["jar"]?.ToString() ?? "未知";
-                    Debug.WriteLine($"处理Processor: {processorJar}");
+                    Trace.WriteLine($"处理Processor: {processorJar}");
 
                     if (!ShouldRunProcessor(processorObj, "client"))
                     {
-                        Debug.WriteLine("该Processor不适用于当前side=client，跳过执行");
+                        Trace.WriteLine("该Processor不适用于当前side=client，跳过执行");
                         continue;
                     }
 
                     try
                     {
                         await RunProcessor(installProfileJson, processorObj, versionId, this.gameDir, javaPath);
-                        Debug.WriteLine($"Processor {processorJar} 执行成功");
+                        Trace.WriteLine($"Processor {processorJar} 执行成功");
                     }
                     catch (Exception ex)
                     {
@@ -229,10 +229,10 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             }
             else
             {
-                Debug.WriteLine("未找到processors节点，跳过Processor后处理");
+                Trace.WriteLine("未找到processors节点，跳过Processor后处理");
             }
 
-            Debug.WriteLine($"高版本Forge安装成功 - 版本ID: {versionId}");
+            Trace.WriteLine($"高版本Forge安装成功 - 版本ID: {versionId}");
         }
         private async Task InstallLegacyForge(string versionId, string inheritsFromJson, string javaPath, string forgeInstallerPath)
         {
@@ -293,7 +293,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                     }
                     else
                     {
-                        Debug.WriteLine("依赖版本JSON不存在，直接写出版本文件");
+                        Trace.WriteLine("依赖版本JSON不存在，直接写出版本文件");
                     }
                 }
 
@@ -332,23 +332,23 @@ namespace Qomicex.Core.Modules.Helpers.Installers
 
             //下载缺失lib
             var libs = GetMissForgeLibraries(forgeInstallerPath, versionId);
-            Debug.WriteLine($"发现 {libs.Count} 个缺失的库文件");
+            Trace.WriteLine($"发现 {libs.Count} 个缺失的库文件");
             foreach (var lib in libs)
             {
-                Debug.WriteLine($"下载库文件: {lib.Name} -> {lib.Path}");
+                Trace.WriteLine($"下载库文件: {lib.Name} -> {lib.Path}");
                 try
                 {
                     await DownloadFileAsync(lib.Url, lib.Path);
-                    Debug.WriteLine($"库文件 {lib.Name} 下载成功");
+                    Trace.WriteLine($"库文件 {lib.Name} 下载成功");
                 }
                 catch (Exception e)
                 {
-                    Debug.WriteLine($"下载库文件失败，触发回滚: {e.Message}");
+                    Trace.WriteLine($"下载库文件失败，触发回滚: {e.Message}");
                     BackInstall(backFiles, backDirs);
                     throw new Exception($"下载缺失的库文件失败: {lib.Path}\n{e.Message}");
                 }
             }
-            Debug.WriteLine($"旧版本Forge安装成功 - 版本ID: {versionId}");
+            Trace.WriteLine($"旧版本Forge安装成功 - 版本ID: {versionId}");
         }
         public bool IsLegacyForgeInstaller(string forgeInstallerPath)
         {
@@ -396,17 +396,17 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                     try
                     {
                         File.Delete(file);
-                        Debug.WriteLine($"回滚删除文件: {file}");
+                        Trace.WriteLine($"回滚删除文件: {file}");
                         deletedFileCount++;
                     }
                     catch (Exception e)
                     {
-                        Debug.WriteLine($"回滚删除文件失败: {file}, 原因: {e.Message}");
+                        Trace.WriteLine($"回滚删除文件失败: {file}, 原因: {e.Message}");
                     }
                 }
                 else
                 {
-                    Debug.WriteLine($"回滚文件不存在，跳过: {file}");
+                    Trace.WriteLine($"回滚文件不存在，跳过: {file}");
                 }
             }
 
@@ -419,21 +419,21 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                     try
                     {
                         Directory.Delete(dir, true);
-                        Debug.WriteLine($"回滚删除目录: {dir}");
+                        Trace.WriteLine($"回滚删除目录: {dir}");
                         deletedDirCount++;
                     }
                     catch (Exception e)
                     {
-                        Debug.WriteLine($"回滚删除目录失败: {dir}, 原因: {e.Message}");
+                        Trace.WriteLine($"回滚删除目录失败: {dir}, 原因: {e.Message}");
                     }
                 }
                 else
                 {
-                    Debug.WriteLine($"回滚目录不存在，跳过: {dir}");
+                    Trace.WriteLine($"回滚目录不存在，跳过: {dir}");
                 }
             }
 
-            Debug.WriteLine($"回滚操作完成 - 成功删除 {deletedFileCount}/{files.Count} 个文件，{deletedDirCount}/{dirs.Count} 个目录");
+            Trace.WriteLine($"回滚操作完成 - 成功删除 {deletedFileCount}/{files.Count} 个文件，{deletedDirCount}/{dirs.Count} 个目录");
         }
 
         /// <summary>

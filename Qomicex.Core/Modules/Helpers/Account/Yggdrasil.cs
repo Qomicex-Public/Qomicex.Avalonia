@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
@@ -54,7 +54,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
             };
             _httpClient.DefaultRequestHeaders.Accept.Add(
                 new MediaTypeWithQualityHeaderValue("application/json"));
-            Debug.WriteLine($"初始化Yggdrasil验证 - Base Url: {baseUrl}");
+            Trace.WriteLine($"初始化Yggdrasil验证 - Base Url: {baseUrl}");
         }
 
         /// <summary>
@@ -65,8 +65,8 @@ namespace Qomicex.Core.Modules.Helpers.Account
         /// <exception cref="YggdrasilException">当身份验证失败时抛出。</exception>
         public async Task<List<YggdrasilAccount>> AuthenticateAsync(CancellationToken cancellationToken = default)
         {
-            Debug.WriteLine("开始认证...");
-            Debug.WriteLine("构建认证请求...");
+            Trace.WriteLine("开始认证...");
+            Trace.WriteLine("构建认证请求...");
             var request = new AuthenticateRequest
             {
                 Username = _email,
@@ -79,7 +79,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
                     Version = 1
                 }
             };
-            Debug.WriteLine("执行联机验证...");
+            Trace.WriteLine("执行联机验证...");
             var response = await _httpClient.PostAsJsonAsync(
                 YggdrasilEndpoints.Authenticate,
                 request,
@@ -88,7 +88,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
             if (!response.IsSuccessStatusCode)
             {
                 var error = await response.Content.ReadFromJsonAsync<YggdrasilError>(_jsonOptions, cancellationToken);
-                Debug.WriteLine($"认证失败(Code:{response.StatusCode}):{error?.ErrorMessage}");
+                Trace.WriteLine($"认证失败(Code:{response.StatusCode}):{error?.ErrorMessage}");
                 throw new YggdrasilException(error?.ErrorMessage ?? $"认证失败: {response.StatusCode}")
                 {
                     ErrorCode = error?.Error!,
@@ -97,11 +97,11 @@ namespace Qomicex.Core.Modules.Helpers.Account
             }
 
             var authResponse = await response.Content.ReadFromJsonAsync<AuthenticateResponse>(_jsonOptions, cancellationToken);
-            Debug.WriteLine("无法解析认证响应");
+            Trace.WriteLine("无法解析认证响应");
             if (authResponse == null)
                 throw new YggdrasilException("无法解析认证响应");
 
-            Debug.WriteLine("认证成功");
+            Trace.WriteLine("认证成功");
             return authResponse.AvailableProfiles?.Select(profile => new YggdrasilAccount
             {
                 AccessToken = authResponse.AccessToken,
@@ -127,7 +127,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
             if (account == null)
                 throw new ArgumentNullException(nameof(account));
 
-            Debug.WriteLine($"开始刷新令牌: {account.Name}({account.Uuid})");
+            Trace.WriteLine($"开始刷新令牌: {account.Name}({account.Uuid})");
             var request = new RefreshRequest
             {
                 AccessToken = account.AccessToken,
@@ -139,7 +139,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
                     Name = account.Name
                 }
             };
-            Debug.WriteLine("执行令牌刷新...");
+            Trace.WriteLine("执行令牌刷新...");
             var response = await _httpClient.PostAsJsonAsync(
                 YggdrasilEndpoints.Refresh,
                 request,
@@ -148,7 +148,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
             if (!response.IsSuccessStatusCode)
             {
                 var error = await response.Content.ReadFromJsonAsync<YggdrasilError>(_jsonOptions, cancellationToken);
-                Debug.WriteLine($"令牌刷新失败(Code:{response.StatusCode}):{error?.ErrorMessage}");
+                Trace.WriteLine($"令牌刷新失败(Code:{response.StatusCode}):{error?.ErrorMessage}");
                 throw new YggdrasilException(error?.ErrorMessage ?? $"令牌刷新失败: {response.StatusCode}")
                 {
                     ErrorCode = error?.Error!,
@@ -159,10 +159,10 @@ namespace Qomicex.Core.Modules.Helpers.Account
             var refreshResponse = await response.Content.ReadFromJsonAsync<RefreshResponse>(_jsonOptions, cancellationToken);
             if (refreshResponse == null)
             {
-                Debug.WriteLine("无法解析令牌刷新响应");
+                Trace.WriteLine("无法解析令牌刷新响应");
                 throw new YggdrasilException("无法解析令牌刷新响应");
             }
-            Debug.WriteLine("令牌刷新成功");
+            Trace.WriteLine("令牌刷新成功");
             return new YggdrasilAccount
             {
                 AccessToken = refreshResponse.AccessToken,
@@ -187,7 +187,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
         {
             if (account == null)
                 throw new ArgumentNullException(nameof(account));
-            Debug.WriteLine($"开始验证令牌: {account.Name}({account.Uuid})");
+            Trace.WriteLine($"开始验证令牌: {account.Name}({account.Uuid})");
             var request = new ValidateRequest
             {
                 AccessToken = account.AccessToken,
@@ -196,17 +196,17 @@ namespace Qomicex.Core.Modules.Helpers.Account
 
             try
             {
-                Debug.WriteLine("执行令牌验证...");
+                Trace.WriteLine("执行令牌验证...");
                 var response = await _httpClient.PostAsJsonAsync(
                     YggdrasilEndpoints.Validate,
                     request,
                     cancellationToken);
-                Debug.WriteLine(response.IsSuccessStatusCode ? "令牌有效" : "令牌无效");
+                Trace.WriteLine(response.IsSuccessStatusCode ? "令牌有效" : "令牌无效");
                 return response.StatusCode == System.Net.HttpStatusCode.NoContent;
             }
             catch (HttpRequestException ex)
             {
-                Debug.WriteLine($"网络错误导致令牌验证失败: {ex.Message}");
+                Trace.WriteLine($"网络错误导致令牌验证失败: {ex.Message}");
                 throw new YggdrasilException("Failed to validate token due to network error.", ex);
             }
         }
@@ -221,7 +221,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
         {
             if (account == null)
                 throw new ArgumentNullException(nameof(account));
-            Debug.WriteLine($"开始吊销令牌: {account.Name}({account.Uuid})");
+            Trace.WriteLine($"开始吊销令牌: {account.Name}({account.Uuid})");
 
             var request = new InvalidateRequest
             {
@@ -229,7 +229,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
                 ClientToken = account.ClientToken
             };
 
-            Debug.WriteLine("执行令牌吊销...");
+            Trace.WriteLine("执行令牌吊销...");
 
             var response = await _httpClient.PostAsJsonAsync(
                 YggdrasilEndpoints.Invalidate,
@@ -239,7 +239,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
             if (!response.IsSuccessStatusCode)
             {
                 var error = await response.Content.ReadFromJsonAsync<YggdrasilError>(_jsonOptions, cancellationToken);
-                Debug.WriteLine($"令牌吊销失败(Code:{response.StatusCode}):{error?.ErrorMessage}");
+                Trace.WriteLine($"令牌吊销失败(Code:{response.StatusCode}):{error?.ErrorMessage}");
                 throw new YggdrasilException(error?.ErrorMessage ?? $"令牌吊销失败: {response.StatusCode}")
                 {
                     ErrorCode = error?.Error!,
@@ -251,13 +251,13 @@ namespace Qomicex.Core.Modules.Helpers.Account
         public async Task<string?> GetSkinTextureAsync(string uuid, CancellationToken cancellationToken = default)
         {
             var url = $"{_baseUrl}/sessionserver/session/minecraft/profile/{uuid}";
-            Debug.WriteLine($"获取皮肤: {url}");
+            Trace.WriteLine($"获取皮肤: {url}");
             var response = await _httpClient.GetAsync(url, cancellationToken);
 
             if (!response.IsSuccessStatusCode)
             {
                 var error = await response.Content.ReadFromJsonAsync<YggdrasilError>(_jsonOptions, cancellationToken);
-                Debug.WriteLine($"获取皮肤失败(Code:{response.StatusCode}):{error?.ErrorMessage}");
+                Trace.WriteLine($"获取皮肤失败(Code:{response.StatusCode}):{error?.ErrorMessage}");
                 throw new YggdrasilException(error?.ErrorMessage ?? $"获取皮肤失败: {response.StatusCode}")
                 {
                     ErrorCode = error?.Error,
@@ -269,13 +269,13 @@ namespace Qomicex.Core.Modules.Helpers.Account
 
             if (!json.TryGetProperty("properties", out var properties))
             {
-                Debug.WriteLine("响应中不包含properties属性");
+                Trace.WriteLine("响应中不包含properties属性");
                 return null;
             }
 
             if (properties.ValueKind != JsonValueKind.Array)
             {
-                Debug.WriteLine("properties不是一个数组");
+                Trace.WriteLine("properties不是一个数组");
                 return null;
             }
 
@@ -290,12 +290,12 @@ namespace Qomicex.Core.Modules.Helpers.Account
                 if (prop.TryGetProperty("value", out var valueProp))
                 {
                     var value = valueProp.GetString();
-                    Debug.WriteLine("获取皮肤成功");
+                    Trace.WriteLine("获取皮肤成功");
                     return GetSkinUrlFromTexture(value);
                 }
             }
 
-            Debug.WriteLine("未找到textures属性");
+            Trace.WriteLine("未找到textures属性");
             return null;
         }
         private string? GetSkinUrlFromTexture(string? textureValue)
@@ -316,12 +316,12 @@ namespace Qomicex.Core.Modules.Helpers.Account
                     return urlProp.GetString();
                 }
 
-                Debug.WriteLine("纹理数据中不包含SKIN URL");
+                Trace.WriteLine("纹理数据中不包含SKIN URL");
                 return null;
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"解析皮肤URL失败: {ex.Message}");
+                Trace.WriteLine($"解析皮肤URL失败: {ex.Message}");
                 return null;
             }
         }

@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json.Linq;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -360,7 +360,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
             // 防御性检查：坐标为空直接返回
             if (string.IsNullOrWhiteSpace(maven))
             {
-                Debug.WriteLine("Maven坐标为空，无法转换路径");
+                Trace.WriteLine("Maven坐标为空，无法转换路径");
                 return string.Empty;
             }
 
@@ -370,7 +370,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
             // 最少需要3个部分（group:artifact:version）
             if (parts.Length < 3)
             {
-                Debug.WriteLine($"无效的Maven坐标格式：{maven}，至少需要3个部分（group:artifact:version）");
+                Trace.WriteLine($"无效的Maven坐标格式：{maven}，至少需要3个部分（group:artifact:version）");
                 return string.Empty;
             }
 
@@ -406,7 +406,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
             // 验证基础部分有效性
             if (string.IsNullOrEmpty(group) || string.IsNullOrEmpty(artifact) || string.IsNullOrEmpty(version))
             {
-                Debug.WriteLine($"Maven坐标包含空值：{maven}");
+                Trace.WriteLine($"Maven坐标包含空值：{maven}");
                 return string.Empty;
             }
 

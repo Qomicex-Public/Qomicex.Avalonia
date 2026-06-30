@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System.Diagnostics;
 using System.Text;
@@ -216,7 +216,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine($"BMCLAPI JSON 获取 Forge 版本失败: {ex.Message}");
+                    Trace.WriteLine($"BMCLAPI JSON 获取 Forge 版本失败: {ex.Message}");
                 }
 
             return forgeLoaders;
@@ -241,7 +241,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine($"使用缓存失败: {ex.Message}，将重新获取");
+                    Trace.WriteLine($"使用缓存失败: {ex.Message}，将重新获取");
                 }
             }
 
@@ -260,7 +260,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                         var response = await client.GetAsync(url);
                         if (!response.IsSuccessStatusCode)
                         {
-                            Debug.WriteLine($"源 {url} 请求失败: {response.StatusCode}");
+                            Trace.WriteLine($"源 {url} 请求失败: {response.StatusCode}");
                             continue;
                         }
 
@@ -274,11 +274,11 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                             if (!Directory.Exists(cacheDir))
                                 Directory.CreateDirectory(cacheDir!);
                             File.WriteAllText(cacheFilePath, htmlContent);
-                            Debug.WriteLine($"已缓存html到{cacheFilePath}");
+                            Trace.WriteLine($"已缓存html到{cacheFilePath}");
                         }
                         catch (Exception ex)
                         {
-                            Debug.WriteLine($"缓存写入失败: {ex.Message}");
+                            Trace.WriteLine($"缓存写入失败: {ex.Message}");
                         }
 
                         // 解析并返回结果
@@ -288,7 +288,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                     }
                     catch (Exception ex)
                     {
-                        Debug.WriteLine($"从源 {url} 提取数据失败: {ex.Message}");
+                        Trace.WriteLine($"从源 {url} 提取数据失败: {ex.Message}");
                     }
                 }
             }
@@ -299,12 +299,12 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                 try
                 {
                     var cachedHtml = File.ReadAllText(cacheFilePath);
-                    Debug.WriteLine($"读取已缓存html到{cacheFilePath}中的数据");
+                    Trace.WriteLine($"读取已缓存html到{cacheFilePath}中的数据");
                     return ParseForgeVersions(minecraftVersion, cachedHtml);
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine($"使用过期缓存失败: {ex.Message}");
+                    Trace.WriteLine($"使用过期缓存失败: {ex.Message}");
                 }
             }
 
@@ -326,7 +326,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
 
             if (!tableMatch.Success)
             {
-                Debug.WriteLine("未找到版本表格");
+                Trace.WriteLine("未找到版本表格");
                 return forgeLoaders;
             }
 
@@ -337,7 +337,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                 RegexOptions.Singleline
             );
 
-            Debug.WriteLine($"找到 {rowMatches.Count} 个版本行");
+            Trace.WriteLine($"找到 {rowMatches.Count} 个版本行");
 
             foreach (Match rowMatch in rowMatches)
             {
@@ -352,7 +352,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                 );
                 if (!versionMatch.Success)
                 {
-                    Debug.WriteLine($"未提取到版本号: {GetSnippet(rowHtml)}");
+                    Trace.WriteLine($"未提取到版本号: {GetSnippet(rowHtml)}");
                     continue;
                 }
                 var forgeVersion = versionMatch.Value;
@@ -380,7 +380,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
 
                 if (!urlMatch.Success)
                 {
-                    Debug.WriteLine($"版本 {forgeVersion} 未找到下载链接: {GetSnippet(rowHtml)}");
+                    Trace.WriteLine($"版本 {forgeVersion} 未找到下载链接: {GetSnippet(rowHtml)}");
                     continue;
                 }
                 var rawDownloadUrl = urlMatch.Groups[1].Value;
@@ -411,7 +411,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
 
             // 按版本号降序排序
             forgeLoaders.Sort((a, b) => VersionSortInteger(b.Version, a.Version));
-            Debug.WriteLine($"最终提取到 {forgeLoaders.Count} 个有效版本");
+            Trace.WriteLine($"最终提取到 {forgeLoaders.Count} 个有效版本");
 
             return forgeLoaders;
         }
@@ -560,7 +560,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                         var gameVersions = await GetSupportedGameVersions(client, $"{baseUrl}/game");
                         if (!SupportsMinecraftVersion(gameVersions, minecraftVersion))
                         {
-                            Debug.WriteLine($"Fabric官方 API：Fabric 不支持 MC 版本 {minecraftVersion}");
+                            Trace.WriteLine($"Fabric官方 API：Fabric 不支持 MC 版本 {minecraftVersion}");
                             return versions;
                         }
 
@@ -580,7 +580,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
 
                             if (loaderInfo == null || intermediaryInfo == null)
                             {
-                                Debug.WriteLine("跳过无效的 Loader 条目（缺少必要字段）");
+                                Trace.WriteLine("跳过无效的 Loader 条目（缺少必要字段）");
                                 continue;
                             }
 
@@ -590,7 +590,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
 
                             if (string.IsNullOrEmpty(loaderVersion))
                             {
-                                Debug.WriteLine($"跳过无效的 Loader 版本：{loaderVersion}");
+                                Trace.WriteLine($"跳过无效的 Loader 版本：{loaderVersion}");
                                 continue;
                             }
 
@@ -605,19 +605,19 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                             });
                         }
 
-                        Debug.WriteLine($"Fabric官方API：成功解析 {versions.Count} 个Fabric版本");
+                        Trace.WriteLine($"Fabric官方API：成功解析 {versions.Count} 个Fabric版本");
                     }
                     catch (HttpRequestException ex)
                     {
-                        Debug.WriteLine($"Fabric官方 API 请求失败：{ex.StatusCode} - {ex.Message}");
+                        Trace.WriteLine($"Fabric官方 API 请求失败：{ex.StatusCode} - {ex.Message}");
                     }
                     catch (JsonException ex)
                     {
-                        Debug.WriteLine($"Fabric官方API JSON解析失败：{ex.Message}");
+                        Trace.WriteLine($"Fabric官方API JSON解析失败：{ex.Message}");
                     }
                     catch (Exception ex)
                     {
-                        Debug.WriteLine($"Fabric官方 API 处理失败：{ex.Message}");
+                        Trace.WriteLine($"Fabric官方 API 处理失败：{ex.Message}");
                     }
                 }
 
@@ -638,7 +638,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                         var gameVersions = await GetSupportedGameVersions(client, $"{baseUrl}/game");
                         if (!SupportsMinecraftVersion(gameVersions, minecraftVersion))
                         {
-                            Debug.WriteLine($"BMCLAPI：Fabric 不支持 MC 版本 {minecraftVersion}");
+                            Trace.WriteLine($"BMCLAPI：Fabric 不支持 MC 版本 {minecraftVersion}");
                             return versions;
                         }
 
@@ -658,7 +658,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
 
                             if (loaderInfo == null || intermediaryInfo == null)
                             {
-                                Debug.WriteLine("跳过无效的 Loader 条目（缺少必要字段）");
+                                Trace.WriteLine("跳过无效的 Loader 条目（缺少必要字段）");
                                 continue;
                             }
 
@@ -668,7 +668,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
 
                             if (string.IsNullOrEmpty(loaderVersion))
                             {
-                                Debug.WriteLine($"跳过无效的 Loader 版本：{loaderVersion}");
+                                Trace.WriteLine($"跳过无效的 Loader 版本：{loaderVersion}");
                                 continue;
                             }
 
@@ -683,19 +683,19 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                             });
                         }
 
-                        Debug.WriteLine($"BMCLAPI：成功解析 {versions.Count} 个Fabric版本");
+                        Trace.WriteLine($"BMCLAPI：成功解析 {versions.Count} 个Fabric版本");
                     }
                     catch (HttpRequestException ex)
                     {
-                        Debug.WriteLine($"BMCLAPI Fabric 请求失败：{ex.StatusCode} - {ex.Message}");
+                        Trace.WriteLine($"BMCLAPI Fabric 请求失败：{ex.StatusCode} - {ex.Message}");
                     }
                     catch (JsonException ex)
                     {
-                        Debug.WriteLine($"BMCLAPI Fabric JSON解析失败：{ex.Message}");
+                        Trace.WriteLine($"BMCLAPI Fabric JSON解析失败：{ex.Message}");
                     }
                     catch (Exception ex)
                     {
-                        Debug.WriteLine($"BMCLAPI Fabric 处理失败：{ex.Message}");
+                        Trace.WriteLine($"BMCLAPI Fabric 处理失败：{ex.Message}");
                     }
                 }
 
@@ -899,7 +899,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine($"NeoForge 版本获取失败: {ex.Message}");
+                    Trace.WriteLine($"NeoForge 版本获取失败: {ex.Message}");
                     return new List<ModLoaderInfo>();
                 }
             }
@@ -954,7 +954,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"解析 NeoForge 版本号失败 {neoForgeVersion}: {ex.Message}");
+                Trace.WriteLine($"解析 NeoForge 版本号失败 {neoForgeVersion}: {ex.Message}");
                 return null!;
             }
         }
@@ -1018,7 +1018,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"NeoForge 版本获取失败: {ex.Message}");
+                Trace.WriteLine($"NeoForge 版本获取失败: {ex.Message}");
             }
 
 
@@ -1044,7 +1044,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine($"获取NeoForge列表失败 (MC版本: {mcVersion}): {ex.Message}");
+                    Trace.WriteLine($"获取NeoForge列表失败 (MC版本: {mcVersion}): {ex.Message}");
                     return new List<NeoForgeVersionInfo>();
                 }
         }
@@ -1075,12 +1075,12 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                 }
                 catch (HttpRequestException ex)
                 {
-                    Debug.WriteLine($"获取NeoForge下载链接失败 (版本: {version}): HTTP错误 {ex.StatusCode} - {ex.Message}");
+                    Trace.WriteLine($"获取NeoForge下载链接失败 (版本: {version}): HTTP错误 {ex.StatusCode} - {ex.Message}");
                     return null;
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine($"获取NeoForge下载链接失败 (版本: {version}): {ex.Message}");
+                    Trace.WriteLine($"获取NeoForge下载链接失败 (版本: {version}): {ex.Message}");
                     return null;
                 }
             }
@@ -1166,7 +1166,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"NeoForge 版本获取失败: {ex.Message}");
+                Trace.WriteLine($"NeoForge 版本获取失败: {ex.Message}");
             }
             return new List<ModLoaderInfo>();
 
@@ -1188,7 +1188,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine($"获取Optifine列表失败 (MC版本: {minecraftVersion}): {ex.Message}");
+                    Trace.WriteLine($"获取Optifine列表失败 (MC版本: {minecraftVersion}): {ex.Message}");
                     return new List<OptifineVersionInfo>();
                 }
 
@@ -1252,7 +1252,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine($"获取Optifine下载链接失败 (版本: {minecraftVersion}): {ex.Message}");
+                    Trace.WriteLine($"获取Optifine下载链接失败 (版本: {minecraftVersion}): {ex.Message}");
                     return null;
                 }
             }
@@ -1301,7 +1301,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine($"获取Liteloader列表失败 (MC版本: {minecraftVersion}): {ex.Message}");
+                    Trace.WriteLine($"获取Liteloader列表失败 (MC版本: {minecraftVersion}): {ex.Message}");
                     return new List<LiteloaderVersionInfo>();
                 }
         }
@@ -1339,7 +1339,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"Liteloader 版本获取失败: {ex.Message}");
+                Trace.WriteLine($"Liteloader 版本获取失败: {ex.Message}");
             }
             return new List<ModLoaderInfo>();
 
@@ -1415,7 +1415,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                         var gameVersions = await GetSupportedGameVersions(client, $"{baseUrl}/game");
                         if (!SupportsMinecraftVersion(gameVersions, minecraftVersion))
                         {
-                            Debug.WriteLine($"Quilt官方 API：Quilt 不支持 MC 版本 {minecraftVersion}");
+                            Trace.WriteLine($"Quilt官方 API：Quilt 不支持 MC 版本 {minecraftVersion}");
                             return versions;
                         }
 
@@ -1466,7 +1466,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
 
                             if (loaderInfo == null || (intermediaryInfo == null && hashedInfo == null))
                             {
-                                Debug.WriteLine("跳过无效的 Loader 条目（缺少必要字段）");
+                                Trace.WriteLine("跳过无效的 Loader 条目（缺少必要字段）");
                                 continue;
                             }
 
@@ -1476,7 +1476,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
 
                             if (string.IsNullOrEmpty(loaderVersion))
                             {
-                                Debug.WriteLine($"跳过无效的 Loader 版本：{loaderVersion}");
+                                Trace.WriteLine($"跳过无效的 Loader 版本：{loaderVersion}");
                                 continue;
                             }
 
@@ -1491,19 +1491,19 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                             });
                         }
 
-                        Debug.WriteLine($"Quilt官方API：成功解析 {versions.Count} 个Fabric版本");
+                        Trace.WriteLine($"Quilt官方API：成功解析 {versions.Count} 个Fabric版本");
                     }
                     catch (HttpRequestException ex)
                     {
-                        Debug.WriteLine($"Quilt官方 API 请求失败：{ex.StatusCode} - {ex.Message}");
+                        Trace.WriteLine($"Quilt官方 API 请求失败：{ex.StatusCode} - {ex.Message}");
                     }
                     catch (JsonException ex)
                     {
-                        Debug.WriteLine($"Quilt官方API JSON解析失败：{ex.Message}");
+                        Trace.WriteLine($"Quilt官方API JSON解析失败：{ex.Message}");
                     }
                     catch (Exception ex)
                     {
-                        Debug.WriteLine($"Quilt官方 API 处理失败：{ex.Message}");
+                        Trace.WriteLine($"Quilt官方 API 处理失败：{ex.Message}");
                     }
                 }
 

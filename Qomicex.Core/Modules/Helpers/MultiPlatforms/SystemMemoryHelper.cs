@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
@@ -26,7 +26,7 @@ namespace Qomicex.Core.Modules.Helpers.MultiPlatforms
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"获取可用内存失败: {ex}");
+                Trace.WriteLine($"获取可用内存失败: {ex}");
                 return -1;
             }
         }
@@ -127,7 +127,7 @@ namespace Qomicex.Core.Modules.Helpers.MultiPlatforms
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"读取 /proc/meminfo 失败: {ex}");
+                Trace.WriteLine($"读取 /proc/meminfo 失败: {ex}");
             }
             return -1;
         }
@@ -150,7 +150,7 @@ namespace Qomicex.Core.Modules.Helpers.MultiPlatforms
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"读取 /proc/meminfo 失败: {ex}");
+                Trace.WriteLine($"读取 /proc/meminfo 失败: {ex}");
             }
             return 0;
         }
@@ -200,7 +200,7 @@ namespace Qomicex.Core.Modules.Helpers.MultiPlatforms
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"获取 macOS 可用内存失败: {ex}");
+                Trace.WriteLine($"获取 macOS 可用内存失败: {ex}");
                 return -1;
             }
             finally
@@ -233,7 +233,7 @@ namespace Qomicex.Core.Modules.Helpers.MultiPlatforms
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"获取 macOS 总内存失败: {ex}");
+                Trace.WriteLine($"获取 macOS 总内存失败: {ex}");
             }
             finally
             {

@@ -64,8 +64,8 @@ namespace Qomicex.Core.Modules.Helpers.Account
         /// <exception cref="TongyiException">当身份验证失败时抛出。</exception>
         public async Task<List<TongyiAccount>> AuthenticateAsync(CancellationToken cancellationToken = default)
         {
-            Debug.WriteLine("开始认证...");
-            Debug.WriteLine("构建认证请求...");
+            Trace.WriteLine("开始认证...");
+            Trace.WriteLine("构建认证请求...");
             var request = new AuthenticateRequest
             {
                 Username = _email,
@@ -78,7 +78,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
                     Version = 1
                 }
             };
-            Debug.WriteLine("执行联机验证...");
+            Trace.WriteLine("执行联机验证...");
             var response = await _httpClient.PostAsJsonAsync(
                 TongyiEndpoints.Authenticate,
                 request,
@@ -87,7 +87,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
             if (!response.IsSuccessStatusCode)
             {
                 var error = await response.Content.ReadFromJsonAsync<TongyiError>(_jsonOptions, cancellationToken);
-                Debug.WriteLine($"认证失败(Code:{response.StatusCode}):{error?.ErrorMessage}");
+                Trace.WriteLine($"认证失败(Code:{response.StatusCode}):{error?.ErrorMessage}");
                 throw new TongyiException(error?.ErrorMessage ?? $"认证失败: {response.StatusCode}")
                 {
                     ErrorCode = error?.Error!,
@@ -98,11 +98,11 @@ namespace Qomicex.Core.Modules.Helpers.Account
             var authResponse = await response.Content.ReadFromJsonAsync<AuthenticateResponse>(_jsonOptions, cancellationToken);
             if (authResponse == null)
             {
-                Debug.WriteLine("无法解析认证响应");
+                Trace.WriteLine("无法解析认证响应");
                 throw new TongyiException("无法解析认证响应");
             }
 
-            Debug.WriteLine("认证成功");
+            Trace.WriteLine("认证成功");
             return authResponse.AvailableProfiles?.Select(profile => new TongyiAccount
             {
                 AccessToken = authResponse.AccessToken,
@@ -128,7 +128,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
             if (account == null)
                 throw new ArgumentNullException(nameof(account));
 
-            Debug.WriteLine($"开始刷新令牌: {account.Name}({account.Uuid})");
+            Trace.WriteLine($"开始刷新令牌: {account.Name}({account.Uuid})");
             var request = new RefreshRequest
             {
                 AccessToken = account.AccessToken,
@@ -141,7 +141,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
                 }
             };
 
-            Debug.WriteLine("执行令牌刷新...");
+            Trace.WriteLine("执行令牌刷新...");
             var response = await _httpClient.PostAsJsonAsync(
                 TongyiEndpoints.Refresh,
                 request,
@@ -150,7 +150,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
             if (!response.IsSuccessStatusCode)
             {
                 var error = await response.Content.ReadFromJsonAsync<TongyiError>(_jsonOptions, cancellationToken);
-                Debug.WriteLine($"令牌刷新失败(Code:{response.StatusCode}):{error?.ErrorMessage}");
+                Trace.WriteLine($"令牌刷新失败(Code:{response.StatusCode}):{error?.ErrorMessage}");
                 throw new TongyiException(error?.ErrorMessage ?? $"令牌刷新失败: {response.StatusCode}")
                 {
                     ErrorCode = error?.Error!,
@@ -161,11 +161,11 @@ namespace Qomicex.Core.Modules.Helpers.Account
             var refreshResponse = await response.Content.ReadFromJsonAsync<RefreshResponse>(_jsonOptions, cancellationToken);
             if (refreshResponse == null)
             {
-                Debug.WriteLine("无法解析令牌刷新响应");
+                Trace.WriteLine("无法解析令牌刷新响应");
                 throw new TongyiException("无法解析令牌刷新响应");
             }
 
-            Debug.WriteLine("令牌刷新成功");
+            Trace.WriteLine("令牌刷新成功");
             return new TongyiAccount
             {
                 AccessToken = refreshResponse.AccessToken,
@@ -191,7 +191,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
             if (account == null)
                 throw new ArgumentNullException(nameof(account));
 
-            Debug.WriteLine($"开始验证令牌: {account.Name}({account.Uuid})");
+            Trace.WriteLine($"开始验证令牌: {account.Name}({account.Uuid})");
             var request = new ValidateRequest
             {
                 AccessToken = account.AccessToken,
@@ -200,18 +200,18 @@ namespace Qomicex.Core.Modules.Helpers.Account
 
             try
             {
-                Debug.WriteLine("执行令牌验证...");
+                Trace.WriteLine("执行令牌验证...");
                 var response = await _httpClient.PostAsJsonAsync(
                     TongyiEndpoints.Validate,
                     request,
                     cancellationToken);
 
-                Debug.WriteLine(response.IsSuccessStatusCode ? "令牌有效" : "令牌无效");
+                Trace.WriteLine(response.IsSuccessStatusCode ? "令牌有效" : "令牌无效");
                 return response.StatusCode == System.Net.HttpStatusCode.NoContent;
             }
             catch (HttpRequestException ex)
             {
-                Debug.WriteLine($"网络错误导致令牌验证失败: {ex.Message}");
+                Trace.WriteLine($"网络错误导致令牌验证失败: {ex.Message}");
                 throw new TongyiException("Failed to validate token due to network error.", ex);
             }
         }
@@ -227,14 +227,14 @@ namespace Qomicex.Core.Modules.Helpers.Account
             if (account == null)
                 throw new ArgumentNullException(nameof(account));
 
-            Debug.WriteLine($"开始吊销令牌: {account.Name}({account.Uuid})");
+            Trace.WriteLine($"开始吊销令牌: {account.Name}({account.Uuid})");
             var request = new InvalidateRequest
             {
                 AccessToken = account.AccessToken,
                 ClientToken = account.ClientToken
             };
 
-            Debug.WriteLine("执行令牌吊销...");
+            Trace.WriteLine("执行令牌吊销...");
             var response = await _httpClient.PostAsJsonAsync(
                 TongyiEndpoints.Invalidate,
                 request,
@@ -243,7 +243,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
             if (!response.IsSuccessStatusCode)
             {
                 var error = await response.Content.ReadFromJsonAsync<TongyiError>(_jsonOptions, cancellationToken);
-                Debug.WriteLine($"令牌吊销失败(Code:{response.StatusCode}):{error?.ErrorMessage}");
+                Trace.WriteLine($"令牌吊销失败(Code:{response.StatusCode}):{error?.ErrorMessage}");
                 throw new TongyiException(error?.ErrorMessage ?? $"令牌吊销失败: {response.StatusCode}")
                 {
                     ErrorCode = error?.Error!,
@@ -255,12 +255,12 @@ namespace Qomicex.Core.Modules.Helpers.Account
         {
             // 使用相对路径，BaseAddress 已包含服务器 ID
             var url = $"sessionserver/session/minecraft/profile/{uuid}";
-            Debug.WriteLine($"获取皮肤: {_baseUrl}{url}");
+            Trace.WriteLine($"获取皮肤: {_baseUrl}{url}");
             var response = await _httpClient.GetAsync(url, cancellationToken);
             if (!response.IsSuccessStatusCode)
             {
                 var error = await response.Content.ReadFromJsonAsync<TongyiError>(_jsonOptions, cancellationToken);
-                Debug.WriteLine($"获取皮肤失败(Code:{response.StatusCode}):{error?.ErrorMessage}");
+                Trace.WriteLine($"获取皮肤失败(Code:{response.StatusCode}):{error?.ErrorMessage}");
                 throw new TongyiException(error?.ErrorMessage ?? $"获取皮肤失败: {response.StatusCode}")
                 {
                     ErrorCode = error?.Error!,
@@ -274,7 +274,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
             {
                 if (prop.GetProperty("name").GetString() == "textures")
                 {
-                    Debug.WriteLine("获取皮肤成功");
+                    Trace.WriteLine("获取皮肤成功");
                     return prop.GetProperty("value").GetString();
                 }
 

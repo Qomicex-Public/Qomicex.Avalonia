@@ -113,7 +113,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                 {
                     foreach (var lib in libs)
                     {
-                        Debug.WriteLine($"下载库文件:{lib["name"]}");
+                        Trace.WriteLine($"下载库文件:{lib["name"]}");
                         var urlDomain = _downloadSource;
                         if (!string.IsNullOrEmpty(lib["url"]?.ToString()!))
                         {

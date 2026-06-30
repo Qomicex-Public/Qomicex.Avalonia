@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json.Linq;
+using Newtonsoft.Json.Linq;
 using Qomicex.Core.Modules.Helpers.Resources;
 using System;
 using System.Collections.Generic;
@@ -259,13 +259,13 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                     if (File.Exists(file))
                     {
                         File.Delete(file);
-                        Debug.WriteLine($"回滚删除文件: {file}");
+                        Trace.WriteLine($"回滚删除文件: {file}");
                         deletedFileCount++;
                     }
                 }
                 catch (Exception e)
                 {
-                    Debug.WriteLine($"回滚删除文件失败: {file}, 原因: {e.Message}");
+                    Trace.WriteLine($"回滚删除文件失败: {file}, 原因: {e.Message}");
                 }
             }
 
@@ -285,17 +285,17 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                     if (Directory.Exists(dir) && !Directory.EnumerateFileSystemEntries(dir).Any())
                     {
                         Directory.Delete(dir, false);
-                        Debug.WriteLine($"回滚删除目录: {dir}");
+                        Trace.WriteLine($"回滚删除目录: {dir}");
                         deletedDirCount++;
                     }
                 }
                 catch (Exception e)
                 {
-                    Debug.WriteLine($"回滚删除目录失败: {dir}, 原因: {e.Message}");
+                    Trace.WriteLine($"回滚删除目录失败: {dir}, 原因: {e.Message}");
                 }
             }
 
-            Debug.WriteLine($"回滚操作完成 - 成功删除 {deletedFileCount}/{files.Count} 个文件，{deletedDirCount}/{dirs.Count} 个目录");
+            Trace.WriteLine($"回滚操作完成 - 成功删除 {deletedFileCount}/{files.Count} 个文件，{deletedDirCount}/{dirs.Count} 个目录");
         }
 
     }

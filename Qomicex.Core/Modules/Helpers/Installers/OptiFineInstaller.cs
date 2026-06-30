@@ -71,7 +71,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
 
         private async Task InstallCoreAsync(string versionId, OptiFineVersionInfo version, string javaPath, string? inheritsFromJson)
         {
-            Debug.WriteLine($"启动OptiFine核心安装 - Type: {version.Type}, Patch: {version.Patch}");
+            Trace.WriteLine($"启动OptiFine核心安装 - Type: {version.Type}, Patch: {version.Patch}");
 
             // 1. 获取基础Minecraft版本
             var baseVersion = GetBaseMcVersion(_gameDir, _gameVersion);
@@ -79,7 +79,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             {
                 throw new Exception($"未找到Minecraft {_gameVersion}的基础版本配置");
             }
-            Debug.WriteLine($"成功获取基础版本: {baseVersion.Id}");
+            Trace.WriteLine($"成功获取基础版本: {baseVersion.Id}");
 
             // 2. 下载OptiFine安装包
             var installerFile = await DownloadInstallerAsync(version);
@@ -87,12 +87,12 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             {
                 throw new FileNotFoundException("OptiFine安装包下载失败", installerFile.FullName);
             }
-            Debug.WriteLine($"安装包下载成功: {installerFile.FullName}");
+            Trace.WriteLine($"安装包下载成功: {installerFile.FullName}");
 
             // 3. 生成版本ID和安装目录
             string optiVersionId = versionId;
             string versionDir = Path.Combine(_gameDir, "versions", optiVersionId);
-            Debug.WriteLine($"生成版本信息 - ID: {optiVersionId}, 目录: {versionDir}");
+            Trace.WriteLine($"生成版本信息 - ID: {optiVersionId}, 目录: {versionDir}");
 
             if (!Directory.Exists(versionDir))
             {
@@ -105,7 +105,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             {
                 throw new Exception("版本配置文件创建失败");
             }
-            Debug.WriteLine("版本JSON创建成功");
+            Trace.WriteLine("版本JSON创建成功");
 
             // 5. 执行OptiFine安装程序
             bool installSuccess = await RunInstallerAsync(installerFile.FullName, javaPath, baseVersion, versionDir, optiVersionId);
@@ -113,12 +113,12 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             {
                 throw new Exception("OptiFine安装程序执行失败");
             }
-            Debug.WriteLine("OptiFine安装程序执行成功");
+            Trace.WriteLine("OptiFine安装程序执行成功");
 
             // 6. 清理临时文件
             CleanupTempFiles(installerFile.FullName);
 
-            Debug.WriteLine($"OptiFine安装完成 - 版本ID: {optiVersionId}");
+            Trace.WriteLine($"OptiFine安装完成 - 版本ID: {optiVersionId}");
         }
 
         /// <summary>
@@ -126,7 +126,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
         /// </summary>
         public async Task<List<OptiFineVersionInfo>> GetAvailableVersionsAsync()
         {
-            Debug.WriteLine("开始获取OptiFine可用版本列表");
+            Trace.WriteLine("开始获取OptiFine可用版本列表");
 
             try
             {
@@ -149,13 +149,13 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                         versions.Sort((a, b) => string.Compare(b.Patch, a.Patch, StringComparison.Ordinal));
                     }
 
-                    Debug.WriteLine($"成功获取 {versions?.Count ?? 0} 个可用OptiFine版本");
+                    Trace.WriteLine($"成功获取 {versions?.Count ?? 0} 个可用OptiFine版本");
                     return versions ?? new List<OptiFineVersionInfo>();
                 }
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"获取OptiFine版本列表失败: {ex.Message}");
+                Trace.WriteLine($"获取OptiFine版本列表失败: {ex.Message}");
                 throw new Exception("获取OptiFine版本列表失败", ex);
             }
         }
@@ -165,7 +165,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             // 如果提供了本地安装器文件路径且文件存在，直接使用
             if (!string.IsNullOrEmpty(version.FileName) && File.Exists(version.FileName))
             {
-                Debug.WriteLine($"使用本地安装器文件: {version.FileName}");
+                Trace.WriteLine($"使用本地安装器文件: {version.FileName}");
                 return new FileInfo(version.FileName);
             }
 
@@ -173,7 +173,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             string fileName = $"{_gameVersion}_{version.Type}_{version.Patch}.jar";
             string savePath = Path.Combine(_gameDir, "temp", fileName);
 
-            Debug.WriteLine($"下载安装包 - URL: {url}, 保存路径: {savePath}");
+            Trace.WriteLine($"下载安装包 - URL: {url}, 保存路径: {savePath}");
 
             // 确保临时目录存在
             string tempDir = Path.GetDirectoryName(savePath)!;
@@ -185,13 +185,13 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             // 检查文件是否已存在
             if (File.Exists(savePath))
             {
-                Debug.WriteLine("安装包已存在，跳过下载");
+                Trace.WriteLine("安装包已存在，跳过下载");
                 return new FileInfo(savePath);
             }
 
             // 下载文件
             await DownloadFileAsync(url, savePath);
-            Debug.WriteLine("安装包下载完成");
+            Trace.WriteLine("安装包下载完成");
             return new FileInfo(savePath);
         }
 
@@ -262,7 +262,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"创建版本JSON失败: {ex.Message}");
+                Trace.WriteLine($"创建版本JSON失败: {ex.Message}");
                 return false;
             }
         }
@@ -275,7 +275,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                 $"{_gameVersion}_{versionId.Split('_')[1]}_{versionId.Split('_')[2]}",
                 $"OptiFine-{_gameVersion}_{versionId.Split('_')[1]}_{versionId.Split('_')[2]}.jar");
 
-            Debug.WriteLine($"准备安装程序参数 - 客户端Jar: {clientJarPath}, 输出Jar: {outputJarPath}, 库路径: {libPath}");
+            Trace.WriteLine($"准备安装程序参数 - 客户端Jar: {clientJarPath}, 输出Jar: {outputJarPath}, 库路径: {libPath}");
 
             // 确保输出目录存在
             string libDir = Path.GetDirectoryName(libPath)!;
@@ -286,7 +286,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
 
             // 构建命令参数
             string arguments = $"-cp \"{installerPath}\" optifine.Patcher \"{clientJarPath}\" \"{installerPath}\" \"{libPath}\"";
-            Debug.WriteLine($"执行安装命令: {javaPath} {arguments}");
+            Trace.WriteLine($"执行安装命令: {javaPath} {arguments}");
 
             using (var process = new Process())
             {
@@ -304,7 +304,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                 {
                     if (!string.IsNullOrEmpty(e.Data))
                     {
-                        Debug.WriteLine($"OptiFine安装输出: {e.Data}");
+                        Trace.WriteLine($"OptiFine安装输出: {e.Data}");
                     }
                 };
 
@@ -312,7 +312,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                 {
                     if (!string.IsNullOrEmpty(e.Data))
                     {
-                        Debug.WriteLine($"OptiFine安装错误: {e.Data}");
+                        Trace.WriteLine($"OptiFine安装错误: {e.Data}");
                     }
                 };
 
@@ -332,23 +332,23 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                 if (File.Exists(installerPath))
                 {
                     File.Delete(installerPath);
-                    Debug.WriteLine($"临时文件清理成功: {installerPath}");
+                    Trace.WriteLine($"临时文件清理成功: {installerPath}");
                 }
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"清理临时文件失败: {ex.Message}");
+                Trace.WriteLine($"清理临时文件失败: {ex.Message}");
             }
         }
 
         private Version? GetBaseMcVersion(string gameDir, string mcVersion)
         {
             var localVersionPath = Path.Combine(gameDir, "versions", mcVersion, $"{mcVersion}.json");
-            Debug.WriteLine($"查找基础版本配置: {localVersionPath}");
+            Trace.WriteLine($"查找基础版本配置: {localVersionPath}");
 
             if (!File.Exists(localVersionPath))
             {
-                Debug.WriteLine("基础版本配置文件不存在");
+                Trace.WriteLine("基础版本配置文件不存在");
                 return null;
             }
 
@@ -361,7 +361,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             }
             catch (IOException ex)
             {
-                Debug.WriteLine($"读取基础版本配置失败: {ex.Message}");
+                Trace.WriteLine($"读取基础版本配置失败: {ex.Message}");
                 return null;
             }
         }

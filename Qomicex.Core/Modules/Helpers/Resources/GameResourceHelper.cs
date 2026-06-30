@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json.Linq;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -32,7 +32,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"获取版本列表失败: {ex.Message}");
+                Trace.WriteLine($"获取版本列表失败: {ex.Message}");
                 return null;
             }
 

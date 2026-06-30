@@ -484,7 +484,7 @@ namespace Qomicex.Core.Modules.Launcher
 
                 if (validNatives.Count == 0)
                 {
-                    Debug.WriteLine("没有需要解压的Natives文件");
+                    Trace.WriteLine("没有需要解压的Natives文件");
                     return true;
                 }
 
@@ -499,7 +499,7 @@ namespace Qomicex.Core.Modules.Launcher
                     string[] parts = native.FullName!.Split(':');
                     if (parts.Length < 3)
                     {
-                        Debug.WriteLine($"无效的库格式: {native.FullName}");
+                        Trace.WriteLine($"无效的库格式: {native.FullName}");
                         continue;
                     }
 
@@ -507,7 +507,7 @@ namespace Qomicex.Core.Modules.Launcher
 
                     if (!Helpers.GeneralHelper.Unzip(zipFilePath, nativesDir))
                     {
-                        Debug.WriteLine($"解压失败：{zipFilePath}");
+                        Trace.WriteLine($"解压失败：{zipFilePath}");
                         return false;
                     }
                 }
@@ -516,7 +516,7 @@ namespace Qomicex.Core.Modules.Launcher
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"解压Natives失败：{ex.Message}");
+                Trace.WriteLine($"解压Natives失败：{ex.Message}");
                 return false;
             }
         }

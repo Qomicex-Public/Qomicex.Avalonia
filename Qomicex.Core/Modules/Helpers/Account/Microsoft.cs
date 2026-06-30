@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json.Linq;
+using Newtonsoft.Json.Linq;
 using System.Diagnostics;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -23,8 +23,8 @@ namespace Qomicex.Core.Modules.Helpers.Account
         public async Task<OAuthResponse> OAuthLogin()
         {
             //获取 device code
-            Debug.WriteLine("开始认证...");
-            Debug.WriteLine("获取 Device Code...");
+            Trace.WriteLine("开始认证...");
+            Trace.WriteLine("获取 Device Code...");
             HttpClient http = new HttpClient();
 
             var formData = new Dictionary<string, string>
@@ -38,7 +38,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
             if (response.IsSuccessStatusCode)
             {
                 // 解析 device code
-                Debug.WriteLine("解析Device Code...");
+                Trace.WriteLine("解析Device Code...");
                 var deviceCode = JObject.Parse(result);
                 if (deviceCode != null)
                 {
@@ -50,12 +50,12 @@ namespace Qomicex.Core.Modules.Helpers.Account
                         ExpiresIn = deviceCode["expires_in"]?.Value<int>() ?? 0,
                         Interval = deviceCode["interval"]?.Value<int>() ?? 5
                     };
-                    Debug.WriteLine("成功解析 Device Code");
+                    Trace.WriteLine("成功解析 Device Code");
                     return oauthResponse;
                 }
                 else
                 {
-                    Debug.WriteLine("无法解析 Device Code 响应");
+                    Trace.WriteLine("无法解析 Device Code 响应");
                     throw new Exception("无法解析 device code 响应");
                 }
             }
@@ -67,8 +67,8 @@ namespace Qomicex.Core.Modules.Helpers.Account
 
         public async Task<Dictionary<string, string>> GetUserAuthorizationState(OAuthResponse oAuthResponse)
         {
-            Debug.WriteLine("开始获取用户授权状态...");
-            Debug.WriteLine($"使用 DeviceCode: {oAuthResponse.DeviceCode.Substring(0, 10)}... 发起请求");
+            Trace.WriteLine("开始获取用户授权状态...");
+            Trace.WriteLine($"使用 DeviceCode: {oAuthResponse.DeviceCode.Substring(0, 10)}... 发起请求");
 
             HttpClient http = new HttpClient();
             var formData = new Dictionary<string, string>
@@ -79,13 +79,13 @@ namespace Qomicex.Core.Modules.Helpers.Account
     };
             var content = new FormUrlEncodedContent(formData);
 
-            Debug.WriteLine("向令牌端点发送授权请求...");
+            Trace.WriteLine("向令牌端点发送授权请求...");
             var response = await http.PostAsync("https://login.microsoftonline.com/consumers/oauth2/v2.0/token", content);
             string result = await response.Content.ReadAsStringAsync();
 
             if (response.IsSuccessStatusCode)
             {
-                Debug.WriteLine("授权请求响应成功，开始解析结果...");
+                Trace.WriteLine("授权请求响应成功，开始解析结果...");
                 if (!string.IsNullOrEmpty(result))
                 {
                     var data = JObject.Parse(result);
@@ -94,7 +94,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
                         string err = data["error"]?.ToString() ?? string.Empty;
                         if (string.IsNullOrEmpty(err))
                         {
-                            Debug.WriteLine("成功获取用户授权，获取到 access_token 和 refresh_token");
+                            Trace.WriteLine("成功获取用户授权，获取到 access_token 和 refresh_token");
                             return new Dictionary<string, string>
                     {
                         { "access_token", data["access_token"]?.ToString() ?? string.Empty },
@@ -103,7 +103,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
                         }
                         else
                         {
-                            Debug.WriteLine($"授权请求返回错误: {err}");
+                            Trace.WriteLine($"授权请求返回错误: {err}");
                             return new Dictionary<string, string>
                     {
                         { "error", err }
@@ -112,27 +112,27 @@ namespace Qomicex.Core.Modules.Helpers.Account
                     }
                     else
                     {
-                        Debug.WriteLine("无法解析授权响应数据（JObject 为空）");
+                        Trace.WriteLine("无法解析授权响应数据（JObject 为空）");
                         return new Dictionary<string, string>();
                     }
                 }
                 else
                 {
-                    Debug.WriteLine("授权响应结果为空字符串");
+                    Trace.WriteLine("授权响应结果为空字符串");
                     return new Dictionary<string, string>();
                 }
             }
             else
             {
-                Debug.WriteLine($"授权请求HTTP失败: {response.StatusCode}，响应内容: {result}");
+                Trace.WriteLine($"授权请求HTTP失败: {response.StatusCode}，响应内容: {result}");
                 return new Dictionary<string, string>();
             }
         }
 
         public async Task<DataModules.DataDetails.Account> GetUserInfo(string accessToken, string refresh_token)
         {
-            Debug.WriteLine("开始获取用户信息流程...");
-            Debug.WriteLine($"使用 access_token: {accessToken.Substring(0, 10)}... 发起验证");
+            Trace.WriteLine("开始获取用户信息流程...");
+            Trace.WriteLine($"使用 access_token: {accessToken.Substring(0, 10)}... 发起验证");
 
             HttpClient http = new HttpClient();
             string minecraftAccessToken = string.Empty;
@@ -140,7 +140,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
             string xboxUhs = string.Empty;
 
             //Xbox Live验证
-            Debug.WriteLine("进入 Xbox Live 身份验证步骤...");
+            Trace.WriteLine("进入 Xbox Live 身份验证步骤...");
             var payload = new JObject
             {
                 ["Properties"] = new JObject
@@ -157,12 +157,12 @@ namespace Qomicex.Core.Modules.Helpers.Account
             http.DefaultRequestHeaders.Accept.Clear();
             http.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
-            Debug.WriteLine("向 Xbox Live 验证端点发送请求...");
+            Trace.WriteLine("向 Xbox Live 验证端点发送请求...");
             var response = await http.PostAsync("https://user.auth.xboxlive.com/user/authenticate", content);
 
             if (response.IsSuccessStatusCode)
             {
-                Debug.WriteLine("Xbox Live 验证响应成功，解析结果...");
+                Trace.WriteLine("Xbox Live 验证响应成功，解析结果...");
                 var result = await response.Content.ReadAsStringAsync();
                 var xboxObj = JObject.Parse(result);
                 if (xboxObj != null)
@@ -172,26 +172,26 @@ namespace Qomicex.Core.Modules.Helpers.Account
 
                     if (string.IsNullOrEmpty(xboxToken) || string.IsNullOrEmpty(xboxUhs))
                     {
-                        Debug.WriteLine("Xbox Live 验证结果缺少 Token 或 Uhs 字段");
+                        Trace.WriteLine("Xbox Live 验证结果缺少 Token 或 Uhs 字段");
                         throw new Exception("Xbox Live 验证结果解析失败：缺少关键字段");
                     }
-                    Debug.WriteLine($"Xbox Live 验证成功，Uhs: {xboxUhs}");
+                    Trace.WriteLine($"Xbox Live 验证成功，Uhs: {xboxUhs}");
                 }
                 else
                 {
-                    Debug.WriteLine("无法解析 Xbox Live 验证响应（JObject 为空）");
+                    Trace.WriteLine("无法解析 Xbox Live 验证响应（JObject 为空）");
                     throw new Exception("无法解析 Xbox Live 验证响应");
                 }
             }
             else
             {
                 var error = await response.Content.ReadAsStringAsync();
-                Debug.WriteLine($"Xbox Live 身份验证HTTP失败: {response.StatusCode}，错误内容: {error}");
+                Trace.WriteLine($"Xbox Live 身份验证HTTP失败: {response.StatusCode}，错误内容: {error}");
                 throw new Exception($"Xbox Live 身份验证失败: {response.StatusCode}\n{error}");
             }
 
             //XSTS身份验证
-            Debug.WriteLine("进入 XSTS 身份验证步骤...");
+            Trace.WriteLine("进入 XSTS 身份验证步骤...");
             var xstsPayload = new JObject
             {
                 ["Properties"] = new JObject
@@ -204,11 +204,11 @@ namespace Qomicex.Core.Modules.Helpers.Account
             };
             var xstsContent = new StringContent(xstsPayload.ToString(), Encoding.UTF8, "application/json");
 
-            Debug.WriteLine("向 XSTS 验证端点发送请求...");
+            Trace.WriteLine("向 XSTS 验证端点发送请求...");
             var xstsResponse = await http.PostAsync("https://xsts.auth.xboxlive.com/xsts/authorize", xstsContent);
             if (xstsResponse.IsSuccessStatusCode)
             {
-                Debug.WriteLine("XSTS 验证响应成功，解析结果...");
+                Trace.WriteLine("XSTS 验证响应成功，解析结果...");
                 var xstsResult = await xstsResponse.Content.ReadAsStringAsync();
                 var xstsObj = JObject.Parse(xstsResult);
                 if (xstsObj != null)
@@ -218,50 +218,50 @@ namespace Qomicex.Core.Modules.Helpers.Account
 
                     if (string.IsNullOrEmpty(xstsToken) || string.IsNullOrEmpty(userHash))
                     {
-                        Debug.WriteLine("XSTS 验证结果缺少 Token 或 UserHash 字段");
+                        Trace.WriteLine("XSTS 验证结果缺少 Token 或 UserHash 字段");
                         throw new Exception("XSTS 验证结果解析失败：缺少关键字段");
                     }
-                    Debug.WriteLine("XSTS 验证成功，准备 Minecraft 身份验证");
+                    Trace.WriteLine("XSTS 验证成功，准备 Minecraft 身份验证");
 
                     //Minecraft身份验证
-                    Debug.WriteLine("进入 Minecraft 身份验证步骤...");
+                    Trace.WriteLine("进入 Minecraft 身份验证步骤...");
                     var minecraftPayload = new JObject
                     {
                         ["identityToken"] = $"XBL3.0 x={userHash};{xstsToken}"
                     };
                     var minecraftContent = new StringContent(minecraftPayload.ToString(), Encoding.UTF8, "application/json");
 
-                    Debug.WriteLine("向 Minecraft 验证端点发送请求...");
+                    Trace.WriteLine("向 Minecraft 验证端点发送请求...");
                     var minecraftResponse = await http.PostAsync("https://api.minecraftservices.com/authentication/login_with_xbox", minecraftContent);
                     if (minecraftResponse.IsSuccessStatusCode)
                     {
-                        Debug.WriteLine("Minecraft 验证响应成功，解析 access_token...");
+                        Trace.WriteLine("Minecraft 验证响应成功，解析 access_token...");
                         var minecraftResult = await minecraftResponse.Content.ReadAsStringAsync();
                         var minecraftObj = JObject.Parse(minecraftResult);
                         minecraftAccessToken = minecraftObj["access_token"]?.ToString() ?? string.Empty;
 
                         if (string.IsNullOrEmpty(minecraftAccessToken))
                         {
-                            Debug.WriteLine("Minecraft 验证结果缺少 access_token");
+                            Trace.WriteLine("Minecraft 验证结果缺少 access_token");
                             throw new Exception("Minecraft 身份验证失败：未获取到 access_token");
                         }
-                        Debug.WriteLine($"Minecraft 验证成功，access_token: {minecraftAccessToken.Substring(0, 10)}...");
+                        Trace.WriteLine($"Minecraft 验证成功，access_token: {minecraftAccessToken.Substring(0, 10)}...");
 
                         //检查游戏是否拥有
-                        Debug.WriteLine("开始检查游戏所有权...");
+                        Trace.WriteLine("开始检查游戏所有权...");
                         http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", minecraftAccessToken);
                         response = await http.GetAsync("https://api.minecraftservices.com/entitlements/mcstore");
 
                         if (response.IsSuccessStatusCode)
                         {
-                            Debug.WriteLine("游戏所有权请求响应成功，解析结果...");
+                            Trace.WriteLine("游戏所有权请求响应成功，解析结果...");
                             var itemsObj = JObject.Parse(await response.Content.ReadAsStringAsync());
                             if (itemsObj != null && itemsObj["items"] != null)
                             {
                                 var items = itemsObj["items"] as JArray;
                                 if (items == null || items.Count == 0)
                                 {
-                                    Debug.WriteLine("游戏所有权响应中无物品数据");
+                                    Trace.WriteLine("游戏所有权响应中无物品数据");
                                     throw new Exception("未找到游戏所有权信息");
                                 }
 
@@ -277,55 +277,55 @@ namespace Qomicex.Core.Modules.Helpers.Account
 
                                 if (isActive)
                                 {
-                                    Debug.WriteLine("验证通过：用户拥有 Minecraft 游戏所有权");
+                                    Trace.WriteLine("验证通过：用户拥有 Minecraft 游戏所有权");
                                 }
                                 else
                                 {
-                                    Debug.WriteLine("游戏所有权中未找到 game_minecraft 条目");
+                                    Trace.WriteLine("游戏所有权中未找到 game_minecraft 条目");
                                     throw new Exception("未找到游戏所有权信息");
                                 }
                             }
                             else
                             {
-                                Debug.WriteLine("无法解析游戏所有权响应（items 字段为空）");
+                                Trace.WriteLine("无法解析游戏所有权响应（items 字段为空）");
                                 throw new Exception("无法解析游戏所有权响应");
                             }
                         }
                         else
                         {
                             var error = await response.Content.ReadAsStringAsync();
-                            Debug.WriteLine($"游戏所有权验证HTTP失败: {response.StatusCode}，错误内容: {error}");
+                            Trace.WriteLine($"游戏所有权验证HTTP失败: {response.StatusCode}，错误内容: {error}");
                             throw new Exception($"游戏所有权验证失败: {response.StatusCode}\n{error}");
                         }
                     }
                     else
                     {
                         var error = await minecraftResponse.Content.ReadAsStringAsync();
-                        Debug.WriteLine($"Minecraft 身份验证HTTP失败: {minecraftResponse.StatusCode}，错误内容: {error}");
+                        Trace.WriteLine($"Minecraft 身份验证HTTP失败: {minecraftResponse.StatusCode}，错误内容: {error}");
                         throw new Exception($"Minecraft 身份验证失败: {minecraftResponse.StatusCode}");
                     }
                 }
                 else
                 {
-                    Debug.WriteLine("无法解析 XSTS 验证响应（JObject 为空）");
+                    Trace.WriteLine("无法解析 XSTS 验证响应（JObject 为空）");
                     throw new Exception("无法解析 XSTS 验证响应");
                 }
             }
             else
             {
                 var error = await xstsResponse.Content.ReadAsStringAsync();
-                Debug.WriteLine($"XSTS 身份验证HTTP失败: {xstsResponse.StatusCode}，错误内容: {error}");
+                Trace.WriteLine($"XSTS 身份验证HTTP失败: {xstsResponse.StatusCode}，错误内容: {error}");
                 throw new Exception($"XSTS 身份验证失败: {xstsResponse.StatusCode}");
             }
 
             //获取用户信息
-            Debug.WriteLine("开始获取 Minecraft 账户信息...");
+            Trace.WriteLine("开始获取 Minecraft 账户信息...");
             http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", minecraftAccessToken);
             response = await http.GetAsync("https://api.minecraftservices.com/minecraft/profile");
 
             if (response.IsSuccessStatusCode)
             {
-                Debug.WriteLine("账户信息请求响应成功，解析用户数据...");
+                Trace.WriteLine("账户信息请求响应成功，解析用户数据...");
                 var dataObj = JObject.Parse(await response.Content.ReadAsStringAsync());
                 if (dataObj != null)
                 {
@@ -338,36 +338,36 @@ namespace Qomicex.Core.Modules.Helpers.Account
 
                     if (string.IsNullOrEmpty(userInfo.Name) || string.IsNullOrEmpty(userInfo.Uuid))
                     {
-                        Debug.WriteLine("账户信息缺少 Name 或 Uuid 字段");
+                        Trace.WriteLine("账户信息缺少 Name 或 Uuid 字段");
                         throw new Exception("解析用户信息失败：缺少关键字段");
                     }
-                    Debug.WriteLine($"成功获取用户信息，用户名: {userInfo.Name}，UUID: {userInfo.Uuid}");
+                    Trace.WriteLine($"成功获取用户信息，用户名: {userInfo.Name}，UUID: {userInfo.Uuid}");
                     return userInfo;
                 }
                 else
                 {
-                    Debug.WriteLine("无法解析账户信息响应（JObject 为空）");
+                    Trace.WriteLine("无法解析账户信息响应（JObject 为空）");
                     throw new Exception("无法解析用户信息响应");
                 }
             }
             else
             {
                 var error = await response.Content.ReadAsStringAsync();
-                Debug.WriteLine($"获取账户数据HTTP失败: {response.StatusCode}，错误内容: {error}");
+                Trace.WriteLine($"获取账户数据HTTP失败: {response.StatusCode}，错误内容: {error}");
                 throw new Exception($"获取账户数据失败: {response.StatusCode}\n{error}");
             }
         }
 
         public async Task<DataModules.DataDetails.Account> RefreshUserInfo(string refreshToken)
         {
-            Debug.WriteLine("开始刷新用户信息流程...");
-            Debug.WriteLine($"使用 refresh_token: {refreshToken.Substring(0, 10)}... 发起请求");
+            Trace.WriteLine("开始刷新用户信息流程...");
+            Trace.WriteLine($"使用 refresh_token: {refreshToken.Substring(0, 10)}... 发起请求");
 
             HttpClient http = new HttpClient();
             var access_token = string.Empty;
             var new_refresh_token = string.Empty;
 
-            Debug.WriteLine("构建令牌刷新请求参数...");
+            Trace.WriteLine("构建令牌刷新请求参数...");
             var formData = new Dictionary<string, string>
     {
         { "client_id", _clientId },
@@ -377,13 +377,13 @@ namespace Qomicex.Core.Modules.Helpers.Account
     };
             var content = new FormUrlEncodedContent(formData);
 
-            Debug.WriteLine("向令牌端点发送刷新请求...");
+            Trace.WriteLine("向令牌端点发送刷新请求...");
             var response = await http.PostAsync("https://login.microsoftonline.com/consumers/oauth2/v2.0/token", content);
             string result = await response.Content.ReadAsStringAsync();
 
             if (response.IsSuccessStatusCode)
             {
-                Debug.WriteLine("令牌刷新请求响应成功，解析结果...");
+                Trace.WriteLine("令牌刷新请求响应成功，解析结果...");
                 if (!string.IsNullOrEmpty(result))
                 {
                     var data = JObject.Parse(result);
@@ -397,34 +397,34 @@ namespace Qomicex.Core.Modules.Helpers.Account
 
                             if (string.IsNullOrEmpty(access_token) || string.IsNullOrEmpty(new_refresh_token))
                             {
-                                Debug.WriteLine("令牌刷新结果缺少 access_token 或 refresh_token");
+                                Trace.WriteLine("令牌刷新结果缺少 access_token 或 refresh_token");
                                 throw new Exception("令牌刷新失败：缺少关键令牌字段");
                             }
-                            Debug.WriteLine($"令牌刷新成功，新 access_token: {access_token.Substring(0, 10)}...");
-                            Debug.WriteLine("调用 GetUserInfo 获取最新用户信息...");
+                            Trace.WriteLine($"令牌刷新成功，新 access_token: {access_token.Substring(0, 10)}...");
+                            Trace.WriteLine("调用 GetUserInfo 获取最新用户信息...");
                             return await GetUserInfo(access_token, new_refresh_token);
                         }
                         else
                         {
-                            Debug.WriteLine($"令牌刷新失败: {err}，响应内容: {result}");
+                            Trace.WriteLine($"令牌刷新失败: {err}，响应内容: {result}");
                             throw new Exception(err);
                         }
                     }
                     else
                     {
-                        Debug.WriteLine("无法解析令牌刷新响应（JObject 为空）");
+                        Trace.WriteLine("无法解析令牌刷新响应（JObject 为空）");
                         throw new Exception("无法解析令牌刷新响应");
                     }
                 }
                 else
                 {
-                    Debug.WriteLine("令牌刷新响应结果为空字符串");
+                    Trace.WriteLine("令牌刷新响应结果为空字符串");
                     throw new Exception("令牌刷新响应为空");
                 }
             }
             else
             {
-                Debug.WriteLine($"令牌刷新HTTP失败: {response.StatusCode}，响应内容: {result}");
+                Trace.WriteLine($"令牌刷新HTTP失败: {response.StatusCode}，响应内容: {result}");
                 throw new Exception($"令牌刷新HTTP请求失败: {response.StatusCode}");
             }
         }

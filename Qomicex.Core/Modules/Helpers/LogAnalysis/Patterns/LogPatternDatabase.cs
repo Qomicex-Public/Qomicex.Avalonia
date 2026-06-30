@@ -55,7 +55,7 @@ public sealed class LogPatternDatabase
                 }
                 catch (Exception ex)
                 {
-                    System.Diagnostics.Debug.WriteLine($"加载用户自定义模式失败 {file}: {ex.Message}");
+                    System.Diagnostics.Trace.WriteLine($"加载用户自定义模式失败 {file}: {ex.Message}");
                 }
             }
         }
@@ -74,7 +74,7 @@ public sealed class LogPatternDatabase
             using var stream = assembly.GetManifestResourceStream(resourceName);
             if (stream == null)
             {
-                System.Diagnostics.Debug.WriteLine($"找不到嵌入资源: {resourceName}");
+                System.Diagnostics.Trace.WriteLine($"找不到嵌入资源: {resourceName}");
                 return;
             }
 
@@ -84,7 +84,7 @@ public sealed class LogPatternDatabase
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"加载嵌入模式失败: {ex.Message}");
+            System.Diagnostics.Trace.WriteLine($"加载嵌入模式失败: {ex.Message}");
         }
     }
 
@@ -100,7 +100,7 @@ public sealed class LogPatternDatabase
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"加载外部模式失败 {filePath}: {ex.Message}");
+            System.Diagnostics.Trace.WriteLine($"加载外部模式失败 {filePath}: {ex.Message}");
         }
     }
 
@@ -160,7 +160,7 @@ public sealed class LogPatternDatabase
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"解析模式失败: {ex.Message}");
+                System.Diagnostics.Trace.WriteLine($"解析模式失败: {ex.Message}");
             }
         }
     }

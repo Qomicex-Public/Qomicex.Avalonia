@@ -50,7 +50,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             //string modLoaderVersion = modLoaderVersion;
             string mcVersion = gameVersion;
 
-            Debug.WriteLine($"开始LiteLoader安装 - 目标版本ID: {versionId}, MC版本: {mcVersion}, LiteLoader版本: {modLoaderVersion}");
+            Trace.WriteLine($"开始LiteLoader安装 - 目标版本ID: {versionId}, MC版本: {mcVersion}, LiteLoader版本: {modLoaderVersion}");
 
             bool installResult = await InstallLiteLoaderAsync(versionId, mcVersion, modLoaderVersion);
 
@@ -59,12 +59,12 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                 throw new Exception($"LiteLoader安装失败 - 版本ID: {versionId}");
             }
 
-            Debug.WriteLine($"LiteLoader安装成功 - 版本ID: {versionId}");
+            Trace.WriteLine($"LiteLoader安装成功 - 版本ID: {versionId}");
         }
 
         public async Task<bool> InstallLiteLoaderAsync(string versionId, string mcVersion, string liteVersion, IProgress<InstallProgress>? progress = null, CancellationToken cancellationToken = default)
         {
-            Debug.WriteLine($"启动LiteLoader安装流程 - 版本ID: {versionId}, MC版本: {mcVersion}, LiteLoader版本: {liteVersion}");
+            Trace.WriteLine($"启动LiteLoader安装流程 - 版本ID: {versionId}, MC版本: {mcVersion}, LiteLoader版本: {liteVersion}");
             progress?.Report(new InstallProgress { Percentage = 0, Message = "开始准备安装Liteloader..." });
 
             try
@@ -111,7 +111,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                     Message = $"LiteLoader {liteVersion} 安装完成",
                     IsCompleted = true
                 });
-                Debug.WriteLine($"LiteLoader安装全流程完成 - 版本ID: {versionId}");
+                Trace.WriteLine($"LiteLoader安装全流程完成 - 版本ID: {versionId}");
                 return true;
             }
             catch (OperationCanceledException)
@@ -124,7 +124,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             {
                 string errMsg = $"安装失败: {ex.Message}";
                 progress?.Report(new InstallProgress { Percentage = 5, Message = errMsg, IsError = true });
-                Debug.WriteLine($"LiteLoader安装失败: {ex.Message}");
+                Trace.WriteLine($"LiteLoader安装失败: {ex.Message}");
                 return false;
             }
         }
@@ -137,7 +137,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             IProgress<InstallProgress>? progress,
             CancellationToken cancellationToken)
         {
-            Debug.WriteLine("进入核心安装流程，开始处理依赖与配置");
+            Trace.WriteLine("进入核心安装流程，开始处理依赖与配置");
             try
             {
                 // 1. 创建核心库
@@ -148,13 +148,13 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                 {
                     throw new Exception("核心库信息构建异常");
                 }
-                Debug.WriteLine($"核心库创建完成 - 坐标: {coreLibrary.Artifact.ToString()}");
+                Trace.WriteLine($"核心库创建完成 - 坐标: {coreLibrary.Artifact.ToString()}");
                 progress?.Report(new InstallProgress { Percentage = 45, Message = "核心库信息准备完成" });
 
                 // 2. 合并库列表（去重）
                 var mergedLibraries = MergeLibraries(remoteVersion.Libraries, coreLibrary);
                 int totalLibraries = mergedLibraries.Count;
-                Debug.WriteLine($"合并后库总数: {totalLibraries}");
+                Trace.WriteLine($"合并后库总数: {totalLibraries}");
 
                 progress?.Report(new InstallProgress
                 {
@@ -173,7 +173,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                         // 跳过无效库信息
                         if (lib.DownloadInfo?.Path == null || lib.DownloadInfo.Url == null || lib.Artifact == null)
                         {
-                            Debug.WriteLine($"跳过无效库（信息不完整）: {lib.Artifact?.ToString() ?? "未知库"}");
+                            Trace.WriteLine($"跳过无效库（信息不完整）: {lib.Artifact?.ToString() ?? "未知库"}");
                             continue;
                         }
 
@@ -183,7 +183,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                         // 检查文件是否已存在
                         if (File.Exists(localPath))
                         {
-                            Debug.WriteLine($"库文件已存在，跳过下载: {libName}");
+                            Trace.WriteLine($"库文件已存在，跳过下载: {libName}");
                             downloadedCount++;
                             continue;
                         }
@@ -196,11 +196,11 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                         }
 
                         // 下载文件
-                        Debug.WriteLine($"开始下载库文件: {libName}");
+                        Trace.WriteLine($"开始下载库文件: {libName}");
                         try
                         {
                             await DownloadFileAsync(lib.DownloadInfo.Url, localPath);
-                            Debug.WriteLine($"库文件下载成功: {libName}");
+                            Trace.WriteLine($"库文件下载成功: {libName}");
                             downloadedCount++;
                         }
                         catch (Exception e)
@@ -236,25 +236,25 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                 {
                     throw new Exception("构建版本配置失败");
                 }
-                Debug.WriteLine("版本JSON配置构建完成");
+                Trace.WriteLine("版本JSON配置构建完成");
                 progress?.Report(new InstallProgress { Percentage = 90, Message = "版本配置文件构建完成" });
 
                 // 5. 保存版本文件
                 SaveVersionJson(versionId, gameDir, versionJson);
-                Debug.WriteLine($"版本文件保存成功");
+                Trace.WriteLine($"版本文件保存成功");
                 progress?.Report(new InstallProgress { Percentage = 95, Message = "安装完成" });
 
-                Debug.WriteLine("LiteLoader核心安装流程执行成功");
+                Trace.WriteLine("LiteLoader核心安装流程执行成功");
                 return true;
             }
             catch (OperationCanceledException)
             {
-                Debug.WriteLine("核心安装流程被取消");
+                Trace.WriteLine("核心安装流程被取消");
                 throw;
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"核心安装流程失败: {ex.Message}");
+                Trace.WriteLine($"核心安装流程失败: {ex.Message}");
                 throw new Exception($"核心安装流程失败: {ex.Message}");
             }
         }
@@ -262,7 +262,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
         private async Task<LiteLoaderRemoteVersion?> GetRemoteVersionByVersionsAsync(string mcVersion, string liteVersion, int downloadSource)
         {
             const string LITELOADER_GROUP = "com.mumfrey:liteloader";
-            Debug.WriteLine($"获取远程版本信息 - MC: {mcVersion}, LiteLoader: {liteVersion}");
+            Trace.WriteLine($"获取远程版本信息 - MC: {mcVersion}, LiteLoader: {liteVersion}");
 
             try
             {
@@ -286,7 +286,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                     }
 
                     // 请求版本清单
-                    Debug.WriteLine($"请求版本清单: {jsonUrl}");
+                    Trace.WriteLine($"请求版本清单: {jsonUrl}");
                     string jsonContent = await client.GetStringAsync(jsonUrl);
 
                     if (string.IsNullOrEmpty(jsonContent))
@@ -357,7 +357,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                     }
 
                     string mainUrl = $"{_baseRepoUrl.TrimEnd('/')}/com/mumfrey/liteloader/{liteVersion}/{fileName}";
-                    Debug.WriteLine($"主Jar下载地址: {mainUrl}");
+                    Trace.WriteLine($"主Jar下载地址: {mainUrl}");
 
                     // 6. 解析依赖库
                     List<Library> libraries = new List<Library>();
@@ -421,13 +421,13 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                         tweakClass: tweakClass,
                         libraries: libraries
                     );
-                    Debug.WriteLine("远程版本信息解析完成");
+                    Trace.WriteLine("远程版本信息解析完成");
                     return remoteVersion;
                 }
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"解析远程版本信息失败: {ex.Message}");
+                Trace.WriteLine($"解析远程版本信息失败: {ex.Message}");
                 return null;
             }
         }
@@ -460,7 +460,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
 
         private Version? GetBaseMcVersion(string gameDir, string mcVersion)
         {
-            Debug.WriteLine($"查找本地MC基础版本 - 版本: {mcVersion}");
+            Trace.WriteLine($"查找本地MC基础版本 - 版本: {mcVersion}");
             var localVersionPath = Path.Combine(gameDir, "versions", mcVersion, $"{mcVersion}.json");
 
             if (!File.Exists(localVersionPath))
@@ -485,7 +485,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
         {
             string liteVersion = remoteVersion.SelfVersion;
             string mavenCoord = $"com.mumfrey:liteloader:{liteVersion}";
-            Debug.WriteLine($"创建LiteLoader核心库 - Maven坐标: {mavenCoord}");
+            Trace.WriteLine($"创建LiteLoader核心库 - Maven坐标: {mavenCoord}");
 
             string mavenPath = base.MavenToPath(mavenCoord);
             if (string.IsNullOrEmpty(mavenPath))
@@ -537,7 +537,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
 
         private async Task<string> BuildVersionJsonAsync(string versionId, Version baseVersion, LiteLoaderRemoteVersion remoteVersion, List<Library> libraries, string gameDir)
         {
-            Debug.WriteLine($"构建版本JSON - 版本ID: {versionId}");
+            Trace.WriteLine($"构建版本JSON - 版本ID: {versionId}");
             try
             {
                 // 二次检查并下载缺失库
@@ -608,7 +608,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"构建版本JSON失败: {ex.Message}");
+                Trace.WriteLine($"构建版本JSON失败: {ex.Message}");
                 return string.Empty;
             }
         }

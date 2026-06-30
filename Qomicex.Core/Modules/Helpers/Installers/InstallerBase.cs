@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json.Linq;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -106,12 +106,12 @@ namespace Qomicex.Core.Modules.Helpers.Installers
 
                 if (!File.Exists(mainVersionJsonPath))
                 {
-                    Debug.WriteLine($"主版本JSON文件不存在：{mainVersionJsonPath}");
+                    Trace.WriteLine($"主版本JSON文件不存在：{mainVersionJsonPath}");
                     return false;
                 }
                 if (!File.Exists(mergedVersionJsonPath))
                 {
-                    Debug.WriteLine($"待合并版本JSON文件不存在：{mergedVersionJsonPath}");
+                    Trace.WriteLine($"待合并版本JSON文件不存在：{mergedVersionJsonPath}");
                     return false;
                 }
 
@@ -133,7 +133,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             }
             catch (System.Exception ex)
             {
-                Debug.WriteLine($"合并版本失败：{ex.Message}\n堆栈信息：{ex.StackTrace}");
+                Trace.WriteLine($"合并版本失败：{ex.Message}\n堆栈信息：{ex.StackTrace}");
                 return false;
             }
         }
@@ -187,7 +187,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
                             }
                         }
 
-                        Debug.WriteLine($"重定向（剩余次数：{maxRedirects - 1}）：{url} → {redirectUrl}");
+                        Trace.WriteLine($"重定向（剩余次数：{maxRedirects - 1}）：{url} → {redirectUrl}");
                         // 递归调用，重定向次数减1
                         return await DownloadFileAsync(redirectUrl, destinationPath, maxRedirects - 1);
                     }
@@ -222,7 +222,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             // 防御性检查：坐标为空直接返回
             if (string.IsNullOrWhiteSpace(maven))
             {
-                Debug.WriteLine("Maven坐标为空，无法转换路径");
+                Trace.WriteLine("Maven坐标为空，无法转换路径");
                 return string.Empty;
             }
 
@@ -232,7 +232,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             // 最少需要3个部分（group:artifact:version）
             if (parts.Length < 3)
             {
-                Debug.WriteLine($"无效的Maven坐标格式：{maven}，至少需要3个部分（group:artifact:version）");
+                Trace.WriteLine($"无效的Maven坐标格式：{maven}，至少需要3个部分（group:artifact:version）");
                 return string.Empty;
             }
 
@@ -268,7 +268,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             // 验证基础部分有效性
             if (string.IsNullOrEmpty(group) || string.IsNullOrEmpty(artifact) || string.IsNullOrEmpty(version))
             {
-                Debug.WriteLine($"Maven坐标包含空值：{maven}");
+                Trace.WriteLine($"Maven坐标包含空值：{maven}");
                 return string.Empty;
             }
 

@@ -221,7 +221,7 @@ namespace Qomicex.Core.Modules.Helpers
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine($"扫描驱动器 {drive} 失败: {ex.Message}");
+                    Trace.WriteLine($"扫描驱动器 {drive} 失败: {ex.Message}");
                 }
             });
 
@@ -305,7 +305,7 @@ namespace Qomicex.Core.Modules.Helpers
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine($"BFS 扫描 {currentPath} 失败: {ex.Message}");
+                    Trace.WriteLine($"BFS 扫描 {currentPath} 失败: {ex.Message}");
                 }
             }
         }
@@ -404,7 +404,7 @@ namespace Qomicex.Core.Modules.Helpers
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine($"读取注册表 {keyPath} 失败: {ex.Message}");
+                    Trace.WriteLine($"读取注册表 {keyPath} 失败: {ex.Message}");
                 }
             }
         }
@@ -440,7 +440,7 @@ namespace Qomicex.Core.Modules.Helpers
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine($"扫描高优先级路径 {basePath} 失败: {ex.Message}");
+                    Trace.WriteLine($"扫描高优先级路径 {basePath} 失败: {ex.Message}");
                 }
             });
         }
@@ -469,13 +469,13 @@ namespace Qomicex.Core.Modules.Helpers
                     }
                     catch (Exception ex)
                     {
-                        Debug.WriteLine($"扫描 Minecraft runtime {platformDir} 失败: {ex.Message}");
+                        Trace.WriteLine($"扫描 Minecraft runtime {platformDir} 失败: {ex.Message}");
                     }
                 });
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"扫描 Minecraft runtime 失败: {ex.Message}");
+                Trace.WriteLine($"扫描 Minecraft runtime 失败: {ex.Message}");
             }
         }
 
@@ -517,7 +517,7 @@ namespace Qomicex.Core.Modules.Helpers
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine($"扫描 PATH 条目 {pathEntry} 失败: {ex.Message}");
+                    Trace.WriteLine($"扫描 PATH 条目 {pathEntry} 失败: {ex.Message}");
                 }
             });
         }
@@ -550,7 +550,7 @@ namespace Qomicex.Core.Modules.Helpers
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"添加 Java {javaPath} 失败: {ex.Message}");
+                Trace.WriteLine($"添加 Java {javaPath} 失败: {ex.Message}");
             }
         }
 
@@ -681,7 +681,7 @@ namespace Qomicex.Core.Modules.Helpers
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"通过命令获取 Java 版本失败: {ex.Message}");
+                Trace.WriteLine($"通过命令获取 Java 版本失败: {ex.Message}");
             }
         }
 
