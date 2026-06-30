@@ -283,7 +283,7 @@ namespace Qomicex.Core.Modules.Launcher
                     .Replace("${auth_player_name}", param.Account.Name)
                     .Replace("${library_directory}", GeneralHelper.FormatDirPath(Path.Combine(param.GameDir, "libraries").TrimEnd(SystemInfoHelper.Separator).ToString()))
                     .Replace("${launcher_version}", "23")
-                    .Replace("${authlib_injector_param}", "");
+                    .Replace("${authlib_injector_param}", param.AdditionalParam);
                 return paramString;
             }
             else
