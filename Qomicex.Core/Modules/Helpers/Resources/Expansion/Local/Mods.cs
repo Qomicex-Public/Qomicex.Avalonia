@@ -89,6 +89,15 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
             }).ToArray();
         }
 
+        private static string ExtractIconAsBase64(string zipPath, string iconPath)
+        {
+            var bytes = TryReadFileFromZip(zipPath, iconPath);
+            if (bytes == null || bytes.Length == 0)
+                return string.Empty;
+
+            return Convert.ToBase64String(bytes);
+        }
+
         public async Task<List<ModInfo>> GetModList()
         {
             var modFiles = GetModFiles();
@@ -122,6 +131,12 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
                     modInfo.Version = json["version"]?.ToString() ?? "";
                     modInfo.Description = json["description"]?.ToString() ?? "No description available";
                     modInfo.Authors = ExtractFabricAuthors(json["authors"]);
+
+                    var iconPath = json["icon"]?.ToString();
+                    if (!string.IsNullOrEmpty(iconPath))
+                    {
+                        modInfo.Icon = ExtractIconAsBase64(mod, iconPath);
+                    }
                 }
                 else
                 {
@@ -139,6 +154,12 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
                             .Split(',')
                             .Select(a => a.Trim())
                             .ToArray() ?? Array.Empty<string>();
+
+                        var logoFile = firstMod["logoFile"]?.ToString();
+                        if (!string.IsNullOrEmpty(logoFile))
+                        {
+                            modInfo.Icon = ExtractIconAsBase64(mod, logoFile);
+                        }
                     }
                 }
 
@@ -192,6 +213,10 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
             public string Version { get; set; }
             public string[] Authors { get; set; }
             public string FilePath { get; set; }
+            /// <summary>
+            /// Mod图标的Base64编码字符串，如果没有图标则为空字符串
+            /// </summary>
+            public string Icon { get; set; }
             public int CurseForgeId { get; set; }
             public string ModrinthId { get; set; }
             public bool Active { get { return Path.GetExtension(FilePath).Equals(".jar", StringComparison.OrdinalIgnoreCase);} }

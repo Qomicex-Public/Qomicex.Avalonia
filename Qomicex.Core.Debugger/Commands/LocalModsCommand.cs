@@ -36,6 +36,7 @@ internal sealed class LocalModsCommand : IDebugCommand
                 ConsoleOutput.WriteLine($"  Version    : {mod.Version}");
                 ConsoleOutput.WriteLine($"  Authors    : {string.Join(", ", mod.Authors ?? Array.Empty<string>())}");
                 ConsoleOutput.WriteLine($"  Description: {mod.Description}");
+                ConsoleOutput.WriteLine($"  Icon       : {(string.IsNullOrEmpty(mod.Icon) ? "(none)" : $"{mod.Icon.Length} chars base64")}");
                 ConsoleOutput.WriteLine($"  FilePath   : {mod.FilePath}");
                 ConsoleOutput.WriteLine(new string('-', 60));
             }

@@ -14,6 +14,7 @@ var commands = new IDebugCommand[]
     new OptionsHelperCommand(),
     new ServersHelperCommand(),
     new LocalModsCommand(),
+    new LaunchCommand(),
 };
 
 var router = new CommandRouter(commands);
