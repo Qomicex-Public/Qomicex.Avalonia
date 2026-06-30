@@ -46,6 +46,43 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
 
         }
 
+        // Murmur2 算法实现
+        public static long MurmurHash2(byte[] data, uint seed = 1)
+        {
+            const uint m = 0x5bd1e995;
+            const int r = 24;
+            uint len = (uint)data.Length;
+            uint h = seed ^ len;
+            int i = 0;
+
+            while (len >= 4)
+            {
+                uint k = BitConverter.ToUInt32(data, i);
+                k *= m;
+                k ^= k >> r;
+                k *= m;
+
+                h *= m;
+                h ^= k;
+
+                i += 4;
+                len -= 4;
+            }
+
+            switch (len)
+            {
+                case 3: h ^= (uint)(data[i + 2] << 16); goto case 2;
+                case 2: h ^= (uint)(data[i + 1] << 8); goto case 1;
+                case 1: h ^= data[i]; h *= m; break;
+            }
+
+            h ^= h >> 13;
+            h *= m;
+            h ^= h >> 15;
+
+            return h;
+        }
+
         /// <summary>
         /// 尝试从 zip 中读取指定文件，未找到时返回 null 而不是抛异常
         /// </summary>
@@ -89,10 +126,20 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
             }).ToArray();
         }
 
+        private static string ExtractIconAsBase64(string zipPath, string iconPath)
+        {
+            var bytes = TryReadFileFromZip(zipPath, iconPath);
+            if (bytes == null || bytes.Length == 0)
+                return string.Empty;
+
+            return Convert.ToBase64String(bytes);
+        }
+
         public async Task<List<ModInfo>> GetModList()
         {
             var modFiles = GetModFiles();
             List<string> hashList = new List<string>();
+            List<long> mHashList = new List<long>();
             List<ModInfo> modInfos = new List<ModInfo>();
 
             foreach (var mod in modFiles)
@@ -108,9 +155,14 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
                 string hash = BitConverter.ToString(hashBytes).Replace("-", "").ToLowerInvariant();
                 hashList.Add(hash);
 
+                byte[] fileBytes = File.ReadAllBytes(mod);
+                mHashList.Add(MurmurHash2(fileBytes));
+
                 ModInfo modInfo = new ModInfo
                 {
-                    FilePath = mod
+                    FilePath = mod,
+                    Sha1Hash = hash,
+                    CFHash = mHashList.Last()
                 };
 
                 byte[] fabricBytes = TryReadFileFromZip(mod, "fabric.mod.json");
@@ -122,6 +174,12 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
                     modInfo.Version = json["version"]?.ToString() ?? "";
                     modInfo.Description = json["description"]?.ToString() ?? "No description available";
                     modInfo.Authors = ExtractFabricAuthors(json["authors"]);
+
+                    var iconPath = json["icon"]?.ToString();
+                    if (!string.IsNullOrEmpty(iconPath))
+                    {
+                        modInfo.Icon = ExtractIconAsBase64(mod, iconPath);
+                    }
                 }
                 else
                 {
@@ -139,27 +197,51 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
                             .Split(',')
                             .Select(a => a.Trim())
                             .ToArray() ?? Array.Empty<string>();
+
+                        var logoFile = firstMod["logoFile"]?.ToString();
+                        if (!string.IsNullOrEmpty(logoFile))
+                        {
+                            modInfo.Icon = ExtractIconAsBase64(mod, logoFile);
+                        }
                     }
                 }
 
                 modInfos.Add(modInfo);
             }
 
+            var cfDict = new Dictionary<long, CurseForgeBase.FingerprintsFilesMeta>();
+            var mrDict = new Dictionary<string, ModrinthBase.ProjectVersionInfo>();
+
             if (hashList.Count > 0)
             {
                 try
                 {
                     CurseForgeBase cf = new CurseForgeBase(_apiKey, "", "");
-                    var cfInfos = await cf.GetInfoFromHashesAsync(hashList);
+                    cfDict = await cf.GetInfoFromHashesDictAsync(mHashList);
                 }
                 catch { }
 
                 try
                 {
                     ModrinthBase mr = new ModrinthBase();
-                    var mrInfos = await mr.GetProjectVersionsFromHashesAsync(hashList);
+                    mrDict = await mr.GetProjectVersionsFromHashesDictAsync(hashList);
                 }
                 catch { }
+            }
+
+            foreach (var modInfo in modInfos)
+            {
+                if (cfDict.TryGetValue(modInfo.CFHash, out var cfMeta))
+                {
+                    modInfo.CurseForgeId = Convert.ToInt32(cfMeta.ModId);
+                    modInfo.CurseForgeMeta = cfMeta;
+                }
+
+                if (mrDict.TryGetValue(modInfo.Sha1Hash, out var mrMeta))
+                {
+                    modInfo.ModrinthId = mrMeta.ProjectId ?? "";
+                    modInfo.ModrinthMeta = mrMeta;
+                }
             }
 
             return modInfos;
@@ -199,8 +281,10 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
             public int CurseForgeId { get; set; }
             public string ModrinthId { get; set; }
             public bool Active { get { return Path.GetExtension(FilePath).Equals(".jar", StringComparison.OrdinalIgnoreCase);} }
-            public CurseForgeBase.CurseForgeFilesMeta CurseFoegeMeta { get; set; }
-            public ModrinthBase.ProjectInfo ModrinthMeta { get; set; }
+            public string Sha1Hash { get; set; }
+            public long CFHash { get; set; }
+            public CurseForgeBase.FingerprintsFilesMeta CurseForgeMeta { get; set; }
+            public ModrinthBase.ProjectVersionInfo ModrinthMeta { get; set; }
         }
     }
 }

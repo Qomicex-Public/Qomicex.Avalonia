@@ -84,24 +84,19 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
 
         internal async Task<string> POSTData(string url, string key, object data)
         {
+            string fullUrl = url.StartsWith("http") ? url : BASEURL + url;
+
             var client = new HttpClient();
             client.DefaultRequestHeaders.Add("x-api-key", key);
             client.DefaultRequestHeaders.Accept.Clear();
             client.DefaultRequestHeaders.Accept.Add(MediaTypeWithQualityHeaderValue.Parse("application/json"));
             client.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (compatible; QomicexCore/1.0)");
-            if (!url.StartsWith("http"))
-            {
-                url = BASEURL + url;
-            }
-            var response = await client.PostAsync(url, new StringContent(JsonConvert.SerializeObject(data), Encoding.UTF8, "application/json"));
-            if (response.IsSuccessStatusCode)
-            {
-                return await response.Content.ReadAsStringAsync();
-            }
-            else
-            {
-                throw new Exception($"Error fetching data from CurseForge: {response.ReasonPhrase}");
-            }
+
+            var jsonData = JsonConvert.SerializeObject(data);
+            var content = new StringContent(jsonData, Encoding.UTF8, "application/json");
+            var response = await client.PostAsync(fullUrl, content);
+            response.EnsureSuccessStatusCode();
+            return await response.Content.ReadAsStringAsync();
         }
 
         public class CurseForgeSearchResult
@@ -360,15 +355,21 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
                 throw new Exception("Error fetching data from CurseForge.");
         }
 
-        public async Task<List<FingerprintsFilesMeta>> GetInfoFromHashesAsync(List<string> Hashes)
+        public async Task<List<FingerprintsFilesMeta>> GetInfoFromHashesAsync(List<long> Hashes)
         {
-            if(Hashes == null || Hashes.Count == 0)
+            var dict = await GetInfoFromHashesDictAsync(Hashes);
+            return dict.Values.ToList();
+        }
+
+        public async Task<Dictionary<long, FingerprintsFilesMeta>> GetInfoFromHashesDictAsync(List<long> Hashes)
+        {
+            if (Hashes == null || Hashes.Count == 0)
                 throw new ArgumentNullException(nameof(Hashes), "Hashs cannot be null or empty.");
-            var url = "/v1/fingerprints";
+            var url = "/v1/fingerprints/432";
 
             var payload = new
             {
-                fingerprints = new[] { Hashes }
+                fingerprints = Hashes
             };
 
             var data = await POSTData(url, API_KEY, payload);
@@ -384,21 +385,23 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
                         var exactMatches = modInfo["exactMatches"]?.ToArray();
                         if (exactMatches != null)
                         {
-                            var returnData = new List<FingerprintsFilesMeta>();
+                            var returnData = new Dictionary<long, FingerprintsFilesMeta>();
                             foreach (var match in exactMatches)
                             {
+                                var fingerprint = match["fingerprint"]?.Value<long>();
                                 var modData = match["file"];
-                                if (modData != null)
+                                if (modData != null && fingerprint.HasValue)
                                 {
-                                    var fingerprintsFilesMeta = modData.ToObject<FingerprintsFilesMeta>() ?? throw new Exception("无法反序列化为 FingerprintsFilesMeta");
-                                    returnData.Add(fingerprintsFilesMeta);
+                                    var fingerprintsFilesMeta = modData.ToObject<FingerprintsFilesMeta>()
+                                        ?? throw new Exception("无法反序列化为 FingerprintsFilesMeta");
+                                    returnData[fingerprint.Value] = fingerprintsFilesMeta;
                                 }
                             }
                             return returnData;
                         }
                         else
                         {
-                            throw new Exception("No exact matches found for the provided hashes.");
+                            return new Dictionary<long, FingerprintsFilesMeta>();
                         }
                     }
                     else
