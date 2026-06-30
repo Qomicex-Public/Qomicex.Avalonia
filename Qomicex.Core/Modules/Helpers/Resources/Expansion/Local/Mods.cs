@@ -46,6 +46,43 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
 
         }
 
+        // Murmur2 算法实现
+        public static long MurmurHash2(byte[] data, uint seed = 1)
+        {
+            const uint m = 0x5bd1e995;
+            const int r = 24;
+            uint len = (uint)data.Length;
+            uint h = seed ^ len;
+            int i = 0;
+
+            while (len >= 4)
+            {
+                uint k = BitConverter.ToUInt32(data, i);
+                k *= m;
+                k ^= k >> r;
+                k *= m;
+
+                h *= m;
+                h ^= k;
+
+                i += 4;
+                len -= 4;
+            }
+
+            switch (len)
+            {
+                case 3: h ^= (uint)(data[i + 2] << 16); goto case 2;
+                case 2: h ^= (uint)(data[i + 1] << 8); goto case 1;
+                case 1: h ^= data[i]; h *= m; break;
+            }
+
+            h ^= h >> 13;
+            h *= m;
+            h ^= h >> 15;
+
+            return h;
+        }
+
         /// <summary>
         /// 尝试从 zip 中读取指定文件，未找到时返回 null 而不是抛异常
         /// </summary>
@@ -102,6 +139,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
         {
             var modFiles = GetModFiles();
             List<string> hashList = new List<string>();
+            List<long> mHashList = new List<long>();
             List<ModInfo> modInfos = new List<ModInfo>();
 
             foreach (var mod in modFiles)
@@ -117,9 +155,14 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
                 string hash = BitConverter.ToString(hashBytes).Replace("-", "").ToLowerInvariant();
                 hashList.Add(hash);
 
+                byte[] fileBytes = File.ReadAllBytes(mod);
+                mHashList.Add(MurmurHash2(fileBytes));
+
                 ModInfo modInfo = new ModInfo
                 {
-                    FilePath = mod
+                    FilePath = mod,
+                    Sha1Hash = hash,
+                    CFHash = mHashList.Last()
                 };
 
                 byte[] fabricBytes = TryReadFileFromZip(mod, "fabric.mod.json");
@@ -166,32 +209,39 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
                 modInfos.Add(modInfo);
             }
 
-            var cfInfos = new List<CurseForgeBase.FingerprintsFilesMeta>();
-            var mrInfos = new List<ModrinthBase.ProjectVersionInfo>();
+            var cfDict = new Dictionary<long, CurseForgeBase.FingerprintsFilesMeta>();
+            var mrDict = new Dictionary<string, ModrinthBase.ProjectVersionInfo>();
 
             if (hashList.Count > 0)
             {
                 try
                 {
                     CurseForgeBase cf = new CurseForgeBase(_apiKey, "", "");
-                    cfInfos = await cf.GetInfoFromHashesAsync(hashList);
+                    cfDict = await cf.GetInfoFromHashesDictAsync(mHashList);
                 }
                 catch { }
 
                 try
                 {
                     ModrinthBase mr = new ModrinthBase();
-                    mrInfos = await mr.GetProjectVersionsFromHashesAsync(hashList);
+                    mrDict = await mr.GetProjectVersionsFromHashesDictAsync(hashList);
                 }
                 catch { }
             }
 
-            for(int i = 0;i < modInfos.Count;i++)
+            foreach (var modInfo in modInfos)
             {
-                modInfos[i].CurseForgeId = Convert.ToInt32(cfInfos[i].ModId);
-                modInfos[i].ModrinthId = mrInfos[i].ProjectId ?? "";
-                modInfos[i].CurseForgeMeta = cfInfos[i];
-                modInfos[i].ModrinthMeta = mrInfos[i];
+                if (cfDict.TryGetValue(modInfo.CFHash, out var cfMeta))
+                {
+                    modInfo.CurseForgeId = Convert.ToInt32(cfMeta.ModId);
+                    modInfo.CurseForgeMeta = cfMeta;
+                }
+
+                if (mrDict.TryGetValue(modInfo.Sha1Hash, out var mrMeta))
+                {
+                    modInfo.ModrinthId = mrMeta.ProjectId ?? "";
+                    modInfo.ModrinthMeta = mrMeta;
+                }
             }
 
             return modInfos;
@@ -231,6 +281,8 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
             public int CurseForgeId { get; set; }
             public string ModrinthId { get; set; }
             public bool Active { get { return Path.GetExtension(FilePath).Equals(".jar", StringComparison.OrdinalIgnoreCase);} }
+            public string Sha1Hash { get; set; }
+            public long CFHash { get; set; }
             public CurseForgeBase.FingerprintsFilesMeta CurseForgeMeta { get; set; }
             public ModrinthBase.ProjectVersionInfo ModrinthMeta { get; set; }
         }

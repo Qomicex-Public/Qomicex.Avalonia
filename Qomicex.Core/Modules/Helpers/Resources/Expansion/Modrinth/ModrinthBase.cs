@@ -209,6 +209,12 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
 
         public async Task<List<ProjectVersionInfo>> GetProjectVersionsFromHashesAsync(List<string> Hashes)
         {
+            var dict = await GetProjectVersionsFromHashesDictAsync(Hashes);
+            return dict.Values.ToList();
+        }
+
+        public async Task<Dictionary<string, ProjectVersionInfo>> GetProjectVersionsFromHashesDictAsync(List<string> Hashes)
+        {
             if (Hashes == null || Hashes.Count == 0)
                 throw new ArgumentNullException(nameof(Hashes), "Hashes cannot be null or empty");
 
@@ -216,21 +222,21 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
 
             try
             {
-                string response = await PostDataAsync(url, new { hashes = Hashes , algorithm = "sha1" });
+                string response = await PostDataAsync(url, new { hashes = Hashes, algorithm = "sha1" });
                 var responseObj = JsonConvert.DeserializeObject<ModrinthVersionResponse>(response)
                     ?? throw new Exception("无法将响应转换为版本信息模型");
-                return responseObj.Values
-                    .Select(v => new ProjectVersionInfo
+                return responseObj.ToDictionary(
+                    kv => kv.Key,
+                    kv => new ProjectVersionInfo
                     {
-                        Id = v.Id,
-                        ProjectId = v.ProjectId,
-                        Name = v.Name,
-                        VersionNumber = v.VersionNumber,
-                        GameVersionIds = v.GameVersions,
-                        Loaders = v.Loaders,
-                        PublishedAt = v.DatePublished
-                    })
-                    .ToList();
+                        Id = kv.Value.Id,
+                        ProjectId = kv.Value.ProjectId,
+                        Name = kv.Value.Name,
+                        VersionNumber = kv.Value.VersionNumber,
+                        GameVersionIds = kv.Value.GameVersions,
+                        Loaders = kv.Value.Loaders,
+                        PublishedAt = kv.Value.DatePublished
+                    });
             }
             catch (JsonException)
             {
