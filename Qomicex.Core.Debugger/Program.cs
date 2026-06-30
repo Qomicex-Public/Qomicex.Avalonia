@@ -13,6 +13,7 @@ var commands = new IDebugCommand[]
     new InstallModLoaderCommand(),
     new OptionsHelperCommand(),
     new ServersHelperCommand(),
+    new LocalModsCommand(),
 };
 
 var router = new CommandRouter(commands);

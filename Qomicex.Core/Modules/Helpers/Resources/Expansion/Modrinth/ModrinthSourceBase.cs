@@ -52,7 +52,17 @@
             if (string.IsNullOrEmpty(projectId))
                 throw new ArgumentException("项目ID不能为空", nameof(projectId));
 
-            return await base.GetProjectVersionsAsync(projectId);
+            var versions = await base.GetProjectVersionsAsync(projectId);
+            return versions.Select(v => new ProjectVersionInfo
+            {
+                Id = v.Id,
+                ProjectId = v.ProjectId,
+                Name = v.Name,
+                VersionNumber = v.VersionNumber,
+                GameVersionIds = v.GameVersions,
+                Loaders = v.Loaders,
+                PublishedAt = v.DatePublished
+            }).ToList();
         }
 
         // 统一实现获取单个版本详情

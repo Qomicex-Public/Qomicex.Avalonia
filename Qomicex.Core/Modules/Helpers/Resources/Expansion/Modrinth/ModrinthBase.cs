@@ -6,6 +6,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using System.Security.Cryptography;
 using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
@@ -43,8 +44,20 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
             var response = await _httpClient.GetAsync(url);
             response.EnsureSuccessStatusCode();
             return await response.Content.ReadAsStringAsync();
-
         }
+        internal async Task<string> PostDataAsync(string url, object data)
+        {
+            if (!url.StartsWith("http"))
+            {
+                url = BASEURL + url;
+            }
+            var jsonData = JsonConvert.SerializeObject(data);
+            var content = new StringContent(jsonData, Encoding.UTF8, "application/json");
+            var response = await _httpClient.PostAsync(url, content);
+            response.EnsureSuccessStatusCode();
+            return await response.Content.ReadAsStringAsync();
+        }
+
         /// <summary>
         /// 搜索Modrinth上的项目
         /// </summary>
@@ -175,7 +188,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
         /// </summary>
         /// <param name="projectIdOrSlug">项目ID或slug</param>
         /// <returns>版本信息列表</returns>
-        internal async Task<List<ProjectVersionInfo>> GetProjectVersionsAsync(string projectIdOrSlug)
+        internal async Task<List<ModrinthVersionInfo>> GetProjectVersionsAsync(string projectIdOrSlug)
         {
             if (string.IsNullOrEmpty(projectIdOrSlug))
                 throw new ArgumentNullException(nameof(projectIdOrSlug), "项目ID或别名不能为空");
@@ -185,8 +198,43 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
             try
             {
                 string response = await GetDataAsync(url);
-                return JsonConvert.DeserializeObject<List<ProjectVersionInfo>>(response)
-                    ?? new List<ProjectVersionInfo>();
+                var responseObj = JsonConvert.DeserializeObject<ModrinthVersionResponse>(response);
+                return responseObj!.Values.ToList() ?? new List<ModrinthVersionInfo>();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+
+        public async Task<List<ProjectVersionInfo>> GetProjectVersionsFromHashesAsync(List<string> Hashes)
+        {
+            if (Hashes == null || Hashes.Count == 0)
+                throw new ArgumentNullException(nameof(Hashes), "Hashes cannot be null or empty");
+
+            string url = $"{BASEURL}v2/version_files";
+
+            try
+            {
+                string response = await PostDataAsync(url, new { hashes = Hashes , algorithm = "sha1" });
+                var responseObj = JsonConvert.DeserializeObject<ModrinthVersionResponse>(response)
+                    ?? throw new Exception("无法将响应转换为版本信息模型");
+                return responseObj.Values
+                    .Select(v => new ProjectVersionInfo
+                    {
+                        Id = v.Id,
+                        ProjectId = v.ProjectId,
+                        Name = v.Name,
+                        VersionNumber = v.VersionNumber,
+                        GameVersionIds = v.GameVersions,
+                        Loaders = v.Loaders,
+                        PublishedAt = v.DatePublished
+                    })
+                    .ToList();
+            }
+            catch (JsonException)
+            {
+                throw;
             }
             catch (Exception)
             {
@@ -536,6 +584,49 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth
             public List<DependenciesInfo> DependenciesInfos { get; set; } = new List<DependenciesInfo>();
         }
 
+        public class ModrinthVersionResponse : Dictionary<string, ModrinthVersionInfo> { }
+
+        public class ModrinthVersionInfo
+        {
+            [JsonProperty("id")]
+            public string Id { get; set; } = string.Empty;
+
+            [JsonProperty("project_id")]
+            public string ProjectId { get; set; } = string.Empty;
+
+            [JsonProperty("author_id")]
+            public string AuthorId { get; set; } = string.Empty;
+
+            [JsonProperty("name")]
+            public string Name { get; set; } = string.Empty;
+
+            [JsonProperty("version_number")]
+            public string VersionNumber { get; set; } = string.Empty;
+
+            [JsonProperty("game_versions")]
+            public List<string> GameVersions { get; set; } = new List<string>();
+
+            [JsonProperty("loaders")]
+            public List<string> Loaders { get; set; } = new List<string>();
+
+            [JsonProperty("date_published")]
+            public DateTime DatePublished { get; set; }
+
+            [JsonProperty("files")]
+            public List<ModrinthFile> Files { get; set; } = new List<ModrinthFile>();
+        }
+
+        public class ModrinthFile
+        {
+            [JsonProperty("hashes")]
+            public Dictionary<string, string> Hashes { get; set; } = new Dictionary<string, string>();
+
+            [JsonProperty("filename")]
+            public string FileName { get; set; } = string.Empty;
+
+            [JsonProperty("url")]
+            public string Url { get; set; } = string.Empty;
+        }
 
         /// <summary>
         /// 表示Modrinth项目画廊中的单个图片项

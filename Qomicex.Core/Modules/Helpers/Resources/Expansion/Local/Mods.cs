@@ -1,0 +1,177 @@
+﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge;
+using Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.IO.Compression;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Threading.Tasks;
+using Tomlyn;
+using Tomlyn.Model;
+
+namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
+{
+    public class Mods
+    {
+        private readonly string _gameDirectory;
+        private readonly string _version;
+        private readonly bool _versionSegmented;
+        private readonly string _apiKey;
+
+        public Mods(string gameDirectory, string version, bool versionSegmented, string apiKey)
+        {
+            _gameDirectory = gameDirectory;
+            _version = version;
+            _versionSegmented = versionSegmented;
+            _apiKey = apiKey;
+        }
+
+        private List<string> GetModFiles()
+        {
+            string modDirectory = _versionSegmented
+                ? Path.Combine(_gameDirectory, "versions", _version, "mods")
+                : Path.Combine(_gameDirectory, "mods");
+
+            if (!Directory.Exists(modDirectory))
+                return new List<string>();
+
+            return new List<string>(Directory.GetFiles(modDirectory));
+        }
+
+        /// <summary>
+        /// 尝试从 zip 中读取指定文件，未找到时返回 null 而不是抛异常
+        /// </summary>
+        private static byte[] TryReadFileFromZip(string path, string fileName)
+        {
+            try
+            {
+                using (var fileStream = File.OpenRead(path))
+                using (var archive = new ZipArchive(fileStream, ZipArchiveMode.Read))
+                {
+                    var entry = archive.Entries.FirstOrDefault(e =>
+                        e.FullName.Equals(fileName, StringComparison.OrdinalIgnoreCase));
+
+                    if (entry == null)
+                        return null;
+
+                    using (var entryStream = entry.Open())
+                    using (var memoryStream = new MemoryStream())
+                    {
+                        entryStream.CopyTo(memoryStream);
+                        return memoryStream.ToArray();
+                    }
+                }
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        private static string[] ExtractFabricAuthors(JToken authorsToken)
+        {
+            if (authorsToken == null)
+                return Array.Empty<string>();
+
+            return authorsToken.Select(a =>
+            {
+                if (a is JObject obj && obj["name"] != null)
+                    return obj["name"].ToString();
+                return a.ToString();
+            }).ToArray();
+        }
+
+        public async Task<List<ModInfo>> GetModList()
+        {
+            var modFiles = GetModFiles();
+            List<string> hashList = new List<string>();
+            List<ModInfo> modInfos = new List<ModInfo>();
+
+            foreach (var mod in modFiles)
+            {
+                byte[] hashBytes;
+                using (FileStream stream = File.OpenRead(mod))
+                {
+                    using (SHA1 sha1 = SHA1.Create())
+                    {
+                        hashBytes = sha1.ComputeHash(stream);
+                    }
+                }
+                string hash = BitConverter.ToString(hashBytes).Replace("-", "").ToLowerInvariant();
+                hashList.Add(hash);
+
+                ModInfo modInfo = new ModInfo
+                {
+                    FilePath = mod
+                };
+
+                byte[] fabricBytes = TryReadFileFromZip(mod, "fabric.mod.json");
+                if (fabricBytes != null)
+                {
+                    string jsonContent = Encoding.UTF8.GetString(fabricBytes);
+                    JObject json = JObject.Parse(jsonContent);
+                    modInfo.Name = json["name"]?.ToString() ?? "Unknown";
+                    modInfo.Version = json["version"]?.ToString() ?? "";
+                    modInfo.Description = json["description"]?.ToString() ?? "No description available";
+                    modInfo.Authors = ExtractFabricAuthors(json["authors"]);
+                }
+                else
+                {
+                    byte[] tomlBytes = TryReadFileFromZip(mod, "META-INF/mods.toml");
+                    if (tomlBytes != null)
+                    {
+                        string tomlContent = Encoding.UTF8.GetString(tomlBytes);
+                        var model = Toml.ToModel(tomlContent);
+                        var mods = (TomlTableArray)model["mods"];
+                        var firstMod = (TomlTable)mods[0];
+                        modInfo.Name = firstMod["displayName"]?.ToString() ?? "Unknown";
+                        modInfo.Description = firstMod["description"]?.ToString() ?? "";
+                        modInfo.Version = firstMod["version"]?.ToString() ?? "";
+                        modInfo.Authors = firstMod["authors"]?.ToString()?
+                            .Split(',')
+                            .Select(a => a.Trim())
+                            .ToArray() ?? Array.Empty<string>();
+                    }
+                }
+
+                modInfos.Add(modInfo);
+            }
+
+            if (hashList.Count > 0)
+            {
+                try
+                {
+                    CurseForgeBase cf = new CurseForgeBase(_apiKey, "", "");
+                    var cfInfos = await cf.GetInfoFromHashesAsync(hashList);
+                }
+                catch { }
+
+                try
+                {
+                    ModrinthBase mr = new ModrinthBase();
+                    var mrInfos = await mr.GetProjectVersionsFromHashesAsync(hashList);
+                }
+                catch { }
+            }
+
+            return modInfos;
+        }
+
+        public class ModInfo
+        {
+            public string Name { get; set; }
+            public string Description { get; set; }
+            public string Version { get; set; }
+            public string[] Authors { get; set; }
+            public string FilePath { get; set; }
+            public int CurseForgeId { get; set; }
+            public string ModrinthId { get; set; }
+            public CurseForgeBase.CurseForgeFilesMeta CurseFoegeMeta { get; set; }
+            public ModrinthBase.ProjectInfo ModrinthMeta { get; set; }
+        }
+    }
+}
