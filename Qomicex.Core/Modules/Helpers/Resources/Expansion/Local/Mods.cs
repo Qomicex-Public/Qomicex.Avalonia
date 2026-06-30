@@ -192,6 +192,10 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
             public string Version { get; set; }
             public string[] Authors { get; set; }
             public string FilePath { get; set; }
+            /// <summary>
+            /// Mod图标的Base64编码字符串，如果没有图标则为空字符串
+            /// </summary>
+            public string Icon { get; set; }
             public int CurseForgeId { get; set; }
             public string ModrinthId { get; set; }
             public bool Active { get { return Path.GetExtension(FilePath).Equals(".jar", StringComparison.OrdinalIgnoreCase);} }
