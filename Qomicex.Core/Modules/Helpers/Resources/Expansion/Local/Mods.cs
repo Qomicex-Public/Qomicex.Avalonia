@@ -39,7 +39,11 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
             if (!Directory.Exists(modDirectory))
                 return new List<string>();
 
-            return new List<string>(Directory.GetFiles(modDirectory));
+            var files = new List<string>();
+            files.AddRange(Directory.GetFiles(modDirectory, "*.jar"));
+            files.AddRange(Directory.GetFiles(modDirectory, "*.disabled"));
+            return files;
+
         }
 
         /// <summary>
@@ -161,6 +165,26 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
             return modInfos;
         }
 
+        public void DisableMod(string modFilePath)
+        {
+            if (File.Exists(modFilePath))
+            {
+                string newFilePath = modFilePath + ".disabled";
+                File.Move(modFilePath, newFilePath);
+            }
+        }
+
+        public void EnableMod(string modFilePath)
+        {
+            if (File.Exists(modFilePath) && modFilePath.EndsWith(".disabled", StringComparison.OrdinalIgnoreCase))
+            {
+                string newFilePath = modFilePath.Substring(0, modFilePath.Length - ".disabled".Length);
+                File.Move(modFilePath, newFilePath);
+            }
+        }
+
+
+
         public class ModInfo
         {
             public string Name { get; set; }
@@ -170,6 +194,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
             public string FilePath { get; set; }
             public int CurseForgeId { get; set; }
             public string ModrinthId { get; set; }
+            public bool Active { get { return Path.GetExtension(FilePath).Equals(".jar", StringComparison.OrdinalIgnoreCase);} }
             public CurseForgeBase.CurseForgeFilesMeta CurseFoegeMeta { get; set; }
             public ModrinthBase.ProjectInfo ModrinthMeta { get; set; }
         }
