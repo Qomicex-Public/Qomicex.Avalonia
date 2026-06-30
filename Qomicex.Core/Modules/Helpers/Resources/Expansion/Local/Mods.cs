@@ -166,21 +166,32 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
                 modInfos.Add(modInfo);
             }
 
+            var cfInfos = new List<CurseForgeBase.FingerprintsFilesMeta>();
+            var mrInfos = new List<ModrinthBase.ProjectVersionInfo>();
+
             if (hashList.Count > 0)
             {
                 try
                 {
                     CurseForgeBase cf = new CurseForgeBase(_apiKey, "", "");
-                    var cfInfos = await cf.GetInfoFromHashesAsync(hashList);
+                    cfInfos = await cf.GetInfoFromHashesAsync(hashList);
                 }
                 catch { }
 
                 try
                 {
                     ModrinthBase mr = new ModrinthBase();
-                    var mrInfos = await mr.GetProjectVersionsFromHashesAsync(hashList);
+                    mrInfos = await mr.GetProjectVersionsFromHashesAsync(hashList);
                 }
                 catch { }
+            }
+
+            for(int i = 0;i < modInfos.Count;i++)
+            {
+                modInfos[i].CurseForgeId = Convert.ToInt32(cfInfos[i].ModId);
+                modInfos[i].ModrinthId = mrInfos[i].ProjectId ?? "";
+                modInfos[i].CurseForgeMeta = cfInfos[i];
+                modInfos[i].ModrinthMeta = mrInfos[i];
             }
 
             return modInfos;
@@ -220,8 +231,8 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
             public int CurseForgeId { get; set; }
             public string ModrinthId { get; set; }
             public bool Active { get { return Path.GetExtension(FilePath).Equals(".jar", StringComparison.OrdinalIgnoreCase);} }
-            public CurseForgeBase.CurseForgeFilesMeta CurseFoegeMeta { get; set; }
-            public ModrinthBase.ProjectInfo ModrinthMeta { get; set; }
+            public CurseForgeBase.FingerprintsFilesMeta CurseForgeMeta { get; set; }
+            public ModrinthBase.ProjectVersionInfo ModrinthMeta { get; set; }
         }
     }
 }
