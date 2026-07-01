@@ -14,6 +14,10 @@ var commands = new IDebugCommand[]
     new OptionsHelperCommand(),
     new ServersHelperCommand(),
     new LocalModsCommand(),
+    new LocalShadersCommand(),
+    new LocalDataPacksCommand(),
+    new LocalScreenshotsCommand(),
+    new LocalSavesCommand(),
     new LaunchCommand(),
 };
 
