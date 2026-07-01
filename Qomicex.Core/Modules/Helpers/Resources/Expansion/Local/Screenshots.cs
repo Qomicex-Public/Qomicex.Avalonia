@@ -10,12 +10,14 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
         private readonly string _gameDirectory;
         private readonly string _version;
         private readonly bool _versionSegmented;
+        private readonly string _apiKey;
 
         public Screenshots(string gameDirectory, string version, bool versionSegmented, string apiKey)
         {
             _gameDirectory = gameDirectory;
             _version = version;
             _versionSegmented = versionSegmented;
+            _apiKey = apiKey;
         }
 
         private List<string> GetScreenshotFiles()
