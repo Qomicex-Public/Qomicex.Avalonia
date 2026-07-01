@@ -47,9 +47,9 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
                 using var reader = new BinaryReader(dataStream, Encoding.UTF8, leaveOpen: false);
 
                 var root = ReadRootCompound(reader);
-                if (root.TryGetValue("Data", out var dataTag) && dataTag is NbtCompound data)
+                if (root.TryGetValue("Data", out var dataTag) && dataTag.Value is NbtCompound data)
                 {
-                    if (data.TryGetValue("LevelName", out var nameTag) && nameTag is string name)
+                    if (data.TryGetValue("LevelName", out var nameTag) && nameTag.Value is string name)
                         return name;
                 }
 
@@ -74,9 +74,9 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
                 using var reader = new BinaryReader(dataStream, Encoding.UTF8, leaveOpen: false);
 
                 var root = ReadRootCompound(reader);
-                if (root.TryGetValue("Data", out var dataTag) && dataTag is NbtCompound data)
+                if (root.TryGetValue("Data", out var dataTag) && dataTag.Value is NbtCompound data)
                 {
-                    if (data.TryGetValue("LastPlayed", out var lastPlayedTag) && lastPlayedTag is long lastPlayed)
+                    if (data.TryGetValue("LastPlayed", out var lastPlayedTag) && lastPlayedTag.Value is long lastPlayed)
                         return lastPlayed;
                 }
 
@@ -143,13 +143,13 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
                     root = ReadRootCompound(reader);
                 }
 
-                if (root.TryGetValue("Data", out var dataTag) && dataTag is NbtCompound data)
+                if (root.TryGetValue("Data", out var dataTag) && dataTag.Value is NbtCompound data)
                 {
-                    data["LevelName"] = newName;
+                    data["LevelName"] = new NbtValue { TagType = NbtTagType.String, Value = newName };
                 }
                 else
                 {
-                    root["Data"] = new NbtCompound { ["LevelName"] = newName };
+                    throw new InvalidDataException("level.dat does not contain Data compound.");
                 }
 
                 using var outStream = File.Create(levelDatPath);
@@ -170,15 +170,29 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
             if (!Directory.Exists(saveDirectory))
                 throw new DirectoryNotFoundException($"Save directory not found: {saveDirectory}");
 
-            WriteLevelName(saveDirectory, newName);
+            string levelDatPath = Path.Combine(saveDirectory, "level.dat");
+            if (!File.Exists(levelDatPath))
+                throw new FileNotFoundException($"level.dat not found in save directory: {saveDirectory}");
 
-            string parentDir = Path.GetDirectoryName(saveDirectory);
-            string newPath = Path.Combine(parentDir, newName);
+            string originalName = ReadLevelName(saveDirectory) ?? Path.GetFileName(saveDirectory);
 
-            if (Directory.Exists(newPath))
-                throw new IOException($"Target directory already exists: {newPath}");
+            try
+            {
+                WriteLevelName(saveDirectory, newName);
 
-            Directory.Move(saveDirectory, newPath);
+                string parentDir = Path.GetDirectoryName(saveDirectory);
+                string newPath = Path.Combine(parentDir, newName);
+
+                if (Directory.Exists(newPath))
+                    throw new IOException($"Target directory already exists: {newPath}");
+
+                Directory.Move(saveDirectory, newPath);
+            }
+            catch
+            {
+                WriteLevelName(saveDirectory, originalName);
+                throw;
+            }
         }
 
         public void BackupSave(string saveDirectory)
@@ -223,6 +237,12 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
         }
 
         #region NBT Parser
+
+        private struct NbtValue
+        {
+            public byte TagType;
+            public object Value;
+        }
 
         private static Stream CreateReadStream(Stream stream)
         {
@@ -269,37 +289,37 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
             }
         }
 
-        private static object ReadTagPayload(BinaryReader reader, byte tagType)
+        private static NbtValue ReadTagPayload(BinaryReader reader, byte tagType)
         {
             return tagType switch
             {
-                NbtTagType.Byte => (long)reader.ReadByte(),
-                NbtTagType.Short => (long)ReadInt16BigEndian(reader),
-                NbtTagType.Int => (long)ReadInt32BigEndian(reader),
-                NbtTagType.Long => ReadInt64BigEndian(reader),
-                NbtTagType.Float => ReadFloatBigEndian(reader),
-                NbtTagType.Double => ReadDoubleBigEndian(reader),
-                NbtTagType.String => ReadString(reader),
-                NbtTagType.List => ReadListPayload(reader),
-                NbtTagType.Compound => ReadCompoundPayload(reader),
-                NbtTagType.IntArray => ReadIntArrayPayload(reader),
-                NbtTagType.LongArray => ReadLongArrayPayload(reader),
+                NbtTagType.Byte => new NbtValue { TagType = tagType, Value = reader.ReadByte() },
+                NbtTagType.Short => new NbtValue { TagType = tagType, Value = ReadInt16BigEndian(reader) },
+                NbtTagType.Int => new NbtValue { TagType = tagType, Value = ReadInt32BigEndian(reader) },
+                NbtTagType.Long => new NbtValue { TagType = tagType, Value = ReadInt64BigEndian(reader) },
+                NbtTagType.Float => new NbtValue { TagType = tagType, Value = ReadFloatBigEndian(reader) },
+                NbtTagType.Double => new NbtValue { TagType = tagType, Value = ReadDoubleBigEndian(reader) },
+                NbtTagType.String => new NbtValue { TagType = tagType, Value = ReadString(reader) },
+                NbtTagType.List => new NbtValue { TagType = tagType, Value = ReadListPayload(reader) },
+                NbtTagType.Compound => new NbtValue { TagType = tagType, Value = ReadCompoundPayload(reader) },
+                NbtTagType.IntArray => new NbtValue { TagType = tagType, Value = ReadIntArrayPayload(reader) },
+                NbtTagType.LongArray => new NbtValue { TagType = tagType, Value = ReadLongArrayPayload(reader) },
                 _ => throw new InvalidDataException($"Unsupported NBT tag type {tagType}.")
             };
         }
 
-        private static object ReadListPayload(BinaryReader reader)
+        private static NbtList ReadListPayload(BinaryReader reader)
         {
             var elementType = reader.ReadByte();
             var length = ReadInt32BigEndian(reader);
             if (length < 0)
                 throw new InvalidDataException("NBT list length cannot be negative.");
 
-            var items = new object[length];
+            var items = new NbtValue[length];
             for (var i = 0; i < length; i++)
                 items[i] = ReadTagPayload(reader, elementType);
 
-            return items;
+            return new NbtList { ElementType = elementType, Items = items };
         }
 
         private static int[] ReadIntArrayPayload(BinaryReader reader)
@@ -336,37 +356,104 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
             writer.Write(NbtTagType.End);
         }
 
-        private static void WriteNamedTag(BinaryWriter writer, string name, object value)
+        private static void WriteNamedTag(BinaryWriter writer, string name, NbtValue tag)
         {
-            switch (value)
+            writer.Write(tag.TagType);
+            WriteString(writer, name);
+
+            switch (tag.Value)
             {
+                case byte b:
+                    writer.Write(b);
+                    break;
+                case short s:
+                    WriteInt16BigEndian(writer, s);
+                    break;
+                case int i:
+                    WriteInt32BigEndian(writer, i);
+                    break;
+                case long l:
+                    WriteInt64BigEndian(writer, l);
+                    break;
+                case float f:
+                    WriteFloatBigEndian(writer, f);
+                    break;
+                case double d:
+                    WriteDoubleBigEndian(writer, d);
+                    break;
                 case string text:
-                    writer.Write(NbtTagType.String);
-                    WriteString(writer, name);
                     WriteString(writer, text);
                     break;
-                case long longVal:
-                    writer.Write(NbtTagType.Long);
-                    WriteString(writer, name);
-                    WriteInt64BigEndian(writer, longVal);
-                    break;
-                case int intVal:
-                    writer.Write(NbtTagType.Int);
-                    WriteString(writer, name);
-                    WriteInt32BigEndian(writer, intVal);
-                    break;
-                case double doubleVal:
-                    writer.Write(NbtTagType.Double);
-                    WriteString(writer, name);
-                    WriteDoubleBigEndian(writer, doubleVal);
+                case NbtList list:
+                    writer.Write(list.ElementType);
+                    WriteInt32BigEndian(writer, list.Items.Length);
+                    foreach (var item in list.Items)
+                        WriteTagValue(writer, item);
                     break;
                 case NbtCompound compound:
-                    writer.Write(NbtTagType.Compound);
-                    WriteString(writer, name);
                     WriteCompoundPayload(writer, compound);
                     break;
+                case int[] intArray:
+                    WriteInt32BigEndian(writer, intArray.Length);
+                    foreach (var v in intArray)
+                        WriteInt32BigEndian(writer, v);
+                    break;
+                case long[] longArray:
+                    WriteInt32BigEndian(writer, longArray.Length);
+                    foreach (var v in longArray)
+                        WriteInt64BigEndian(writer, v);
+                    break;
                 default:
-                    throw new InvalidOperationException($"Unsupported NBT value type '{value.GetType().FullName}'.");
+                    throw new InvalidOperationException($"Unsupported NBT value type '{tag.Value.GetType().FullName}'.");
+            }
+        }
+
+        private static void WriteTagValue(BinaryWriter writer, NbtValue tag)
+        {
+            switch (tag.Value)
+            {
+                case byte b:
+                    writer.Write(b);
+                    break;
+                case short s:
+                    WriteInt16BigEndian(writer, s);
+                    break;
+                case int i:
+                    WriteInt32BigEndian(writer, i);
+                    break;
+                case long l:
+                    WriteInt64BigEndian(writer, l);
+                    break;
+                case float f:
+                    WriteFloatBigEndian(writer, f);
+                    break;
+                case double d:
+                    WriteDoubleBigEndian(writer, d);
+                    break;
+                case string text:
+                    WriteString(writer, text);
+                    break;
+                case NbtList list:
+                    writer.Write(list.ElementType);
+                    WriteInt32BigEndian(writer, list.Items.Length);
+                    foreach (var item in list.Items)
+                        WriteTagValue(writer, item);
+                    break;
+                case NbtCompound compound:
+                    WriteCompoundPayload(writer, compound);
+                    break;
+                case int[] intArray:
+                    WriteInt32BigEndian(writer, intArray.Length);
+                    foreach (var v in intArray)
+                        WriteInt32BigEndian(writer, v);
+                    break;
+                case long[] longArray:
+                    WriteInt32BigEndian(writer, longArray.Length);
+                    foreach (var v in longArray)
+                        WriteInt64BigEndian(writer, v);
+                    break;
+                default:
+                    throw new InvalidOperationException($"Unsupported NBT value type '{tag.Value.GetType().FullName}'.");
             }
         }
 
@@ -414,6 +501,14 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
             return BitConverter.ToInt16(bytes);
         }
 
+        private static void WriteInt16BigEndian(BinaryWriter writer, short value)
+        {
+            Span<byte> bytes = stackalloc byte[sizeof(short)];
+            BitConverter.TryWriteBytes(bytes, value);
+            if (BitConverter.IsLittleEndian) bytes.Reverse();
+            writer.Write(bytes);
+        }
+
         private static long ReadInt64BigEndian(BinaryReader reader)
         {
             Span<byte> bytes = stackalloc byte[sizeof(long)];
@@ -436,6 +531,14 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
             reader.ReadExactly(bytes);
             if (BitConverter.IsLittleEndian) bytes.Reverse();
             return BitConverter.ToSingle(bytes);
+        }
+
+        private static void WriteFloatBigEndian(BinaryWriter writer, float value)
+        {
+            Span<byte> bytes = stackalloc byte[sizeof(float)];
+            BitConverter.TryWriteBytes(bytes, value);
+            if (BitConverter.IsLittleEndian) bytes.Reverse();
+            writer.Write(bytes);
         }
 
         private static double ReadDoubleBigEndian(BinaryReader reader)
@@ -470,8 +573,14 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
             writer.Write(bytes);
         }
 
-        private sealed class NbtCompound : Dictionary<string, object>
+        private sealed class NbtCompound : Dictionary<string, NbtValue>
         {
+        }
+
+        private sealed class NbtList
+        {
+            public byte ElementType;
+            public NbtValue[] Items;
         }
 
         private static class NbtTagType
