@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Net.Http;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
@@ -179,7 +180,52 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
                 }
             }
 
+            foreach (var modInfo in modInfos)
+            {
+                if (!string.IsNullOrEmpty(modInfo.Icon))
+                    continue;
+
+                try
+                {
+                    if (!string.IsNullOrEmpty(modInfo.ModrinthId))
+                    {
+                        var mr = new Modrinth.Mods();
+                        var project = await mr.GetProjectInfoAsync(modInfo.ModrinthId);
+                        if (!string.IsNullOrEmpty(project?.IconUrl))
+                        {
+                            modInfo.Icon = await DownloadIconAsBase64(project.IconUrl);
+                            continue;
+                        }
+                    }
+                }
+                catch { }
+
+                try
+                {
+                    if (modInfo.CurseForgeId > 0)
+                    {
+                        var cf = new CurseForge.Mods(_apiKey);
+                        var info = await cf.GetModInfoAsync(modInfo.CurseForgeId.ToString());
+                        if (!string.IsNullOrEmpty(info?.IconUrl))
+                        {
+                            modInfo.Icon = await DownloadIconAsBase64(info.IconUrl);
+                        }
+                    }
+                }
+                catch { }
+            }
+
             return modInfos;
+        }
+
+        private static async Task<string> DownloadIconAsBase64(string url)
+        {
+            using var client = new HttpClient();
+            var bytes = await client.GetByteArrayAsync(url);
+            if (bytes == null || bytes.Length == 0)
+                return string.Empty;
+
+            return Convert.ToBase64String(bytes);
         }
 
         public void DisableMod(string modFilePath)
