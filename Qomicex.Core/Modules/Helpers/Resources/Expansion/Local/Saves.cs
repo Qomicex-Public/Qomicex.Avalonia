@@ -206,7 +206,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
             string backupPath = Path.Combine(parentDir, $"{saveName}_backup_{timestamp}");
 
             if (Directory.Exists(backupPath))
-                throw new IOException($"Backup directory already exists: {backupPath}");
+                return;
 
             CopyDirectoryRecursive(saveDirectory, backupPath);
         }
