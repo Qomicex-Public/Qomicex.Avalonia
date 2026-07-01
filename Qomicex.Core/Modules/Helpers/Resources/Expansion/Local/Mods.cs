@@ -125,16 +125,13 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
                         var model = Toml.ToModel(tomlContent);
                         var mods = (TomlTableArray)model["mods"];
                         var firstMod = (TomlTable)mods[0];
-                        modInfo.Name = firstMod["displayName"]?.ToString() ?? "Unknown";
-                        modInfo.Description = firstMod["description"]?.ToString() ?? "";
-                        modInfo.Version = firstMod["version"]?.ToString() ?? "";
-                        modInfo.Authors = firstMod["authors"]?.ToString()?
-                            .Split(',')
-                            .Select(a => a.Trim())
-                            .ToArray() ?? Array.Empty<string>();
+                        modInfo.Name = firstMod.TryGetValue("displayName", out var dn) ? dn?.ToString() ?? "Unknown" : "Unknown";
+                        modInfo.Description = firstMod.TryGetValue("description", out var desc) ? desc?.ToString() ?? "" : "";
+                        modInfo.Version = firstMod.TryGetValue("version", out var ver) ? ver?.ToString() ?? "" : "";
+                        if (firstMod.TryGetValue("authors", out var aut) && aut is string autStr)
+                            modInfo.Authors = autStr.Split(',').Select(a => a.Trim()).ToArray();
 
-                        var logoFile = firstMod["logoFile"]?.ToString();
-                        if (!string.IsNullOrEmpty(logoFile))
+                        if (firstMod.TryGetValue("logoFile", out var lf) && lf is string logoFile && !string.IsNullOrEmpty(logoFile))
                         {
                             modInfo.Icon = ExtractIconAsBase64(mod, logoFile);
                         }
