@@ -35,11 +35,14 @@ internal static class ArgumentParser
 
             if (index + 1 >= args.Length || args[index + 1].StartsWith("--", StringComparison.Ordinal))
             {
-                throw new ArgumentException($"Missing value for option --{key}.");
+                options[key] = "true";
+                index++;
             }
-
-            options[key] = args[index + 1];
-            index += 2;
+            else
+            {
+                options[key] = args[index + 1];
+                index += 2;
+            }
         }
 
         return new ParsedCommand
