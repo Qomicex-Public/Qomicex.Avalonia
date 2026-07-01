@@ -13,7 +13,7 @@ using System.Threading.Tasks;
 
 namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
 {
-    public class Resourcepack : LocalResourceBase
+    public class Resourcepack: LocalResourceBase
     {
         private readonly string _gameDirectory;
         private readonly string _version;
@@ -109,22 +109,15 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
             }
         }
 
-        private static string ComputeSha1FromStream(Stream stream)
-        {
-            using (SHA1 sha1 = SHA1.Create())
-            {
-                byte[] hashBytes = sha1.ComputeHash(stream);
-                return BitConverter.ToString(hashBytes).Replace("-", "").ToLowerInvariant();
-            }
-        }
 
         private static (string sha1, long cfHash) ComputeHashesForFile(string filePath)
         {
             byte[] fileBytes = File.ReadAllBytes(filePath);
             string sha1;
-            using (var stream = new MemoryStream(fileBytes))
+            using (SHA1 sha1Obj = SHA1.Create())
             {
-                sha1 = ComputeSha1FromStream(stream);
+                byte[] hashBytes = sha1Obj.ComputeHash(fileBytes);
+                sha1 = BitConverter.ToString(hashBytes).Replace("-", "").ToLowerInvariant();
             }
             long cfHash = MurmurHash2(fileBytes);
             return (sha1, cfHash);
@@ -146,7 +139,12 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
 
                 memStream.Position = 0;
                 byte[] zipBytes = memStream.ToArray();
-                string sha1 = ComputeSha1FromStream(new MemoryStream(zipBytes));
+                string sha1;
+                using (SHA1 sha1Obj = SHA1.Create())
+                {
+                    byte[] hashBytes = sha1Obj.ComputeHash(zipBytes);
+                    sha1 = BitConverter.ToString(hashBytes).Replace("-", "").ToLowerInvariant();
+                }
                 long cfHash = MurmurHash2(zipBytes);
                 return (sha1, cfHash);
             }
@@ -230,7 +228,8 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
             {
                 if (cfDict.TryGetValue(packInfo.CFHash, out var cfMeta))
                 {
-                    packInfo.CurseForgeId = Convert.ToInt32(cfMeta.ModId);
+                    if (int.TryParse(cfMeta.ModId, out int modId))
+                        packInfo.CurseForgeId = modId;
                     packInfo.CurseForgeMeta = cfMeta;
                 }
 
@@ -253,7 +252,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
             public string Name { get; set; }
             public string Description { get; set; }
             public string Version { get; set; }
-            public string[] Authors { get; set; }
+
             public string FilePath { get; set; }
             public bool IsDirectory { get; set; }
             public int PackFormat { get; set; }
