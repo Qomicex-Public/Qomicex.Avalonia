@@ -1,5 +1,4 @@
-﻿using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
+﻿using Newtonsoft.Json.Linq;
 using Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge;
 using Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth;
 using System;
@@ -239,6 +238,10 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
                 {
                     packInfo.ModrinthId = mrMeta.ProjectId ?? "";
                     packInfo.ModrinthMeta = mrMeta;
+                    if (!string.IsNullOrEmpty(mrMeta.Name))
+                        packInfo.Name = mrMeta.Name;
+                    if (!string.IsNullOrEmpty(mrMeta.VersionNumber))
+                        packInfo.Version = mrMeta.VersionNumber;
                 }
             }
 
