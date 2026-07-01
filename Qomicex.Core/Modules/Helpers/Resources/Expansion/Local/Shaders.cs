@@ -52,9 +52,8 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
 
         public async Task<List<ShaderInfo>> GetShaderList()
         {
-            Trace.WriteLine($"Fetching shader list: {_version}");
-
             var files = GetShaderFiles();
+            Trace.WriteLine($"Fetching shader list: {_version}, dir: {(_versionSegmented ? Path.Combine(_gameDirectory, "versions", _version, "shaderpacks") : Path.Combine(_gameDirectory, "shaderpacks"))}");
             var sha1List = new List<string>();
             var mHashList = new List<long>();
             var shaderInfos = new List<ShaderInfo>();

@@ -152,9 +152,8 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
 
         public async Task<List<ResourcePackInfo>> GetResourcePackList()
         {
-            Trace.WriteLine($"Fetching resource pack list: {_version}");
-
             var entries = GetResourcePackFiles();
+            Trace.WriteLine($"Fetching resource pack list: {_version}, dir: {(_versionSegmented ? Path.Combine(_gameDirectory, "versions", _version, "resourcepacks") : Path.Combine(_gameDirectory, "resourcepacks"))}");
             var sha1List = new List<string>();
             var mHashList = new List<long>();
             var packInfos = new List<ResourcePackInfo>();
