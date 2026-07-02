@@ -375,6 +375,8 @@ namespace Qomicex.Core.Modules.Launcher
                         // 如果满足条件，则添加到参数字符串
                         if (rulesSuitable)
                         {
+                            if(value.Contains(" "))
+                                value = $"\"{value}\"";
                             paramList.Add(value.TrimEnd(' '));
                         }
                     }
