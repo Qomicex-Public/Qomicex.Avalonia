@@ -10,6 +10,7 @@ using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -421,8 +422,9 @@ namespace Qomicex.Launcher.Services
                 {
                     Accounts = _accounts.Select(AccountData.FromModel).ToList()
                 };
-                var json = System.Text.Json.JsonSerializer.Serialize(storage, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
-                File.WriteAllText(filePath, json);
+                var json = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(storage, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
+                var encrypted = AccountCrypto.Encrypt(json);
+                File.WriteAllBytes(filePath, encrypted);
             }
             catch (Exception ex)
             {
@@ -434,8 +436,17 @@ namespace Qomicex.Launcher.Services
         {
             try
             {
-                var json = File.ReadAllText(filePath);
-                var storage = System.Text.Json.JsonSerializer.Deserialize<AccountStorageConfig>(json);
+                byte[] data;
+                try
+                {
+                    var raw = File.ReadAllBytes(filePath);
+                    data = AccountCrypto.Decrypt(raw);
+                }
+                catch
+                {
+                    data = Encoding.UTF8.GetBytes(File.ReadAllText(filePath));
+                }
+                var storage = System.Text.Json.JsonSerializer.Deserialize<AccountStorageConfig>(data);
 
                 if (storage?.Accounts == null)
                 {
@@ -477,6 +488,43 @@ namespace Qomicex.Launcher.Services
             SelectedAccount = null;
             SaveAccounts();
             OnPropertyChanged(nameof(AccountCount));
+        }
+    }
+
+    internal static class AccountCrypto
+    {
+        public static byte[] Encrypt(byte[] plaintext)
+        {
+            var key = DeriveKey();
+            using var aes = Aes.Create();
+            aes.Key = key;
+            aes.GenerateIV();
+            using var encryptor = aes.CreateEncryptor();
+            var ciphertext = encryptor.TransformFinalBlock(plaintext, 0, plaintext.Length);
+            var result = new byte[aes.IV.Length + ciphertext.Length];
+            Buffer.BlockCopy(aes.IV, 0, result, 0, aes.IV.Length);
+            Buffer.BlockCopy(ciphertext, 0, result, aes.IV.Length, ciphertext.Length);
+            return result;
+        }
+
+        public static byte[] Decrypt(byte[] ciphertext)
+        {
+            var key = DeriveKey();
+            using var aes = Aes.Create();
+            aes.Key = key;
+            var iv = new byte[aes.IV.Length];
+            Buffer.BlockCopy(ciphertext, 0, iv, 0, iv.Length);
+            aes.IV = iv;
+            using var decryptor = aes.CreateDecryptor();
+            return decryptor.TransformFinalBlock(ciphertext, iv.Length, ciphertext.Length - iv.Length);
+        }
+
+        private static byte[] DeriveKey()
+        {
+            using var sha256 = SHA256.Create();
+            var machine = Environment.MachineName ?? "unknown";
+            var user = Environment.UserName ?? "unknown";
+            return sha256.ComputeHash(Encoding.UTF8.GetBytes($"{machine}::{user}::QomicexLauncher"));
         }
     }
 }

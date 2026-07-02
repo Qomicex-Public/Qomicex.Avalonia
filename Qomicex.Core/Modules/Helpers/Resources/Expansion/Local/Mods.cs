@@ -3,7 +3,9 @@ using Newtonsoft.Json.Linq;
 using Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge;
 using Qomicex.Core.Modules.Helpers.Resources.Expansion.Modrinth;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
@@ -16,12 +18,14 @@ using Tomlyn.Model;
 
 namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
 {
-    public class Mods:LocalResourceBase
+    public class Mods : LocalResourceBase
     {
         private readonly string _gameDirectory;
         private readonly string _version;
         private readonly bool _versionSegmented;
         private readonly string _apiKey;
+
+        private static readonly HttpClient _httpClient = new();
 
         public Mods(string gameDirectory, string version, bool versionSegmented, string apiKey)
         {
@@ -44,10 +48,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
             files.AddRange(Directory.GetFiles(modDirectory, "*.jar"));
             files.AddRange(Directory.GetFiles(modDirectory, "*.disabled"));
             return files;
-
         }
-
-        
 
         private static string[] ExtractFabricAuthors(JToken authorsToken)
         {
@@ -62,88 +63,120 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
             }).ToArray();
         }
 
-        private static string ExtractIconAsBase64(string zipPath, string iconPath)
+        private static string? ReadZipEntry(ZipArchive archive, string entryPath)
         {
-            var bytes = TryReadFileFromZip(zipPath, iconPath);
-            if (bytes == null || bytes.Length == 0)
-                return string.Empty;
-
-            return Convert.ToBase64String(bytes);
+            var entry = archive.GetEntry(entryPath);
+            if (entry == null) return null;
+            using var reader = new StreamReader(entry.Open());
+            return reader.ReadToEnd();
         }
 
-        public async Task<List<ModInfo>> GetModList()
+        private static string ExtractIconFromArchive(ZipArchive archive, string iconPath)
+        {
+            var entry = archive.GetEntry(iconPath);
+            if (entry == null) return string.Empty;
+            using var stream = entry.Open();
+            using var ms = new MemoryStream();
+            stream.CopyTo(ms);
+            return ms.Length > 0 ? Convert.ToBase64String(ms.ToArray()) : string.Empty;
+        }
+
+        public async Task<List<ModInfo>> GetModList(Action<int, int>? onProgress = null)
         {
             var modFiles = GetModFiles();
-            List<string> hashList = new List<string>();
-            List<long> mHashList = new List<long>();
-            List<ModInfo> modInfos = new List<ModInfo>();
+            Trace.WriteLine($"Fetching mod list: {_version}, dir: {(_versionSegmented ? Path.Combine(_gameDirectory, "versions", _version, "mods") : Path.Combine(_gameDirectory, "mods"))}, count: {modFiles.Count}");
+            foreach (var f in modFiles) Trace.WriteLine($"  mod file: {f}");
+            var hashBag = new ConcurrentBag<(string hash, long cfHash)>();
+            var modBag = new ConcurrentBag<ModInfo>();
+            int processedCount = 0;
+            var totalCount = modFiles.Count;
 
-            foreach (var mod in modFiles)
+            onProgress?.Invoke(0, totalCount);
+            Parallel.ForEach(modFiles, mod =>
             {
-                byte[] hashBytes;
-                using (FileStream stream = File.OpenRead(mod))
-                {
-                    using (SHA1 sha1 = SHA1.Create())
-                    {
-                        hashBytes = sha1.ComputeHash(stream);
-                    }
-                }
-                string hash = BitConverter.ToString(hashBytes).Replace("-", "").ToLowerInvariant();
-                hashList.Add(hash);
-
                 byte[] fileBytes = File.ReadAllBytes(mod);
-                mHashList.Add(MurmurHash2(fileBytes));
+                string hash;
+                using (SHA1 sha1 = SHA1.Create())
+                    hash = BitConverter.ToString(sha1.ComputeHash(fileBytes)).Replace("-", "").ToLowerInvariant();
+                long cfHash = MurmurHash2(fileBytes);
 
                 ModInfo modInfo = new ModInfo
                 {
                     FilePath = mod,
                     Sha1Hash = hash,
-                    CFHash = mHashList.Last()
+                    CFHash = cfHash,
                 };
 
-                byte[] fabricBytes = TryReadFileFromZip(mod, "fabric.mod.json");
-                if (fabricBytes != null)
+                try
                 {
-                    string jsonContent = Encoding.UTF8.GetString(fabricBytes);
-                    JObject json = JObject.Parse(jsonContent);
-                    modInfo.Name = json["name"]?.ToString() ?? "Unknown";
-                    modInfo.Version = json["version"]?.ToString() ?? "";
-                    modInfo.Description = json["description"]?.ToString() ?? "No description available";
-                    modInfo.Authors = ExtractFabricAuthors(json["authors"]);
+                    using var archive = new ZipArchive(new MemoryStream(fileBytes), ZipArchiveMode.Read);
 
-                    var iconPath = json["icon"]?.ToString();
-                    if (!string.IsNullOrEmpty(iconPath))
+                    string fabricContent = ReadZipEntry(archive, "fabric.mod.json");
+                    if (fabricContent != null)
                     {
-                        modInfo.Icon = ExtractIconAsBase64(mod, iconPath);
+                        JObject json = JObject.Parse(fabricContent);
+                        modInfo.Name = json["name"]?.ToString() ?? "Unknown";
+                        modInfo.Version = json["version"]?.ToString() ?? "";
+                        modInfo.Description = json["description"]?.ToString() ?? "No description available";
+                        modInfo.Authors = ExtractFabricAuthors(json["authors"]);
+
+                        var iconPath = json["icon"]?.ToString();
+                        if (!string.IsNullOrEmpty(iconPath))
+                            modInfo.Icon = ExtractIconFromArchive(archive, iconPath);
                     }
-                }
-                else
-                {
-                    byte[] tomlBytes = TryReadFileFromZip(mod, "META-INF/mods.toml");
-                    if (tomlBytes != null)
+                    else
                     {
-                        string tomlContent = Encoding.UTF8.GetString(tomlBytes);
-                        var model = Toml.ToModel(tomlContent);
-                        var mods = (TomlTableArray)model["mods"];
-                        var firstMod = (TomlTable)mods[0];
-                        modInfo.Name = firstMod["displayName"]?.ToString() ?? "Unknown";
-                        modInfo.Description = firstMod["description"]?.ToString() ?? "";
-                        modInfo.Version = firstMod["version"]?.ToString() ?? "";
-                        modInfo.Authors = firstMod["authors"]?.ToString()?
-                            .Split(',')
-                            .Select(a => a.Trim())
-                            .ToArray() ?? Array.Empty<string>();
-
-                        var logoFile = firstMod["logoFile"]?.ToString();
-                        if (!string.IsNullOrEmpty(logoFile))
+                        string tomlContent = ReadZipEntry(archive, "META-INF/mods.toml");
+                        if (tomlContent != null)
                         {
-                            modInfo.Icon = ExtractIconAsBase64(mod, logoFile);
+                            var model = Toml.ToModel(tomlContent);
+                            var mods = (TomlTableArray)model["mods"];
+                            var firstMod = (TomlTable)mods[0];
+                            modInfo.Name = firstMod.TryGetValue("displayName", out var dn) ? dn?.ToString() ?? "Unknown" : "Unknown";
+                            modInfo.Description = firstMod.TryGetValue("description", out var desc) ? desc?.ToString() ?? "" : "";
+                            modInfo.Version = firstMod.TryGetValue("version", out var ver) ? ver?.ToString() ?? "" : "";
+                            if (firstMod.TryGetValue("authors", out var aut) && aut is string autStr)
+                                modInfo.Authors = autStr.Split(',').Select(a => a.Trim()).ToArray();
+
+                            if (firstMod.TryGetValue("logoFile", out var lf) && lf is string logoFile && !string.IsNullOrEmpty(logoFile))
+                                modInfo.Icon = ExtractIconFromArchive(archive, logoFile);
+                        }
+                        else
+                        {
+                            string mcmodContent = ReadZipEntry(archive, "mcmod.info");
+                            if (mcmodContent != null)
+                            {
+                                var mcmodArray = JArray.Parse(mcmodContent);
+                                if (mcmodArray.Count > 0)
+                                {
+                                    var firstEntry = (JObject)mcmodArray[0];
+                                    modInfo.Name = firstEntry["name"]?.ToString() ?? "Unknown";
+                                    modInfo.Description = firstEntry["description"]?.ToString() ?? "";
+                                    modInfo.Version = firstEntry["version"]?.ToString() ?? "";
+                                    if (firstEntry["authors"] is JArray authorsArray)
+                                        modInfo.Authors = authorsArray.Select(a => a.ToString()).ToArray();
+                                    else if (firstEntry["authors"]?.Type == JTokenType.String)
+                                        modInfo.Authors = firstEntry["authors"]!.ToString().Split(',').Select(a => a.Trim()).ToArray();
+                                }
+                            }
                         }
                     }
                 }
+                catch { }
 
-                modInfos.Add(modInfo);
-            }
+                if (string.IsNullOrEmpty(modInfo.Name))
+                    modInfo.Name = Path.GetFileNameWithoutExtension(mod);
+
+                hashBag.Add((hash, cfHash));
+                modBag.Add(modInfo);
+
+                var current = Interlocked.Increment(ref processedCount);
+                onProgress?.Invoke(current, totalCount);
+            });
+
+            var hashList = hashBag.Select(x => x.hash).ToList();
+            var mHashList = hashBag.Select(x => x.cfHash).ToList();
+            var modInfos = modBag.ToList();
 
             var cfDict = new Dictionary<long, CurseForgeBase.FingerprintsFilesMeta>();
             var mrDict = new Dictionary<string, ModrinthBase.ProjectVersionInfo>();
@@ -180,48 +213,50 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
                 }
             }
 
-            foreach (var modInfo in modInfos)
-            {
-                if (!string.IsNullOrEmpty(modInfo.Icon))
-                    continue;
-
-                try
+            // Parallel icon downloads
+            var iconTasks = modInfos
+                .Where(m => string.IsNullOrEmpty(m.Icon))
+                .Select(async modInfo =>
                 {
-                    if (!string.IsNullOrEmpty(modInfo.ModrinthId))
+                    try
                     {
-                        var mr = new Modrinth.Mods();
-                        var project = await mr.GetProjectInfoAsync(modInfo.ModrinthId);
-                        if (!string.IsNullOrEmpty(project?.IconUrl))
+                        if (!string.IsNullOrEmpty(modInfo.ModrinthId))
                         {
-                            modInfo.Icon = await DownloadIconAsBase64(project.IconUrl);
-                            continue;
+                            var mr = new Modrinth.Mods();
+                            var project = await mr.GetProjectInfoAsync(modInfo.ModrinthId);
+                            if (!string.IsNullOrEmpty(project?.IconUrl))
+                            {
+                                modInfo.Icon = await DownloadIconAsBase64(project.IconUrl);
+                                return;
+                            }
                         }
                     }
-                }
-                catch { }
+                    catch { }
 
-                try
-                {
-                    if (modInfo.CurseForgeId > 0)
+                    try
                     {
-                        var cf = new CurseForge.Mods(_apiKey);
-                        var info = await cf.GetModInfoAsync(modInfo.CurseForgeId.ToString());
-                        if (!string.IsNullOrEmpty(info?.IconUrl))
+                        if (modInfo.CurseForgeId > 0)
                         {
-                            modInfo.Icon = await DownloadIconAsBase64(info.IconUrl);
+                            var cf = new CurseForge.Mods(_apiKey);
+                            var info = await cf.GetModInfoAsync(modInfo.CurseForgeId.ToString());
+                            if (!string.IsNullOrEmpty(info?.IconUrl))
+                            {
+                                modInfo.Icon = await DownloadIconAsBase64(info.IconUrl);
+                            }
                         }
                     }
-                }
-                catch { }
-            }
+                    catch { }
+                });
 
+            await Task.WhenAll(iconTasks);
+
+            Trace.WriteLine($"Returning {modInfos.Count} mods");
             return modInfos;
         }
 
         private static async Task<string> DownloadIconAsBase64(string url)
         {
-            using var client = new HttpClient();
-            var bytes = await client.GetByteArrayAsync(url);
+            var bytes = await _httpClient.GetByteArrayAsync(url);
             if (bytes == null || bytes.Length == 0)
                 return string.Empty;
 

@@ -147,9 +147,8 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.Local
 
         public async Task<List<DataPackInfo>> GetDataPackList()
         {
-            Trace.WriteLine($"Fetching datapack list: {_version}");
-
             var entries = GetDataPackFiles();
+            Trace.WriteLine($"Fetching datapack list: {_version}, dir: {(_versionSegmented ? Path.Combine(_gameDirectory, "versions", _version, "datapacks") : Path.Combine(_gameDirectory, "datapacks"))}");
             var sha1List = new List<string>();
             var mHashList = new List<long>();
             var packInfos = new List<DataPackInfo>();

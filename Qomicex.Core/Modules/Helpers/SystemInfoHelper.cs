@@ -9,79 +9,33 @@ namespace Qomicex.Core.Modules.Helpers
 {
     public class SystemInfoHelper
     {
+        private static readonly Lazy<string> _osName = new(() => GetSystemInfo().OSName ?? "unknown");
+        private static readonly Lazy<string> _osArch = new(() => RuntimeInformation.OSArchitecture.ToString().ToLower());
+        private static readonly Lazy<string> _separator = new(() =>
+        {
+            var info = GetSystemInfo();
+            if (info.OSName != null && info.OSName.Contains("windows", StringComparison.OrdinalIgnoreCase))
+                return ";";
+            return ":";
+        });
 
-        private static string osname;
-        private static string osarch;
-        private static string separator;
-        public static string OsName
-        {
-            get
-            {
-                if (osname != null)
-                {
-                    return osname;
-                }
-                else
-                {
-                    SystemInfo info = GetSystemInfo();
-                    if (info.OSName != null)
-                    {
-                        osname = info.OSName;
-                        return info.OSName;
-                    }
-                    return null;
-                }
-            }
-        }
-        public static string OsArch
-        {
-            get
-            {
-                if (osarch != null)
-                {
-                    return osarch;
-                }
-                else
-                {
-                    osarch = RuntimeInformation.OSArchitecture.ToString().ToLower();
-                    return RuntimeInformation.OSArchitecture.ToString().ToLower();
-
-                }
-            }
-        }
-        public static string Separator
-        {
-            get
-            {
-                if (separator != null)
-                {
-                    return separator;
-                }
-                else
-                {
-                    SystemInfo info = GetSystemInfo();
-                    if (info.OSName != null)
-                    {
-                        if (info.OSName.ToLower().Contains("windows"))
-                        {
-                            separator = ";";
-                        }
-                        else
-                        {
-                            separator = ":";
-                        }
-                        return separator;
-                    }
-                    return null;
-                }
-            }
-        }
+        public static string OsName => _osName.Value;
+        public static string OsArch => _osArch.Value;
+        public static string Separator => _separator.Value;
 
         public static SystemInfo GetSystemInfo()
         {
             string osDescription = System.Runtime.InteropServices.RuntimeInformation.OSDescription;
             string osName;
-            if (osDescription.Contains("Windows", StringComparison.OrdinalIgnoreCase))
+            
+            // 优先使用 API 检测（更可靠）
+            if (OperatingSystem.IsWindows())
+                osName = "windows";
+            else if (OperatingSystem.IsLinux())
+                osName = "linux";
+            else if (OperatingSystem.IsMacOS())
+                osName = "osx";
+            else if (osDescription.Contains("Windows", StringComparison.OrdinalIgnoreCase))
                 osName = "windows";
             else if (osDescription.Contains("Linux", StringComparison.OrdinalIgnoreCase))
                 osName = "linux";
