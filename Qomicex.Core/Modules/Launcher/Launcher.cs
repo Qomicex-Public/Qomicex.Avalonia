@@ -445,10 +445,19 @@ namespace Qomicex.Core.Modules.Launcher
             try
             {
                 string jsonContent = File.ReadAllText(jsonPath);
-                var libs = Helpers.Resources.LocalResourceHelper.GetLibraries(jsonContent);
-                List<Helpers.Resources.LocalResourceHelper.LibInfo> validNatives = libs.Where(lib => lib.IsNativesLib).ToList();
-
                 var json = JObject.Parse(jsonContent);
+
+                // 创建Natives目录
+                string versionName = Path.GetFileName(versionPath);
+                string nativesDir = Path.Combine(versionPath, $"{versionName}-natives");
+                Directory.CreateDirectory(nativesDir);
+
+                // 收集所有需要解压的natives库
+                var allNatives = new List<Helpers.Resources.LocalResourceHelper.LibInfo>();
+
+                var libs = Helpers.Resources.LocalResourceHelper.GetLibraries(jsonContent);
+                allNatives.AddRange(libs.Where(lib => lib.IsNativesLib));
+
                 if (json.ContainsKey("inheritsFrom"))
                 {
                     string inheritsFrom = string.Empty;
@@ -457,12 +466,9 @@ namespace Qomicex.Core.Modules.Launcher
                         inheritsFrom = inheritsFromToken.ToString();
                     }
 
-                    string inheritJsonContent = string.Empty;
-                    string inheritsFromVer = string.Empty;
                     if (inheritsFrom != string.Empty)
                     {
                         Modules.Helpers.GeneralHelper helper = new Modules.Helpers.GeneralHelper();
-                        // 如果有继承的版本，则获取继承版本的Json内容
                         var versions = helper.SearchVersionsFast(minecraftPath);
                         foreach (var ver in versions)
                         {
@@ -471,54 +477,147 @@ namespace Qomicex.Core.Modules.Launcher
                                 string inheritJsonPath = Path.Combine(minecraftPath, "versions", ver, $"{ver}.json");
                                 if (helper.CheckVersionAvailablity(minecraftPath, ver).Code == (int)State.StateCode.Available)
                                 {
-                                    inheritJsonContent = File.ReadAllText(inheritJsonPath);
-                                    inheritsFromVer = ver;
+                                    string inheritJsonContent = File.ReadAllText(inheritJsonPath);
+                                    var inheritLibs = Helpers.Resources.LocalResourceHelper.GetLibraries(inheritJsonContent);
+                                    allNatives.AddRange(inheritLibs.Where(lib => lib.IsNativesLib));
                                 }
                             }
                         }
                     }
-
-                    libs = Helpers.Resources.LocalResourceHelper.GetLibraries(inheritJsonContent);
-                    validNatives.AddRange(libs.Where(lib => lib.IsNativesLib).ToList());
                 }
 
-                if (validNatives.Count == 0)
+                if (allNatives.Count == 0)
                 {
                     Trace.WriteLine("没有需要解压的Natives文件");
                     return true;
                 }
 
-                // 创建Natives目录
-                string versionName = Path.GetFileName(versionPath);
-                string nativesDir = Path.Combine(versionPath, $"{versionName}-natives");
-                Directory.CreateDirectory(nativesDir);
-
-                foreach (var native in validNatives)
+                // 逐个解压natives JAR到natives目录（保留JAR内部目录结构）
+                foreach (var native in allNatives)
                 {
-                    // 正确处理Maven坐标格式：groupId:artifactId:version
-                    string[] parts = native.FullName!.Split(':');
-                    if (parts.Length < 3)
-                    {
-                        Trace.WriteLine($"无效的库格式: {native.FullName}");
-                        continue;
-                    }
-
                     string zipFilePath = Path.Combine(minecraftPath, "libraries", native.Path);
-
-                    if (!Helpers.GeneralHelper.Unzip(zipFilePath, nativesDir))
+                    if (System.IO.File.Exists(zipFilePath))
                     {
-                        Trace.WriteLine($"解压失败：{zipFilePath}");
-                        return false;
+                        Helpers.GeneralHelper.Unzip(zipFilePath, nativesDir);
+                        Trace.WriteLine($"已解压Natives: {native.FullName}");
+                    }
+                    else
+                    {
+                        Trace.WriteLine($"Natives文件不存在: {zipFilePath}");
                     }
                 }
-                string keepExt = OperatingSystem.IsWindows() ? ".dll" : OperatingSystem.IsMacOS() ? ".dylib" : ".so";
-                Helpers.GeneralHelper.DeleteExcept(nativesDir, keepExt);
+
+                // 同时解压到版本JSON中 java.library.path 指定的子目录（如果有）
+                string javaLibDir = ParseJavaLibraryPath(json, nativesDir);
+                if (!string.IsNullOrEmpty(javaLibDir) && javaLibDir != nativesDir)
+                {
+                    Directory.CreateDirectory(javaLibDir);
+                    foreach (var native in allNatives)
+                    {
+                        string zipFilePath = Path.Combine(minecraftPath, "libraries", native.Path);
+                        if (System.IO.File.Exists(zipFilePath))
+                        {
+                            Helpers.GeneralHelper.Unzip(zipFilePath, javaLibDir);
+                        }
+                    }
+                    // 扁平化 java.library.path 子目录中的原生库文件
+                    string keepExt = OperatingSystem.IsWindows() ? ".dll" : OperatingSystem.IsMacOS() ? ".dylib" : ".so";
+                    FlattenNatives(javaLibDir, keepExt);
+                    Trace.WriteLine($"已解压Natives到java.library.path子目录: {javaLibDir}");
+                }
+
                 return true;
             }
             catch (Exception ex)
             {
                 Trace.WriteLine($"解压Natives失败：{ex.Message}");
                 return false;
+            }
+        }
+
+        /// <summary>
+        /// 从版本JSON的JVM参数中解析 java.library.path 的实际路径
+        /// </summary>
+        private static string ParseJavaLibraryPath(JObject json, string nativesDir)
+        {
+            try
+            {
+                if (json.TryGetValue("arguments", out JToken? argsToken) && argsToken is JObject argsObj
+                    && argsObj.TryGetValue("jvm", out JToken? jvmToken) && jvmToken is JArray jvmArray)
+                {
+                    foreach (var item in jvmArray)
+                    {
+                        string value = string.Empty;
+                        if (item.Type == JTokenType.Object && item is JObject obj)
+                        {
+                            if (obj.TryGetValue("value", out JToken? valToken))
+                            {
+                                if (valToken.Type == JTokenType.String)
+                                    value = valToken.ToString();
+                                else if (valToken.Type == JTokenType.Array)
+                                {
+                                    foreach (var sub in valToken)
+                                        value += sub.ToString() + " ";
+                                }
+                            }
+                        }
+                        else if (item.Type == JTokenType.String)
+                        {
+                            value = item.ToString();
+                        }
+
+                        if (value.Contains("java.library.path", StringComparison.OrdinalIgnoreCase))
+                        {
+                            int eqIdx = value.IndexOf('=');
+                            if (eqIdx >= 0)
+                            {
+                                string libPath = value.Substring(eqIdx + 1).Trim();
+                                libPath = libPath.Replace("${natives_directory}", nativesDir);
+                                if (!string.IsNullOrEmpty(libPath) && libPath != nativesDir)
+                                    return libPath;
+                            }
+                        }
+                    }
+                }
+            }
+            catch { }
+            return nativesDir;
+        }
+
+        /// <summary>
+        /// 将嵌套目录中的原生库文件（.so/.dll/.dylib）扁平化到其所在子目录的根
+        /// </summary>
+        private static void FlattenNatives(string dir, string keepExt)
+        {
+            if (!Directory.Exists(dir))
+                return;
+
+            // 递归遍历所有子目录
+            foreach (string subDir in Directory.GetDirectories(dir))
+            {
+                FlattenNatives(subDir, keepExt);
+            }
+
+            // 将当前目录子目录中的原生库文件移动到当前目录
+            foreach (string subDir in Directory.GetDirectories(dir))
+            {
+                foreach (string filePath in Directory.GetFiles(subDir))
+                {
+                    string ext = Path.GetExtension(filePath);
+                    if (string.Equals(ext, keepExt, StringComparison.OrdinalIgnoreCase))
+                    {
+                        string destPath = Path.Combine(dir, Path.GetFileName(filePath));
+                        if (!System.IO.File.Exists(destPath))
+                        {
+                            File.Move(filePath, destPath);
+                        }
+                    }
+                }
+                // 如果子目录为空则删除
+                if (Directory.GetFileSystemEntries(subDir).Length == 0)
+                {
+                    try { Directory.Delete(subDir); } catch { }
+                }
             }
         }
     }

@@ -27,7 +27,15 @@ namespace Qomicex.Core.Modules.Helpers
         {
             string osDescription = System.Runtime.InteropServices.RuntimeInformation.OSDescription;
             string osName;
-            if (osDescription.Contains("Windows", StringComparison.OrdinalIgnoreCase))
+            
+            // 优先使用 API 检测（更可靠）
+            if (OperatingSystem.IsWindows())
+                osName = "windows";
+            else if (OperatingSystem.IsLinux())
+                osName = "linux";
+            else if (OperatingSystem.IsMacOS())
+                osName = "osx";
+            else if (osDescription.Contains("Windows", StringComparison.OrdinalIgnoreCase))
                 osName = "windows";
             else if (osDescription.Contains("Linux", StringComparison.OrdinalIgnoreCase))
                 osName = "linux";

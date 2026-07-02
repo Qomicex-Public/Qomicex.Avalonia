@@ -158,9 +158,10 @@ namespace Qomicex.Core.Modules.Helpers.Resources
             if (obj.ContainsKey("natives"))
             {
                 var natives = (JObject?)obj["natives"];
-                if (natives == null || !natives.ContainsKey(SystemInfoHelper.OsName))
-                    return nativesName;
-                nativesName = natives[SystemInfoHelper.OsName]!.ToString();
+                if (natives != null && natives.ContainsKey(SystemInfoHelper.OsName))
+                {
+                    nativesName = natives[SystemInfoHelper.OsName]!.ToString();
+                }
             }
             if (Environment.Is64BitOperatingSystem)
                 nativesName = nativesName.Replace("${arch}", "64");
