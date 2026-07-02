@@ -511,7 +511,8 @@ namespace Qomicex.Core.Modules.Launcher
                         return false;
                     }
                 }
-                Helpers.GeneralHelper.DeleteExcept(nativesDir, ".dll"); // 删除除.dll文件外的所有文件
+                string keepExt = OperatingSystem.IsWindows() ? ".dll" : OperatingSystem.IsMacOS() ? ".dylib" : ".so";
+                Helpers.GeneralHelper.DeleteExcept(nativesDir, keepExt);
                 return true;
             }
             catch (Exception ex)

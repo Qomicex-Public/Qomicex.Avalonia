@@ -144,11 +144,8 @@ namespace Qomicex.Core.Modules.Helpers.Resources
         {
             if (obj.ContainsKey("natives"))
                 return true;
-            if (obj.ContainsKey("downloads"))
-            {
-                if (obj.ContainsKey("classifiers"))
-                    return true;
-            }
+            if (obj.ContainsKey("downloads") && ((JObject?)obj["downloads"])!.ContainsKey("classifiers"))
+                return true;
             if (GetNativesInfo(obj, 0).ToLower().Contains("natives"))
                 return true;
             return false;
@@ -436,7 +433,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
             public string librariesSource = "https://libraries.minecraft.net/";
             public string mainJarSource = string.Empty;
             public string assetsIndexSource = string.Empty;
-            public string assetsSource = "http://resources.download.minecraft.net/";
+            public string assetsSource = "https://resources.download.minecraft.net/";
         }
 
         public class MissFileData

@@ -217,6 +217,10 @@ namespace Qomicex.Core.Modules.Helpers.Installers
 
             if (Path.IsPathRooted(outputKey))
             {
+                if (!outputKey.StartsWith(this.gameDir, StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new Exception($"Forge处理器输出路径越界: {outputKey} 不在游戏目录 {this.gameDir} 内");
+                }
                 return outputKey;
             }
 

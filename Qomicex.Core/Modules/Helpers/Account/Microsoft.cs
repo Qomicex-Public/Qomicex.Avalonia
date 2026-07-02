@@ -11,6 +11,8 @@ namespace Qomicex.Core.Modules.Helpers.Account
         public string ClientId { get => _clientId; set => _clientId = value; }
         private string _clientId = string.Empty;
 
+        private static readonly HttpClient _http = new();
+
         public class OAuthResponse
         {
             public string DeviceCode = string.Empty;
@@ -25,15 +27,13 @@ namespace Qomicex.Core.Modules.Helpers.Account
             //获取 device code
             Trace.WriteLine("开始认证...");
             Trace.WriteLine("获取 Device Code...");
-            HttpClient http = new HttpClient();
-
             var formData = new Dictionary<string, string>
             {
                 { "client_id", _clientId },
                 { "scope", "offline_access XboxLive.signin XboxLive.offline_access" }
             };
             var content = new FormUrlEncodedContent(formData);
-            var response = await http.PostAsync("https://login.microsoftonline.com/consumers/oauth2/v2.0/devicecode", content);
+            var response = await _http.PostAsync("https://login.microsoftonline.com/consumers/oauth2/v2.0/devicecode", content);
             string result = await response.Content.ReadAsStringAsync();
             if (response.IsSuccessStatusCode)
             {
@@ -70,7 +70,6 @@ namespace Qomicex.Core.Modules.Helpers.Account
             Trace.WriteLine("开始获取用户授权状态...");
             Trace.WriteLine($"使用 DeviceCode: {oAuthResponse.DeviceCode.Substring(0, 10)}... 发起请求");
 
-            HttpClient http = new HttpClient();
             var formData = new Dictionary<string, string>
     {
         { "client_id", _clientId },
@@ -80,7 +79,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
             var content = new FormUrlEncodedContent(formData);
 
             Trace.WriteLine("向令牌端点发送授权请求...");
-            var response = await http.PostAsync("https://login.microsoftonline.com/consumers/oauth2/v2.0/token", content);
+            var response = await _http.PostAsync("https://login.microsoftonline.com/consumers/oauth2/v2.0/token", content);
             string result = await response.Content.ReadAsStringAsync();
 
             if (response.IsSuccessStatusCode)
@@ -134,7 +133,6 @@ namespace Qomicex.Core.Modules.Helpers.Account
             Trace.WriteLine("开始获取用户信息流程...");
             Trace.WriteLine($"使用 access_token: {accessToken.Substring(0, 10)}... 发起验证");
 
-            HttpClient http = new HttpClient();
             string minecraftAccessToken = string.Empty;
             string xboxToken = string.Empty;
             string xboxUhs = string.Empty;
@@ -153,12 +151,14 @@ namespace Qomicex.Core.Modules.Helpers.Account
                 ["TokenType"] = "JWT"
             };
 
-            var content = new StringContent(payload.ToString(), Encoding.UTF8, "application/json");
-            http.DefaultRequestHeaders.Accept.Clear();
-            http.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+            using var xboxReq = new HttpRequestMessage(HttpMethod.Post, "https://user.auth.xboxlive.com/user/authenticate")
+            {
+                Content = new StringContent(payload.ToString(), Encoding.UTF8, "application/json")
+            };
+            xboxReq.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
             Trace.WriteLine("向 Xbox Live 验证端点发送请求...");
-            var response = await http.PostAsync("https://user.auth.xboxlive.com/user/authenticate", content);
+            var response = await _http.SendAsync(xboxReq);
 
             if (response.IsSuccessStatusCode)
             {
@@ -205,7 +205,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
             var xstsContent = new StringContent(xstsPayload.ToString(), Encoding.UTF8, "application/json");
 
             Trace.WriteLine("向 XSTS 验证端点发送请求...");
-            var xstsResponse = await http.PostAsync("https://xsts.auth.xboxlive.com/xsts/authorize", xstsContent);
+            var xstsResponse = await _http.PostAsync("https://xsts.auth.xboxlive.com/xsts/authorize", xstsContent);
             if (xstsResponse.IsSuccessStatusCode)
             {
                 Trace.WriteLine("XSTS 验证响应成功，解析结果...");
@@ -232,7 +232,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
                     var minecraftContent = new StringContent(minecraftPayload.ToString(), Encoding.UTF8, "application/json");
 
                     Trace.WriteLine("向 Minecraft 验证端点发送请求...");
-                    var minecraftResponse = await http.PostAsync("https://api.minecraftservices.com/authentication/login_with_xbox", minecraftContent);
+                    var minecraftResponse = await _http.PostAsync("https://api.minecraftservices.com/authentication/login_with_xbox", minecraftContent);
                     if (minecraftResponse.IsSuccessStatusCode)
                     {
                         Trace.WriteLine("Minecraft 验证响应成功，解析 access_token...");
@@ -249,8 +249,9 @@ namespace Qomicex.Core.Modules.Helpers.Account
 
                         //检查游戏是否拥有
                         Trace.WriteLine("开始检查游戏所有权...");
-                        http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", minecraftAccessToken);
-                        response = await http.GetAsync("https://api.minecraftservices.com/entitlements/mcstore");
+                        using var entitleReq = new HttpRequestMessage(HttpMethod.Get, "https://api.minecraftservices.com/entitlements/mcstore");
+                        entitleReq.Headers.Authorization = new AuthenticationHeaderValue("Bearer", minecraftAccessToken);
+                        response = await _http.SendAsync(entitleReq);
 
                         if (response.IsSuccessStatusCode)
                         {
@@ -320,8 +321,9 @@ namespace Qomicex.Core.Modules.Helpers.Account
 
             //获取用户信息
             Trace.WriteLine("开始获取 Minecraft 账户信息...");
-            http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", minecraftAccessToken);
-            response = await http.GetAsync("https://api.minecraftservices.com/minecraft/profile");
+            using var profileReq = new HttpRequestMessage(HttpMethod.Get, "https://api.minecraftservices.com/minecraft/profile");
+            profileReq.Headers.Authorization = new AuthenticationHeaderValue("Bearer", minecraftAccessToken);
+            response = await _http.SendAsync(profileReq);
 
             if (response.IsSuccessStatusCode)
             {
@@ -363,7 +365,6 @@ namespace Qomicex.Core.Modules.Helpers.Account
             Trace.WriteLine("开始刷新用户信息流程...");
             Trace.WriteLine($"使用 refresh_token: {refreshToken.Substring(0, 10)}... 发起请求");
 
-            HttpClient http = new HttpClient();
             var access_token = string.Empty;
             var new_refresh_token = string.Empty;
 
@@ -378,7 +379,7 @@ namespace Qomicex.Core.Modules.Helpers.Account
             var content = new FormUrlEncodedContent(formData);
 
             Trace.WriteLine("向令牌端点发送刷新请求...");
-            var response = await http.PostAsync("https://login.microsoftonline.com/consumers/oauth2/v2.0/token", content);
+            var response = await _http.PostAsync("https://login.microsoftonline.com/consumers/oauth2/v2.0/token", content);
             string result = await response.Content.ReadAsStringAsync();
 
             if (response.IsSuccessStatusCode)

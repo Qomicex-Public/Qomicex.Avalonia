@@ -13,6 +13,8 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
 {
     public class CurseForgeBase
     {
+        private static readonly HttpClient _http = new();
+
         public CurseForgeBase(string ApiKey, string SearchUrl, string ModURL)
         {
             API_KEY = ApiKey;
@@ -62,16 +64,11 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
 
         internal async Task<string> GetData(string url, string key)
         {
-            var client = new HttpClient();
-            client.DefaultRequestHeaders.Add("x-api-key", key);
-            client.DefaultRequestHeaders.Accept.Clear();
-            client.DefaultRequestHeaders.Accept.Add(MediaTypeWithQualityHeaderValue.Parse("application/json"));
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (compatible; QomicexCore/1.0)");
-            if (!url.StartsWith("http"))
-            {
-                url = BASEURL + url;
-            }
-            var response = await client.GetAsync(url);
+            using var request = new HttpRequestMessage(HttpMethod.Get, url.StartsWith("http") ? url : BASEURL + url);
+            request.Headers.Add("x-api-key", key);
+            request.Headers.Accept.Add(MediaTypeWithQualityHeaderValue.Parse("application/json"));
+            request.Headers.UserAgent.ParseAdd("Mozilla/5.0 (compatible; QomicexCore/1.0)");
+            var response = await _http.SendAsync(request);
             if (response.IsSuccessStatusCode)
             {
                 return await response.Content.ReadAsStringAsync();
@@ -86,15 +83,14 @@ namespace Qomicex.Core.Modules.Helpers.Resources.Expansion.CurseForge
         {
             string fullUrl = url.StartsWith("http") ? url : BASEURL + url;
 
-            var client = new HttpClient();
-            client.DefaultRequestHeaders.Add("x-api-key", key);
-            client.DefaultRequestHeaders.Accept.Clear();
-            client.DefaultRequestHeaders.Accept.Add(MediaTypeWithQualityHeaderValue.Parse("application/json"));
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (compatible; QomicexCore/1.0)");
+            using var request = new HttpRequestMessage(HttpMethod.Post, fullUrl);
+            request.Headers.Add("x-api-key", key);
+            request.Headers.Accept.Add(MediaTypeWithQualityHeaderValue.Parse("application/json"));
+            request.Headers.UserAgent.ParseAdd("Mozilla/5.0 (compatible; QomicexCore/1.0)");
 
             var jsonData = JsonConvert.SerializeObject(data);
-            var content = new StringContent(jsonData, Encoding.UTF8, "application/json");
-            var response = await client.PostAsync(fullUrl, content);
+            request.Content = new StringContent(jsonData, Encoding.UTF8, "application/json");
+            var response = await _http.SendAsync(request);
             response.EnsureSuccessStatusCode();
             return await response.Content.ReadAsStringAsync();
         }
