@@ -106,6 +106,7 @@ namespace Qomicex.Core
             public string OSName = string.Empty;
             public string Architecture = string.Empty;
             public string OSVersionID = string.Empty;
+            public string OSDisplayName = string.Empty;
 
             public SystemInfo()
             {
