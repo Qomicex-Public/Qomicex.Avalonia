@@ -316,6 +316,49 @@ namespace Qomicex.Core.Modules.Helpers
             return types;
         }
 
+        public string GetVanillaVersion(string Version, string GameDir)
+        {
+            //从jar读版本
+            var version = GameVersion.FromJar(Path.Combine(GameDir, "versions", Version, $"{Version}.jar"));
+            if (version != null)
+                return version;
+
+            //读json
+            string jsonPath = Path.Combine(GameDir, "versions", Version, $"{Version}.json");
+            if (!File.Exists(jsonPath))
+                return "Unknown";
+
+            var jsonData = File.ReadAllText(jsonPath);
+            var jsonObj = JObject.Parse(jsonData);
+
+            // inheritsFrom 递归（Fabric / 旧Forge / OptiFine）
+            var inheritsFrom = jsonObj["inheritsFrom"]?.ToString();
+            if (!string.IsNullOrEmpty(inheritsFrom))
+                return GetVanillaVersion(inheritsFrom, GameDir);
+
+            // --fml.mcVersion（新版Forge 1.13+ 写在 arguments.game 里）
+            var gameArgs = jsonObj["arguments"]?["game"] as JArray;
+            if (gameArgs != null)
+            {
+                for (int i = 0; i < gameArgs.Count - 1; i++)
+                {
+                    if (gameArgs[i]?.ToString() == "--fml.mcVersion")
+                    {
+                        version = gameArgs[i + 1]?.ToString();
+                        if (!string.IsNullOrEmpty(version))
+                            return version;
+                    }
+                }
+            }
+
+            // clientVersion（部分旧 patcher）
+            version = jsonObj["clientVersion"]?.ToString();
+            if (version != null)
+                return version;
+
+            return jsonObj["id"]?.ToString() ?? "Unknown";
+        }
+
         public static string FormatDirPath(string path)
         {
             if (path.Contains(' '))

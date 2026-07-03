@@ -21,6 +21,7 @@ var commands = new IDebugCommand[]
     new LocalSavesCommand(),
     new LaunchCommand(),
     new ModpacksCommand(),
+    new GameVersionCommand(),
 };
 
 var router = new CommandRouter(commands);
