@@ -20,6 +20,7 @@ var commands = new IDebugCommand[]
     new LocalScreenshotsCommand(),
     new LocalSavesCommand(),
     new LaunchCommand(),
+    new ModpacksCommand(),
 };
 
 var router = new CommandRouter(commands);
