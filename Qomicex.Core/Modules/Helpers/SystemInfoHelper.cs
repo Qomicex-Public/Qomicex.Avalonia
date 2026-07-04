@@ -75,8 +75,98 @@ namespace Qomicex.Core.Modules.Helpers
                 OSVersion = Environment.OSVersion.VersionString,
                 OSName = osName,
                 Architecture = System.Runtime.InteropServices.RuntimeInformation.OSArchitecture.ToString(),
-                OSVersionID = versionId
+                OSVersionID = versionId,
+                OSDisplayName = GetOsDisplayName(osName, osDescription)
             };
+        }
+
+        private static string GetOsDisplayName(string osName, string osDescription)
+        {
+            try
+            {
+                if (osName == "windows")
+                {
+                    var v = Environment.OSVersion.Version;
+                    return ResolveWindowsName(v.Major, v.Minor, v.Build);
+                }
+                if (osName == "linux")
+                {
+                    return ResolveLinuxDistro(osDescription);
+                }
+            }
+            catch { }
+            return osDescription;
+        }
+
+        private static string ResolveWindowsName(int major, int minor, int build)
+        {
+            if (major == 10 && minor == 0)
+            {
+                if (build >= 26100) return $"Windows 11 24H2+";
+                if (build >= 22631) return $"Windows 11 23H2";
+                if (build >= 22621) return $"Windows 11 22H2";
+                if (build >= 22000) return $"Windows 11 21H2";
+                if (build >= 19045) return $"Windows 10 22H2";
+                if (build >= 19044) return $"Windows 10 21H2";
+                if (build >= 19043) return $"Windows 10 21H1";
+                if (build >= 19042) return $"Windows 10 20H2";
+                if (build >= 19041) return $"Windows 10 2004";
+                if (build >= 18363) return $"Windows 10 1909";
+                if (build >= 18362) return $"Windows 10 1903";
+                if (build >= 17763) return $"Windows 10 1809";
+                if (build >= 17134) return $"Windows 10 1803";
+                if (build >= 16299) return $"Windows 10 1709";
+                if (build >= 15063) return $"Windows 10 1703";
+                if (build >= 10586) return $"Windows 10 1511";
+                if (build >= 10240) return $"Windows 10 1507";
+            }
+            if (major == 6 && minor == 3) return "Windows 8.1";
+            if (major == 6 && minor == 2) return "Windows 8";
+            if (major == 6 && minor == 1) return "Windows 7";
+            if (major == 6 && minor == 0) return "Windows Vista";
+            if (major == 5 && minor == 2) return "Windows XP x64 / Server 2003";
+            if (major == 5 && minor == 1) return "Windows XP";
+            return $"Windows NT {major}.{minor}.{build}";
+        }
+
+        private static string ResolveLinuxDistro(string osDescription)
+        {
+            try
+            {
+                if (System.IO.File.Exists("/etc/os-release"))
+                {
+                    foreach (var line in System.IO.File.ReadAllLines("/etc/os-release"))
+                    {
+                        if (line.StartsWith("PRETTY_NAME="))
+                        {
+                            var value = line.Substring("PRETTY_NAME=".Length).Trim('"', '\'');
+                            if (!string.IsNullOrEmpty(value)) return value;
+                        }
+                    }
+                    string name = null, version = null;
+                    foreach (var line in System.IO.File.ReadAllLines("/etc/os-release"))
+                    {
+                        if (line.StartsWith("NAME=")) name = line.Substring("NAME=".Length).Trim('"', '\'');
+                        else if (line.StartsWith("VERSION=")) version = line.Substring("VERSION=".Length).Trim('"', '\'');
+                        else if (line.StartsWith("VERSION_ID=")) version = line.Substring("VERSION_ID=".Length).Trim('"', '\'');
+                    }
+                    if (name != null) return version != null ? $"{name} {version}" : name;
+                }
+                if (System.IO.File.Exists("/usr/lib/os-release"))
+                {
+                    foreach (var line in System.IO.File.ReadAllLines("/usr/lib/os-release"))
+                    {
+                        if (line.StartsWith("PRETTY_NAME="))
+                        {
+                            var value = line.Substring("PRETTY_NAME=".Length).Trim('"', '\'');
+                            if (!string.IsNullOrEmpty(value)) return value;
+                        }
+                    }
+                }
+            }
+            catch { }
+            var parts = osDescription.Split(' ');
+            return parts.Length > 1 ? string.Join(" ", parts[1..]) : osDescription;
         }
     }
 }
