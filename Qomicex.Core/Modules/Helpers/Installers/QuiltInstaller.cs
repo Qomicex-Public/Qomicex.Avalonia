@@ -1,5 +1,6 @@
-using Newtonsoft.Json.Linq;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using Qomicex.Core.Modules.Helpers.Resources;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -87,7 +88,54 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             }
         }
 
+        public async Task<List<LocalResourceHelper.MissFileData>> GetMissQuiltLibraries(string versionId, string quiltVersion, string gameVersion, string gameDir)
+        {
+            var missFiles = new List<LocalResourceHelper.MissFileData>();
 
+            try
+            {
+                using HttpClient client = new HttpClient();
+
+                var result = await client.GetAsync($"{_downloadSource}v3/versions/loader/{gameVersion}/{quiltVersion}/profile/json");
+                var metaStr = string.Empty;
+                if (result.IsSuccessStatusCode)
+                {
+                    metaStr = await result.Content.ReadAsStringAsync();
+                }
+                else
+                {
+                    throw new Exception("获取Launcher Meta失败");
+                }
+                var meta = JObject.Parse(metaStr);
+
+                var libs = meta["libraries"] as JArray;
+                if (libs != null)
+                {
+                    foreach (var lib in libs)
+                    {
+                        Trace.WriteLine($"下载库文件:{lib["name"]}");
+                        var urlDomain = _downloadSource;
+                        if (!string.IsNullOrEmpty(lib["url"]?.ToString()!))
+                        {
+                            urlDomain = lib["url"]?.ToString()!;
+                        }
+                        missFiles.Add(new LocalResourceHelper.MissFileData
+                        {
+                            Name = lib["name"]?.ToString()!,
+                            Path = $"{gameDir}/libraries/{MavenToPath(lib["name"]?.ToString()!)}",
+                            Url = $"{urlDomain}{MavenToPath(lib["name"]?.ToString()!)}",
+                            Sha1 = lib["sha1"]?.ToString()!
+                        });
+                    }
+                }
+                return missFiles;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"获取缺失Fabric库文件失败: {ex.Message}");
+            }
+
+        }
 
         private async Task<string> BuildJson(string versionId, string quiltVersion, string gameVersion, string gameDir)
         {
