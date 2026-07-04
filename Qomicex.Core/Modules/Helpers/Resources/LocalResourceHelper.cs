@@ -560,6 +560,105 @@ namespace Qomicex.Core.Modules.Helpers.Resources
             return missFiles;
         }
 
+        public async Task<List<MissFileData>> GetMissLibrariesFromJsonAsync(string JsonContent, string versionId, string gameDir)
+        {
+            List<MissFileData> missFiles = new List<MissFileData>();
+            var lib = GetLibraries(JsonContent);
+
+            //如果没有继承版本，则直接使用当前版本的库
+            if (lib == null || lib.Count == 0)
+            {
+                throw new Exception("未找到任何库文件");
+            }
+
+            foreach (var item in lib)
+            {
+                string path = item.Path;
+                if (!string.IsNullOrEmpty(item.Hash))
+                {
+                    if (GeneralHelper.VerifyFileSha1(Path.Combine(gameDir, "libraries", path), item.Hash))//$"{gameDir}/libraries/{path}"
+                    {
+                        continue; //如果文件存在且 sha1校验通过则跳过
+                    }
+                    else
+                    {
+                        MissFileData missFile = new MissFileData();
+                        missFile.Name = item.Name;
+                        missFile.Path = Path.Combine(gameDir, "libraries", path); //$"{gameDir}/libraries/{path}"
+                        if (!string.IsNullOrEmpty(item.Url))
+                            missFile.Url = item.Url.Replace("https://libraries.minecraft.net/", _downloadSource.librariesSource);
+                        else
+                            missFile.Url = $"{_downloadSource.librariesSource}{path}";
+                        missFile.Sha1 = item.Hash;
+                        missFiles.Add(missFile);
+                    }
+                }
+                else if (!string.IsNullOrEmpty(path))
+                {
+                    if (File.Exists(Path.Combine(gameDir, "libraries", path)))
+                    {
+                        continue; //如果文件存在则跳过
+                    }
+                    else
+                    {
+                        MissFileData missFile = new MissFileData();
+                        missFile.Name = item.Name;
+                        missFile.Path = Path.Combine(gameDir, "libraries", path);
+                        if (!string.IsNullOrEmpty(item.Url))
+                            missFile.Url = item.Url;
+                        else
+                            missFile.Url = $"{_downloadSource.librariesSource}{path}";
+                        missFile.Sha1 = item.Hash;
+                        missFiles.Add(missFile);
+                    }
+                }
+                else
+                {
+                    throw new Exception("库文件路径或哈希值不能为空");
+                }
+            }
+            var missMainJar = await GetMissMainJarFromJsonAsync(JsonContent, versionId, gameDir)!;
+            if (!string.IsNullOrEmpty(missMainJar!.Path))
+            {
+                missFiles.Add(missMainJar);
+            }
+            return missFiles;
+        }
+
+        public async Task<MissFileData?> GetMissMainJarFromJsonAsync(string jsonContent, string versionId, string gameDir)
+        { 
+            MissFileData missMainJar = new MissFileData();
+            JObject data = JObject.Parse(jsonContent);
+            if (data == null)
+            {
+                throw new FileLoadException("Invalid Json file");
+            }
+
+            string sha1 = data["downloads"]?["client"]?["sha1"]?.ToString() ?? string.Empty;
+            if (!string.IsNullOrEmpty(sha1))
+            {
+                if (File.Exists(Path.Combine(gameDir, "versions", versionId, $"{versionId}.jar")) && GeneralHelper.VerifyFileSha1(Path.Combine(gameDir, "versions", versionId, $"{versionId}.jar"), sha1))
+                {
+                    return null; //如果文件存在且 sha1校验通过则返回null
+                }
+                else
+                {
+                    missMainJar.Name = $"{versionId}.jar";
+                    missMainJar.Path = Path.Combine(gameDir, "versions", versionId, $"{versionId}.jar");
+                    missMainJar.Url = data["downloads"]?["client"]?["url"]?.ToString() ?? string.Empty;
+                    if (DownloadSourceId == (int)DownloadSources.BMCLAPI)
+                    {
+                        missMainJar.Url = missMainJar.Url.Replace("https://piston-meta.mojang.com/", _downloadSource.mainJarSource)
+                            .Replace("https://launchermeta.mojang.com/", _downloadSource.mainJarSource)
+                            .Replace("https://launcher.mojang.com/", _downloadSource.mainJarSource)
+                            .Replace("https://piston-data.mojang.com/", _downloadSource.mainJarSource);
+                    }
+                    missMainJar.Sha1 = sha1;
+                }
+            }
+            return missMainJar;
+        }
+
         public async Task<MissFileData?> GetMissMainJarAsync(string version, string gameDir)
         {
             MissFileData missMainJar = new MissFileData();
@@ -808,6 +907,89 @@ namespace Qomicex.Core.Modules.Helpers.Resources
             return missFiles;
         }
 
+        public async Task<List<MissFileData>> GetMissAssetsFromJsonAsync(string jsonContent, string versionId, string gameDir)
+        {
+            List<MissFileData> missFiles = new List<MissFileData>();
+            JObject data = JObject.Parse(jsonContent);
+            if (data == null)
+            {
+                throw new FileLoadException("Invalid Json file");
+            }
+
+            if (data.ContainsKey("assetIndex"))
+            {
+                var assetIndexObj = (JObject)data["assetIndex"]!;
+                string assetsIndexPath = string.Empty;
+                //检查 assetIndex
+                if (assetIndexObj.ContainsKey("id"))
+                {
+                    string assetId = assetIndexObj["id"]!.ToString();
+                    string sha1 = assetIndexObj["sha1"]!.ToString();
+                    string url = assetIndexObj["url"]!.ToString();
+                    if (DownloadSourceId == (int)DownloadSources.BMCLAPI)
+                    {
+                        url = url.Replace("https://piston-meta.mojang.com/", _downloadSource.assetsIndexSource)
+                            .Replace("https://launchermeta.mojang.com/", _downloadSource.assetsIndexSource)
+                            .Replace("https://launcher.mojang.com/", _downloadSource.assetsIndexSource)
+                            .Replace("http://", "https://");
+                    }
+
+                    assetsIndexPath = Path.Combine(gameDir, "assets", "indexes", $"{assetId}.json");
+                    if (!File.Exists(assetsIndexPath) || !GeneralHelper.VerifyFileSha1(assetsIndexPath, sha1))
+                    {
+                        using (HttpClient http = new HttpClient())
+                        {
+                            http.BaseAddress = new Uri(url);
+                            var response = await http.GetAsync(url);
+                            if (response.IsSuccessStatusCode)
+                            {
+                                var content = await response.Content.ReadAsStringAsync();
+                                if (!Directory.Exists(Path.GetDirectoryName(assetsIndexPath)))
+                                    Directory.CreateDirectory(Path.GetDirectoryName(assetsIndexPath)!);
+                                await File.WriteAllTextAsync(assetsIndexPath, content);
+                            }
+                            else
+                            {
+                                throw new Exception($"下载资源索引失败: {response.ReasonPhrase}");
+
+                            }
+                        }
+                    }
+                }
+                //检查 assets
+                if (File.Exists(assetsIndexPath))
+                {
+                    string assetsJsonContent = await File.ReadAllTextAsync(assetsIndexPath);
+                    JObject assetsData = JObject.Parse(assetsJsonContent);
+                    if (assetsData.ContainsKey("objects"))
+                    {
+                        JObject assetObj = (JObject)assetsData["objects"]!;
+                        foreach (var item in assetObj)
+                        {
+                            string assetName = item.Key;
+                            JObject assetDetails = (JObject)item.Value!;
+                            string assetHash = assetDetails["hash"]!.ToString();
+                            string assetUrl = $"{_downloadSource.assetsSource}{assetHash.Substring(0, 2)}/{assetHash}";
+                            string assetPath = Path.Combine(gameDir, "assets", "objects", assetHash.Substring(0, 2), assetHash);
+                            if (!File.Exists(assetPath) || !GeneralHelper.VerifyFileSha1(assetPath, assetHash))
+                            {
+                                MissFileData missFile = new MissFileData
+                                {
+                                    Name = assetHash,
+                                    Path = assetPath,
+                                    Url = assetUrl.Replace("http://", "https://"),
+                                    Sha1 = assetHash
+                                };
+                                missFiles.Add(missFile);
+                            }
+                        }
+
+                    }
+                }
+            }
+            return missFiles;
+        }
+
         public async Task<List<MissFileData>> GetAllMissFilesAsync(string version, string gameDir)
         {
             List<MissFileData> missFiles = new List<MissFileData>();
@@ -822,13 +1004,30 @@ namespace Qomicex.Core.Modules.Helpers.Resources
             {
                 missFiles.AddRange(assetsFiles);
             }
+            return missFiles;
+        }
 
-            var mainJar = GetMissMainJarAsync(version, gameDir).Result;
-            if (mainJar != null)
+        /// <summary>
+        /// 获取Json中所有缺失文件列表
+        /// </summary>
+        /// <param name="jsonContent"></param>
+        /// <param name="versionId"></param>
+        /// <param name="gameDir"></param>
+        /// <returns></returns>
+        public async Task<List<MissFileData>> GetAllMissFilesFromJsonAsync(string jsonContent, string versionId, string gameDir)
+        {
+            List<MissFileData> missFiles = new List<MissFileData>();
+            var libFiles = await GetMissLibrariesFromJsonAsync(jsonContent, versionId, gameDir);
+            if (libFiles != null && libFiles.Count > 0)
             {
-                missFiles.Add(mainJar);
+                missFiles.AddRange(libFiles);
             }
 
+            var assetsFiles = await GetMissAssetsFromJsonAsync(jsonContent,versionId, gameDir);
+            if (assetsFiles != null && assetsFiles.Count > 0)
+            {
+                missFiles.AddRange(assetsFiles);
+            }
             return missFiles;
         }
     }
