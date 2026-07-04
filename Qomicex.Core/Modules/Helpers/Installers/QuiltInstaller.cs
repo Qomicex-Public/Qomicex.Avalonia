@@ -88,7 +88,7 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             }
         }
 
-        public async Task<List<LocalResourceHelper.MissFileData>> GetMissQuiltLibraries(string versionId, string quiltVersion, string gameVersion, string gameDir)
+        public async Task<List<LocalResourceHelper.MissFileData>> GetMissQuiltLibraries(string quiltVersion, string gameVersion, string gameDir)
         {
             var missFiles = new List<LocalResourceHelper.MissFileData>();
 
