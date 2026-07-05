@@ -86,11 +86,15 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             //处理Json
             try
             {
-                //检查安装器
-                string profileName = installProfileJson["profile"]?.ToString() ?? string.Empty;
-                if (profileName != "forge")
+                //检查安装器 - 新格式(spec)不检查profile字段；旧格式需要校验
+                bool isSpecFormat = installProfileJson.ContainsKey("spec");
+                if (!isSpecFormat)
                 {
-                    throw new Exception("安装器版本不正确，请检查安装器文件是否正确");
+                    string profileName = installProfileJson["profile"]?.ToString() ?? string.Empty;
+                    if (profileName != "forge")
+                    {
+                        throw new Exception("安装器版本不正确，请检查安装器文件是否正确");
+                    }
                 }
 
                 var forgeVersion = installProfileJson["version"]?.ToString().Split("-")[2];
@@ -164,20 +168,83 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             installProfileJson["data"]!["BINPATCH"]!["client"] = binPatchPath;
 
             //解压Forge Jar
-            //提取并写入Forge主Jar文件
-            var jarMavenPath = MavenToPath(installProfileJson["path"]?.ToString()!);
-            var forgeJar = GeneralHelper.ReadSpecifyFileFromZip(forgeInstallerPath, $@"maven/{jarMavenPath}");
-            var jarFullPath = Path.Combine(this.gameDir, "libraries", jarMavenPath);
-            var jarDir = Path.GetDirectoryName(jarFullPath);
-
-            if (!Directory.Exists(jarDir))
+            //提取并写入Forge主Jar文件（新格式spec 2中path可能为null，由后续library下载补全）
+            var pathToken = installProfileJson["path"];
+            if (pathToken != null && !string.IsNullOrWhiteSpace(pathToken.ToString()))
             {
-                Directory.CreateDirectory(jarDir!);
-                backDirs.Add(jarDir!);
+                var jarMavenPath = MavenToPath(pathToken.ToString());
+                if (!string.IsNullOrWhiteSpace(jarMavenPath))
+                {
+                    var forgeJar = GeneralHelper.ReadSpecifyFileFromZip(forgeInstallerPath, $@"maven/{jarMavenPath}");
+                    if (forgeJar.Length > 0)
+                    {
+                        var jarFullPath = Path.Combine(this.gameDir, "libraries", jarMavenPath);
+                        var jarDir = Path.GetDirectoryName(jarFullPath);
+
+                        if (!Directory.Exists(jarDir))
+                        {
+                            Directory.CreateDirectory(jarDir!);
+                            backDirs.Add(jarDir!);
+                        }
+
+                        backFiles.Add(jarFullPath);
+                        File.WriteAllBytes(jarFullPath, forgeJar);
+                    }
+                    else
+                    {
+                        Trace.WriteLine($"Forge主JAR在installer的maven/{jarMavenPath}不存在，跳过提取");
+                    }
+                }
+            }
+            else
+            {
+                Trace.WriteLine("Forge安装器path字段为空，跳过主JAR提取（新格式常见，库文件将通过下载补全）");
             }
 
-            backFiles.Add(jarFullPath);
-            File.WriteAllBytes(jarFullPath, forgeJar);
+            //新格式：从installer的maven/目录提取processor相关JAR
+            foreach (var coord in ExtractMavenCoordinatesFromProcessors(installProfileJson))
+            {
+                var mavenPath = MavenToPath(coord);
+                if (string.IsNullOrWhiteSpace(mavenPath)) continue;
+
+                var destPath = Path.Combine(this.gameDir, "libraries", mavenPath);
+                if (File.Exists(destPath)) continue;
+
+                byte[] bytes;
+                try
+                {
+                    bytes = GeneralHelper.ReadSpecifyFileFromZip(forgeInstallerPath, $@"maven/{mavenPath}");
+                }
+                catch (FileNotFoundException)
+                {
+                    Trace.WriteLine($"坐标 {coord} 不在安装器maven目录中，尝试从网络下载");
+                    var downloadUrl = $"{BaseUrl}/{mavenPath}";
+                    try
+                    {
+                        var destDir2 = Path.GetDirectoryName(destPath);
+                        if (!Directory.Exists(destDir2))
+                            Directory.CreateDirectory(destDir2!);
+                        await DownloadFileAsync(downloadUrl, destPath);
+                        Trace.WriteLine($"数据依赖下载成功: {coord}");
+                    }
+                    catch (Exception e)
+                    {
+                        BackInstall(backFiles, backDirs);
+                        throw new Exception($"下载数据依赖失败: {coord}\n{e.Message}");
+                    }
+                    continue;
+                }
+                if (bytes.Length > 0)
+                {
+                    var destDir = Path.GetDirectoryName(destPath);
+                    if (!Directory.Exists(destDir))
+                    {
+                        Directory.CreateDirectory(destDir!);
+                    }
+                    File.WriteAllBytes(destPath, bytes);
+                    Trace.WriteLine($"从installer提取了processor依赖: {coord}");
+                }
+            }
 
             //下载缺失lib
             var libs = GetMissForgeLibraries(forgeInstallerPath, versionId);
@@ -315,20 +382,32 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             }
 
             //解压Forge Jar
-            //提取并写入Forge主Jar文件
+            //提取并写入Forge主Jar文件（旧格式：path在install.path；通过filePath定位installer ZIP中的文件）
+            var installSection = installProfileJson["install"] as JObject;
             var jarMavenPath = MavenToPath(installProfileJson["path"]?.ToString()!);
-            var forgeJar = GeneralHelper.ReadSpecifyFileFromZip(forgeInstallerPath, $@"maven/{jarMavenPath}");
-            var jarFullPath = Path.Combine(this.gameDir, "libraries", jarMavenPath);
-            var jarDir = Path.GetDirectoryName(jarFullPath);
+            if (string.IsNullOrWhiteSpace(jarMavenPath))
+                jarMavenPath = MavenToPath(installSection?["path"]?.ToString()!);
+            var filePath = installSection?["filePath"]?.ToString()
+                ?? jarMavenPath.Split('/').LastOrDefault() ?? string.Empty;
 
-            if (!Directory.Exists(jarDir))
+            if (!string.IsNullOrWhiteSpace(jarMavenPath) && !string.IsNullOrWhiteSpace(filePath))
             {
-                Directory.CreateDirectory(jarDir!);
-                backDirs.Add(jarDir!);
-            }
+                var forgeJar = GeneralHelper.ReadSpecifyFileFromZip(forgeInstallerPath, filePath);
+                if (forgeJar.Length > 0)
+                {
+                    var jarFullPath = Path.Combine(this.gameDir, "libraries", jarMavenPath);
+                    var jarDir = Path.GetDirectoryName(jarFullPath);
 
-            backFiles.Add(jarFullPath);
-            File.WriteAllBytes(jarFullPath, forgeJar);
+                    if (!Directory.Exists(jarDir))
+                    {
+                        Directory.CreateDirectory(jarDir!);
+                        backDirs.Add(jarDir!);
+                    }
+
+                    backFiles.Add(jarFullPath);
+                    File.WriteAllBytes(jarFullPath, forgeJar);
+                }
+            }
 
             //下载缺失lib
             var libs = GetMissForgeLibraries(forgeInstallerPath, versionId);
@@ -369,8 +448,20 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             try
             {
                 var installProfileJson = JObject.Parse(installProfileData!);
-                string profileName = installProfileJson["profile"]?.ToString() ?? string.Empty;
 
+                // 新格式spec 2: 有"spec"字段 → 使用InstallForge路径
+                // 旧格式: 有"install"和"versionInfo"字段 → 使用InstallLegacyForge路径
+                if (installProfileJson.ContainsKey("spec"))
+                {
+                    return false;
+                }
+                if (installProfileJson.ContainsKey("install") && installProfileJson.ContainsKey("versionInfo"))
+                {
+                    return true;
+                }
+
+                // Fallback: 使用processor检测（特殊版本兼容）
+                string profileName = installProfileJson["profile"]?.ToString() ?? string.Empty;
                 if (profileName != "forge")
                 {
                     throw new Exception("安装器版本不正确，请检查安装器文件是否正确");
