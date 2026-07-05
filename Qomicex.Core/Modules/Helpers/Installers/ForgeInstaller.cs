@@ -449,26 +449,37 @@ namespace Qomicex.Core.Modules.Helpers.Installers
             {
                 var installProfileJson = JObject.Parse(installProfileData!);
 
-                // 新格式spec 2: 有"spec"字段 → 使用InstallForge路径
-                // 旧格式: 有"install"和"versionInfo"字段 → 使用InstallLegacyForge路径
+                // spec 2 必须有 "spec" 字段
                 if (installProfileJson.ContainsKey("spec"))
                 {
                     return false;
                 }
+
+                // spec 1 必须有 "install" 和 "versionInfo"（旧格式特征）
                 if (installProfileJson.ContainsKey("install") && installProfileJson.ContainsKey("versionInfo"))
                 {
                     return true;
                 }
 
-                // Fallback: 使用processor检测（特殊版本兼容）
-                string profileName = installProfileJson["profile"]?.ToString() ?? string.Empty;
-                if (profileName != "forge")
+                // 进一步判断：data/client.lzma 只在新版（spec 2）中存在
+                try
                 {
-                    throw new Exception("安装器版本不正确，请检查安装器文件是否正确");
+                    var lzma = GeneralHelper.ReadSpecifyFileFromZip(forgeInstallerPath, "data/client.lzma");
+                    if (lzma.Length > 0)
+                        return false; // 有 client.lzma → spec 2
+                }
+                catch (FileNotFoundException)
+                {
+                    // 无 client.lzma → 旧版
                 }
 
-                bool hasProcessors = installProfileJson.ContainsKey("processors") && installProfileJson["processors"]?.Count() > 0;
-                return !hasProcessors;
+                // 最终 fallback：检查 install 节点中 path 字段（spec 1 指向 JAR 文件，spec 2 可能缺失）
+                var installPath = installProfileJson["install"]?["path"]?.ToString();
+                if (!string.IsNullOrEmpty(installPath))
+                    return true;
+
+                // 假旧版（最保守策略）
+                return true;
             }
             catch (Exception e)
             {
