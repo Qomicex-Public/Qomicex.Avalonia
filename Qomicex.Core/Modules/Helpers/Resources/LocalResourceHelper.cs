@@ -92,7 +92,7 @@ namespace Qomicex.Core.Modules.Helpers.Resources
                                 info.Hash = GetNativesInfo(libObj, 1);
                                 info.Url = GetNativesInfo(libObj, 2);
                                 string[] temp = info.FullName.Split(':');
-                                if (temp.Length >= 3)
+                                if (temp.Length >= 4)
                                 {
                                     info.Name = $"{temp[0]}.{temp[1]}.{temp[3]}";
                                 }
